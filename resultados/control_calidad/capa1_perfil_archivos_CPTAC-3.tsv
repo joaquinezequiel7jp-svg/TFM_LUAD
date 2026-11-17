@@ -1,0 +1,44 @@
+columna	tipo	n	n_na	n_vacio	n_texto_faltante	n_unicos	n_unicos_normalizado	n_parecen_numeros	largo_min	largo_max	mas_frecuentes	n_valores_unicos_una_vez	menos_frecuentes	minimo	mediana	maximo	n_negativos	n_ceros	n_no_enteros	n_extremos_z5
+file_id	character	446	0	0	0	446	446	0	36	36	0215d9f8-36a8-438a-abb3-eb96c5a087ac (1) | 0341f229-a7c4-4a40-803a-ec2af78b8fa9 (1) | 04822974-f030-4f26-9f67-f8bf28a54154 (1) | 0601750d-110f-451b-8989-fc4925156de3 (1) | 07045ec7-37fd-470e-879d-4da910844120 (1)	446	ffc619ed-9dc5-4364-9384-46c9a7fee273 (1) | ff184d74-848e-4a36-b52a-f1304f0996bc (1) | fefb2a51-9eff-464a-bb88-99b886e31698 (1)							
+proyecto	character	446	0	0	0	1	1	0	7	7	CPTAC-3 (446)	0	CPTAC-3 (446)							
+file_name	character	446	0	0	0	446	446	0	75	75	00d0d6f5-c08d-4fb0-88d2-3cfceec7f235.rna_seq.augmented_star_gene_counts.tsv (1) | 00f101b7-9798-46df-9036-70c7b23c781f.rna_seq.augmented_star_gene_counts.tsv (1) | 0245dddc-1b8b-499e-bb1f-3e4fdcc92ed9.rna_seq.augmented_star_gene_counts.tsv (1) | 02fc68eb-0722-4231-b8c5-62df635234c2.rna_seq.augmented_star_gene_counts.tsv (1) | 040f7277-575d-490a-a4f0-e9fc82ca4a76.rna_seq.augmented_star_gene_counts.tsv (1)	446	fe4c3589-ea3f-4b92-a8b4-87c849f28ebd.rna_seq.augmented_star_gene_counts.tsv (1) | fd0be5aa-c457-44c3-a552-3cf1db3a67ad.rna_seq.augmented_star_gene_counts.tsv (1) | fb0ffae1-0a43-4c15-a94e-01b9f11cdf82.rna_seq.augmented_star_gene_counts.tsv (1)							
+md5	character	446	0	0	0	446	446	0	32	32	008af9d09b78d475c6ea8c893f79b60c (1) | 00b0db43d9cb072d0c743c3493688816 (1) | 014b968ad0c80ec5d985c612b0779e49 (1) | 0182bfca20ee3e9bcf4a4a9237af686e (1) | 018ffa38d5bce8140ed323d2d17492fb (1)	446	ffd8da9faf16cb378602b2cb5043c274 (1) | ff1ee8e645d07a6a01fb6225dd7a4d97 (1) | fefa431bb187595e045e743b3e26b281 (1)							
+tamano	integer	446	0			443								4211809	4234417	4253465	0	0	0	0
+case_id	character	446	0	0	0	230	230	0	36	36	003f4f85-3244-4132-8c9d-c29f09382269 (2) | 028061ef-a99c-42dd-b011-344036e5357f (2) | 0319896f-294b-4c76-853a-17592698a88c (2) | 04da17ab-6539-42a2-92fd-d2b3cf521970 (2) | 057d0d06-872c-455c-bb25-408233ebcf68 (2)	14	fd0cd324-0557-4946-8ea9-55ad2032a31b (1) | dd2d4fc9-3422-4548-85fe-43e5b8da5ed3 (1) | d15476b6-6679-41de-bff7-07c5d1f0efb0 (1)							
+paciente	character	446	0	0	0	230	230	0	7	9	C243909 (2) | C3L-00001 (2) | C3L-00009 (2) | C3L-00080 (2) | C3L-00083 (2)	14	C3N-03225 (1) | C3N-03057 (1) | C3N-02422 (1)							
+alicuota	character	446	0	0	0	446	446	0	13	18	7316UP-219-1104778 (1) | 7316UP-393-1104804 (1) | 7316UP-485-1104772 (1) | CPT0000920012 (1) | CPT0000930006 (1)	446	CPT0255870009 (1) | CPT0255080009 (1) | CPT0255050009 (1)							
+muestras	character	446	0	0	0	446	446	3	7	38	1104772 (1) | 1104778 (1) | 1104804 (1) | 2f2e5477-42a4-4906-a943-bf7f80 (1) | 5a84eae1-197e-4463-ad65-59becc (1)	446	C3N-04382-06 (1) | C3N-04382-02 (1) | C3N-04180-10 (1)							
+sample_type	character	446	0	0	0	3	3	0	10	19	Primary Tumor (228) | Solid Tissue Normal (215) | Metastatic (3)	0	Metastatic (3) | Solid Tissue Normal (215) | Primary Tumor (228)							
+is_ffpe	logical	446	0			1					FALSE (446)			0	0	0	0	446	0	
+condicion	character	446	0	0	0	3	3	0	4	6	tumor (228) | normal (215) | otro (3)	0	otro (3) | normal (215) | tumor (228)							
+pareado	character	446	0	0	0	2	2	0	2	2	si (430) | no (16)	0	no (16) | si (430)							
+n_archivos_paciente_condicion	integer	446	0			2								1	1	2	0	0	0	
+duplicado	character	446	0	0	0	2	2	0	2	2	no (444) | si (2)	0	si (2) | no (444)							
+sexo	character	446	0	0	0	2	2	0	4	6	male (279) | female (167)	0	female (167) | male (279)							
+raza	character	446	0	0	13	6	6	0	5	32	white (212) | asian (209) | black or african american (10) | Unknown (10) | not reported (3)	0	american indian or alaska native (2) | not reported (3) | Unknown (10)							
+etnia	character	446	0	0	311	3	3	0	12	22	not reported (311) | not hispanic or latino (129) | hispanic or latino (6)	0	hispanic or latino (6) | not hispanic or latino (129) | not reported (311)							
+estado_vital	character	446	0	0	43	3	3	0	4	12	Alive (294) | Dead (109) | Not Reported (43)	0	Not Reported (43) | Dead (109) | Alive (294)							
+edad_diagnostico	numeric	446	9			170								35.2	64.2	81.7	0	0	399	0
+estadio	character	446	0	3	6	12	12	0	0	12	Stage IB (134) | Stage IIIA (97) | Stage IA (74) | Stage IIA (56) | Stage IIB (46)	0	Stage II (2) |  (3) | Stage IV (4)							
+diagnostico	character	446	0	0	0	1	1	0	19	19	Adenocarcinoma, NOS (446)	0	Adenocarcinoma, NOS (446)							
+n_diagnosticos	integer	446	0			1								1	1	1	0	0	0	
+criterio_diagnostico	character	446	0	0	0	2	2	0	8	21	primario (443) | adenocarcinoma_pulmon (3)	0	adenocarcinoma_pulmon (3) | primario (443)							
+tabaquismo	character	446	0	6	0	7	7	0	0	47	Lifelong Non-Smoker (168) | Current Smoker (135) | Current Reformed Smoker for > 15 yrs (63) | Current Reformed Smoker for < or = 15 yrs (61) | Smoking history not documented (8)	0	Current Reformed Smoker, Duration Not Specified (5) |  (6) | Smoking history not documented (8)							
+paquetes_anio	numeric	446	230			65								0.3	21.5	100	0	0	53	0
+N_unmapped	integer	446	0			446								498993	1339937.5	11560722	0	0	0	15
+N_multimapping	integer	446	0			446								4448747	9763386.5	24596533	0	0	0	1
+N_noFeature	integer	446	0			446								9117537	38397599.5	58227999	0	0	0	0
+N_ambiguous	integer	446	0			446								2765954	5724218	13732982	0	0	0	1
+suma_unstranded	integer	446	0			446								20219304	36194212	53627866	0	0	0	0
+suma_stranded_first	integer	446	0			446								1402249	2558331.5	3965603	0	0	0	0
+suma_stranded_second	integer	446	0			446								20720567	36947899	56126854	0	0	0	0
+suma_matriz	numeric	446	0			446								20219304	36194212	53627866	0	0	0	0
+na_matriz	numeric	446	0			1								0	0	0	0	446	0	
+negativos_matriz	numeric	446	0			1								0	0	0	0	446	0	
+no_enteros_matriz	numeric	446	0			1								0	0	0	0	446	0	
+genes_detectados	numeric	446	0			421								35567	41855.5	45457	0	0	0	2
+pct_mito	numeric	446	0			446								0.126374280736864	1.08684953351115	5.31894237783608	0	0	446	13
+pct_ribosomal	numeric	446	0			446								0.0197207677712595	0.306284777253715	4.6331171224072	0	0	446	37
+pct_gen_top	numeric	446	0			446								1.090616248146	2.36951977713375	6.67869210978844	0	0	446	7
+archivo_existe	logical	446	0			1					TRUE (446)			1	1	1	0	0	0	
+md5_local	character	446	446	0	0	0	0	0												

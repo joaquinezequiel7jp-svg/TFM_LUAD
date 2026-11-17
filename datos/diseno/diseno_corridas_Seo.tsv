@@ -1,0 +1,165 @@
+run	ERX	GSM	titulo	paciente	condicion	serie	pareado	tanda	age_at_diagnosis	gender	smoking_status	Stage	fastq_en_ENA	archivo_original
+ERR164550	ERX140427	GSM993606	LC_C1	LC_C1	tumor	C	si	tanda_01	54	male	smoker	1A	si	LC_C1_cRNA_sequence_R1.txt.gz
+ERR164473	ERX140350	GSM993695	LC_C1_nor	LC_C1	normal	C	si	tanda_01	54	male	smoker	1A	si	LC_C1_nRNA_sequence_R1.txt.gz
+ERR164551	ERX140428	GSM993607	LC_C2	LC_C2	tumor	C	si	tanda_01	51	male	current smoker	2B	si	LC_C2_cRNA_sequence_R1.txt.gz
+ERR164474	ERX140351	GSM993696	LC_C2_nor	LC_C2	normal	C	si	tanda_01	51	male	current smoker	2B	si	LC_C2_nRNA_sequence_R1.txt.gz
+ERR164552	ERX140429	GSM993608	LC_C3	LC_C3	tumor	C	si	tanda_01	65	female	never smoker	1A	si	LC_C3_cRNA_sequence_R1.txt.gz
+ERR164475	ERX140352	GSM993697	LC_C3_nor	LC_C3	normal	C	si	tanda_01	65	female	never smoker	1A	si	LC_C3_nRNA_sequence_R1.txt.gz
+ERR164554	ERX140431	GSM993611	LC_C5	LC_C5	tumor	C	si	tanda_01	68	male	NA	3A	si	LC_C5_cRNA_sequence_R1.txt.gz
+ERR164476	ERX140353	GSM993698	LC_C5_nor	LC_C5	normal	C	si	tanda_01	68	male	NA	3A	si	LC_C5_nRNA_sequence_R1.txt.gz
+ERR164556	ERX140433	GSM993613	LC_C7	LC_C7	tumor	C	si	tanda_01	81	male	smoker	1A	si	LC_C7_cRNA_sequence_R1.txt.gz
+ERR164477	ERX140354	GSM993699	LC_C7_nor	LC_C7	normal	C	si	tanda_01	81	male	smoker	1A	si	LC_C7_nRNA_sequence_R1.txt.gz
+ERR164558	ERX140435	GSM993616	LC_C9	LC_C9	tumor	C	si	tanda_01	71	male	smoker	1B	si	LC_C9_cRNA_sequence_R1.txt.gz
+ERR164478	ERX140355	GSM993700	LC_C9_nor	LC_C9	normal	C	si	tanda_01	71	male	smoker	1B	si	LC_C9_nRNA_sequence_R1.txt.gz
+ERR164559	ERX140436	GSM993617	LC_C10	LC_C10	tumor	C	si	tanda_01	58	female	never smoker	2A	si	LC_C10_cRNA_sequence_R1.txt.gz
+ERR164479	ERX140356	GSM993701	LC_C10_nor	LC_C10	normal	C	si	tanda_01	58	female	never smoker	2A	si	LC_C10_nRNA_sequence_R1.txt.gz
+ERR164560	ERX140437	GSM993618	LC_C11	LC_C11	tumor	C	si	tanda_01	63	female	never smoker	1A	si	LC_C11_cRNA_sequence_R1.txt.gz
+ERR164480	ERX140357	GSM993702	LC_C11_nor	LC_C11	normal	C	si	tanda_01	63	female	never smoker	1A	si	LC_C11_nRNA_sequence_R1.txt.gz
+ERR164561	ERX140438	GSM993619	LC_C12	LC_C12	tumor	C	si	piloto	66	male	NA	1B	si	LC_C12_cRNA_sequence_R1.txt.gz
+ERR164481	ERX140358	GSM993703	LC_C12_nor	LC_C12	normal	C	si	piloto	66	male	NA	1B	si	LC_C12_nRNA_sequence_R1.txt.gz
+ERR164563	ERX140440	GSM993621	LC_C14	LC_C14	tumor	C	si	tanda_01	50	female	current smoker	3A	si	LC_C14_cRNA_sequence_R1.txt.gz
+ERR164482	ERX140359	GSM993704	LC_C14_nor	LC_C14	normal	C	si	tanda_01	50	female	current smoker	3A	si	LC_C14_nRNA_sequence_R1.txt.gz
+ERR164565	ERX140442	GSM993623	LC_C16	LC_C16	tumor	C	si	tanda_01	54	female	never smoker	1A	si	LC_C16_cRNA_sequence_R1.txt.gz
+ERR164483	ERX140360	GSM993705	LC_C16_nor	LC_C16	normal	C	si	tanda_01	54	female	never smoker	1A	si	LC_C16_nRNA_sequence_R1.txt.gz
+ERR164566	ERX140443	GSM993624	LC_C17	LC_C17	tumor	C	si	tanda_02	64	female	never smoker	1A	si	LC_C17_cRNA_sequence_R1.txt.gz
+ERR164484	ERX140361	GSM993706	LC_C17_nor	LC_C17	normal	C	si	tanda_02	64	female	never smoker	1A	si	LC_C17_nRNA_sequence_R1.txt.gz
+ERR164567	ERX140444	GSM993625	LC_C18	LC_C18	tumor	C	si	tanda_02	68	female	smoker	1B	si	LC_C18_cRNA_sequence_R1.txt.gz
+ERR164485	ERX140362	GSM993707	LC_C18_nor	LC_C18	normal	C	si	tanda_02	68	female	smoker	1B	si	LC_C18_nRNA_sequence_R1.txt.gz
+ERR164568	ERX140445	GSM993626	LC_C19	LC_C19	tumor	C	si	tanda_02	40	female	never smoker	4	si	LC_C19_cRNA_sequence_R1.txt.gz
+ERR164486	ERX140363	GSM993708	LC_C19_nor	LC_C19	normal	C	si	tanda_02	40	female	never smoker	4	si	LC_C19_nRNA_sequence_R1.txt.gz
+ERR164569	ERX140446	GSM993627	LC_C20	LC_C20	tumor	C	si	tanda_02	65	male	smoker	1A	si	LC_C20_cRNA_sequence_R1.txt.gz
+ERR164487	ERX140364	GSM993709	LC_C20_nor	LC_C20	normal	C	si	tanda_02	65	male	smoker	1A	si	LC_C20_nRNA_sequence_R1.txt.gz
+ERR164570	ERX140447	GSM993628	LC_C21	LC_C21	tumor	C	si	tanda_02	42	male	smoker	1B	si	LC_C21_cRNA_sequence_R1.txt.gz
+ERR164488	ERX140365	GSM993710	LC_C21_nor	LC_C21	normal	C	si	tanda_02	42	male	smoker	1B	si	LC_C21_nRNA_sequence_R1.txt.gz
+ERR164571	ERX140448	GSM993629	LC_C22	LC_C22	tumor	C	si	tanda_02	73	male	smoker	1A	si	LC_C22_cRNA_sequence_R1.txt.gz
+ERR164489	ERX140366	GSM993711	LC_C22_nor	LC_C22	normal	C	si	tanda_02	73	male	smoker	1A	si	LC_C22_nRNA_sequence_R1.txt.gz
+ERR164573	ERX140450	GSM993631	LC_C24	LC_C24	tumor	C	si	tanda_02	66	female	never smoker	1A	si	LC_C24_cRNA_sequence_R1.txt.gz
+ERR164490	ERX140367	GSM993712	LC_C24_nor	LC_C24	normal	C	si	tanda_02	66	female	never smoker	1A	si	LC_C24_nRNA_sequence_R1.txt.gz
+ERR164574	ERX140451	GSM993632	LC_C25	LC_C25	tumor	C	si	tanda_02	66	male	smoker	1A	si	LC_C25_cRNA_sequence_R1.txt.gz
+ERR164491	ERX140368	GSM993713	LC_C25_nor	LC_C25	normal	C	si	tanda_02	66	male	smoker	1A	si	LC_C25_nRNA_sequence_R1.txt.gz
+ERR164577	ERX140454	GSM993635	LC_C28	LC_C28	tumor	C	si	tanda_02	59	female	never smoker	NA	si	LC_C28_cRNA_sequence_R1.txt.gz
+ERR164492	ERX140369	GSM993714	LC_C28_nor	LC_C28	normal	C	si	tanda_02	59	female	never smoker	NA	si	LC_C28_nRNA_sequence_R1.txt.gz
+ERR164578	ERX140455	GSM993636	LC_C29	LC_C29	tumor	C	si	tanda_02	60	female	never smoker	4	si	LC_C29_cRNA_sequence_R1.txt.gz
+ERR164493	ERX140370	GSM993715	LC_C29_nor	LC_C29	normal	C	si	tanda_02	60	female	never smoker	4	si	LC_C29_nRNA_sequence_R1.txt.gz
+ERR164579	ERX140456	GSM993637	LC_C30	LC_C30	tumor	C	si	tanda_03	38	female	never smoker	1A	si	LC_C30_cRNA_sequence_R1.txt.gz
+ERR164494	ERX140371	GSM993716	LC_C30_nor	LC_C30	normal	C	si	tanda_03	38	female	never smoker	1A	si	LC_C30_nRNA_sequence_R1.txt.gz
+ERR164580	ERX140457	GSM993638	LC_C31	LC_C31	tumor	C	si	tanda_03	61	female	never smoker	1A	si	LC_C31_cRNA_sequence_R1.txt.gz
+ERR164495	ERX140372	GSM993717	LC_C31_nor	LC_C31	normal	C	si	tanda_03	61	female	never smoker	1A	si	LC_C31_nRNA_sequence_R1.txt.gz
+ERR164582	ERX140459	GSM993640	LC_C33	LC_C33	tumor	C	si	tanda_03	62	male	NA	NA	si	LC_C33_cRNA_sequence_R1.txt.gz
+ERR164496	ERX140373	GSM993718	LC_C33_nor	LC_C33	normal	C	si	tanda_03	62	male	NA	NA	si	LC_C33_nRNA_sequence_R1.txt.gz
+ERR164583	ERX140460	GSM993641	LC_C34	LC_C34	tumor	C	si	tanda_03	73	male	smoker	1B	si	LC_C34_cRNA_sequence_R1.txt.gz
+ERR164497	ERX140374	GSM993719	LC_C34_nor	LC_C34	normal	C	si	tanda_03	73	male	smoker	1B	si	LC_C34_nRNA_sequence_R1.txt.gz
+ERR164584	ERX140461	GSM993642	LC_C35	LC_C35	tumor	C	si	tanda_03	60	male	current smoker	2A	si	LC_C35_cRNA_sequence_R1.txt.gz
+ERR164498	ERX140375	GSM993720	LC_C35_nor	LC_C35	normal	C	si	tanda_03	60	male	current smoker	2A	si	LC_C35_nRNA_sequence_R1.txt.gz
+ERR164585	ERX140462	GSM993643	LC_C36	LC_C36	tumor	C	si	tanda_03	56	female	never smoker	1A	si	LC_C36_cRNA_sequence_R1.txt.gz
+ERR164499	ERX140376	GSM993721	LC_C36_nor	LC_C36	normal	C	si	tanda_03	56	female	never smoker	1A	si	LC_C36_nRNA_sequence_R1.txt.gz
+ERR062334	ERX040276	GSM993644	LC_S1	LC_S1	tumor	S	si	tanda_03	76	male	smoker	2A	no	S52_sequence_R1.txt.gz
+ERR164500	ERX140377	GSM993722	LC_S1_nor	LC_S1	normal	S	si	tanda_03	76	male	smoker	2A	si	LC_S1_nRNA_sequence_R1.txt.gz
+ERR062335	ERX040277	GSM993645	LC_S2	LC_S2	tumor	S	si	tanda_03	62	male	never smoker	3A	no	S53_sequence_R1.txt.gz
+ERR164501	ERX140378	GSM993723	LC_S2_nor	LC_S2	normal	S	si	tanda_03	62	male	never smoker	3A	si	LC_S2_nRNA_sequence_R1.txt.gz
+ERR062336	ERX040278	GSM993646	LC_S3	LC_S3	tumor	S	si	tanda_03	54	male	current smoker	1A	no	S54_sequence_R1.txt.gz
+ERR164502	ERX140379	GSM993724	LC_S3_nor	LC_S3	normal	S	si	tanda_03	54	male	current smoker	1A	si	LC_S3_nRNA_sequence_R1.txt.gz
+ERR062337	ERX040279	GSM993647	LC_S4	LC_S4	tumor	S	si	tanda_03	68	male	never smoker	1A	no	S55_sequence_R1.txt.gz
+ERR164503	ERX140380	GSM993725	LC_S4_nor	LC_S4	normal	S	si	tanda_03	68	male	never smoker	1A	si	LC_S4_nRNA_sequence_R1.txt.gz
+ERR062338	ERX040280	GSM993648	LC_S5	LC_S5	tumor	S	si	tanda_04	79	male	smoker	1B	no	S56_sequence_R1.txt.gz
+ERR164504	ERX140381	GSM993726	LC_S5_nor	LC_S5	normal	S	si	tanda_04	79	male	smoker	1B	si	LC_S5_nRNA_sequence_R1.txt.gz
+ERR164586	ERX140463	GSM993649	LC_S6	LC_S6	tumor	S	si	tanda_04	58	male	smoker	1A	si	LC_S6-1_cRNA_sequence_R1.txt.gz
+ERR164505	ERX140382	GSM993727	LC_S6_nor	LC_S6	normal	S	si	tanda_04	58	male	smoker	1A	si	LC_S6_nRNA_sequence_R1.txt.gz
+ERR164588	ERX140465	GSM993650	LC_S8	LC_S8	tumor	S	si	tanda_04	71	female	never smoker	1A	si	LC_S8_cRNA_sequence_R1.txt.gz
+ERR164506	ERX140383	GSM993728	LC_S8_nor	LC_S8	normal	S	si	tanda_04	71	female	never smoker	1A	si	LC_S8_nRNA_sequence_R1.txt.gz
+ERR164589	ERX140466	GSM993651	LC_S9	LC_S9	tumor	S	si	tanda_04	69	male	smoker	2B	si	LC_S9_cRNA_sequence_R1.txt.gz
+ERR164507	ERX140384	GSM993729	LC_S9_nor	LC_S9	normal	S	si	tanda_04	69	male	smoker	2B	si	LC_S9_nRNA_sequence_R1.txt.gz
+ERR164590	ERX140467	GSM993652	LC_S10	LC_S10	tumor	S	si	tanda_04	69	male	smoker	4	si	LC_S10_cRNA_sequence_R1.txt.gz
+ERR164508	ERX140385	GSM993730	LC_S10_nor	LC_S10	normal	S	si	tanda_04	69	male	smoker	4	si	LC_S10_nRNA_sequence_R1.txt.gz
+ERR164591	ERX140468	GSM993653	LC_S11	LC_S11	tumor	S	si	tanda_04	65	male	smoker	1B	si	LC_S11_cRNA_sequence_R1.txt.gz
+ERR164509	ERX140386	GSM993731	LC_S11_nor	LC_S11	normal	S	si	tanda_04	65	male	smoker	1B	si	LC_S11_nRNA_sequence_R1.txt.gz
+ERR164593	ERX140470	GSM993655	LC_S13	LC_S13	tumor	S	si	tanda_04	62	male	smoker	1B	si	LC_S13_cRNA_sequence_R1.txt.gz
+ERR164510	ERX140387	GSM993732	LC_S13_nor	LC_S13	normal	S	si	tanda_04	62	male	smoker	1B	si	LC_S13_nRNA_sequence_R1.txt.gz
+ERR164594	ERX140471	GSM993656	LC_S14	LC_S14	tumor	S	si	tanda_04	79	male	smoker	1B	si	LC_S14_cRNA_sequence_R1.txt.gz
+ERR164511	ERX140388	GSM993733	LC_S14_nor	LC_S14	normal	S	si	tanda_04	79	male	smoker	1B	si	LC_S14_nRNA_sequence_R1.txt.gz
+ERR164595	ERX140472	GSM993657	LC_S15	LC_S15	tumor	S	si	tanda_04	73	male	current smoker	1B	si	LC_S15_cRNA_sequence_R1.txt.gz
+ERR164512	ERX140389	GSM993734	LC_S15_nor	LC_S15	normal	S	si	tanda_04	73	male	current smoker	1B	si	LC_S15_nRNA_sequence_R1.txt.gz
+ERR164596	ERX140473	GSM993658	LC_S16	LC_S16	tumor	S	si	tanda_04	67	female	never smoker	1A	si	LC_S16-1_cRNA_sequence_R1.txt.gz
+ERR164513	ERX140390	GSM993735	LC_S16_nor	LC_S16	normal	S	si	tanda_04	67	female	never smoker	1A	si	LC_S16_nRNA_sequence_R1.txt.gz
+ERR164598	ERX140475	GSM993659	LC_S17	LC_S17	tumor	S	si	tanda_05	73	male	smoker	1A	si	LC_S17-1_cRNA_sequence_R1.txt.gz
+ERR164514	ERX140391	GSM993736	LC_S17_nor	LC_S17	normal	S	si	tanda_05	73	male	smoker	1A	si	LC_S17_nRNA_sequence_R1.txt.gz
+ERR164600	ERX140477	GSM993660	LC_S18	LC_S18	tumor	S	si	tanda_05	76	male	smoker	3A	si	LC_S18_cRNA_sequence_R1.txt.gz
+ERR164515	ERX140392	GSM993737	LC_S18_nor	LC_S18	normal	S	si	tanda_05	76	male	smoker	3A	si	LC_S18_nRNA_sequence_R1.txt.gz
+ERR164601	ERX140478	GSM993661	LC_S19	LC_S19	tumor	S	si	tanda_05	62	male	smoker	1A	si	LC_S19_cRNA_sequence_R1.txt.gz
+ERR164516	ERX140393	GSM993738	LC_S19_nor	LC_S19	normal	S	si	tanda_05	62	male	smoker	1A	si	LC_S19_nRNA_sequence_R1.txt.gz
+ERR164602	ERX140479	GSM993662	LC_S20	LC_S20	tumor	S	si	tanda_05	58	male	smoker	1B	si	LC_S20_cRNA_sequence_R1.txt.gz
+ERR164517	ERX140394	GSM993739	LC_S20_nor	LC_S20	normal	S	si	tanda_05	58	male	smoker	1B	si	LC_S20_nRNA_sequence_R1.txt.gz
+ERR164603	ERX140480	GSM993663	LC_S21	LC_S21	tumor	S	si	tanda_05	52	male	current smoker	1A	si	LC_S21_cRNA_sequence_R1.txt.gz
+ERR164518	ERX140395	GSM993740	LC_S21_nor	LC_S21	normal	S	si	tanda_05	52	male	current smoker	1A	si	LC_S21_nRNA_sequence_R1.txt.gz
+ERR164604	ERX140481	GSM993664	LC_S22	LC_S22	tumor	S	si	tanda_05	67	female	never smoker	1B	si	LC_S22_cRNA_sequence_R1.txt.gz
+ERR164519	ERX140396	GSM993741	LC_S22_nor	LC_S22	normal	S	si	tanda_05	67	female	never smoker	1B	si	LC_S22_nRNA_sequence_R1.txt.gz
+ERR164605	ERX140482	GSM993665	LC_S23	LC_S23	tumor	S	si	tanda_05	62	female	never smoker	1B	si	LC_S23_cRNA_sequence_R1.txt.gz
+ERR164520	ERX140397	GSM993742	LC_S23_nor	LC_S23	normal	S	si	tanda_05	62	female	never smoker	1B	si	LC_S23_nRNA_sequence_R1.txt.gz
+ERR164606	ERX140483	GSM993666	LC_S24	LC_S24	tumor	S	si	tanda_05	70	female	never smoker	2A	si	LC_S24_cRNA_sequence_R1.txt.gz
+ERR164521	ERX140398	GSM993743	LC_S24_nor	LC_S24	normal	S	si	tanda_05	70	female	never smoker	2A	si	LC_S24_nRNA_sequence_R1.txt.gz
+ERR164607	ERX140484	GSM993667	LC_S25	LC_S25	tumor	S	si	tanda_05	78	male	smoker	3A	si	LC_S25_cRNA_sequence_R1.txt.gz
+ERR164522	ERX140399	GSM993744	LC_S25_nor	LC_S25	normal	S	si	tanda_05	78	male	smoker	3A	si	LC_S25_nRNA_sequence_R1.txt.gz
+ERR164608	ERX140485	GSM993668	LC_S26	LC_S26	tumor	S	si	tanda_05	70	female	never smoker	1B	si	LC_S26_cRNA_sequence_R1.txt.gz
+ERR164523	ERX140400	GSM993745	LC_S26_nor	LC_S26	normal	S	si	tanda_05	70	female	never smoker	1B	si	LC_S26_nRNA_sequence_R1.txt.gz
+ERR164609	ERX140486	GSM993669	LC_S27	LC_S27	tumor	S	si	tanda_06	65	male	smoker	1A	si	LC_S27_cRNA_sequence_R1.txt.gz
+ERR164524	ERX140401	GSM993746	LC_S27_nor	LC_S27	normal	S	si	tanda_06	65	male	smoker	1A	si	LC_S27_nRNA_sequence_R1.txt.gz
+ERR164610	ERX140487	GSM993670	LC_S28	LC_S28	tumor	S	si	tanda_06	63	male	never smoker	1B	si	LC_S28_cRNA_sequence_R1.txt.gz
+ERR164525	ERX140402	GSM993747	LC_S28_nor	LC_S28	normal	S	si	tanda_06	63	male	never smoker	1B	si	LC_S28_nRNA_sequence_R1.txt.gz
+ERR164611	ERX140488	GSM993671	LC_S29	LC_S29	tumor	S	si	tanda_06	59	male	current smoker	3A	si	LC_S29_cRNA_sequence_R1.txt.gz
+ERR164526	ERX140403	GSM993748	LC_S29_nor	LC_S29	normal	S	si	tanda_06	59	male	current smoker	3A	si	LC_S29_nRNA_sequence_R1.txt.gz
+ERR164612	ERX140489	GSM993672	LC_S30	LC_S30	tumor	S	si	tanda_06	66	female	never smoker	1B	si	LC_S30_cRNA_sequence_R1.txt.gz
+ERR164527	ERX140404	GSM993749	LC_S30_nor	LC_S30	normal	S	si	tanda_06	66	female	never smoker	1B	si	LC_S30_nRNA_sequence_R1.txt.gz
+ERR164613	ERX140490	GSM993673	LC_S31	LC_S31	tumor	S	si	tanda_06	56	male	smoker	2B	si	LC_S31_cRNA_sequence_R1.txt.gz
+ERR164528	ERX140405	GSM993750	LC_S31_nor	LC_S31	normal	S	si	tanda_06	56	male	smoker	2B	si	LC_S31_nRNA_sequence_R1.txt.gz
+ERR164614	ERX140491	GSM993674	LC_S32	LC_S32	tumor	S	si	tanda_06	64	male	smoker	1A	si	LC_S32_cRNA_sequence_R1.txt.gz
+ERR164529	ERX140406	GSM993751	LC_S32_nor	LC_S32	normal	S	si	tanda_06	64	male	smoker	1A	si	LC_S32_nRNA_sequence_R1.txt.gz
+ERR164615	ERX140492	GSM993675	LC_S33	LC_S33	tumor	S	si	tanda_06	66	female	never smoker	1A	si	LC_S33_cRNA_sequence_R1.txt.gz
+ERR164530	ERX140407	GSM993752	LC_S33_nor	LC_S33	normal	S	si	tanda_06	66	female	never smoker	1A	si	LC_S33_nRNA_sequence_R1.txt.gz
+ERR164616	ERX140493	GSM993676	LC_S34	LC_S34	tumor	S	si	tanda_06	45	female	never smoker	1B	si	LC_S34_cRNA_sequence_R1.txt.gz
+ERR164531	ERX140408	GSM993753	LC_S34_nor	LC_S34	normal	S	si	tanda_06	45	female	never smoker	1B	si	LC_S34_nRNA_sequence_R1.txt.gz
+ERR164617	ERX140494	GSM993677	LC_S35	LC_S35	tumor	S	si	tanda_06	82	male	smoker	4	si	LC_S35_cRNA_sequence_R1.txt.gz
+ERR164532	ERX140409	GSM993754	LC_S35_nor	LC_S35	normal	S	si	tanda_06	82	male	smoker	4	si	LC_S35_nRNA_sequence_R1.txt.gz
+ERR164618	ERX140495	GSM993678	LC_S36	LC_S36	tumor	S	si	tanda_06	74	female	never smoker	1B	si	LC_S36_cRNA_sequence_R1.txt.gz
+ERR164533	ERX140410	GSM993755	LC_S36_nor	LC_S36	normal	S	si	tanda_06	74	female	never smoker	1B	si	LC_S36_nRNA_sequence_R1.txt.gz
+ERR164619	ERX140496	GSM993679	LC_S37	LC_S37	tumor	S	si	tanda_07	69	male	smoker	2B	si	LC_S37_cRNA_sequence_R1.txt.gz
+ERR164534	ERX140411	GSM993756	LC_S37_nor	LC_S37	normal	S	si	tanda_07	69	male	smoker	2B	si	LC_S37_nRNA_sequence_R1.txt.gz
+ERR164620	ERX140497	GSM993680	LC_S38	LC_S38	tumor	S	si	tanda_07	65	male	current smoker	3A	si	LC_S38_cRNA_sequence_R1.txt.gz
+ERR164535	ERX140412	GSM993757	LC_S38_nor	LC_S38	normal	S	si	tanda_07	65	male	current smoker	3A	si	LC_S38_nRNA_sequence_R1.txt.gz
+ERR164621	ERX140498	GSM993681	LC_S39	LC_S39	tumor	S	si	tanda_07	58	male	smoker	2B	si	LC_S39_cRNA_sequence_R1.txt.gz
+ERR164536	ERX140413	GSM993758	LC_S39_nor	LC_S39	normal	S	si	tanda_07	58	male	smoker	2B	si	LC_S39_nRNA_sequence_R1.txt.gz
+ERR164622	ERX140499	GSM993682	LC_S40	LC_S40	tumor	S	si	piloto	47	male	current smoker	2B	si	LC_S40_cRNA_sequence_R1.txt.gz
+ERR164537	ERX140414	GSM993759	LC_S40_nor	LC_S40	normal	S	si	piloto	47	male	current smoker	2B	si	LC_S40_nRNA_sequence_R1.txt.gz
+ERR164623	ERX140500	GSM993683	LC_S41	LC_S41	tumor	S	si	tanda_07	55	female	smoker	3A	si	LC_S41_cRNA_sequence_R1.txt.gz
+ERR164538	ERX140415	GSM993760	LC_S41_nor	LC_S41	normal	S	si	tanda_07	55	female	smoker	3A	si	LC_S41_nRNA_sequence_R1.txt.gz
+ERR164624	ERX140501	GSM993684	LC_S42	LC_S42	tumor	S	si	tanda_07	62	female	never smoker	3B	si	LC_S42_cRNA_sequence_R1.txt.gz
+ERR164539	ERX140416	GSM993761	LC_S42_nor	LC_S42	normal	S	si	tanda_07	62	female	never smoker	3B	si	LC_S42_nRNA_sequence_R1.txt.gz
+ERR164625	ERX140502	GSM993685	LC_S43	LC_S43	tumor	S	si	tanda_07	68	female	never smoker	1B	si	LC_S43_cRNA_sequence_R1.txt.gz
+ERR164540	ERX140417	GSM993762	LC_S43_nor	LC_S43	normal	S	si	tanda_07	68	female	never smoker	1B	si	LC_S43_nRNA_sequence_R1.txt.gz
+ERR164626	ERX140503	GSM993686	LC_S44	LC_S44	tumor	S	si	tanda_07	75	female	never smoker	1A	si	LC_S44_cRNA_sequence_R1.txt.gz
+ERR164541	ERX140418	GSM993763	LC_S44_nor	LC_S44	normal	S	si	tanda_07	75	female	never smoker	1A	si	LC_S44_nRNA_sequence_R1.txt.gz
+ERR164627	ERX140504	GSM993687	LC_S45	LC_S45	tumor	S	si	tanda_07	72	male	never smoker	1A	si	LC_S45_cRNA_sequence_R1.txt.gz
+ERR164542	ERX140419	GSM993764	LC_S45_nor	LC_S45	normal	S	si	tanda_07	72	male	never smoker	1A	si	LC_S45_nRNA_sequence_R1.txt.gz
+ERR164628	ERX140505	GSM993688	LC_S46	LC_S46	tumor	S	si	tanda_07	66	male	never smoker	1B	si	LC_S46_cRNA_sequence_R1.txt.gz
+ERR164543	ERX140420	GSM993765	LC_S46_nor	LC_S46	normal	S	si	tanda_07	66	male	never smoker	1B	si	LC_S46_nRNA_sequence_R1.txt.gz
+ERR164629	ERX140506	GSM993689	LC_S47	LC_S47	tumor	S	si	tanda_07	75	female	never smoker	3B	si	LC_S47_cRNA_sequence_R1.txt.gz
+ERR164544	ERX140421	GSM993766	LC_S47_nor	LC_S47	normal	S	si	tanda_07	75	female	never smoker	3B	si	LC_S47_nRNA_sequence_R1.txt.gz
+ERR164630	ERX140507	GSM993690	LC_S48	LC_S48	tumor	S	si	tanda_08	48	female	never smoker	1B	si	LC_S48_cRNA_sequence_R1.txt.gz
+ERR164545	ERX140422	GSM993767	LC_S48_nor	LC_S48	normal	S	si	tanda_08	48	female	never smoker	1B	si	LC_S48_nRNA_sequence_R1.txt.gz
+ERR164631	ERX140508	GSM993691	LC_S49	LC_S49	tumor	S	si	tanda_08	66	female	never smoker	1A	si	LC_S49_cRNA_sequence_R1.txt.gz
+ERR164546	ERX140423	GSM993768	LC_S49_nor	LC_S49	normal	S	si	tanda_08	66	female	never smoker	1A	si	LC_S49_nRNA_sequence_R1.txt.gz
+ERR164632	ERX140509	GSM993692	LC_S50	LC_S50	tumor	S	si	tanda_08	64	female	never smoker	1B	si	LC_S50_cRNA_sequence_R1.txt.gz
+ERR164547	ERX140424	GSM993769	LC_S50_nor	LC_S50	normal	S	si	tanda_08	64	female	never smoker	1B	si	LC_S50_nRNA_sequence_R1.txt.gz
+ERR164633	ERX140510	GSM993693	LC_S51	LC_S51	tumor	S	si	tanda_08	64	male	current smoker	2A	si	LC_S51_cRNA_sequence_R1.txt.gz
+ERR164548	ERX140425	GSM993770	LC_S51_nor	LC_S51	normal	S	si	tanda_08	64	male	current smoker	2A	si	LC_S51_nRNA_sequence_R1.txt.gz
+ERR164634	ERX140511	GSM993694	LC_S52	LC_S52	tumor	S	si	tanda_08	82	female	smoker	1A	si	LC_S52_cRNA_sequence_R1.txt.gz
+ERR164549	ERX140426	GSM993771	LC_S52_nor	LC_S52	normal	S	si	tanda_08	82	female	smoker	1A	si	LC_S52_nRNA_sequence_R1.txt.gz
+ERR164553	ERX140430	GSM993610	LC_C4	LC_C4	tumor	C	no	opcional_sin_par	52	male	never smoker	3B	si	LC_C4_cRNA_sequence_R1.txt.gz
+ERR164555	ERX140432	GSM993612	LC_C6	LC_C6	tumor	C	no	opcional_sin_par	38	male	current smoker	2B	si	LC_C6_cRNA_sequence_R1.txt.gz
+ERR164557	ERX140434	GSM993614	LC_C8	LC_C8	tumor	C	no	opcional_sin_par	85	male	smoker	1B	si	LC_C8_cRNA_sequence_R1.txt.gz
+ERR164562	ERX140439	GSM993620	LC_C13	LC_C13	tumor	C	no	opcional_sin_par	72	male	current smoker	2B	si	LC_C13_cRNA_sequence_R1.txt.gz
+ERR164564	ERX140441	GSM993622	LC_C15	LC_C15	tumor	C	no	opcional_sin_par	60	male	current smoker	1B	si	LC_C15_cRNA_sequence_R1.txt.gz
+ERR164572	ERX140449	GSM993630	LC_C23	LC_C23	tumor	C	no	opcional_sin_par	66	male	NA	3A	si	LC_C23_cRNA_sequence_R1.txt.gz
+ERR164575	ERX140452	GSM993633	LC_C26	LC_C26	tumor	C	no	opcional_sin_par	61	male	smoker	1A	si	LC_C26_cRNA_sequence_R1.txt.gz
+ERR164576	ERX140453	GSM993634	LC_C27	LC_C27	tumor	C	no	opcional_sin_par	51	female	never smoker	1A	si	LC_C27_cRNA_sequence_R1.txt.gz
+ERR164581	ERX140458	GSM993639	LC_C32	LC_C32	tumor	C	no	opcional_sin_par	58	male	current smoker	1A	si	LC_C32_cRNA_sequence_R1.txt.gz
+ERR164592	ERX140469	GSM993654	LC_S12	LC_S12	tumor	S	no	opcional_sin_par	61	male	current smoker	3A	si	LC_S12_cRNA_sequence_R1.txt.gz

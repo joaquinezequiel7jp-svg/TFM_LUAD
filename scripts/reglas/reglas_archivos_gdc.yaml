@@ -1,0 +1,193 @@
+# =============================================================================
+# Reglas (invariantes) para la tabla de archivos del GDC: una fila por archivo,
+# con el diseño (diseno_<proyecto>.tsv), el resumen de STAR
+# (resumen_star_<proyecto>.tsv) y resúmenes de la matriz y de los archivos
+# descargados que calcula scripts/control_calidad_gdc.R.
+# Capa 2 del control de calidad (documentacion/diseno_analisis.md, sección 14).
+#
+# Cada regla debe cumplirse por construcción. Se lee con el paquete validate:
+#   validator(.file = "scripts/reglas/reglas_archivos_gdc.yaml")
+# Para agregar una regla: copiar un bloque, cambiar name, expr, description y
+# meta (fuente: construccion | GDC | GENCODE | definicion | umbral_elegido;
+# referencia: dónde está escrito o, si es umbral_elegido, su justificación).
+# Procedimiento completo: documentacion/diseno_analisis.md, sección 14.
+# Las expresiones son R; los textos van entre comillas simples.
+# Una regla "if (A) B" se cumple cuando A es falso o B es verdadero.
+# =============================================================================
+rules:
+# ---------------------------------------------------------------- claves ----
+- name: clave_file_id_unica
+  expr: "is_unique(file_id)"
+  description: "Cada archivo aparece una sola vez."
+  meta:
+    fuente: definicion
+- name: clave_paciente_presente
+  expr: "!is.na(paciente) & paciente != ''"
+  description: "Todo archivo tiene paciente."
+  meta:
+    fuente: construccion
+    referencia: "scripts/descargar_gdc.R (consultar_archivos)"
+- name: clave_alicuota_presente
+  expr: "!is.na(alicuota) & alicuota != ''"
+  description: "Todo archivo tiene alícuota."
+  meta:
+    fuente: construccion
+    referencia: "scripts/descargar_gdc.R (consultar_archivos)"
+- name: clave_paciente_en_alicuota_tcga
+  expr: "if (proyecto == 'TCGA-LUAD') substr(alicuota, 1, 12) == paciente"
+  description: "En TCGA, los primeros 12 caracteres del código de la alícuota son el paciente."
+  meta:
+    fuente: GDC
+    referencia: "GDC, \"TCGA Barcode\" (docs.gdc.cancer.gov/Encyclopedia/pages/TCGA_Barcode/)"
+- name: clave_muestra_en_alicuota_tcga
+  expr: "if (proyecto == 'TCGA-LUAD') substr(alicuota, 1, 16) == muestras"
+  description: "En TCGA, los primeros 16 caracteres de la alícuota son la muestra."
+  meta:
+    fuente: GDC
+    referencia: "GDC, \"TCGA Barcode\" (docs.gdc.cancer.gov/Encyclopedia/pages/TCGA_Barcode/)"
+# ------------------------------------------------- coherencia interna ----
+- name: barcode_01_es_tumor_primario
+  expr: "if (proyecto == 'TCGA-LUAD' & substr(alicuota, 14, 15) == '01') sample_type == 'Primary Tumor'"
+  description: "Código de muestra 01 = Primary Tumor (tabla Sample Type Codes del GDC)."
+  meta:
+    fuente: GDC
+    referencia: "GDC, \"Sample Type Codes\" (gdc.cancer.gov/resources-tcga-users/tcga-code-tables/sample-type-codes)"
+- name: barcode_02_es_recurrente
+  expr: "if (proyecto == 'TCGA-LUAD' & substr(alicuota, 14, 15) == '02') sample_type == 'Recurrent Tumor'"
+  description: "Código de muestra 02 = Recurrent Tumor."
+  meta:
+    fuente: GDC
+    referencia: "GDC, \"Sample Type Codes\" (gdc.cancer.gov/resources-tcga-users/tcga-code-tables/sample-type-codes)"
+- name: barcode_11_es_normal
+  expr: "if (proyecto == 'TCGA-LUAD' & substr(alicuota, 14, 15) == '11') sample_type == 'Solid Tissue Normal'"
+  description: "Código de muestra 11 = Solid Tissue Normal."
+  meta:
+    fuente: GDC
+    referencia: "GDC, \"Sample Type Codes\" (gdc.cancer.gov/resources-tcga-users/tcga-code-tables/sample-type-codes)"
+- name: barcode_codigo_conocido
+  expr: "if (proyecto == 'TCGA-LUAD') substr(alicuota, 14, 15) %in% c('01', '02', '11')"
+  description: "En TCGA solo se esperan los códigos 01, 02 y 11 (cualquier otro hay que revisarlo)."
+  meta:
+    fuente: umbral_elegido
+    referencia: "Códigos observados en la descarga del 2026-11-06 (01, 02, 11); cualquier otro es nuevo y hay que revisarlo"
+- name: condicion_valida
+  expr: "condicion %in% c('tumor', 'normal', 'otro')"
+  description: "La condición es tumor, normal u otro."
+  meta:
+    fuente: construccion
+    referencia: "scripts/descargar_gdc.R (armar_diseno)"
+- name: condicion_tumor_desde_sample_type
+  expr: "if (sample_type == 'Primary Tumor') condicion == 'tumor'"
+  description: "Primary Tumor se codifica como tumor."
+  meta:
+    fuente: construccion
+    referencia: "scripts/descargar_gdc.R (armar_diseno)"
+- name: condicion_normal_desde_sample_type
+  expr: "if (sample_type == 'Solid Tissue Normal') condicion == 'normal'"
+  description: "Solid Tissue Normal se codifica como normal."
+  meta:
+    fuente: construccion
+    referencia: "scripts/descargar_gdc.R (armar_diseno)"
+- name: condicion_otro_desde_sample_type
+  expr: "if (!sample_type %in% c('Primary Tumor', 'Solid Tissue Normal')) condicion == 'otro'"
+  description: "Cualquier otro tipo de muestra se codifica como otro."
+  meta:
+    fuente: construccion
+    referencia: "scripts/descargar_gdc.R (armar_diseno)"
+- name: n_archivos_recalculado
+  expr: "n_archivos_paciente_condicion == do_by(file_id, by = paste(paciente, condicion), fun = length)"
+  description: "El número de archivos por paciente y condición, recalculado, coincide con el guardado."
+  meta:
+    fuente: construccion
+    referencia: "scripts/descargar_gdc.R (armar_diseno)"
+- name: duplicado_coherente
+  expr: "duplicado == ifelse(n_archivos_paciente_condicion > 1, 'si', 'no')"
+  description: "duplicado = si exactamente cuando hay más de un archivo por paciente y condición."
+  meta:
+    fuente: construccion
+    referencia: "scripts/descargar_gdc.R (armar_diseno)"
+- name: pareado_recalculado
+  expr: "pareado == ifelse(do_by(condicion == 'tumor', by = paciente, fun = any) & do_by(condicion == 'normal', by = paciente, fun = any), 'si', 'no')"
+  description: "pareado = si exactamente cuando el paciente tiene tumor y normal."
+  meta:
+    fuente: construccion
+    referencia: "scripts/descargar_gdc.R (armar_diseno)"
+- name: clinica_sexo_unico_por_paciente
+  expr: "do_by(sexo, by = paciente, fun = function(x) length(unique(x))) == 1"
+  description: "Todos los archivos de un paciente tienen el mismo sexo (incluido NA)."
+  meta:
+    fuente: definicion
+- name: clinica_edad_unica_por_paciente
+  expr: "do_by(edad_diagnostico, by = paciente, fun = function(x) length(unique(x))) == 1"
+  description: "Todos los archivos de un paciente tienen la misma edad al diagnóstico."
+  meta:
+    fuente: definicion
+- name: ffpe_logico
+  expr: "is_ffpe %in% c(TRUE, FALSE)"
+  description: "is_ffpe es verdadero o falso (no vacío)."
+  meta:
+    fuente: construccion
+    referencia: "scripts/descargar_gdc.R (campo cases.samples.is_ffpe del GDC)"
+# ------------------------------------------------------------- rangos ----
+- name: rango_edad
+  expr: "is.na(edad_diagnostico) | (edad_diagnostico >= 18 & edad_diagnostico <= 90)"
+  description: "Edad al diagnóstico entre 18 y 90 años (NA se cuenta como faltante, no como falla)."
+  meta:
+    fuente: umbral_elegido
+    referencia: "Tope 90: el GDC agrupa a los mayores de 89 años y los muestra como 90 (HIPAA; gdc.cancer.gov/content/i-only-see-patients-ages-90-years-or-less-gdc-why). Mínimo 18: elegido (cohortes de adultos); sin referencia"
+- name: rango_paquetes_anio
+  expr: "is.na(paquetes_anio) | (paquetes_anio >= 0 & paquetes_anio <= 300)"
+  description: "Paquetes-año entre 0 y 300."
+  meta:
+    fuente: umbral_elegido
+    referencia: "Tope 300 elegido como valor imposible en la práctica; sin referencia"
+- name: rango_resumen_star_no_negativo
+  expr: "N_unmapped >= 0 & N_multimapping >= 0 & N_noFeature >= 0 & N_ambiguous >= 0"
+  description: "Las cuentas del resumen de STAR no son negativas."
+  meta:
+    fuente: definicion
+- name: rango_lecturas_positivas
+  expr: "suma_unstranded > 0"
+  description: "Cada archivo tiene lecturas asignadas a genes."
+  meta:
+    fuente: definicion
+- name: rango_hebras_no_negativas
+  expr: "suma_stranded_first >= 0 & suma_stranded_second >= 0 & suma_stranded_first + suma_stranded_second > 0"
+  description: "Las sumas por hebra no son negativas ni ambas cero."
+  meta:
+    fuente: definicion
+# ------------------------------------------ coherencia entre fuentes ----
+- name: matriz_sin_na
+  expr: "na_matriz == 0"
+  description: "La columna del archivo en la matriz no tiene NA."
+  meta:
+    fuente: definicion
+- name: matriz_sin_negativos
+  expr: "negativos_matriz == 0"
+  description: "La columna del archivo en la matriz no tiene negativos."
+  meta:
+    fuente: definicion
+- name: matriz_enteros
+  expr: "no_enteros_matriz == 0"
+  description: "La columna del archivo en la matriz solo tiene enteros."
+  meta:
+    fuente: definicion
+- name: matriz_suma_igual_a_star
+  expr: "suma_matriz == suma_unstranded"
+  description: "La suma de la columna de la matriz es igual a la suma unstranded del archivo de STAR."
+  meta:
+    fuente: construccion
+    referencia: "scripts/descargar_gdc.R (armar_matriz: la matriz y el resumen salen del mismo archivo)"
+# ------------------------------------------------------- completitud ----
+- name: archivo_descargado
+  expr: "archivo_existe == TRUE"
+  description: "El archivo de conteos del GDC está en archivos/<proyecto>/."
+  meta:
+    fuente: construccion
+    referencia: "scripts/descargar_gdc.R (descargar)"
+- name: archivo_md5_correcto
+  expr: "is.na(md5_local) | md5_local == md5"
+  description: "El MD5 del archivo descargado es igual al informado por el GDC (NA si se omitió el cálculo)."
+  meta:
+    fuente: GDC
+    referencia: "API del GDC, campo md5sum de /files"

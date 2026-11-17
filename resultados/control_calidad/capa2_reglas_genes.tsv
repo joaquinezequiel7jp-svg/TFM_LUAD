@@ -1,0 +1,6 @@
+regla	registros	cumplen	fallan	na	error	aviso	fuente	descripcion	referencia	expresion
+gen_id_unico	60660	60660	0	0	FALSE	FALSE	definicion	Cada gene_id aparece una sola vez.		is_unique(gene_id)
+gen_id_formato_ensembl	60660	60660	0	0	FALSE	FALSE	GENCODE	gene_id con formato Ensembl versionado (ENSG + 11 dígitos + .versión, con _PAR_Y opcional).	Identificadores Ensembl versionados de GENCODE v36 (sufijo _PAR_Y para la copia del cromosoma Y)	"grepl(""^ENSG[0-9]{11}[.][0-9]+(_PAR_Y)?$"", gene_id)"
+gen_nombre_presente	60660	60660	0	0	FALSE	FALSE	construccion	Todo gen tiene nombre.	scripts/descargar_gdc.R (anotación leída de los archivos del GDC)	"!is.na(gene_name) & gene_name != """""
+gen_tipo_presente	60660	60660	0	0	FALSE	FALSE	construccion	Todo gen tiene tipo.	scripts/descargar_gdc.R (anotación leída de los archivos del GDC)	"!is.na(gene_type) & gene_type != """""
+gen_par_y_tiene_copia_x	60660	60660	0	0	FALSE	FALSE	GENCODE	Cada gen _PAR_Y tiene su copia sin sufijo (la del cromosoma X).	GENCODE v36: los genes de la región pseudoautosómica tienen copia en X (ID sin sufijo) e Y (_PAR_Y)	"!grepl(""_PAR_Y$"", gene_id) | (sub(""_PAR_Y$"", """", gene_id) %vin% gene_id)"

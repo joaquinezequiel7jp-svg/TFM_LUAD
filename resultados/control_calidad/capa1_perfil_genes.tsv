@@ -1,0 +1,4 @@
+columna	tipo	n	n_na	n_vacio	n_texto_faltante	n_unicos	n_unicos_normalizado	n_parecen_numeros	largo_min	largo_max	mas_frecuentes	n_valores_unicos_una_vez	menos_frecuentes
+gene_id	character	60660	0	0	0	60660	60660	0	17	24	ENSG00000000003.15 (1) | ENSG00000000005.6 (1) | ENSG00000000419.13 (1) | ENSG00000000457.14 (1) | ENSG00000000460.17 (1)	60660	ENSG00000288675.1 (1) | ENSG00000288674.1 (1) | ENSG00000288671.1 (1)
+gene_name	character	60660	0	0	0	59427	59427	0	2	25	Y_RNA (756) | Metazoa_SRP (170) | U3 (50) | U6 (33) | SNORA70 (27)	59317	ZZZ3 (1) | ZZEF1 (1) | ZYXP1 (1)
+gene_type	character	60660	0	0	0	40	40	0	3	34	protein_coding (19962) | lncRNA (16901) | processed_pseudogene (10167) | unprocessed_pseudogene (2614) | misc_RNA (2212)	4	vault_RNA (1) | translated_unprocessed_pseudogene (1) | scRNA (1)

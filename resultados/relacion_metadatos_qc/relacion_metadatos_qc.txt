@@ -1,0 +1,331 @@
+Relación entre metadatos del GDC y métricas técnicas - 2026-11-10 23:25
+Grupos con menos de 3 archivos se juntan en '(otros)'.
+A = P(un archivo del grupo más extremo > uno del resto) (U de Mann-Whitney / (n1 n2)): 0,5 = no se distingue; 1 o 0 = separado por completo. No depende del tamaño del grupo.
+eta2_H = (H - K + 1)/(N - K) de Kruskal-Wallis: fracción de la variación de los rangos que explica el campo, descontado el azar (0 = nada). Subestima grupos chicos.
+Orden: |A - 0,5| (de mayor a menor), y a igualdad, eta2_H. Solo familias con q_A < 0,05 en su mejor métrica.
+Confusión con la condición: para el grupo extremo, tumores/normales en el grupo contra el resto (Fisher bilateral, q de BH). Un efecto técnico confundido puede hacer que el clasificador aprenda el artefacto en lugar de la biología.
+
+==============================================================================
+TCGA-LUAD
+==============================================================================
+Archivos: 552 | campos: 3431 | evaluables (al menos 2 grupos de 3 o más archivos): 2220 | familias: 714
+Familias con un grupo distinto del resto en alguna métrica técnica: 62. Se muestran las 25 primeras (su mejor métrica):
+
+ 1. pct_sin_gen: grupo 'FFPE' (n=11) contra el resto: A = 1.00 (q = 2e-06) | eta2_H del campo = 0.16 | 3 grupos | 2 campo(s) | etapa: 2_muestra, 5_libreria_secuenciacion
+    campo: cases.0.samples.0.preservation_method
+    misma partición: cases.0.samples.0.preservation_method ; bam.cases.0.samples.0.preservation_method
+    pct_sin_gen por grupo: FFPE (n=11): 61.7 | OCT (n=72): 5.86 | Unknown (n=469): 4.01
+    condición: grupo 'FFPE' = 11 tumores / 0 normales (100 % tumores) | resto = 485 / 54 (90 %)
+
+ 2. pct_asignadas: grupo 'HighPure miRNA (Allprep DNA) FFPE RNA' (n=11) contra el resto: A = 0.00 (q = 2e-06) | eta2_H del campo = 0.08 | 3 grupos | 2 campo(s) | etapa: 4_extraccion, 5_libreria_secuenciacion
+    campo: cases.0.samples.0.portions.0.analytes.0.experimental_protocol_type
+    misma partición: cases.0.samples.0.portions.0.analytes.0.experimental_protocol_type ; bam.cases.0.samples.0.portions.0.analytes.0.experimental_protocol_type
+    pct_asignadas por grupo: mirVana (Allprep DNA) RNA (n=5): 80.4 | Allprep RNA Extraction (n=536): 75.7 | HighPure miRNA (Allprep DNA) FFPE RNA (n=11): 23.4
+    condición: grupo 'HighPure miRNA (Allprep DNA) FFPE RNA' = 11 tumores / 0 normales (100 % tumores) | resto = 485 / 54 (90 %)
+
+ 3. pct_sin_gen: grupo 'True' (n=11) contra el resto: A = 1.00 (q = 2e-06) | eta2_H del campo = 0.06 | 2 grupos | 2 campo(s) | etapa: 3_porcion, 5_libreria_secuenciacion
+    campo: cases.0.samples.0.portions.0.is_ffpe
+    misma partición: cases.0.samples.0.portions.0.is_ffpe ; bam.cases.0.samples.0.portions.0.is_ffpe
+    pct_sin_gen por grupo: True (n=11): 61.7 | False (n=541): 4.3
+    condición: grupo 'True' = 11 tumores / 0 normales (100 % tumores) | resto = 485 / 54 (90 %)
+
+ 4. pct_asignadas: grupo '400.0' (n=10) contra el resto: A = 0.00 (q = 6e-06) | eta2_H del campo = 0.14 | 47 grupos | 2 campo(s) | etapa: 3_porcion, 5_libreria_secuenciacion
+    campo: cases.0.samples.0.portions.0.weight
+    misma partición: cases.0.samples.0.portions.0.weight ; bam.cases.0.samples.0.portions.0.weight
+    pct_asignadas por grupo: 67.0 (n=3): 80.5 | 22.0 (n=3): 79.7 | 126.0 (n=3): 79.3 | 61.0 (n=9): 78.6 | 70.0 (n=4): 78.5 | 63.0 (n=4): 77.9 | (sin dato) (n=5): 77.9 | 71.0 (n=3): 77.8 | 109.0 (n=3): 77.7 | 62.0 (n=4): 77.7 | 123.0 (n=4): 77.4 | 39.0 (n=9): 77.2 | 34.0 (n=10): 77.2 | 69.0 (n=6): 77.2 | 26.0 (n=5): 76.8 | 37.0 (n=16): 76.5 | 117.0 (n=3): 76.3 | 36.0 (n=18): 76.3 | 40.0 (n=26): 76.3 | 97.0 (n=3): 76.3 | 35.0 (
+    condición: grupo '400.0' = 10 tumores / 0 normales (100 % tumores) | resto = 486 / 54 (90 %)
+
+ 5. pct_ambiguas: grupo '2.4' (n=7) contra el resto: A = 0.00 (q = 0.0004) | eta2_H del campo = 0.04 | 31 grupos | 2 campo(s) | etapa: 4_extraccion, 5_libreria_secuenciacion
+    campo: cases.0.samples.0.portions.0.analytes.0.rna_integrity_number
+    misma partición: cases.0.samples.0.portions.0.analytes.0.rna_integrity_number ; bam.cases.0.samples.0.portions.0.analytes.0.rna_integrity_number
+    pct_ambiguas por grupo: 9.6 (n=4): 9.22 | 9.1 (n=14): 8.72 | 8.5 (n=22): 8.67 | 7.1 (n=26): 8.66 | 8.4 (n=26): 8.64 | 8.8 (n=22): 8.6 | 8.7 (n=25): 8.6 | 7.2 (n=33): 8.57 | 9.0 (n=20): 8.56 | 7.4 (n=17): 8.56 | 8.1 (n=28): 8.56 | 8.6 (n=19): 8.52 | 8.0 (n=22): 8.51 | 7.8 (n=19): 8.51 | 9.3 (n=13): 8.51 | 8.9 (n=12): 8.48 | 7.6 (n=21): 8.47 | 7.9 (n=22): 8.46 | 7.5 (n=12): 8.46 | 9.8 (n=3): 8.44 | 8.2 (n=24): 8.43 | 7.7 (
+    condición: grupo '2.4' = 7 tumores / 0 normales (100 % tumores) | resto = 487 / 54 (90 %)
+
+ 6. pct_ambiguas: grupo '0.9' (n=6) contra el resto: A = 0.96 (q = 0.005) | eta2_H del campo = 0.08 | 71 grupos | 2 campo(s) | etapa: 4_extraccion, 5_libreria_secuenciacion
+    campo: cases.0.samples.0.portions.0.analytes.0.ribosomal_rna_28s_18s_ratio
+    misma partición: cases.0.samples.0.portions.0.analytes.0.ribosomal_rna_28s_18s_ratio ; bam.cases.0.samples.0.portions.0.analytes.0.ribosomal_rna_28s_18s_ratio
+    pct_ambiguas por grupo: 0.9 (n=6): 10.1 | 1.0 (n=7): 9.37 | 0.95 (n=4): 8.85 | 1.12 (n=5): 8.83 | 1.24 (n=5): 8.83 | 1.8 (n=12): 8.82 | 1.66 (n=5): 8.82 | 1.02 (n=3): 8.82 | 1.47 (n=8): 8.76 | 1.4 (n=21): 8.74 | 1.5 (n=27): 8.73 | 1.21 (n=4): 8.73 | 1.48 (n=6): 8.72 | 1.27 (n=5): 8.72 | 1.2 (n=15): 8.71 | 1.28 (n=3): 8.68 | 1.26 (n=6): 8.66 | 1.31 (n=5): 8.62 | 1.1 (n=14): 8.61 | 1.68 (n=4): 8.6 | 1.35 (n=5): 8.6 | 1.51 
+    condición: grupo '0.9' = 6 tumores / 0 normales (100 % tumores) | resto = 490 / 54 (90 %)
+
+ 7. pct_gen_top: grupo '(sin dato)' (n=547) contra el resto: A = 0.93 (q = 0.03) | eta2_H del campo = 0.02 | 2 grupos | 2 campo(s) | etapa: 5_libreria_secuenciacion, clinica
+    campo: cases.0.diagnoses.1.treatments.2.prescribed_dose
+    misma partición: cases.0.diagnoses.1.treatments.2.prescribed_dose ; bam.cases.0.diagnoses.1.treatments.2.prescribed_dose
+    pct_gen_top por grupo: (sin dato) (n=547): 1.82 | (otros) (n=5): 0.894
+    condición: grupo '(sin dato)' = 491 tumores / 54 normales (90 % tumores) | resto = 5 / 0 (100 %)
+
+ 8. frac_hebra2: grupo '12.0' (n=7) contra el resto: A = 0.92 (q = 0.005) | eta2_H del campo = 0.05 | 15 grupos | 2 campo(s) | etapa: 3_porcion, 5_libreria_secuenciacion
+    campo: cases.0.samples.0.portions.0.slides.0.percent_stromal_cells
+    misma partición: cases.0.samples.0.portions.0.slides.0.percent_stromal_cells ; bam.cases.0.samples.0.portions.0.slides.0.percent_stromal_cells
+    frac_hebra2 por grupo: 12.0 (n=7): 0.501 | 23.0 (n=4): 0.5 | 45.0 (n=3): 0.5 | 40.0 (n=12): 0.5 | 5.0 (n=50): 0.5 | 25.0 (n=21): 0.5 | 15.0 (n=64): 0.499 | 20.0 (n=40): 0.499 | (otros) (n=26): 0.499 | (sin dato) (n=70): 0.499 | 35.0 (n=7): 0.499 | 10.0 (n=93): 0.499 | 0.0 (n=123): 0.499 | 50.0 (n=5): 0.499 | 30.0 (n=27): 0.499
+    condición: grupo '12.0' = 7 tumores / 0 normales (100 % tumores) | resto = 489 / 54 (90 %)
+
+ 9. lecturas_totales_M: grupo '39' (n=20) contra el resto: A = 0.09 (q = 6e-08) | eta2_H del campo = 0.19 | 7 grupos | 2 campo(s) | etapa: 5_libreria_secuenciacion, 6_procesamiento
+    campo: bam.average_base_quality
+    misma partición: analysis.input_files.0.average_base_quality ; bam.average_base_quality
+    lecturas_totales_M por grupo: 34 (n=27): 84.2 | 35 (n=21): 75.2 | 37 (n=220): 67.6 | 36 (n=88): 66.3 | 33 (n=5): 57.1 | 38 (n=170): 47.7 | 39 (n=20): 35.1
+    condición: grupo '39' = 18 tumores / 2 normales (90 % tumores) | resto = 477 / 52 (90 %)
+
+10. pct_sin_gen: grupo '1.84' (n=8) contra el resto: A = 0.91 (q = 0.004) | eta2_H del campo = 0.23 | 18 grupos | 2 campo(s) | etapa: 4_extraccion, 5_libreria_secuenciacion
+    campo: cases.0.samples.0.portions.0.analytes.0.a260_a280_ratio
+    misma partición: cases.0.samples.0.portions.0.analytes.0.a260_a280_ratio ; bam.cases.0.samples.0.portions.0.analytes.0.a260_a280_ratio
+    pct_sin_gen por grupo: 1.84 (n=8): 8.1 | 1.82 (n=5): 7.2 | 1.86 (n=11): 6.86 | 1.87 (n=7): 6.85 | 1.92 (n=9): 6.61 | 1.85 (n=5): 6.57 | 1.81 (n=9): 6.14 | (otros) (n=24): 5.98 | 1.9 (n=9): 5.23 | 1.83 (n=9): 5.14 | 1.91 (n=3): 4.97 | 1.88 (n=3): 4.92 | 1.89 (n=5): 4.87 | (sin dato) (n=162): 4.53 | 1.7 (n=90): 3.96 | 1.5 (n=5): 3.96 | 1.6 (n=10): 3.66 | 1.8 (n=178): 3.21
+    condición: grupo '1.84' = 8 tumores / 0 normales (100 % tumores) | resto = 488 / 54 (90 %)
+
+11. pct_gen_top: grupo 'Paclitaxel' (n=7) contra el resto: A = 0.11 (q = 0.02) | eta2_H del campo = 0.03 | 13 grupos | 2 campo(s) | etapa: 5_libreria_secuenciacion, clinica
+    campo: cases.0.diagnoses.0.treatments.0.therapeutic_agents
+    misma partición: cases.0.diagnoses.0.treatments.0.therapeutic_agents ; bam.cases.0.diagnoses.0.treatments.0.therapeutic_agents
+    pct_gen_top por grupo: Pemetrexed (n=4): 3.42 | Unknown (n=4): 2.41 | Carboplatin (n=8): 2.17 | Cisplatin (n=19): 2.15 | Pemetrexed Disodium (n=11): 2.12 | Gemcitabine (n=3): 1.99 | (sin dato) (n=467): 1.81 | Vinorelbine (n=6): 1.63 | Docetaxel (n=5): 1.43 | Erlotinib Hydrochloride (n=3): 1.32 | (otros) (n=10): 1.3 | Etoposide (n=5): 1.18 | Paclitaxel (n=7): 0.963
+    condición: grupo 'Paclitaxel' = 7 tumores / 0 normales (100 % tumores) | resto = 489 / 54 (90 %)
+
+12. pct_sin_mapear: grupo 'Unknown' (n=7) contra el resto: A = 0.13 (q = 0.03) | eta2_H del campo = 0.02 | 4 grupos | 2 campo(s) | etapa: 5_libreria_secuenciacion, clinica
+    campo: cases.0.follow_ups.4.progression_or_recurrence_type
+    misma partición: cases.0.follow_ups.4.progression_or_recurrence_type ; bam.cases.0.follow_ups.4.progression_or_recurrence_type
+    pct_sin_mapear por grupo: (sin dato) (n=527): 2.86 | Distant (n=8): 2.79 | Locoregional (n=10): 2.41 | Unknown (n=7): 1.93
+    condición: grupo 'Unknown' = 7 tumores / 0 normales (100 % tumores) | resto = 489 / 54 (90 %)
+
+13. pct_multimapeo: grupo 'b1afeba0fb7f76577dd6942a72137537' (n=9) contra el resto: A = 0.13 (q = 0.008) | eta2_H del campo = 0.03 | 5 grupos | 2 campo(s) | etapa: 5_libreria_secuenciacion
+    campo: bam.downstream_analyses.5.output_files.1.md5sum
+    misma partición: bam.downstream_analyses.5.output_files.1.file_size ; bam.downstream_analyses.5.output_files.1.md5sum
+    pct_multimapeo por grupo: (otros) (n=252): 8.05 | (sin dato) (n=277): 7.97 | 6e5690795ff424264402ab9d2661b62b (n=9): 7.48 | f874f29d8cff281871c3b96c817ed728 (n=5): 7.14 | b1afeba0fb7f76577dd6942a72137537 (n=9): 6.49
+    condición: grupo 'b1afeba0fb7f76577dd6942a72137537' = 4 tumores / 5 normales (44 % tumores) | resto = 492 / 49 (91 %)  ->  CONFUNDIDO CON LA CONDICIÓN (q = 0.04)
+
+14. frac_hebra2: grupo 'hispanic or latino' (n=10) contra el resto: A = 0.86 (q = 0.004) | eta2_H del campo = 0.04 | 4 grupos | 2 campo(s) | etapa: 5_libreria_secuenciacion, clinica
+    campo: cases.0.demographic.ethnicity
+    misma partición: cases.0.demographic.ethnicity ; bam.cases.0.demographic.ethnicity
+    frac_hebra2 por grupo: hispanic or latino (n=10): 0.501 | not reported (n=128): 0.499 | not hispanic or latino (n=407): 0.499 | Unknown (n=7): 0.499
+    condición: grupo 'hispanic or latino' = 10 tumores / 0 normales (100 % tumores) | resto = 486 / 54 (90 %)
+
+15. pct_sin_gen: grupo '13.0' (n=118) contra el resto: A = 0.86 (q = 5e-29) | eta2_H del campo = 0.34 | 4 grupos | 2 campo(s) | etapa: 4_extraccion, 5_libreria_secuenciacion
+    campo: cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_volume
+    misma partición: cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_volume ; bam.cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_volume
+    pct_sin_gen por grupo: 13.0 (n=118): 6.48 | 13.3 (n=336): 4.16 | (otros) (n=6): 3.09 | 26.7 (n=92): 2.89
+    condición: grupo '13.0' = 118 tumores / 0 normales (100 % tumores) | resto = 378 / 54 (88 %)  ->  CONFUNDIDO CON LA CONDICIÓN (q = 0.0002)
+
+16. genes_detectados: grupo '(sin dato)' (n=7) contra el resto: A = 0.86 (q = 0.04) | eta2_H del campo = 0.02 | 2 grupos | 12 campo(s) | etapa: 5_libreria_secuenciacion
+    campo: bam.downstream_analyses.3.state
+    misma partición: bam.downstream_analyses.3.analysis_id ; bam.downstream_analyses.3.created_datetime ; bam.downstream_analyses.3.state ; bam.downstream_analyses.3.submitter_id ; bam.downstream_analyses.4.analysis_id ; bam.downstream_analyses.4.created_datetime ; bam.downstream_analyses.4.state ; bam.downstream_analyses.4.submitter_id ; bam.downstream_analyses.5.analysis_id ; bam.downstream_analyses.5.created_dateti
+    genes_detectados por grupo: (sin dato) (n=7): 36600 | released (n=545): 32700
+    condición: grupo '(sin dato)' = 7 tumores / 0 normales (100 % tumores) | resto = 489 / 54 (90 %)
+
+17. genes_detectados: grupo '(sin dato)' (n=7) contra el resto: A = 0.86 (q = 0.04) | eta2_H del campo = 0.02 | 7 grupos | 1 campo(s) | etapa: 5_libreria_secuenciacion
+    campo: bam.downstream_analyses.4.workflow_type
+    genes_detectados por grupo: (sin dato) (n=7): 36600 | HTSeq - FPKM-UQ (n=86): 33000 | HTSeq - FPKM (n=97): 33000 | Arriba (n=93): 32800 | STAR - Counts (n=107): 32800 | STAR-Fusion (n=78): 32500 | HTSeq - Counts (n=84): 32000
+    condición: grupo '(sin dato)' = 7 tumores / 0 normales (100 % tumores) | resto = 489 / 54 (90 %)
+
+18. genes_detectados: grupo '(sin dato)' (n=7) contra el resto: A = 0.86 (q = 0.04) | eta2_H del campo = 0.02 | 3 grupos | 1 campo(s) | etapa: 5_libreria_secuenciacion
+    campo: bam.downstream_analyses.5.updated_datetime
+    genes_detectados por grupo: (sin dato) (n=7): 36600 | 2022-01-19T13:38:04.793324-06:00 (n=275): 32800 | 2018-09-06T21:10:41.393019-05:00 (n=270): 32600
+    condición: grupo '(sin dato)' = 7 tumores / 0 normales (100 % tumores) | resto = 489 / 54 (90 %)
+
+19. genes_detectados: grupo '(sin dato)' (n=7) contra el resto: A = 0.86 (q = 0.04) | eta2_H del campo = 0.02 | 3 grupos | 1 campo(s) | etapa: 5_libreria_secuenciacion
+    campo: bam.downstream_analyses.4.updated_datetime
+    genes_detectados por grupo: (sin dato) (n=7): 36600 | 2022-01-19T13:38:04.793324-06:00 (n=278): 32700 | 2018-09-06T21:10:41.393019-05:00 (n=267): 32700
+    condición: grupo '(sin dato)' = 7 tumores / 0 normales (100 % tumores) | resto = 489 / 54 (90 %)
+
+20. genes_detectados: grupo '(sin dato)' (n=7) contra el resto: A = 0.86 (q = 0.04) | eta2_H del campo = 0.02 | 3 grupos | 1 campo(s) | etapa: 5_libreria_secuenciacion
+    campo: bam.downstream_analyses.3.updated_datetime
+    genes_detectados por grupo: (sin dato) (n=7): 36600 | 2022-01-19T13:38:04.793324-06:00 (n=256): 32700 | 2018-09-06T21:10:41.393019-05:00 (n=289): 32600
+    condición: grupo '(sin dato)' = 7 tumores / 0 normales (100 % tumores) | resto = 489 / 54 (90 %)
+
+21. genes_detectados: grupo '(sin dato)' (n=7) contra el resto: A = 0.86 (q = 0.04) | eta2_H del campo = 0.02 | 5 grupos | 2 campo(s) | etapa: 5_libreria_secuenciacion
+    campo: bam.downstream_analyses.4.workflow_link
+    misma partición: bam.downstream_analyses.4.workflow_link ; bam.downstream_analyses.4.workflow_version
+    genes_detectados por grupo: (sin dato) (n=7): 36600 | https://github.com/NCI-GDC/arriba_cwl/blob/ccf62b9226985da89b695dd99528b1f65ac17710/cwl/workflows/gdc_gpas_arriba.cwl (n=93): 32800 | quay.io/ncigdc (n=107): 32800 | https://github.com/NCI-GDC/htseq-cwl (n=267): 32700 | https://github.com/NCI-GDC/star_fusion_cwl/blob/bbd02bd6b33b506f018e33d33b2e1cafc8e0bc0c/cwl/workflows/gdc_gpas_star_fusion.cwl (n=78): 32500
+    condición: grupo '(sin dato)' = 7 tumores / 0 normales (100 % tumores) | resto = 489 / 54 (90 %)
+
+22. genes_detectados: grupo '(sin dato)' (n=7) contra el resto: A = 0.86 (q = 0.04) | eta2_H del campo = 0.01 | 5 grupos | 2 campo(s) | etapa: 5_libreria_secuenciacion
+    campo: bam.downstream_analyses.5.workflow_link
+    misma partición: bam.downstream_analyses.5.workflow_link ; bam.downstream_analyses.5.workflow_version
+    genes_detectados por grupo: (sin dato) (n=7): 36600 | quay.io/ncigdc (n=79): 33200 | https://github.com/NCI-GDC/arriba_cwl/blob/ccf62b9226985da89b695dd99528b1f65ac17710/cwl/workflows/gdc_gpas_arriba.cwl (n=93): 32900 | https://github.com/NCI-GDC/htseq-cwl (n=270): 32600 | https://github.com/NCI-GDC/star_fusion_cwl/blob/bbd02bd6b33b506f018e33d33b2e1cafc8e0bc0c/cwl/workflows/gdc_gpas_star_fusion.cwl (n=103): 32600
+    condición: grupo '(sin dato)' = 7 tumores / 0 normales (100 % tumores) | resto = 489 / 54 (90 %)
+
+23. genes_detectados: grupo '(sin dato)' (n=7) contra el resto: A = 0.86 (q = 0.04) | eta2_H del campo = 0.01 | 7 grupos | 1 campo(s) | etapa: 5_libreria_secuenciacion
+    campo: bam.downstream_analyses.3.workflow_type
+    genes_detectados por grupo: (sin dato) (n=7): 36600 | HTSeq - Counts (n=99): 33300 | STAR - Counts (n=75): 33000 | STAR-Fusion (n=88): 32800 | HTSeq - FPKM (n=80): 32600 | Arriba (n=93): 32600 | HTSeq - FPKM-UQ (n=110): 32500
+    condición: grupo '(sin dato)' = 7 tumores / 0 normales (100 % tumores) | resto = 489 / 54 (90 %)
+
+24. genes_detectados: grupo '(sin dato)' (n=7) contra el resto: A = 0.86 (q = 0.04) | eta2_H del campo = 0.01 | 5 grupos | 2 campo(s) | etapa: 5_libreria_secuenciacion
+    campo: bam.downstream_analyses.3.workflow_link
+    misma partición: bam.downstream_analyses.3.workflow_link ; bam.downstream_analyses.3.workflow_version
+    genes_detectados por grupo: (sin dato) (n=7): 36600 | quay.io/ncigdc (n=75): 33000 | https://github.com/NCI-GDC/star_fusion_cwl/blob/bbd02bd6b33b506f018e33d33b2e1cafc8e0bc0c/cwl/workflows/gdc_gpas_star_fusion.cwl (n=88): 32800 | https://github.com/NCI-GDC/htseq-cwl (n=289): 32600 | https://github.com/NCI-GDC/arriba_cwl/blob/ccf62b9226985da89b695dd99528b1f65ac17710/cwl/workflows/gdc_gpas_arriba.cwl (n=93): 32600
+    condición: grupo '(sin dato)' = 7 tumores / 0 normales (100 % tumores) | resto = 489 / 54 (90 %)
+
+25. genes_detectados: grupo '(sin dato)' (n=7) contra el resto: A = 0.86 (q = 0.04) | eta2_H del campo = 0.01 | 7 grupos | 1 campo(s) | etapa: 5_libreria_secuenciacion
+    campo: bam.downstream_analyses.5.workflow_type
+    genes_detectados por grupo: (sin dato) (n=7): 36600 | STAR - Counts (n=79): 33200 | Arriba (n=93): 32900 | HTSeq - Counts (n=100): 32800 | HTSeq - FPKM (n=86): 32700 | STAR-Fusion (n=103): 32600 | HTSeq - FPKM-UQ (n=84): 32400
+    condición: grupo '(sin dato)' = 7 tumores / 0 normales (100 % tumores) | resto = 489 / 54 (90 %)
+
+Efectos técnicos CONFUNDIDOS con tumor/normal (el grupo técnico no está repartido como el resto; q < 0,05): 11
+  - bam.downstream_analyses.5.output_files.1.md5sum = 'b1afeba0fb7f76577dd6942a72137537' (n=9): 4 tumores / 5 normales, contra 91 % tumores en el resto; afecta pct_multimapeo
+  - cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_volume = '13.0' (n=118): 118 tumores / 0 normales, contra 88 % tumores en el resto; afecta pct_sin_gen
+  - cases.0.samples.0.portions.0.analytes.0.aliquots.0.source_center = '23' (n=121): 121 tumores / 0 normales, contra 87 % tumores en el resto; afecta pct_sin_gen
+  - cases.0.samples.0.tissue_type = 'Normal' (n=54): 0 tumores / 54 normales, contra 100 % tumores en el resto; afecta pct_asignadas
+  - cases.0.samples.0.portions.0.slides.0.percent_necrosis = '(sin dato)' (n=54): 0 tumores / 54 normales, contra 100 % tumores en el resto; afecta pct_asignadas
+  - cases.0.samples.0.sample_type = 'Solid Tissue Normal' (n=54): 0 tumores / 54 normales, contra 100 % tumores en el resto; afecta pct_asignadas
+  - cases.0.samples.0.days_to_collection = '(otros)' (n=109): 109 tumores / 0 normales, contra 88 % tumores en el resto; afecta pct_sin_gen
+  - cases.0.samples.0.updated_datetime = '2023-11-08T11:22:24.946966-06:00' (n=56): 0 tumores / 54 normales, contra 100 % tumores en el resto; afecta pct_asignadas
+  - cases.0.samples.0.portions.0.slides.1.state = 'released' (n=282): 273 tumores / 7 normales, contra 83 % tumores en el resto; afecta pct_mito
+  - cases.0.samples.0.portions.0.slides.1.section_location = '(sin dato)' (n=270): 223 tumores / 47 normales, contra 98 % tumores en el resto; afecta pct_mito
+  - cases.0.samples.0.specimen_type = 'Unknown' (n=146): 146 tumores / 0 normales, contra 87 % tumores en el resto; afecta frac_hebra2
+
+==============================================================================
+CPTAC-3
+==============================================================================
+Archivos: 446 | campos: 1496 | evaluables (al menos 2 grupos de 3 o más archivos): 987 | familias: 312
+Familias con un grupo distinto del resto en alguna métrica técnica: 220. Se muestran las 25 primeras (su mejor métrica):
+
+ 1. pct_ambiguas: grupo 'AHLK5VBBXY' (n=3) contra el resto: A = 1.00 (q = 0.02) | eta2_H del campo = 0.60 | 40 grupos | 1 campo(s) | etapa: 5_libreria_secuenciacion
+    campo: bam.analysis.metadata.read_groups.0.flow_cell_barcode
+    pct_ambiguas por grupo: AHLK5VBBXY (n=3): 11.4 | BH2LYCBBXY (n=3): 11 | AHLHNWBBXX (n=11): 8.1 | BH32KTBBXY (n=3): 8.06 | AHLF33BBXX (n=10): 7.99 | BHMFKJBBXX (n=14): 7.27 | AHM25VBBXX (n=7): 7.22 | AH3M32BBXY (n=3): 6.87 | AHLCF7BBXX (n=5): 6.85 | BHMFGTBBXX (n=23): 6.83 | BH3L7LBBXY (n=9): 6.81 | BHLJ7FBBXX (n=6): 6.75 | AHNHY2BBXX (n=23): 6.72 | BHTVLMBBXX (n=19): 6.69 | AHLCW5BBXX (n=3): 6.69 | AHK3GVBBXX (n=6): 6.5 
+    condición: grupo 'AHLK5VBBXY' = 0 tumores / 0 normales (- tumores) | resto = 228 / 215 (51 %)
+
+ 2. pct_ambiguas: grupo '20210713' (n=3) contra el resto: A = 1.00 (q = 0.02) | eta2_H del campo = 0.59 | 34 grupos | 1 campo(s) | etapa: 5_libreria_secuenciacion
+    campo: bam.analysis.metadata.read_groups.0.sequencing_date
+    pct_ambiguas por grupo: 20210713 (n=3): 11.4 | 20181207 (n=3): 11 | 20190108 (n=3): 8.06 | 170828 (n=10): 7.99 | 20171116 (n=14): 7.27 | 20171129 (n=8): 7.21 | 20171109 (n=34): 7.17 | 20190125 (n=3): 6.87 | 20170905 (n=5): 6.85 | 20190123 (n=9): 6.81 | 20170906 (n=6): 6.75 | 20180109 (n=23): 6.72 | 20180502 (n=19): 6.69 | 170823 (n=5): 6.62 | 170802 (n=6): 6.5 | 20190219 (n=3): 6.45 | 20171205 (n=7): 6.38 | 20180508 (n=1
+    condición: grupo '20210713' = 0 tumores / 0 normales (- tumores) | resto = 228 / 215 (51 %)
+
+ 3. pct_ambiguas: grupo '2021-09-07T10:24:48.249702-05:00' (n=3) contra el resto: A = 1.00 (q = 0.02) | eta2_H del campo = 0.55 | 19 grupos | 1 campo(s) | etapa: 5_libreria_secuenciacion
+    campo: bam.analysis.metadata.read_groups.0.created_datetime
+    pct_ambiguas por grupo: 2021-09-07T10:24:48.249702-05:00 (n=3): 11.4 | 2019-01-28T11:55:02.762258-06:00 (n=3): 11 | 2017-09-05T14:58:34.500774-05:00 (n=10): 7.99 | 2018-01-08T06:47:57.256996-06:00 (n=22): 7.23 | 2018-01-03T11:29:47.498403-06:00 (n=36): 7.1 | 2017-09-19T12:12:42.748462-05:00 (n=11): 6.8 | 2018-02-11T13:01:37.756938-06:00 (n=27): 6.72 | 2018-06-14T07:32:29.262990-05:00 (n=19): 6.69 | 2019-03-18T08:12:36.83
+    condición: grupo '2021-09-07T10:24:48.249702-05:00' = 0 tumores / 0 normales (- tumores) | resto = 228 / 215 (51 %)
+
+ 4. pct_ambiguas: grupo '(sin dato)' (n=3) contra el resto: A = 1.00 (q = 0.02) | eta2_H del campo = 0.50 | 13 grupos | 2 campo(s) | etapa: 4_extraccion, 5_libreria_secuenciacion
+    campo: cases.0.samples.0.portions.1.analytes.0.aliquots.0.created_datetime
+    misma partición: cases.0.samples.0.portions.1.analytes.0.aliquots.0.created_datetime ; bam.cases.0.samples.0.portions.1.analytes.0.aliquots.0.created_datetime
+    pct_ambiguas por grupo: (sin dato) (n=3): 11.4 | 2017-09-04T14:37:47.787833-05:00 (n=28): 6.78 | 2018-01-02T09:26:29.429171-06:00 (n=107): 6.75 | 2017-09-07T12:22:18.864140-05:00 (n=4): 6.64 | 2017-08-15T07:36:54.237045-05:00 (n=4): 6.63 | 2018-06-12T22:59:14.793807-05:00 (n=37): 6.61 | 2019-01-25T13:45:01.707926-06:00 (n=83): 6.42 | 2018-01-03T11:23:42.081159-06:00 (n=38): 6.35 | 2018-01-02T08:28:37.369525-06:00 (n=6): 
+    condición: grupo '(sin dato)' = 0 tumores / 0 normales (- tumores) | resto = 228 / 215 (51 %)
+
+ 5. pct_ambiguas: grupo '2021-08-06T08:14:55.305603-05:00' (n=3) contra el resto: A = 1.00 (q = 0.02) | eta2_H del campo = 0.49 | 11 grupos | 2 campo(s) | etapa: 2_muestra, 5_libreria_secuenciacion
+    campo: cases.0.samples.0.created_datetime
+    misma partición: cases.0.samples.0.created_datetime ; bam.cases.0.samples.0.created_datetime
+    pct_ambiguas por grupo: 2021-08-06T08:14:55.305603-05:00 (n=3): 11.4 | 2017-09-04T10:34:12.411465-05:00 (n=29): 6.8 | 2017-12-20T14:25:16.973728-06:00 (n=113): 6.72 | 2017-09-05T08:40:08.204093-05:00 (n=4): 6.64 | 2017-08-10T13:53:31.598164-05:00 (n=6): 6.62 | 2018-06-12T14:47:35.657768-05:00 (n=36): 6.56 | 2019-01-25T13:33:34.477429-06:00 (n=83): 6.42 | 2018-01-03T09:54:28.888915-06:00 (n=38): 6.35 | 2017-03-27T15:39:54
+    condición: grupo '2021-08-06T08:14:55.305603-05:00' = 0 tumores / 0 normales (- tumores) | resto = 227 / 214 (51 %)
+
+ 6. pct_ambiguas: grupo '2021-08-06T08:10:37.661292-05:00' (n=3) contra el resto: A = 1.00 (q = 0.02) | eta2_H del campo = 0.47 | 9 grupos | 4 campo(s) | etapa: 5_libreria_secuenciacion, clinica, otros_archivo
+    campo: cases.0.created_datetime
+    misma partición: cases.0.created_datetime ; cases.0.demographic.created_datetime ; bam.cases.0.created_datetime ; bam.cases.0.demographic.created_datetime
+    pct_ambiguas por grupo: 2021-08-06T08:10:37.661292-05:00 (n=3): 11.4 | 2017-12-20T12:18:42.407753-06:00 (n=113): 6.72 | 2017-08-09T11:56:04.005681-05:00 (n=12): 6.57 | 2018-06-12T09:10:41.319940-05:00 (n=35): 6.5 | 2017-03-23T09:16:24.870222-05:00 (n=10): 6.47 | 2017-09-04T10:20:52.321423-05:00 (n=61): 6.43 | 2019-01-25T13:25:44.149856-06:00 (n=83): 6.42 | (otros) (n=4): 5.44 | 2019-06-12T05:10:16.149101-05:00 (n=125): 5
+    condición: grupo '2021-08-06T08:10:37.661292-05:00' = 0 tumores / 0 normales (- tumores) | resto = 228 / 215 (51 %)
+
+ 7. pct_ambiguas: grupo '2022-12-01T12:28:01.771389-06:00' (n=3) contra el resto: A = 1.00 (q = 0.02) | eta2_H del campo = 0.46 | 6 grupos | 2 campo(s) | etapa: 5_libreria_secuenciacion, clinica
+    campo: cases.0.diagnoses.0.created_datetime
+    misma partición: cases.0.diagnoses.0.created_datetime ; bam.cases.0.diagnoses.0.created_datetime
+    pct_ambiguas por grupo: 2022-12-01T12:28:01.771389-06:00 (n=3): 11.4 | 2018-05-17T10:10:13.092460-05:00 (n=196): 6.61 | 2018-12-03T12:05:16.846188-06:00 (n=35): 6.5 | 2019-05-07T07:41:33.411909-05:00 (n=79): 6.42 | (otros) (n=4): 5.44 | 2019-07-22T06:40:02.183501-05:00 (n=129): 5.03
+    condición: grupo '2022-12-01T12:28:01.771389-06:00' = 0 tumores / 0 normales (- tumores) | resto = 228 / 215 (51 %)
+
+ 8. pct_ambiguas: grupo '2022-12-01T13:10:58.866451-06:00' (n=3) contra el resto: A = 1.00 (q = 0.02) | eta2_H del campo = 0.29 | 9 grupos | 2 campo(s) | etapa: 5_libreria_secuenciacion, clinica
+    campo: cases.0.exposures.0.created_datetime
+    misma partición: cases.0.exposures.0.created_datetime ; bam.cases.0.exposures.0.created_datetime
+    pct_ambiguas por grupo: 2022-12-01T13:10:58.866451-06:00 (n=3): 11.4 | 2018-05-16T14:49:51.536333-05:00 (n=115): 6.72 | 2017-11-28T16:05:34.174444-06:00 (n=12): 6.57 | 2018-06-21T14:27:48.817254-05:00 (n=35): 6.5 | 2017-11-28T15:53:49.100871-06:00 (n=10): 6.47 | 2017-11-28T16:15:59.194252-06:00 (n=59): 6.43 | 2019-06-24T07:53:15.534197-05:00 (n=202): 5.48 | (otros) (n=4): 5.44 | (sin dato) (n=6): 5.07
+    condición: grupo '2022-12-01T13:10:58.866451-06:00' = 0 tumores / 0 normales (- tumores) | resto = 228 / 215 (51 %)
+
+ 9. pct_ambiguas: grupo '2024-07-12T16:24:11.564747-05:00' (n=3) contra el resto: A = 1.00 (q = 0.02) | eta2_H del campo = 0.22 | 3 grupos | 2 campo(s) | etapa: 5_libreria_secuenciacion
+    campo: bam.index_files.0.updated_datetime
+    misma partición: bam.analysis.metadata.read_groups.0.updated_datetime ; bam.index_files.0.updated_datetime
+    pct_ambiguas por grupo: 2024-07-12T16:24:11.564747-05:00 (n=3): 11.4 | 2022-01-27T10:52:32.291215-06:00 (n=213): 6.59 | (otros) (n=230): 5.62
+    condición: grupo '2024-07-12T16:24:11.564747-05:00' = 0 tumores / 0 normales (- tumores) | resto = 228 / 215 (51 %)
+
+10. pct_ambiguas: grupo '(sin dato)' (n=3) contra el resto: A = 1.00 (q = 0.02) | eta2_H del campo = 0.22 | 5 grupos | 2 campo(s) | etapa: 4_extraccion, 5_libreria_secuenciacion
+    campo: cases.0.samples.0.portions.1.analytes.0.aliquots.0.updated_datetime
+    misma partición: cases.0.samples.0.portions.1.analytes.0.aliquots.0.updated_datetime ; bam.cases.0.samples.0.portions.1.analytes.0.aliquots.0.updated_datetime
+    pct_ambiguas por grupo: (sin dato) (n=3): 11.4 | 2019-08-02T14:00:35.979427-05:00 (n=3): 7.81 | 2019-06-13T08:59:55.200343-05:00 (n=203): 6.59 | 2019-08-06T15:52:49.447758-05:00 (n=3): 6.41 | (otros) (n=234): 5.62
+    condición: grupo '(sin dato)' = 0 tumores / 0 normales (- tumores) | resto = 228 / 215 (51 %)
+
+11. pct_sin_gen: grupo 'Metastatic' (n=3) contra el resto: A = 0.00 (q = 0.02) | eta2_H del campo = 0.20 | 3 grupos | 6 campo(s) | etapa: 2_muestra, 5_libreria_secuenciacion
+    campo: cases.0.samples.0.sample_type
+    misma partición: cases.0.samples.0.method_of_sample_procurement ; cases.0.samples.0.sample_type ; cases.0.samples.0.tumor_descriptor ; bam.cases.0.samples.0.method_of_sample_procurement ; bam.cases.0.samples.0.sample_type ; bam.cases.0.samples.0.tumor_descriptor
+    pct_sin_gen por grupo: Solid Tissue Normal (n=215): 43.5 | Primary Tumor (n=228): 39.9 | Metastatic (n=3): 14.2
+    condición: grupo 'Metastatic' = 0 tumores / 0 normales (- tumores) | resto = 228 / 215 (51 %)
+
+12. pct_sin_gen: grupo '2024-07-12T16:24:11.564747-05:00' (n=3) contra el resto: A = 0.00 (q = 0.02) | eta2_H del campo = 0.20 | 5 grupos | 2 campo(s) | etapa: 2_muestra, 5_libreria_secuenciacion
+    campo: cases.0.samples.0.updated_datetime
+    misma partición: cases.0.samples.0.updated_datetime ; bam.cases.0.samples.0.updated_datetime
+    pct_sin_gen por grupo: 2023-10-23T16:48:35.692451-05:00 (n=207): 43.6 | 2023-10-24T13:12:37.695020-05:00 (n=17): 41.8 | 2023-10-20T07:29:12.885960-05:00 (n=215): 39.9 | 2026-01-30T10:07:43.232527-06:00 (n=4): 35.2 | 2024-07-12T16:24:11.564747-05:00 (n=3): 14.2
+    condición: grupo '2024-07-12T16:24:11.564747-05:00' = 0 tumores / 0 normales (- tumores) | resto = 228 / 215 (51 %)
+
+13. pct_ambiguas: grupo '(sin dato)' (n=3) contra el resto: A = 1.00 (q = 0.02) | eta2_H del campo = 0.19 | 8 grupos | 2 campo(s) | etapa: 5_libreria_secuenciacion, clinica
+    campo: cases.0.diagnoses.0.pathology_details.0.updated_datetime
+    misma partición: cases.0.diagnoses.0.pathology_details.0.updated_datetime ; bam.cases.0.diagnoses.0.pathology_details.0.updated_datetime
+    pct_ambiguas por grupo: (sin dato) (n=3): 11.4 | 2026-05-01T15:09:25.976589-05:00 (n=59): 6.72 | 2026-01-30T11:22:12.246901-06:00 (n=264): 6.42 | 2026-07-10T10:38:41.369231-05:00 (n=20): 6.36 | 2026-07-10T10:40:21.440627-05:00 (n=53): 5.45 | 2026-07-10T10:33:01.677623-05:00 (n=15): 5.18 | 2026-07-10T10:34:41.881130-05:00 (n=20): 4.98 | 2026-07-10T10:41:50.321542-05:00 (n=10): 4.93
+    condición: grupo '(sin dato)' = 0 tumores / 0 normales (- tumores) | resto = 227 / 214 (51 %)
+
+14. pct_ambiguas: grupo '(sin dato)' (n=3) contra el resto: A = 1.00 (q = 0.02) | eta2_H del campo = 0.18 | 4 grupos | 2 campo(s) | etapa: 5_libreria_secuenciacion, clinica
+    campo: cases.0.diagnoses.0.ajcc_staging_system_edition
+    misma partición: cases.0.diagnoses.0.ajcc_staging_system_edition ; bam.cases.0.diagnoses.0.ajcc_staging_system_edition
+    pct_ambiguas por grupo: (sin dato) (n=3): 11.4 | 7th (n=356): 6.44 | 8th (n=81): 5.23 | Not Reported (n=6): 5.07
+    condición: grupo '(sin dato)' = 0 tumores / 0 normales (- tumores) | resto = 228 / 215 (51 %)
+
+15. pct_ambiguas: grupo '(sin dato)' (n=3) contra el resto: A = 1.00 (q = 0.02) | eta2_H del campo = 0.15 | 3 grupos | 2 campo(s) | etapa: 5_libreria_secuenciacion, clinica
+    campo: cases.0.diagnoses.0.pathology_details.0.created_datetime
+    misma partición: cases.0.diagnoses.0.pathology_details.0.created_datetime ; bam.cases.0.diagnoses.0.pathology_details.0.created_datetime
+    pct_ambiguas por grupo: (sin dato) (n=3): 11.4 | 2020-12-14T11:38:26.113051-06:00 (n=323): 6.44 | 2025-10-10T10:21:39.632588-05:00 (n=120): 5.36
+    condición: grupo '(sin dato)' = 0 tumores / 0 normales (- tumores) | resto = 228 / 215 (51 %)
+
+16. pct_ambiguas: grupo '(sin dato)' (n=3) contra el resto: A = 1.00 (q = 0.02) | eta2_H del campo = 0.14 | 13 grupos | 2 campo(s) | etapa: 5_libreria_secuenciacion, clinica
+    campo: cases.0.demographic.country_of_birth
+    misma partición: cases.0.demographic.country_of_birth ; bam.cases.0.demographic.country_of_birth
+    pct_ambiguas por grupo: (sin dato) (n=3): 11.4 | Vietnam (n=139): 6.62 | Canada (n=4): 6.6 | Mexico (n=4): 6.26 | (otros) (n=6): 6.21 | United States (n=115): 6.18 | China (n=68): 6.07 | Bulgaria (n=32): 5.84 | Ukraine (n=34): 5.66 | Poland (n=21): 5.56 | Unknown (n=4): 5.37 | Serbia (n=4): 5.27 | Not Reported (n=12): 4.97
+    condición: grupo '(sin dato)' = 0 tumores / 0 normales (- tumores) | resto = 228 / 215 (51 %)
+
+17. pct_asignadas: grupo 'not reported' (n=3) contra el resto: A = 1.00 (q = 0.02) | eta2_H del campo = 0.10 | 5 grupos | 2 campo(s) | etapa: 5_libreria_secuenciacion, clinica
+    campo: cases.0.demographic.race
+    misma partición: cases.0.demographic.race ; bam.cases.0.demographic.race
+    pct_asignadas por grupo: not reported (n=3): 53.3 | Unknown (n=10): 40.2 | asian (n=209): 39.9 | white (n=212): 38.4 | black or african american (n=10): 36.2
+    condición: grupo 'not reported' = 0 tumores / 0 normales (- tumores) | resto = 227 / 214 (51 %)
+
+18. pct_ambiguas: grupo '(sin dato)' (n=3) contra el resto: A = 1.00 (q = 0.02) | eta2_H del campo = 0.09 | 23 grupos | 2 campo(s) | etapa: 2_muestra, 5_libreria_secuenciacion
+    campo: cases.0.samples.0.initial_weight
+    misma partición: cases.0.samples.0.initial_weight ; bam.cases.0.samples.0.initial_weight
+    pct_ambiguas por grupo: (sin dato) (n=3): 11.4 | 290.0 (n=3): 7.68 | 300.0 (n=8): 7.37 | 210.0 (n=3): 6.85 | 270.0 (n=17): 6.75 | 260.0 (n=38): 6.67 | 250.0 (n=54): 6.67 | 230.0 (n=6): 6.5 | 220.0 (n=3): 6.44 | 100.0 (n=47): 6.37 | 160.0 (n=4): 6.35 | 70.0 (n=5): 6.24 | 200.0 (n=19): 6.19 | 150.0 (n=16): 6.15 | 293.0 (n=3): 6.08 | 50.0 (n=4): 6.05 | (otros) (n=189): 5.93 | 80.0 (n=4): 5.89 | 180.0 (n=3): 5.66 | 130.0 (n=
+    condición: grupo '(sin dato)' = 0 tumores / 0 normales (- tumores) | resto = 228 / 215 (51 %)
+
+19. pct_ambiguas: grupo '(sin dato)' (n=3) contra el resto: A = 1.00 (q = 0.02) | eta2_H del campo = 0.09 | 11 grupos | 2 campo(s) | etapa: 5_libreria_secuenciacion, clinica
+    campo: cases.0.diagnoses.0.ajcc_pathologic_stage
+    misma partición: cases.0.diagnoses.0.ajcc_pathologic_stage ; bam.cases.0.diagnoses.0.ajcc_pathologic_stage
+    pct_ambiguas por grupo: (sin dato) (n=3): 11.4 | Stage IIA (n=56): 6.44 | Stage IB (n=134): 6.43 | Stage IA (n=74): 6.33 | Stage IIIA (n=97): 6.19 | Stage IIB (n=46): 6.17 | Stage IV (n=4): 6.01 | Not Reported (n=6): 5.07 | Stage IA3 (n=14): 5.07 | Stage IA2 (n=6): 5.06 | Stage IA1 (n=4): 5.03
+    condición: grupo '(sin dato)' = 0 tumores / 0 normales (- tumores) | resto = 227 / 214 (51 %)
+
+20. pct_ambiguas: grupo '(sin dato)' (n=3) contra el resto: A = 1.00 (q = 0.02) | eta2_H del campo = 0.09 | 13 grupos | 2 campo(s) | etapa: 3_porcion, 5_libreria_secuenciacion
+    campo: cases.0.samples.0.portions.0.slides.0.section_location
+    misma partición: cases.0.samples.0.portions.0.slides.0.section_location ; bam.cases.0.samples.0.portions.0.slides.0.section_location
+    pct_ambiguas por grupo: (sin dato) (n=3): 11.4 | Lung (n=54): 6.77 | not specified (n=4): 6.64 | Left lung, not otherwise specified (n=8): 6.49 | Left Lower Lobe (n=43): 6.42 | Left Upper Lobe (n=77): 6.32 | Left lung (n=22): 6.31 | Right lung (n=22): 6.28 | (otros) (n=16): 6.16 | Right Lower Lobe (n=70): 5.98 | Right Upper Lobe (n=109): 5.89 | Right Middle Lobe (n=14): 5.85 | Lung, not otherwise specified (n=4): 5.4
+    condición: grupo '(sin dato)' = 0 tumores / 0 normales (- tumores) | resto = 228 / 215 (51 %)
+
+21. pct_ambiguas: grupo '2024-07-12T16:24:11.564747-05:00' (n=3) contra el resto: A = 1.00 (q = 0.02) | eta2_H del campo = 0.09 | 5 grupos | 2 campo(s) | etapa: 5_libreria_secuenciacion, 6_procesamiento
+    campo: bam.updated_datetime
+    misma partición: analysis.input_files.0.updated_datetime ; bam.updated_datetime
+    pct_ambiguas por grupo: 2024-07-12T16:24:11.564747-05:00 (n=3): 11.4 | 2023-07-12T10:16:48.636202-05:00 (n=52): 6.54 | 2023-07-12T10:35:06.426786-05:00 (n=217): 6.42 | 2023-07-12T10:36:05.115306-05:00 (n=160): 5.87 | 2023-07-12T10:32:23.446933-05:00 (n=13): 5.07
+    condición: grupo '2024-07-12T16:24:11.564747-05:00' = 0 tumores / 0 normales (- tumores) | resto = 227 / 215 (51 %)
+
+22. pct_ambiguas: grupo 'eecca6e2e475aab335bd7c365025ca0d0daa144b' (n=3) contra el resto: A = 1.00 (q = 0.02) | eta2_H del campo = 0.08 | 6 grupos | 1 campo(s) | etapa: 5_libreria_secuenciacion
+    campo: bam.downstream_analyses.2.workflow_version
+    pct_ambiguas por grupo: eecca6e2e475aab335bd7c365025ca0d0daa144b (n=3): 11.4 | 45c2674d4ff1f988d4e148aaa4b170ada80a4ea1 (n=91): 6.6 | 5d8c131bbff59fb0c969217fc1d44e6d1503cd1f (n=38): 6.37 | ccf62b9226985da89b695dd99528b1f65ac17710 (n=79): 6.37 | bbd02bd6b33b506f018e33d33b2e1cafc8e0bc0c (n=86): 6.04 | 122a0dd1445b2664b1b40b7df7b0e2240183d712 (n=149): 6.02
+    condición: grupo 'eecca6e2e475aab335bd7c365025ca0d0daa144b' = 0 tumores / 0 normales (- tumores) | resto = 228 / 215 (51 %)
+
+23. pct_ambiguas: grupo '2024-12-02T14:01:12.754994-06:00' (n=3) contra el resto: A = 1.00 (q = 0.02) | eta2_H del campo = 0.08 | 6 grupos | 2 campo(s) | etapa: 5_libreria_secuenciacion, clinica
+    campo: cases.0.diagnoses.0.updated_datetime
+    misma partición: cases.0.diagnoses.0.updated_datetime ; bam.cases.0.diagnoses.0.updated_datetime
+    pct_ambiguas por grupo: 2024-12-02T14:01:12.754994-06:00 (n=3): 11.4 | 2023-10-24T11:25:24.927233-05:00 (n=105): 6.59 | 2025-12-29T09:06:39.355121-06:00 (n=24): 6.38 | 2024-06-26T11:09:03.958106-05:00 (n=298): 6.08 | (otros) (n=6): 5.25 | 2026-01-30T09:30:31.149179-06:00 (n=10): 5.19
+    condición: grupo '2024-12-02T14:01:12.754994-06:00' = 0 tumores / 0 normales (- tumores) | resto = 228 / 215 (51 %)
+
+24. pct_ambiguas: grupo '2024-07-12T16:24:11.564747-05:00' (n=3) contra el resto: A = 1.00 (q = 0.02) | eta2_H del campo = 0.08 | 3 grupos | 1 campo(s) | etapa: 5_libreria_secuenciacion
+    campo: bam.downstream_analyses.0.updated_datetime
+    pct_ambiguas por grupo: 2024-07-12T16:24:11.564747-05:00 (n=3): 11.4 | 2019-04-29T14:46:55.457477-05:00 (n=99): 6.59 | (otros) (n=344): 6.07
+    condición: grupo '2024-07-12T16:24:11.564747-05:00' = 0 tumores / 0 normales (- tumores) | resto = 228 / 215 (51 %)
+
+25. pct_sin_gen: grupo '(sin dato)' (n=3) contra el resto: A = 0.00 (q = 0.02) | eta2_H del campo = 0.07 | 6 grupos | 2 campo(s) | etapa: 2_muestra, 5_libreria_secuenciacion
+    campo: cases.0.samples.0.sample_ordinal
+    misma partición: cases.0.samples.0.sample_ordinal ; bam.cases.0.samples.0.sample_ordinal
+    pct_sin_gen por grupo: 5 (n=6): 44.2 | 1 (n=276): 42.9 | 2 (n=92): 41.9 | 3 (n=51): 39.9 | 4 (n=18): 37 | (sin dato) (n=3): 14.2
+    condición: grupo '(sin dato)' = 0 tumores / 0 normales (- tumores) | resto = 228 / 215 (51 %)
+
+Efectos técnicos CONFUNDIDOS con tumor/normal (el grupo técnico no está repartido como el resto; q < 0,05): 9
+  - cases.0.samples.0.tissue_type = 'Tumor' (n=231): 228 tumores / 0 normales, contra 0 % tumores en el resto; afecta pct_gen_top
+  - cases.0.samples.0.portions.0.slides.0.percent_tumor_nuclei = '(sin dato)' (n=218): 0 tumores / 215 normales, contra 100 % tumores en el resto; afecta pct_gen_top
+  - cases.0.samples.0.portions.0.slides.0.percent_necrosis = '(sin dato)' (n=218): 0 tumores / 215 normales, contra 100 % tumores en el resto; afecta pct_gen_top
+  - cases.0.samples.1.portions.0.slides.0.percent_necrosis = '2.0' (n=14): 14 tumores / 0 normales, contra 50 % tumores en el resto; afecta pct_gen_top
+  - cases.0.samples.1.sample_type = 'Primary Tumor' (n=50): 50 tumores / 0 normales, contra 45 % tumores en el resto; afecta pct_gen_top
+  - cases.0.samples.1.portions.0.slides.0.section_location = 'Right Lower Lobe' (n=13): 13 tumores / 0 normales, contra 50 % tumores en el resto; afecta pct_gen_top
+  - cases.0.samples.1.biospecimen_laterality = 'Right' (n=40): 33 tumores / 7 normales, contra 48 % tumores en el resto; afecta pct_gen_top
+  - bam.downstream_analyses.1.output_files.0.md5sum = 'b1afeba0fb7f76577dd6942a72137537' (n=20): 3 tumores / 17 normales, contra 53 % tumores en el resto; afecta pct_gen_top
+  - cases.0.samples.1.state = 'released' (n=63): 50 tumores / 13 normales, contra 47 % tumores en el resto; afecta pct_gen_top

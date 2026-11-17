@@ -1,0 +1,554 @@
+{
+  "a_galaxy_workflow": "true",
+  "format-version": "0.1",
+  "name": "LUAD_Seo_comparacion_recortes_v1",
+  "annotation": "Comparación de recortes (T0 sin recorte, T1 solo adaptadores, T4 actual) con STAR (parámetros del GDC) y conteo con STAR GeneCounts y featureCounts. TFM LUAD.",
+  "tags": [
+    "TFM",
+    "LUAD"
+  ],
+  "uuid": "57917793-f2b7-42f5-b10f-ec34a9b0cc5b",
+  "version": 1,
+  "steps": {
+    "0": {
+      "id": 0,
+      "type": "data_collection_input",
+      "label": "pares_FASTQ",
+      "name": "pares_FASTQ",
+      "annotation": "Colección list:paired con los FASTQ crudos (forward/reverse) de las muestras a comparar",
+      "uuid": "10bcc9a8-5898-497f-ad78-15ffaa8b1d9d",
+      "position": {
+        "left": 0,
+        "top": 0
+      },
+      "input_connections": {},
+      "inputs": [
+        {
+          "name": "pares_FASTQ",
+          "description": "Colección list:paired con los FASTQ crudos (forward/reverse) de las muestras a comparar"
+        }
+      ],
+      "outputs": [],
+      "errors": null,
+      "workflow_outputs": [],
+      "tool_id": null,
+      "tool_state": "{\"optional\": false, \"tag\": null, \"collection_type\": \"list:paired\"}",
+      "content_id": null
+    },
+    "1": {
+      "id": 1,
+      "type": "data_input",
+      "label": "gencode_v36.gtf",
+      "name": "gencode_v36.gtf",
+      "annotation": "GTF de GENCODE v36 (misma anotación que el GDC)",
+      "uuid": "c933ee67-ad99-4b98-928e-d4c24d6e1878",
+      "position": {
+        "left": 0,
+        "top": 300
+      },
+      "input_connections": {},
+      "inputs": [
+        {
+          "name": "gencode_v36.gtf",
+          "description": "GTF de GENCODE v36 (misma anotación que el GDC)"
+        }
+      ],
+      "outputs": [],
+      "errors": null,
+      "workflow_outputs": [],
+      "tool_id": null,
+      "tool_state": "{\"optional\": false, \"tag\": null, \"format\": [\"gtf\"]}",
+      "content_id": null
+    },
+    "2": {
+      "id": 2,
+      "type": "tool",
+      "label": "Trimmomatic T1",
+      "name": "Trimmomatic T1",
+      "annotation": "T1: solo adaptadores (ILLUMINACLIP TruSeq3-PE 2:30:10:8:true) + MINLEN:36",
+      "uuid": "c1b2fe3c-096a-4af9-9f90-b5d7dae17bd8",
+      "position": {
+        "left": 300,
+        "top": 150
+      },
+      "input_connections": {
+        "readtype|fastq_pair": [
+          {
+            "id": 0,
+            "output_name": "output"
+          }
+        ]
+      },
+      "inputs": [],
+      "outputs": [],
+      "errors": null,
+      "workflow_outputs": [],
+      "tool_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.39+galaxy2",
+      "tool_version": "0.39+galaxy2",
+      "tool_state": "{\"__input_ext\": \"fastqsanger.gz\", \"chromInfo\": \"/cvmfs/data.galaxyproject.org/managed/len/ucsc/?.len\", \"illuminaclip\": {\"do_illuminaclip\": \"yes\", \"__current_case__\": 0, \"adapter_type\": {\"standard_or_custom\": \"standard\", \"__current_case__\": 0, \"adapter_fasta\": \"TruSeq3-PE.fa\"}, \"seed_mismatches\": \"2\", \"palindrome_clip_threshold\": \"30\", \"simple_clip_threshold\": \"10\", \"min_adapter_len\": \"8\", \"keep_both_reads\": true}, \"operations\": [{\"__index__\": 0, \"operation\": {\"name\": \"MINLEN\", \"__current_case__\": 1, \"minlen\": \"36\"}}], \"output_err\": false, \"output_logs\": false, \"quality_score\": null, \"readtype\": {\"single_or_paired\": \"collection\", \"__current_case__\": 2, \"fastq_pair\": {\"__class__\": \"ConnectedValue\"}}, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+      "content_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.39+galaxy2",
+      "post_job_actions": {}
+    },
+    "3": {
+      "id": 3,
+      "type": "tool",
+      "label": "Trimmomatic T4",
+      "name": "Trimmomatic T4",
+      "annotation": "T4: ILLUMINACLIP + SLIDINGWINDOW:4:20 + MINLEN:36 (configuración del workflow v2)",
+      "uuid": "12769fa9-2369-4d7c-98f6-b7736532e4dc",
+      "position": {
+        "left": 300,
+        "top": 450
+      },
+      "input_connections": {
+        "readtype|fastq_pair": [
+          {
+            "id": 0,
+            "output_name": "output"
+          }
+        ]
+      },
+      "inputs": [],
+      "outputs": [],
+      "errors": null,
+      "workflow_outputs": [],
+      "tool_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.39+galaxy2",
+      "tool_version": "0.39+galaxy2",
+      "tool_state": "{\"__input_ext\": \"fastqsanger.gz\", \"chromInfo\": \"/cvmfs/data.galaxyproject.org/managed/len/ucsc/?.len\", \"illuminaclip\": {\"do_illuminaclip\": \"yes\", \"__current_case__\": 0, \"adapter_type\": {\"standard_or_custom\": \"standard\", \"__current_case__\": 0, \"adapter_fasta\": \"TruSeq3-PE.fa\"}, \"seed_mismatches\": \"2\", \"palindrome_clip_threshold\": \"30\", \"simple_clip_threshold\": \"10\", \"min_adapter_len\": \"8\", \"keep_both_reads\": true}, \"operations\": [{\"__index__\": 0, \"operation\": {\"name\": \"SLIDINGWINDOW\", \"__current_case__\": 0, \"window_size\": \"4\", \"required_quality\": \"20\"}}, {\"__index__\": 1, \"operation\": {\"name\": \"MINLEN\", \"__current_case__\": 1, \"minlen\": \"36\"}}], \"output_err\": false, \"output_logs\": false, \"quality_score\": null, \"readtype\": {\"single_or_paired\": \"collection\", \"__current_case__\": 2, \"fastq_pair\": {\"__class__\": \"ConnectedValue\"}}, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+      "content_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.39+galaxy2",
+      "post_job_actions": {}
+    },
+    "4": {
+      "id": 4,
+      "type": "tool",
+      "label": "STAR T0",
+      "name": "STAR T0",
+      "annotation": "T0: STAR 2 pasadas con parámetros del GDC; índice hg38canon + GTF v36 (sjdbOverhang 100); GeneCounts",
+      "uuid": "c607820c-65bc-4820-a195-35972a1c051c",
+      "position": {
+        "left": 600,
+        "top": 0
+      },
+      "input_connections": {
+        "singlePaired|input": [
+          {
+            "id": 0,
+            "output_name": "output"
+          }
+        ],
+        "refGenomeSource|GTFconditional|sjdbGTFfile": [
+          {
+            "id": 1,
+            "output_name": "output"
+          }
+        ]
+      },
+      "inputs": [],
+      "outputs": [],
+      "errors": null,
+      "workflow_outputs": [
+        {
+          "label": "star_log_T0",
+          "output_name": "output_log",
+          "uuid": "058e581a-9c53-440d-8f9f-8513dcdb90b9"
+        },
+        {
+          "label": "star_genecounts_T0",
+          "output_name": "reads_per_gene",
+          "uuid": "ac4ce06b-ca06-4535-aad6-ea1d3047fa3b"
+        },
+        {
+          "label": "star_quimericos_T0",
+          "output_name": "chimeric_junctions",
+          "uuid": "9105e819-d950-4bd1-8819-05e700379e13"
+        }
+      ],
+      "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/rgrnastar/rna_star/2.7.11b+galaxy1",
+      "tool_version": "2.7.11b+galaxy1",
+      "tool_state": "{\"__input_ext\": \"input\", \"chromInfo\": \"/cvmfs/data.galaxyproject.org/managed/len/ucsc/?.len\", \"singlePaired\": {\"sPaired\": \"paired_collection\", \"__current_case__\": 2, \"input\": {\"__class__\": \"ConnectedValue\"}}, \"refGenomeSource\": {\"geneSource\": \"indexed\", \"__current_case__\": 0, \"GTFconditional\": {\"GTFselect\": \"without-gtf-with-gtf\", \"__current_case__\": 1, \"genomeDir\": \"hg38canon\", \"sjdbGTFfile\": {\"__class__\": \"ConnectedValue\"}, \"sjdbGTFfeatureExon\": \"exon\", \"sjdbOverhang\": \"100\", \"quantmode_output\": {\"quantMode\": \"GeneCounts\", \"__current_case__\": 1}}}, \"twopass\": {\"twopassMode\": \"Basic\", \"__current_case__\": 1, \"twopass_read_subset\": \"\", \"sj_precalculated\": \"\"}, \"chimOutType\": \"Junctions\", \"oformat\": {\"outSAMattributes\": [\"NH\", \"HI\", \"AS\", \"nM\", \"NM\", \"ch\"], \"HI_offset\": \"1\", \"outSAMprimaryFlag\": \"OneBestScore\", \"outSAMmapqUnique\": \"60\", \"wasp_conditional\": {\"waspOutputMode\": \"\", \"__current_case__\": 1}}, \"filter\": {\"basic_filters\": null, \"output_params2\": {\"output_select2\": \"yes\", \"__current_case__\": 0, \"outFilterType\": true, \"outFilterMultimapScoreRange\": \"1\", \"outFilterMultimapNmax\": \"20\", \"outFilterMismatchNmax\": \"999\", \"outFilterMismatchNoverLmax\": \"0.1\", \"outFilterMismatchNoverReadLmax\": \"1.0\", \"outFilterScoreMin\": \"0\", \"outFilterScoreMinOverLread\": \"0.33\", \"outFilterMatchNmin\": \"0\", \"outFilterMatchNminOverLread\": \"0.33\", \"outSAMmultNmax\": \"-1\", \"outSAMtlen\": \"1\"}}, \"algo\": {\"params\": {\"settingsType\": \"full\", \"__current_case__\": 3, \"seed\": {\"seedSearchStartLmax\": \"50\", \"seedSearchStartLmaxOverLread\": \"1.0\", \"seedSearchLmax\": \"0\", \"seedMultimapNmax\": \"10000\", \"seedPerReadNmax\": \"1000\", \"seedPerWindowNmax\": \"50\", \"seedNoneLociPerWindow\": \"10\"}, \"align\": {\"alignIntronMin\": \"20\", \"alignIntronMax\": \"1000000\", \"alignMatesGapMax\": \"1000000\", \"alignSJoverhangMin\": \"8\", \"alignSJstitchMismatchNmax\": {\"alignSJstitchMismatchNmax1\": \"0\", \"alignSJstitchMismatchNmax2\": \"-1\", \"alignSJstitchMismatchNmax3\": \"0\", \"alignSJstitchMismatchNmax4\": \"0\"}, \"alignSJDBoverhangMin\": \"1\", \"alignSplicedMateMapLmin\": \"0\", \"alignSplicedMateMapLminOverLmate\": \"0.66\", \"alignWindowsPerReadNmax\": \"10000\", \"alignTranscriptsPerWindowNmax\": \"100\", \"alignTranscriptsPerReadNmax\": \"10000\", \"alignEndsType\": \"Local\", \"peOverlapNbasesMin\": \"0\", \"peOverlapMMp\": \"0.01\"}, \"chim_settings\": {\"chimSegmentMin\": \"15\", \"chimScoreMin\": \"0\", \"chimScoreDropMax\": \"20\", \"chimScoreSeparation\": \"10\", \"chimScoreJunctionNonGTAG\": \"-1\", \"chimJunctionOverhangMin\": \"15\", \"chimSegmentReadGapMax\": \"0\", \"chimFilter\": true, \"chimMainSegmentMultNmax\": \"1\", \"chimMultimapNmax\": \"1\", \"chimMultimapScoreRange\": \"1\"}, \"junction_limits\": {\"limitOutSJoneRead\": \"1000\", \"limitOutSJcollapsed\": \"1000000\", \"limitSjdbInsertNsj\": \"1200000\"}}}, \"outWig\": {\"outWigType\": \"None\", \"__current_case__\": 0}, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+      "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/rgrnastar/rna_star/2.7.11b+galaxy1",
+      "post_job_actions": {}
+    },
+    "7": {
+      "id": 7,
+      "type": "tool",
+      "label": "featureCounts T0",
+      "name": "featureCounts T0",
+      "annotation": "T0: featureCounts igual que v2 (exon/gene_id, PE_fragments, ambos extremos, sin quiméricos, MAPQ>=10, sin hebra)",
+      "uuid": "c81cc1c5-a605-40f3-a1c0-611ae1a8737f",
+      "position": {
+        "left": 900,
+        "top": 0
+      },
+      "input_connections": {
+        "alignment": [
+          {
+            "id": 4,
+            "output_name": "mapped_reads"
+          }
+        ],
+        "anno|reference_gene_sets": [
+          {
+            "id": 1,
+            "output_name": "output"
+          }
+        ]
+      },
+      "inputs": [],
+      "outputs": [],
+      "errors": null,
+      "workflow_outputs": [
+        {
+          "label": "fc_conteos_T0",
+          "output_name": "output_short",
+          "uuid": "92d74b00-e815-430a-b951-360cba2c53f8"
+        },
+        {
+          "label": "fc_resumen_T0",
+          "output_name": "output_summary",
+          "uuid": "493cfb26-b5e6-40ef-a775-3cb2124112ed"
+        }
+      ],
+      "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/featurecounts/featurecounts/2.1.1+galaxy1",
+      "tool_version": "2.1.1+galaxy1",
+      "tool_state": "{\"__input_ext\": \"input\", \"alignment\": {\"__class__\": \"ConnectedValue\"}, \"anno\": {\"anno_select\": \"history\", \"__current_case__\": 2, \"reference_gene_sets\": {\"__class__\": \"ConnectedValue\"}, \"gff_feature_type\": \"exon\", \"gff_feature_attribute\": \"gene_id\", \"summarization_level\": false}, \"chromInfo\": \"/cvmfs/data.galaxyproject.org/managed/len/ucsc/?.len\", \"extended_parameters\": {\"multifeatures\": {\"multifeat\": \"\", \"__current_case__\": 0}, \"exon_exon_junction_read_counting_enabled\": {\"count_exon_exon_junction_reads\": \"\", \"__current_case__\": 1}, \"long_reads\": false, \"by_read_group\": false, \"largest_overlap\": false, \"min_overlap\": \"1\", \"frac_overlap\": \"0\", \"frac_overlap_feature\": \"0\", \"read_extension_5p\": \"0\", \"read_extension_3p\": \"0\", \"read_reduction\": \"\", \"R\": false}, \"format\": \"tabdel_short\", \"include_feature_length_file\": false, \"pe_parameters\": {\"paired_end_status\": \"PE_fragments\", \"__current_case__\": 2, \"check_distance_enabled\": {\"P\": \"false\", \"__current_case__\": 1}, \"only_both_ends\": true, \"exclude_chimerics\": true}, \"read_filtering_parameters\": {\"mapping_quality\": \"10\", \"splitonly\": \"\", \"primary\": false, \"ignore_dup\": false}, \"strand_specificity\": \"0\", \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+      "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/featurecounts/featurecounts/2.1.1+galaxy1",
+      "post_job_actions": {}
+    },
+    "10": {
+      "id": 10,
+      "type": "tool",
+      "label": "MultiQC T0",
+      "name": "MultiQC T0",
+      "annotation": "Reporte T0",
+      "uuid": "f93689d3-4354-49aa-8711-7a613ae81e37",
+      "position": {
+        "left": 1200,
+        "top": 0
+      },
+      "input_connections": {
+        "results_0|software_cond|output_0|type|input": [
+          {
+            "id": 4,
+            "output_name": "output_log"
+          }
+        ],
+        "results_0|software_cond|output_1|type|input": [
+          {
+            "id": 4,
+            "output_name": "reads_per_gene"
+          }
+        ],
+        "results_1|software_cond|input": [
+          {
+            "id": 7,
+            "output_name": "output_summary"
+          }
+        ]
+      },
+      "inputs": [],
+      "outputs": [],
+      "errors": null,
+      "workflow_outputs": [
+        {
+          "label": "multiqc_T0",
+          "output_name": "html_report",
+          "uuid": "618b0828-779a-4ad3-8b9d-9b524bc28f9d"
+        }
+      ],
+      "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.35+galaxy4",
+      "tool_version": "1.35+galaxy4",
+      "tool_state": "{\"__input_ext\": \"input\", \"chromInfo\": \"/cvmfs/data.galaxyproject.org/managed/len/ucsc/?.len\", \"comment\": \"\", \"export\": false, \"flat\": false, \"image_content_input\": null, \"png_plots\": false, \"results\": [{\"__index__\": 0, \"software_cond\": {\"software\": \"star\", \"__current_case__\": 29, \"output\": [{\"__index__\": 0, \"type\": {\"type\": \"log\", \"__current_case__\": 0, \"input\": {\"__class__\": \"ConnectedValue\"}}}, {\"__index__\": 1, \"type\": {\"type\": \"genecounts\", \"__current_case__\": 1, \"input\": {\"__class__\": \"ConnectedValue\"}}}]}}, {\"__index__\": 1, \"software_cond\": {\"software\": \"featureCounts\", \"__current_case__\": 10, \"input\": {\"__class__\": \"ConnectedValue\"}}}], \"title\": \"LUAD Seo - comparaci\\u00f3n de recortes T0\", \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+      "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.35+galaxy4",
+      "post_job_actions": {}
+    },
+    "5": {
+      "id": 5,
+      "type": "tool",
+      "label": "STAR T1",
+      "name": "STAR T1",
+      "annotation": "T1: STAR 2 pasadas con parámetros del GDC; índice hg38canon + GTF v36 (sjdbOverhang 100); GeneCounts",
+      "uuid": "55177826-6328-454f-a2aa-89385b699f5c",
+      "position": {
+        "left": 600,
+        "top": 300
+      },
+      "input_connections": {
+        "singlePaired|input": [
+          {
+            "id": 2,
+            "output_name": "fastq_out_paired"
+          }
+        ],
+        "refGenomeSource|GTFconditional|sjdbGTFfile": [
+          {
+            "id": 1,
+            "output_name": "output"
+          }
+        ]
+      },
+      "inputs": [],
+      "outputs": [],
+      "errors": null,
+      "workflow_outputs": [
+        {
+          "label": "star_log_T1",
+          "output_name": "output_log",
+          "uuid": "ecd95d4f-39ac-4e8e-b0e0-67a506452db7"
+        },
+        {
+          "label": "star_genecounts_T1",
+          "output_name": "reads_per_gene",
+          "uuid": "74375551-0f6f-463c-a176-e1a1cdb3c84f"
+        },
+        {
+          "label": "star_quimericos_T1",
+          "output_name": "chimeric_junctions",
+          "uuid": "9a7e6b51-224e-4e6b-a606-ec85f0cc7db8"
+        }
+      ],
+      "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/rgrnastar/rna_star/2.7.11b+galaxy1",
+      "tool_version": "2.7.11b+galaxy1",
+      "tool_state": "{\"__input_ext\": \"input\", \"chromInfo\": \"/cvmfs/data.galaxyproject.org/managed/len/ucsc/?.len\", \"singlePaired\": {\"sPaired\": \"paired_collection\", \"__current_case__\": 2, \"input\": {\"__class__\": \"ConnectedValue\"}}, \"refGenomeSource\": {\"geneSource\": \"indexed\", \"__current_case__\": 0, \"GTFconditional\": {\"GTFselect\": \"without-gtf-with-gtf\", \"__current_case__\": 1, \"genomeDir\": \"hg38canon\", \"sjdbGTFfile\": {\"__class__\": \"ConnectedValue\"}, \"sjdbGTFfeatureExon\": \"exon\", \"sjdbOverhang\": \"100\", \"quantmode_output\": {\"quantMode\": \"GeneCounts\", \"__current_case__\": 1}}}, \"twopass\": {\"twopassMode\": \"Basic\", \"__current_case__\": 1, \"twopass_read_subset\": \"\", \"sj_precalculated\": \"\"}, \"chimOutType\": \"Junctions\", \"oformat\": {\"outSAMattributes\": [\"NH\", \"HI\", \"AS\", \"nM\", \"NM\", \"ch\"], \"HI_offset\": \"1\", \"outSAMprimaryFlag\": \"OneBestScore\", \"outSAMmapqUnique\": \"60\", \"wasp_conditional\": {\"waspOutputMode\": \"\", \"__current_case__\": 1}}, \"filter\": {\"basic_filters\": null, \"output_params2\": {\"output_select2\": \"yes\", \"__current_case__\": 0, \"outFilterType\": true, \"outFilterMultimapScoreRange\": \"1\", \"outFilterMultimapNmax\": \"20\", \"outFilterMismatchNmax\": \"999\", \"outFilterMismatchNoverLmax\": \"0.1\", \"outFilterMismatchNoverReadLmax\": \"1.0\", \"outFilterScoreMin\": \"0\", \"outFilterScoreMinOverLread\": \"0.33\", \"outFilterMatchNmin\": \"0\", \"outFilterMatchNminOverLread\": \"0.33\", \"outSAMmultNmax\": \"-1\", \"outSAMtlen\": \"1\"}}, \"algo\": {\"params\": {\"settingsType\": \"full\", \"__current_case__\": 3, \"seed\": {\"seedSearchStartLmax\": \"50\", \"seedSearchStartLmaxOverLread\": \"1.0\", \"seedSearchLmax\": \"0\", \"seedMultimapNmax\": \"10000\", \"seedPerReadNmax\": \"1000\", \"seedPerWindowNmax\": \"50\", \"seedNoneLociPerWindow\": \"10\"}, \"align\": {\"alignIntronMin\": \"20\", \"alignIntronMax\": \"1000000\", \"alignMatesGapMax\": \"1000000\", \"alignSJoverhangMin\": \"8\", \"alignSJstitchMismatchNmax\": {\"alignSJstitchMismatchNmax1\": \"0\", \"alignSJstitchMismatchNmax2\": \"-1\", \"alignSJstitchMismatchNmax3\": \"0\", \"alignSJstitchMismatchNmax4\": \"0\"}, \"alignSJDBoverhangMin\": \"1\", \"alignSplicedMateMapLmin\": \"0\", \"alignSplicedMateMapLminOverLmate\": \"0.66\", \"alignWindowsPerReadNmax\": \"10000\", \"alignTranscriptsPerWindowNmax\": \"100\", \"alignTranscriptsPerReadNmax\": \"10000\", \"alignEndsType\": \"Local\", \"peOverlapNbasesMin\": \"0\", \"peOverlapMMp\": \"0.01\"}, \"chim_settings\": {\"chimSegmentMin\": \"15\", \"chimScoreMin\": \"0\", \"chimScoreDropMax\": \"20\", \"chimScoreSeparation\": \"10\", \"chimScoreJunctionNonGTAG\": \"-1\", \"chimJunctionOverhangMin\": \"15\", \"chimSegmentReadGapMax\": \"0\", \"chimFilter\": true, \"chimMainSegmentMultNmax\": \"1\", \"chimMultimapNmax\": \"1\", \"chimMultimapScoreRange\": \"1\"}, \"junction_limits\": {\"limitOutSJoneRead\": \"1000\", \"limitOutSJcollapsed\": \"1000000\", \"limitSjdbInsertNsj\": \"1200000\"}}}, \"outWig\": {\"outWigType\": \"None\", \"__current_case__\": 0}, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+      "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/rgrnastar/rna_star/2.7.11b+galaxy1",
+      "post_job_actions": {}
+    },
+    "8": {
+      "id": 8,
+      "type": "tool",
+      "label": "featureCounts T1",
+      "name": "featureCounts T1",
+      "annotation": "T1: featureCounts igual que v2 (exon/gene_id, PE_fragments, ambos extremos, sin quiméricos, MAPQ>=10, sin hebra)",
+      "uuid": "35c9d434-5a6a-4852-86b7-f10017213b71",
+      "position": {
+        "left": 900,
+        "top": 300
+      },
+      "input_connections": {
+        "alignment": [
+          {
+            "id": 5,
+            "output_name": "mapped_reads"
+          }
+        ],
+        "anno|reference_gene_sets": [
+          {
+            "id": 1,
+            "output_name": "output"
+          }
+        ]
+      },
+      "inputs": [],
+      "outputs": [],
+      "errors": null,
+      "workflow_outputs": [
+        {
+          "label": "fc_conteos_T1",
+          "output_name": "output_short",
+          "uuid": "ad5e8b36-592d-4e96-914a-b485e28a7b7f"
+        },
+        {
+          "label": "fc_resumen_T1",
+          "output_name": "output_summary",
+          "uuid": "33e32083-1ec5-4ef8-9685-bf32736343e6"
+        }
+      ],
+      "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/featurecounts/featurecounts/2.1.1+galaxy1",
+      "tool_version": "2.1.1+galaxy1",
+      "tool_state": "{\"__input_ext\": \"input\", \"alignment\": {\"__class__\": \"ConnectedValue\"}, \"anno\": {\"anno_select\": \"history\", \"__current_case__\": 2, \"reference_gene_sets\": {\"__class__\": \"ConnectedValue\"}, \"gff_feature_type\": \"exon\", \"gff_feature_attribute\": \"gene_id\", \"summarization_level\": false}, \"chromInfo\": \"/cvmfs/data.galaxyproject.org/managed/len/ucsc/?.len\", \"extended_parameters\": {\"multifeatures\": {\"multifeat\": \"\", \"__current_case__\": 0}, \"exon_exon_junction_read_counting_enabled\": {\"count_exon_exon_junction_reads\": \"\", \"__current_case__\": 1}, \"long_reads\": false, \"by_read_group\": false, \"largest_overlap\": false, \"min_overlap\": \"1\", \"frac_overlap\": \"0\", \"frac_overlap_feature\": \"0\", \"read_extension_5p\": \"0\", \"read_extension_3p\": \"0\", \"read_reduction\": \"\", \"R\": false}, \"format\": \"tabdel_short\", \"include_feature_length_file\": false, \"pe_parameters\": {\"paired_end_status\": \"PE_fragments\", \"__current_case__\": 2, \"check_distance_enabled\": {\"P\": \"false\", \"__current_case__\": 1}, \"only_both_ends\": true, \"exclude_chimerics\": true}, \"read_filtering_parameters\": {\"mapping_quality\": \"10\", \"splitonly\": \"\", \"primary\": false, \"ignore_dup\": false}, \"strand_specificity\": \"0\", \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+      "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/featurecounts/featurecounts/2.1.1+galaxy1",
+      "post_job_actions": {}
+    },
+    "11": {
+      "id": 11,
+      "type": "tool",
+      "label": "MultiQC T1",
+      "name": "MultiQC T1",
+      "annotation": "Reporte T1",
+      "uuid": "b54fc90c-d3f2-471b-9739-54f11b5a59c8",
+      "position": {
+        "left": 1200,
+        "top": 300
+      },
+      "input_connections": {
+        "results_0|software_cond|output_0|type|input": [
+          {
+            "id": 5,
+            "output_name": "output_log"
+          }
+        ],
+        "results_0|software_cond|output_1|type|input": [
+          {
+            "id": 5,
+            "output_name": "reads_per_gene"
+          }
+        ],
+        "results_1|software_cond|input": [
+          {
+            "id": 8,
+            "output_name": "output_summary"
+          }
+        ]
+      },
+      "inputs": [],
+      "outputs": [],
+      "errors": null,
+      "workflow_outputs": [
+        {
+          "label": "multiqc_T1",
+          "output_name": "html_report",
+          "uuid": "33a6f983-4396-48f5-b805-c1e5896e1ff7"
+        }
+      ],
+      "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.35+galaxy4",
+      "tool_version": "1.35+galaxy4",
+      "tool_state": "{\"__input_ext\": \"input\", \"chromInfo\": \"/cvmfs/data.galaxyproject.org/managed/len/ucsc/?.len\", \"comment\": \"\", \"export\": false, \"flat\": false, \"image_content_input\": null, \"png_plots\": false, \"results\": [{\"__index__\": 0, \"software_cond\": {\"software\": \"star\", \"__current_case__\": 29, \"output\": [{\"__index__\": 0, \"type\": {\"type\": \"log\", \"__current_case__\": 0, \"input\": {\"__class__\": \"ConnectedValue\"}}}, {\"__index__\": 1, \"type\": {\"type\": \"genecounts\", \"__current_case__\": 1, \"input\": {\"__class__\": \"ConnectedValue\"}}}]}}, {\"__index__\": 1, \"software_cond\": {\"software\": \"featureCounts\", \"__current_case__\": 10, \"input\": {\"__class__\": \"ConnectedValue\"}}}], \"title\": \"LUAD Seo - comparaci\\u00f3n de recortes T1\", \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+      "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.35+galaxy4",
+      "post_job_actions": {}
+    },
+    "6": {
+      "id": 6,
+      "type": "tool",
+      "label": "STAR T4",
+      "name": "STAR T4",
+      "annotation": "T4: STAR 2 pasadas con parámetros del GDC; índice hg38canon + GTF v36 (sjdbOverhang 100); GeneCounts",
+      "uuid": "f53824f1-1b60-40d3-a183-5d2d33710211",
+      "position": {
+        "left": 600,
+        "top": 600
+      },
+      "input_connections": {
+        "singlePaired|input": [
+          {
+            "id": 3,
+            "output_name": "fastq_out_paired"
+          }
+        ],
+        "refGenomeSource|GTFconditional|sjdbGTFfile": [
+          {
+            "id": 1,
+            "output_name": "output"
+          }
+        ]
+      },
+      "inputs": [],
+      "outputs": [],
+      "errors": null,
+      "workflow_outputs": [
+        {
+          "label": "star_log_T4",
+          "output_name": "output_log",
+          "uuid": "c50c4a46-952c-4b81-81f0-16f5ffdaa47a"
+        },
+        {
+          "label": "star_genecounts_T4",
+          "output_name": "reads_per_gene",
+          "uuid": "a3d49f3e-3caa-4528-947f-43f0a71cdcf8"
+        },
+        {
+          "label": "star_quimericos_T4",
+          "output_name": "chimeric_junctions",
+          "uuid": "20cebe5f-5507-4191-82fa-d1056368874e"
+        }
+      ],
+      "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/rgrnastar/rna_star/2.7.11b+galaxy1",
+      "tool_version": "2.7.11b+galaxy1",
+      "tool_state": "{\"__input_ext\": \"input\", \"chromInfo\": \"/cvmfs/data.galaxyproject.org/managed/len/ucsc/?.len\", \"singlePaired\": {\"sPaired\": \"paired_collection\", \"__current_case__\": 2, \"input\": {\"__class__\": \"ConnectedValue\"}}, \"refGenomeSource\": {\"geneSource\": \"indexed\", \"__current_case__\": 0, \"GTFconditional\": {\"GTFselect\": \"without-gtf-with-gtf\", \"__current_case__\": 1, \"genomeDir\": \"hg38canon\", \"sjdbGTFfile\": {\"__class__\": \"ConnectedValue\"}, \"sjdbGTFfeatureExon\": \"exon\", \"sjdbOverhang\": \"100\", \"quantmode_output\": {\"quantMode\": \"GeneCounts\", \"__current_case__\": 1}}}, \"twopass\": {\"twopassMode\": \"Basic\", \"__current_case__\": 1, \"twopass_read_subset\": \"\", \"sj_precalculated\": \"\"}, \"chimOutType\": \"Junctions\", \"oformat\": {\"outSAMattributes\": [\"NH\", \"HI\", \"AS\", \"nM\", \"NM\", \"ch\"], \"HI_offset\": \"1\", \"outSAMprimaryFlag\": \"OneBestScore\", \"outSAMmapqUnique\": \"60\", \"wasp_conditional\": {\"waspOutputMode\": \"\", \"__current_case__\": 1}}, \"filter\": {\"basic_filters\": null, \"output_params2\": {\"output_select2\": \"yes\", \"__current_case__\": 0, \"outFilterType\": true, \"outFilterMultimapScoreRange\": \"1\", \"outFilterMultimapNmax\": \"20\", \"outFilterMismatchNmax\": \"999\", \"outFilterMismatchNoverLmax\": \"0.1\", \"outFilterMismatchNoverReadLmax\": \"1.0\", \"outFilterScoreMin\": \"0\", \"outFilterScoreMinOverLread\": \"0.33\", \"outFilterMatchNmin\": \"0\", \"outFilterMatchNminOverLread\": \"0.33\", \"outSAMmultNmax\": \"-1\", \"outSAMtlen\": \"1\"}}, \"algo\": {\"params\": {\"settingsType\": \"full\", \"__current_case__\": 3, \"seed\": {\"seedSearchStartLmax\": \"50\", \"seedSearchStartLmaxOverLread\": \"1.0\", \"seedSearchLmax\": \"0\", \"seedMultimapNmax\": \"10000\", \"seedPerReadNmax\": \"1000\", \"seedPerWindowNmax\": \"50\", \"seedNoneLociPerWindow\": \"10\"}, \"align\": {\"alignIntronMin\": \"20\", \"alignIntronMax\": \"1000000\", \"alignMatesGapMax\": \"1000000\", \"alignSJoverhangMin\": \"8\", \"alignSJstitchMismatchNmax\": {\"alignSJstitchMismatchNmax1\": \"0\", \"alignSJstitchMismatchNmax2\": \"-1\", \"alignSJstitchMismatchNmax3\": \"0\", \"alignSJstitchMismatchNmax4\": \"0\"}, \"alignSJDBoverhangMin\": \"1\", \"alignSplicedMateMapLmin\": \"0\", \"alignSplicedMateMapLminOverLmate\": \"0.66\", \"alignWindowsPerReadNmax\": \"10000\", \"alignTranscriptsPerWindowNmax\": \"100\", \"alignTranscriptsPerReadNmax\": \"10000\", \"alignEndsType\": \"Local\", \"peOverlapNbasesMin\": \"0\", \"peOverlapMMp\": \"0.01\"}, \"chim_settings\": {\"chimSegmentMin\": \"15\", \"chimScoreMin\": \"0\", \"chimScoreDropMax\": \"20\", \"chimScoreSeparation\": \"10\", \"chimScoreJunctionNonGTAG\": \"-1\", \"chimJunctionOverhangMin\": \"15\", \"chimSegmentReadGapMax\": \"0\", \"chimFilter\": true, \"chimMainSegmentMultNmax\": \"1\", \"chimMultimapNmax\": \"1\", \"chimMultimapScoreRange\": \"1\"}, \"junction_limits\": {\"limitOutSJoneRead\": \"1000\", \"limitOutSJcollapsed\": \"1000000\", \"limitSjdbInsertNsj\": \"1200000\"}}}, \"outWig\": {\"outWigType\": \"None\", \"__current_case__\": 0}, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+      "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/rgrnastar/rna_star/2.7.11b+galaxy1",
+      "post_job_actions": {}
+    },
+    "9": {
+      "id": 9,
+      "type": "tool",
+      "label": "featureCounts T4",
+      "name": "featureCounts T4",
+      "annotation": "T4: featureCounts igual que v2 (exon/gene_id, PE_fragments, ambos extremos, sin quiméricos, MAPQ>=10, sin hebra)",
+      "uuid": "8a0eab54-0d2f-4a76-827c-1d5972bf5f2c",
+      "position": {
+        "left": 900,
+        "top": 600
+      },
+      "input_connections": {
+        "alignment": [
+          {
+            "id": 6,
+            "output_name": "mapped_reads"
+          }
+        ],
+        "anno|reference_gene_sets": [
+          {
+            "id": 1,
+            "output_name": "output"
+          }
+        ]
+      },
+      "inputs": [],
+      "outputs": [],
+      "errors": null,
+      "workflow_outputs": [
+        {
+          "label": "fc_conteos_T4",
+          "output_name": "output_short",
+          "uuid": "311e129f-886a-4dc4-bb68-f20edbc0f840"
+        },
+        {
+          "label": "fc_resumen_T4",
+          "output_name": "output_summary",
+          "uuid": "fc357b1f-3bc6-4751-8426-35ce60f62c4c"
+        }
+      ],
+      "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/featurecounts/featurecounts/2.1.1+galaxy1",
+      "tool_version": "2.1.1+galaxy1",
+      "tool_state": "{\"__input_ext\": \"input\", \"alignment\": {\"__class__\": \"ConnectedValue\"}, \"anno\": {\"anno_select\": \"history\", \"__current_case__\": 2, \"reference_gene_sets\": {\"__class__\": \"ConnectedValue\"}, \"gff_feature_type\": \"exon\", \"gff_feature_attribute\": \"gene_id\", \"summarization_level\": false}, \"chromInfo\": \"/cvmfs/data.galaxyproject.org/managed/len/ucsc/?.len\", \"extended_parameters\": {\"multifeatures\": {\"multifeat\": \"\", \"__current_case__\": 0}, \"exon_exon_junction_read_counting_enabled\": {\"count_exon_exon_junction_reads\": \"\", \"__current_case__\": 1}, \"long_reads\": false, \"by_read_group\": false, \"largest_overlap\": false, \"min_overlap\": \"1\", \"frac_overlap\": \"0\", \"frac_overlap_feature\": \"0\", \"read_extension_5p\": \"0\", \"read_extension_3p\": \"0\", \"read_reduction\": \"\", \"R\": false}, \"format\": \"tabdel_short\", \"include_feature_length_file\": false, \"pe_parameters\": {\"paired_end_status\": \"PE_fragments\", \"__current_case__\": 2, \"check_distance_enabled\": {\"P\": \"false\", \"__current_case__\": 1}, \"only_both_ends\": true, \"exclude_chimerics\": true}, \"read_filtering_parameters\": {\"mapping_quality\": \"10\", \"splitonly\": \"\", \"primary\": false, \"ignore_dup\": false}, \"strand_specificity\": \"0\", \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+      "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/featurecounts/featurecounts/2.1.1+galaxy1",
+      "post_job_actions": {}
+    },
+    "12": {
+      "id": 12,
+      "type": "tool",
+      "label": "MultiQC T4",
+      "name": "MultiQC T4",
+      "annotation": "Reporte T4",
+      "uuid": "b4c535e1-03ed-433c-b9df-4ed7b114014a",
+      "position": {
+        "left": 1200,
+        "top": 600
+      },
+      "input_connections": {
+        "results_0|software_cond|output_0|type|input": [
+          {
+            "id": 6,
+            "output_name": "output_log"
+          }
+        ],
+        "results_0|software_cond|output_1|type|input": [
+          {
+            "id": 6,
+            "output_name": "reads_per_gene"
+          }
+        ],
+        "results_1|software_cond|input": [
+          {
+            "id": 9,
+            "output_name": "output_summary"
+          }
+        ]
+      },
+      "inputs": [],
+      "outputs": [],
+      "errors": null,
+      "workflow_outputs": [
+        {
+          "label": "multiqc_T4",
+          "output_name": "html_report",
+          "uuid": "e7007180-6aca-4b67-b1a4-82b21cea1396"
+        }
+      ],
+      "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.35+galaxy4",
+      "tool_version": "1.35+galaxy4",
+      "tool_state": "{\"__input_ext\": \"input\", \"chromInfo\": \"/cvmfs/data.galaxyproject.org/managed/len/ucsc/?.len\", \"comment\": \"\", \"export\": false, \"flat\": false, \"image_content_input\": null, \"png_plots\": false, \"results\": [{\"__index__\": 0, \"software_cond\": {\"software\": \"star\", \"__current_case__\": 29, \"output\": [{\"__index__\": 0, \"type\": {\"type\": \"log\", \"__current_case__\": 0, \"input\": {\"__class__\": \"ConnectedValue\"}}}, {\"__index__\": 1, \"type\": {\"type\": \"genecounts\", \"__current_case__\": 1, \"input\": {\"__class__\": \"ConnectedValue\"}}}]}}, {\"__index__\": 1, \"software_cond\": {\"software\": \"featureCounts\", \"__current_case__\": 10, \"input\": {\"__class__\": \"ConnectedValue\"}}}], \"title\": \"LUAD Seo - comparaci\\u00f3n de recortes T4\", \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+      "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.35+galaxy4",
+      "post_job_actions": {}
+    }
+  }
+}

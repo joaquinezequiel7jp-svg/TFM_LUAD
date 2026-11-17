@@ -1,0 +1,414 @@
+{
+  "a_galaxy_workflow": "true",
+  "annotation": "Pipeline RNA-seq pareado (Seo et al. 2012, ERP001058) hasta la matriz de conteos. Adaptado del workflow 'Pleurotus' (actividad 42). Referencia hg38canon (indice precargado del servidor) y anotacion GENCODE v36 (la misma que usa el GDC para TCGA). Strandedness provisional: sin hebra (verificar con prueba piloto).",
+  "comments": [],
+  "format-version": "0.1",
+  "name": "LUAD_Seo_RNAseq_conteos",
+  "report": {
+    "markdown": "\n# Workflow Execution Report\n\n## Workflow Inputs\n```galaxy\ninvocation_inputs()\n```\n\n## Workflow Outputs\n```galaxy\ninvocation_outputs()\n```\n\n## Workflow\n```galaxy\nworkflow_display()\n```\n"
+  },
+  "steps": {
+    "0": {
+      "annotation": "Archivo de texto con una corrida ERR... por linea (ERP001058).",
+      "content_id": null,
+      "errors": null,
+      "id": 0,
+      "input_connections": {},
+      "inputs": [
+        {
+          "description": "Archivo de texto con una corrida ERR... por linea (ERP001058).",
+          "name": "lista_corridas_ERR.txt"
+        }
+      ],
+      "label": "lista_corridas_ERR.txt",
+      "name": "Input dataset",
+      "outputs": [],
+      "position": {
+        "left": 0,
+        "top": 200
+      },
+      "tool_id": null,
+      "tool_state": "{\"optional\": false, \"tag\": null}",
+      "tool_version": null,
+      "type": "data_input",
+      "uuid": "6f1d2a4e-0b7c-4c1e-9a51-1a2b3c4d5e01",
+      "when": null,
+      "workflow_outputs": []
+    },
+    "1": {
+      "annotation": "GENCODE v36 (gencode.v36.annotation.gtf, regiones CHR). Nombres de cromosoma chr1, chr2... compatibles con hg38.",
+      "content_id": null,
+      "errors": null,
+      "id": 1,
+      "input_connections": {},
+      "inputs": [
+        {
+          "description": "GENCODE v36 primary assembly (gencode.v36.primary_assembly.annotation.gtf).",
+          "name": "gencode_v36.gtf"
+        }
+      ],
+      "label": "gencode_v36.gtf",
+      "name": "Input dataset",
+      "outputs": [],
+      "position": {
+        "left": 700,
+        "top": 450
+      },
+      "tool_id": null,
+      "tool_state": "{\"optional\": false, \"tag\": null}",
+      "tool_version": null,
+      "type": "data_input",
+      "uuid": "6f1d2a4e-0b7c-4c1e-9a51-1a2b3c4d5e02",
+      "when": null,
+      "workflow_outputs": []
+    },
+    "2": {
+      "annotation": "Descarga de lecturas pareadas (--split-3). Salida: coleccion list:paired nombrada por corrida.",
+      "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/sra_tools/fasterq_dump/3.1.1+galaxy1",
+      "errors": null,
+      "id": 2,
+      "input_connections": {
+        "input|file_list": {
+          "id": 0,
+          "output_name": "output"
+        }
+      },
+      "inputs": [],
+      "label": "Descarga SRA",
+      "name": "Faster Download and Extract Reads in FASTQ",
+      "outputs": [
+        {
+          "name": "list_paired",
+          "type": "input"
+        },
+        {
+          "name": "output_collection",
+          "type": "input"
+        },
+        {
+          "name": "output_collection_other",
+          "type": "input"
+        },
+        {
+          "name": "log",
+          "type": "txt"
+        }
+      ],
+      "position": {
+        "left": 220,
+        "top": 200
+      },
+      "post_job_actions": {},
+      "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/sra_tools/fasterq_dump/3.1.1+galaxy1",
+      "tool_shed_repository": {
+        "changeset_revision": "8848455c0270",
+        "name": "sra_tools",
+        "owner": "iuc",
+        "tool_shed": "toolshed.g2.bx.psu.edu"
+      },
+      "tool_state": "{\"__input_ext\": \"input\", \"adv\": {\"seq_defline\": \"@$ac.$sn/$ri\", \"minlen\": null, \"split\": \"--split-3\", \"skip_technical\": true}, \"chromInfo\": \"/cvmfs/data.galaxyproject.org/managed/len/ucsc/?.len\", \"input\": {\"input_select\": \"file_list\", \"__current_case__\": 2, \"file_list\": {\"__class__\": \"ConnectedValue\"}}, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+      "tool_uuid": null,
+      "tool_version": "3.1.1+galaxy1",
+      "type": "tool",
+      "uuid": "6f1d2a4e-0b7c-4c1e-9a51-1a2b3c4d5e03",
+      "when": null,
+      "workflow_outputs": []
+    },
+    "3": {
+      "annotation": "Control de calidad de las lecturas CRUDAS.",
+      "content_id": "toolshed.g2.bx.psu.edu/repos/devteam/fastqc/fastqc/0.74+galaxy1",
+      "errors": null,
+      "id": 3,
+      "input_connections": {
+        "input_file": {
+          "id": 2,
+          "output_name": "list_paired"
+        }
+      },
+      "inputs": [],
+      "label": "FastQC crudas",
+      "name": "FastQC",
+      "outputs": [
+        {
+          "name": "html_file",
+          "type": "html"
+        },
+        {
+          "name": "text_file",
+          "type": "txt"
+        }
+      ],
+      "position": {
+        "left": 460,
+        "top": 480
+      },
+      "post_job_actions": {},
+      "tool_id": "toolshed.g2.bx.psu.edu/repos/devteam/fastqc/fastqc/0.74+galaxy1",
+      "tool_shed_repository": {
+        "changeset_revision": "2c64fded1286",
+        "name": "fastqc",
+        "owner": "devteam",
+        "tool_shed": "toolshed.g2.bx.psu.edu"
+      },
+      "tool_state": "{\"__input_ext\": \"input\", \"adapters\": null, \"chromInfo\": \"/cvmfs/data.galaxyproject.org/managed/len/ucsc/?.len\", \"contaminants\": null, \"input_file\": {\"__class__\": \"ConnectedValue\"}, \"kmers\": \"7\", \"limits\": null, \"min_length\": null, \"nogroup\": false, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+      "tool_uuid": null,
+      "tool_version": "0.74+galaxy1",
+      "type": "tool",
+      "uuid": "6f1d2a4e-0b7c-4c1e-9a51-1a2b3c4d5e04",
+      "when": null,
+      "workflow_outputs": []
+    },
+    "4": {
+      "annotation": "Recorte de adaptadores TruSeq y bases de baja calidad (SLIDINGWINDOW 4:20, MINLEN 36). Solo continuan los pares completos.",
+      "content_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.39+galaxy2",
+      "errors": null,
+      "id": 4,
+      "input_connections": {
+        "readtype|fastq_pair": {
+          "id": 2,
+          "output_name": "list_paired"
+        }
+      },
+      "inputs": [],
+      "label": "Trimmomatic",
+      "name": "Trimmomatic",
+      "outputs": [
+        {
+          "name": "fastq_out_paired",
+          "type": "input"
+        },
+        {
+          "name": "fastq_out_unpaired",
+          "type": "input"
+        }
+      ],
+      "position": {
+        "left": 460,
+        "top": 200
+      },
+      "post_job_actions": {},
+      "tool_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.39+galaxy2",
+      "tool_shed_repository": {
+        "changeset_revision": "75a3b8da8e76",
+        "name": "trimmomatic",
+        "owner": "pjbriggs",
+        "tool_shed": "toolshed.g2.bx.psu.edu"
+      },
+      "tool_state": "{\"__input_ext\": \"fastqsanger.gz\", \"chromInfo\": \"/cvmfs/data.galaxyproject.org/managed/len/ucsc/?.len\", \"illuminaclip\": {\"do_illuminaclip\": \"yes\", \"__current_case__\": 0, \"adapter_type\": {\"standard_or_custom\": \"standard\", \"__current_case__\": 0, \"adapter_fasta\": \"TruSeq3-PE.fa\"}, \"seed_mismatches\": \"2\", \"palindrome_clip_threshold\": \"30\", \"simple_clip_threshold\": \"10\", \"min_adapter_len\": \"8\", \"keep_both_reads\": true}, \"operations\": [{\"__index__\": 0, \"operation\": {\"name\": \"SLIDINGWINDOW\", \"__current_case__\": 0, \"window_size\": \"4\", \"required_quality\": \"20\"}}, {\"__index__\": 1, \"operation\": {\"name\": \"MINLEN\", \"__current_case__\": 1, \"minlen\": \"36\"}}], \"output_err\": false, \"output_logs\": false, \"quality_score\": null, \"readtype\": {\"single_or_paired\": \"collection\", \"__current_case__\": 2, \"fastq_pair\": {\"__class__\": \"ConnectedValue\"}}, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+      "tool_uuid": null,
+      "tool_version": "0.39+galaxy2",
+      "type": "tool",
+      "uuid": "6f1d2a4e-0b7c-4c1e-9a51-1a2b3c4d5e05",
+      "when": null,
+      "workflow_outputs": []
+    },
+    "5": {
+      "annotation": "Control de calidad de las lecturas RECORTADAS (pares completos).",
+      "content_id": "toolshed.g2.bx.psu.edu/repos/devteam/fastqc/fastqc/0.74+galaxy1",
+      "errors": null,
+      "id": 5,
+      "input_connections": {
+        "input_file": {
+          "id": 4,
+          "output_name": "fastq_out_paired"
+        }
+      },
+      "inputs": [],
+      "label": "FastQC recortadas",
+      "name": "FastQC",
+      "outputs": [
+        {
+          "name": "html_file",
+          "type": "html"
+        },
+        {
+          "name": "text_file",
+          "type": "txt"
+        }
+      ],
+      "position": {
+        "left": 700,
+        "top": 620
+      },
+      "post_job_actions": {},
+      "tool_id": "toolshed.g2.bx.psu.edu/repos/devteam/fastqc/fastqc/0.74+galaxy1",
+      "tool_shed_repository": {
+        "changeset_revision": "2c64fded1286",
+        "name": "fastqc",
+        "owner": "devteam",
+        "tool_shed": "toolshed.g2.bx.psu.edu"
+      },
+      "tool_state": "{\"__input_ext\": \"input\", \"adapters\": null, \"chromInfo\": \"/cvmfs/data.galaxyproject.org/managed/len/ucsc/?.len\", \"contaminants\": null, \"input_file\": {\"__class__\": \"ConnectedValue\"}, \"kmers\": \"7\", \"limits\": null, \"min_length\": null, \"nogroup\": false, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+      "tool_uuid": null,
+      "tool_version": "0.74+galaxy1",
+      "type": "tool",
+      "uuid": "6f1d2a4e-0b7c-4c1e-9a51-1a2b3c4d5e06",
+      "when": null,
+      "workflow_outputs": []
+    },
+    "6": {
+      "annotation": "Alineamiento contra el indice hg38canon (solo cromosomas canonicos) precargado del servidor. Strandedness PROVISIONAL: sin hebra. Verificar en la prueba piloto antes de correr todas las muestras.",
+      "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/hisat2/hisat2/2.2.3+galaxy0",
+      "errors": null,
+      "id": 6,
+      "input_connections": {
+        "library|input_1": {
+          "id": 4,
+          "output_name": "fastq_out_paired"
+        }
+      },
+      "inputs": [],
+      "label": "HISAT2 hg38canon",
+      "name": "HISAT2",
+      "outputs": [
+        {
+          "name": "output_alignments",
+          "type": "bam"
+        },
+        {
+          "name": "summary_file",
+          "type": "txt"
+        }
+      ],
+      "position": {
+        "left": 700,
+        "top": 200
+      },
+      "post_job_actions": {},
+      "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/hisat2/hisat2/2.2.3+galaxy0",
+      "tool_shed_repository": {
+        "changeset_revision": "eaa10652acc2",
+        "name": "hisat2",
+        "owner": "iuc",
+        "tool_shed": "toolshed.g2.bx.psu.edu"
+      },
+      "tool_state": "{\"__input_ext\": \"input\", \"adv\": {\"input_options\": {\"input_options_selector\": \"defaults\", \"__current_case__\": 0}, \"alignment_options\": {\"alignment_options_selector\": \"defaults\", \"__current_case__\": 0}, \"scoring_options\": {\"scoring_options_selector\": \"defaults\", \"__current_case__\": 0}, \"spliced_options\": {\"spliced_options_selector\": \"defaults\", \"__current_case__\": 0}, \"reporting_options\": {\"reporting_options_selector\": \"defaults\", \"__current_case__\": 0}, \"output_options\": {\"output_options_selector\": \"defaults\", \"__current_case__\": 0}, \"sam_options\": {\"sam_options_selector\": \"defaults\", \"__current_case__\": 0}, \"other_options\": {\"other_options_selector\": \"defaults\", \"__current_case__\": 0}}, \"chromInfo\": \"/cvmfs/data.galaxyproject.org/managed/len/ucsc/?.len\", \"library\": {\"type\": \"paired_collection\", \"__current_case__\": 2, \"input_1\": {\"__class__\": \"ConnectedValue\"}, \"rna_strandness\": \"\", \"paired_options\": {\"paired_options_selector\": \"defaults\", \"__current_case__\": 0}}, \"reference_genome\": {\"source\": \"indexed\", \"__current_case__\": 0, \"index\": \"hg38canon\"}, \"sum\": {\"new_summary\": false, \"summary_file\": true}, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+      "tool_uuid": null,
+      "tool_version": "2.2.3+galaxy0",
+      "type": "tool",
+      "uuid": "6f1d2a4e-0b7c-4c1e-9a51-1a2b3c4d5e07",
+      "when": null,
+      "workflow_outputs": []
+    },
+    "7": {
+      "annotation": "Conteo por gen (exon / gene_id) de fragmentos con ambos extremos alineados, sin quimericos, MAPQ >= 10. Strand PROVISIONAL: 0 (sin hebra), debe coincidir con HISAT2.",
+      "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/featurecounts/featurecounts/2.1.1+galaxy1",
+      "errors": null,
+      "id": 7,
+      "input_connections": {
+        "alignment": {
+          "id": 6,
+          "output_name": "output_alignments"
+        },
+        "anno|reference_gene_sets": {
+          "id": 1,
+          "output_name": "output"
+        }
+      },
+      "inputs": [],
+      "label": "featureCounts",
+      "name": "featureCounts",
+      "outputs": [
+        {
+          "name": "output_short",
+          "type": "tabular"
+        },
+        {
+          "name": "output_summary",
+          "type": "tabular"
+        }
+      ],
+      "position": {
+        "left": 980,
+        "top": 200
+      },
+      "post_job_actions": {},
+      "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/featurecounts/featurecounts/2.1.1+galaxy1",
+      "tool_shed_repository": {
+        "changeset_revision": "37d067694d40",
+        "name": "featurecounts",
+        "owner": "iuc",
+        "tool_shed": "toolshed.g2.bx.psu.edu"
+      },
+      "tool_state": "{\"__input_ext\": \"input\", \"alignment\": {\"__class__\": \"ConnectedValue\"}, \"anno\": {\"anno_select\": \"history\", \"__current_case__\": 2, \"reference_gene_sets\": {\"__class__\": \"ConnectedValue\"}, \"gff_feature_type\": \"exon\", \"gff_feature_attribute\": \"gene_id\", \"summarization_level\": false}, \"chromInfo\": \"/cvmfs/data.galaxyproject.org/managed/len/ucsc/?.len\", \"extended_parameters\": {\"multifeatures\": {\"multifeat\": \"\", \"__current_case__\": 0}, \"exon_exon_junction_read_counting_enabled\": {\"count_exon_exon_junction_reads\": \"\", \"__current_case__\": 1}, \"long_reads\": false, \"by_read_group\": false, \"largest_overlap\": false, \"min_overlap\": \"1\", \"frac_overlap\": \"0\", \"frac_overlap_feature\": \"0\", \"read_extension_5p\": \"0\", \"read_extension_3p\": \"0\", \"read_reduction\": \"\", \"R\": false}, \"format\": \"tabdel_short\", \"include_feature_length_file\": false, \"pe_parameters\": {\"paired_end_status\": \"PE_fragments\", \"__current_case__\": 2, \"check_distance_enabled\": {\"P\": \"false\", \"__current_case__\": 1}, \"only_both_ends\": true, \"exclude_chimerics\": true}, \"read_filtering_parameters\": {\"mapping_quality\": \"10\", \"splitonly\": \"\", \"primary\": false, \"ignore_dup\": false}, \"strand_specificity\": \"0\", \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+      "tool_uuid": null,
+      "tool_version": "2.1.1+galaxy1",
+      "type": "tool",
+      "uuid": "6f1d2a4e-0b7c-4c1e-9a51-1a2b3c4d5e08",
+      "when": null,
+      "workflow_outputs": [
+        {
+          "label": "conteos_por_muestra",
+          "output_name": "output_short",
+          "uuid": "6f1d2a4e-0b7c-4c1e-9a51-1a2b3c4d5e11"
+        },
+        {
+          "label": "resumen_featureCounts",
+          "output_name": "output_summary",
+          "uuid": "6f1d2a4e-0b7c-4c1e-9a51-1a2b3c4d5e12"
+        }
+      ]
+    },
+    "8": {
+      "annotation": "Reporte de calidad consolidado: FastQC de crudas y de recortadas. Agregar en el editor HISAT2 (summary_file) y featureCounts (output_summary).",
+      "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.35+galaxy4",
+      "errors": null,
+      "id": 8,
+      "input_connections": {
+        "results_0|software_cond|output_0|input": {
+          "id": 3,
+          "output_name": "text_file"
+        },
+        "results_1|software_cond|output_0|input": {
+          "id": 5,
+          "output_name": "text_file"
+        }
+      },
+      "inputs": [],
+      "label": "MultiQC",
+      "name": "MultiQC",
+      "outputs": [
+        {
+          "name": "html_report",
+          "type": "html"
+        },
+        {
+          "name": "stats",
+          "type": "tabular"
+        }
+      ],
+      "position": {
+        "left": 980,
+        "top": 560
+      },
+      "post_job_actions": {},
+      "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.35+galaxy4",
+      "tool_shed_repository": {
+        "changeset_revision": "97255f6fdf7e",
+        "name": "multiqc",
+        "owner": "iuc",
+        "tool_shed": "toolshed.g2.bx.psu.edu"
+      },
+      "tool_state": "{\"__input_ext\": \"input\", \"chromInfo\": \"/cvmfs/data.galaxyproject.org/managed/len/ucsc/?.len\", \"comment\": \"\", \"export\": false, \"flat\": false, \"image_content_input\": null, \"png_plots\": false, \"results\": [{\"__index__\": 0, \"software_cond\": {\"software\": \"fastqc\", \"__current_case__\": 9, \"output\": [{\"__index__\": 0, \"type\": \"data\", \"input\": {\"__class__\": \"ConnectedValue\"}}]}}, {\"__index__\": 1, \"software_cond\": {\"software\": \"fastqc\", \"__current_case__\": 9, \"output\": [{\"__index__\": 0, \"type\": \"data\", \"input\": {\"__class__\": \"ConnectedValue\"}}]}}], \"title\": \"LUAD Seo - control de calidad\", \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+      "tool_uuid": null,
+      "tool_version": "1.35+galaxy4",
+      "type": "tool",
+      "uuid": "6f1d2a4e-0b7c-4c1e-9a51-1a2b3c4d5e09",
+      "when": null,
+      "workflow_outputs": [
+        {
+          "label": "reporte_multiqc",
+          "output_name": "html_report",
+          "uuid": "6f1d2a4e-0b7c-4c1e-9a51-1a2b3c4d5e13"
+        }
+      ]
+    }
+  },
+  "tags": [
+    "RNA-seq",
+    "LUAD",
+    "TFM"
+  ],
+  "uuid": "6f1d2a4e-0b7c-4c1e-9a51-1a2b3c4d5e10",
+  "version": 1
+}

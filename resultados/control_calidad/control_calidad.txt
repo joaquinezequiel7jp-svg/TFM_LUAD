@@ -1,0 +1,175 @@
+Control de calidad (capas 1, 1b y 2) - 2026-11-10 00:04
+Datos: C:\Users\joaquin\Documents\MEGAsync\bioinformatica\Master CEMP\TFM\datos_gdc | reglas: scripts/reglas | MD5: omitido
+
+==============================================================================
+CAPA 1. Perfil de cada columna (detalle en capa1_perfil_<tabla>.tsv)
+==============================================================================
+Señales para mirar (pistas, no errores seguros):
+  [archivos_TCGA-LUAD] proyecto: un único valor en todas las filas (no aporta información)
+  [archivos_TCGA-LUAD] is_ffpe: un único valor en todas las filas (no aporta información)
+  [archivos_TCGA-LUAD] raza: 64 textos que significan faltante (unknown, not reported…)
+  [archivos_TCGA-LUAD] etnia: 135 textos que significan faltante (unknown, not reported…)
+  [archivos_TCGA-LUAD] estadio: 9 textos vacíos ('')
+  [archivos_TCGA-LUAD] criterio_diagnostico: un único valor en todas las filas (no aporta información)
+  [archivos_TCGA-LUAD] tabaquismo: 17 textos que significan faltante (unknown, not reported…)
+  [archivos_TCGA-LUAD] paquetes_anio: 1 valores extremos (|z robusto| > 5)
+  [archivos_TCGA-LUAD] N_unmapped: 19 valores extremos (|z robusto| > 5)
+  [archivos_TCGA-LUAD] N_multimapping: 9 valores extremos (|z robusto| > 5)
+  [archivos_TCGA-LUAD] N_noFeature: 19 valores extremos (|z robusto| > 5)
+  [archivos_TCGA-LUAD] N_ambiguous: 1 valores extremos (|z robusto| > 5)
+  [archivos_TCGA-LUAD] na_matriz: un único valor en todas las filas (no aporta información)
+  [archivos_TCGA-LUAD] negativos_matriz: un único valor en todas las filas (no aporta información)
+  [archivos_TCGA-LUAD] no_enteros_matriz: un único valor en todas las filas (no aporta información)
+  [archivos_TCGA-LUAD] pct_mito: 9 valores extremos (|z robusto| > 5)
+  [archivos_TCGA-LUAD] pct_ribosomal: 25 valores extremos (|z robusto| > 5)
+  [archivos_TCGA-LUAD] pct_gen_top: 6 valores extremos (|z robusto| > 5)
+  [archivos_TCGA-LUAD] archivo_existe: un único valor en todas las filas (no aporta información)
+  [archivos_TCGA-LUAD] md5_local: columna completamente vacía (NA)
+  [archivos_CPTAC-3] proyecto: un único valor en todas las filas (no aporta información)
+  [archivos_CPTAC-3] is_ffpe: un único valor en todas las filas (no aporta información)
+  [archivos_CPTAC-3] raza: 13 textos que significan faltante (unknown, not reported…)
+  [archivos_CPTAC-3] etnia: 311 textos que significan faltante (unknown, not reported…)
+  [archivos_CPTAC-3] estado_vital: 43 textos que significan faltante (unknown, not reported…)
+  [archivos_CPTAC-3] estadio: 3 textos vacíos ('')
+  [archivos_CPTAC-3] estadio: 6 textos que significan faltante (unknown, not reported…)
+  [archivos_CPTAC-3] diagnostico: un único valor en todas las filas (no aporta información)
+  [archivos_CPTAC-3] n_diagnosticos: un único valor en todas las filas (no aporta información)
+  [archivos_CPTAC-3] tabaquismo: 6 textos vacíos ('')
+  [archivos_CPTAC-3] N_unmapped: 15 valores extremos (|z robusto| > 5)
+  [archivos_CPTAC-3] N_multimapping: 1 valores extremos (|z robusto| > 5)
+  [archivos_CPTAC-3] N_ambiguous: 1 valores extremos (|z robusto| > 5)
+  [archivos_CPTAC-3] na_matriz: un único valor en todas las filas (no aporta información)
+  [archivos_CPTAC-3] negativos_matriz: un único valor en todas las filas (no aporta información)
+  [archivos_CPTAC-3] no_enteros_matriz: un único valor en todas las filas (no aporta información)
+  [archivos_CPTAC-3] genes_detectados: 2 valores extremos (|z robusto| > 5)
+  [archivos_CPTAC-3] pct_mito: 13 valores extremos (|z robusto| > 5)
+  [archivos_CPTAC-3] pct_ribosomal: 37 valores extremos (|z robusto| > 5)
+  [archivos_CPTAC-3] pct_gen_top: 7 valores extremos (|z robusto| > 5)
+  [archivos_CPTAC-3] archivo_existe: un único valor en todas las filas (no aporta información)
+  [archivos_CPTAC-3] md5_local: columna completamente vacía (NA)
+
+==============================================================================
+CAPA 1b. Métricas técnicas por grupo (detalle en capa1b_*.tsv)
+==============================================================================
+Medianas por cohorte:
+            metrica  CPTAC-3 TCGA-LUAD
+             <char>    <num>     <num>
+ lecturas_totales_M 9.26e+01  5.97e+01
+      pct_asignadas 3.94e+01  7.57e+01
+        pct_sin_gen 4.24e+01  4.37e+00
+     pct_sin_mapear 1.43e+00  2.85e+00
+     pct_multimapeo 1.03e+01  7.96e+00
+       pct_ambiguas 6.25e+00  8.50e+00
+        frac_hebra2 9.36e-01  4.99e-01
+   genes_detectados 4.19e+04  3.28e+04
+           pct_mito 1.09e+00  3.99e+00
+      pct_ribosomal 3.06e-01  4.88e-01
+        pct_gen_top 2.37e+00  1.81e+00
+
+Cuánto separa la cohorte cada métrica (eta2_H de Kruskal-Wallis; 0 = nada, 1 = todo):
+  genes_detectados     0.71
+  pct_sin_gen          0.69
+  frac_hebra2          0.67
+  pct_asignadas        0.65
+  pct_ambiguas         0.56
+  pct_mito             0.55
+  pct_sin_mapear       0.35
+  pct_multimapeo       0.29
+  lecturas_totales_M   0.27
+  pct_gen_top          0.10
+  pct_ribosomal        0.08
+
+Grupos donde se concentran los extremos (|z| > 5 dentro de la cohorte; Fisher, q < 0.05, al menos 3 extremos):
+  [TCGA-LUAD] pct_asignadas      hebra = con hebra (reversa)    22 de 22 archivos del grupo son extremos (24 extremos en la cohorte); q = 7.2e-35
+  [TCGA-LUAD] frac_hebra2        hebra = con hebra (reversa)    22 de 22 archivos del grupo son extremos (46 extremos en la cohorte); q = 1e-24
+  [TCGA-LUAD] pct_sin_gen        hebra = con hebra (reversa)    15 de 22 archivos del grupo son extremos (16 extremos en la cohorte); q = 3.4e-21
+  [TCGA-LUAD] frac_hebra2        placa = A24H                   23 de 30 archivos del grupo son extremos (46 extremos en la cohorte); q = 3.5e-20
+  [TCGA-LUAD] pct_ambiguas       hebra = con hebra (reversa)    14 de 22 archivos del grupo son extremos (16 extremos en la cohorte); q = 1e-18
+  [TCGA-LUAD] pct_sin_gen        placa = A277                   11 de 11 archivos del grupo son extremos (16 extremos en la cohorte); q = 6e-18
+  [TCGA-LUAD] pct_ambiguas       placa = A277                   11 de 11 archivos del grupo son extremos (16 extremos en la cohorte); q = 6e-18
+  [TCGA-LUAD] pct_asignadas      placa = A278                   11 de 11 archivos del grupo son extremos (24 extremos en la cohorte); q = 2.7e-15
+  [TCGA-LUAD] pct_asignadas      placa = A277                   11 de 11 archivos del grupo son extremos (24 extremos en la cohorte); q = 2.7e-15
+  [TCGA-LUAD] pct_multimapeo     hebra = con hebra (reversa)    11 de 22 archivos del grupo son extremos (12 extremos en la cohorte); q = 8e-15
+  [TCGA-LUAD] pct_multimapeo     placa = A278                   9 de 11 archivos del grupo son extremos (12 extremos en la cohorte); q = 2.8e-14
+  [TCGA-LUAD] pct_sin_mapear     hebra = con hebra (reversa)    13 de 22 archivos del grupo son extremos (23 extremos en la cohorte); q = 2.1e-13
+  [TCGA-LUAD] frac_hebra2        placa = A278                   11 de 11 archivos del grupo son extremos (46 extremos en la cohorte); q = 9.2e-12
+  [TCGA-LUAD] frac_hebra2        placa = A277                   11 de 11 archivos del grupo son extremos (46 extremos en la cohorte); q = 9.2e-12
+  [TCGA-LUAD] pct_sin_mapear     placa = A278                   9 de 11 archivos del grupo son extremos (23 extremos en la cohorte); q = 7.4e-11
+  [TCGA-LUAD] pct_gen_top        hebra = con hebra (reversa)    6 de 22 archivos del grupo son extremos (6 extremos en la cohorte); q = 3.9e-08
+  [CPTAC-3] pct_sin_gen        condicion = otro                   3 de 3 archivos del grupo son extremos (3 extremos en la cohorte); q = 1.2e-06
+  [CPTAC-3] pct_ambiguas       condicion = otro                   3 de 3 archivos del grupo son extremos (3 extremos en la cohorte); q = 1.2e-06
+  [TCGA-LUAD] pct_sin_gen        placa = A278                   5 de 11 archivos del grupo son extremos (16 extremos en la cohorte); q = 7.3e-05
+  [TCGA-LUAD] pct_gen_top        placa = A277                   3 de 11 archivos del grupo son extremos (6 extremos en la cohorte); q = 0.0017
+  [TCGA-LUAD] pct_sin_mapear     placa = A277                   4 de 11 archivos del grupo son extremos (23 extremos en la cohorte); q = 0.0091
+  [TCGA-LUAD] pct_sin_mapear     placa = A262                   4 de 15 archivos del grupo son extremos (23 extremos en la cohorte); q = 0.032
+  [TCGA-LUAD] pct_ambiguas       placa = A278                   3 de 11 archivos del grupo son extremos (16 extremos en la cohorte); q = 0.038
+
+Archivos extremos en 2 o más métricas:
+  [TCGA-LUAD] fc732523-d387-4a1d-ab81-34e44e869bac  tumor  placa=A277  con hebra (reversa)  métricas extremas: 7
+  [TCGA-LUAD] 369058a0-4e50-43b3-b3e0-e2a7eafd5c76  tumor  placa=A96R  con hebra (reversa)  métricas extremas: 6
+  [TCGA-LUAD] c4bcc6b0-96a1-452b-9169-b4a16bcb9403  tumor  placa=A277  con hebra (reversa)  métricas extremas: 6
+  [TCGA-LUAD] 5f2d965a-25df-4736-a675-efeb59341a04  tumor  placa=A278  con hebra (reversa)  métricas extremas: 6
+  [TCGA-LUAD] b0b5b05d-f782-449d-94cf-8fd74a4bd30c  tumor  placa=A278  con hebra (reversa)  métricas extremas: 6
+  [TCGA-LUAD] 9af8b2eb-3dbb-4688-a5fd-15abc0460f57  tumor  placa=A278  con hebra (reversa)  métricas extremas: 6
+  [TCGA-LUAD] 9a6d8661-241e-4a3e-a6fa-e2eb1962b758  tumor  placa=A277  intermedia  métricas extremas: 6
+  [TCGA-LUAD] f0890456-1013-4e8a-9132-f05e2a1be5f2  tumor  placa=A277  con hebra (reversa)  métricas extremas: 5
+  [TCGA-LUAD] 3e6105ba-3a23-4ac6-bf0d-1193fb2e679e  tumor  placa=A277  con hebra (reversa)  métricas extremas: 5
+  [TCGA-LUAD] cff4fca2-d0e1-4e90-9d3c-639f995fc9ed  tumor  placa=A278  con hebra (reversa)  métricas extremas: 5
+  [TCGA-LUAD] 978939fa-a27f-46ff-9120-7a43e3588b28  tumor  placa=A277  con hebra (reversa)  métricas extremas: 5
+  [TCGA-LUAD] 091d2c9e-a8cb-4212-a434-7c7d4fd75f7b  tumor  placa=A277  con hebra (reversa)  métricas extremas: 5
+  [TCGA-LUAD] 3c9960fd-92f3-4bab-9771-933c95edc37f  tumor  placa=A278  con hebra (reversa)  métricas extremas: 5
+  [TCGA-LUAD] bbea4239-0ce8-4540-8818-d73d076b3aa6  tumor  placa=A278  con hebra (reversa)  métricas extremas: 5
+  [CPTAC-3] 9f4a87cf-4651-4ce8-ab4e-316ed6d96379  tumor  placa=NA  con hebra (reversa)  métricas extremas: 5
+  [TCGA-LUAD] 1ab1279d-7ccd-4450-8de8-9987bf6627dd  tumor  placa=A277  con hebra (reversa)  métricas extremas: 4
+  [TCGA-LUAD] 946692ad-ed52-4bd8-85ac-efe5178b15b4  tumor  placa=A278  con hebra (reversa)  métricas extremas: 4
+  [TCGA-LUAD] e8da0b02-8b75-4a85-b91a-6f8d1582a95c  tumor  placa=A278  con hebra (reversa)  métricas extremas: 4
+  [TCGA-LUAD] 36c7d3a4-193f-49fd-b367-e7aacc4eebe2  tumor  placa=A278  con hebra (reversa)  métricas extremas: 4
+  [TCGA-LUAD] 88885dc7-5edd-4fac-95f8-9586880078a8  tumor  placa=A277  con hebra (reversa)  métricas extremas: 4
+  [TCGA-LUAD] ac98f8d2-fdc4-4925-8fce-7e86d7b89dec  tumor  placa=A277  con hebra (reversa)  métricas extremas: 4
+  [TCGA-LUAD] 1c9ada61-d900-4498-9ef1-14a91212faf6  tumor  placa=A278  con hebra (reversa)  métricas extremas: 4
+  [TCGA-LUAD] b9610938-1f47-4556-ae92-794df8ae6401  tumor  placa=A277  con hebra (reversa)  métricas extremas: 4
+  [CPTAC-3] a21e6d1b-1190-4f59-8d39-26bbb692a39b  otro  placa=NA  con hebra (reversa)  métricas extremas: 4
+  [CPTAC-3] 88b0c54b-9b7e-430d-891c-b792e7446b8f  otro  placa=NA  con hebra (reversa)  métricas extremas: 4
+  [CPTAC-3] 8173a955-2e7f-4e1a-af97-90552297b251  normal  placa=NA  con hebra (reversa)  métricas extremas: 4
+  [CPTAC-3] b2eb36bf-b0c6-460f-add9-deac1ab51b08  tumor  placa=NA  con hebra (reversa)  métricas extremas: 4
+  [CPTAC-3] 9bbb1218-271e-4685-bc4b-40b98dd1a256  normal  placa=NA  con hebra (reversa)  métricas extremas: 4
+  [TCGA-LUAD] 201c0fbc-124c-4ef0-b767-393443a47892  tumor  placa=A278  con hebra (reversa)  métricas extremas: 3
+  [CPTAC-3] f85f94dd-1e5c-48b5-b619-ce49362c6b46  tumor  placa=NA  con hebra (reversa)  métricas extremas: 3
+  [CPTAC-3] 685ee5a5-2110-4756-a17b-aaf1b57c44ca  tumor  placa=NA  con hebra (reversa)  métricas extremas: 3
+  [CPTAC-3] 61761914-373e-406f-8bd9-c4c77ca0a782  tumor  placa=NA  con hebra (reversa)  métricas extremas: 3
+  [CPTAC-3] 1af8fb08-9f78-4db3-92f5-ee4df320c12e  tumor  placa=NA  con hebra (reversa)  métricas extremas: 3
+  [CPTAC-3] fefb2a51-9eff-464a-bb88-99b886e31698  tumor  placa=NA  con hebra (reversa)  métricas extremas: 3
+  [CPTAC-3] a826079b-78ec-4816-a95d-d45ab15a88f4  normal  placa=NA  con hebra (reversa)  métricas extremas: 3
+  [CPTAC-3] 91ee8fd1-4e0d-4d24-ae90-255e50761426  tumor  placa=NA  con hebra (reversa)  métricas extremas: 3
+  [TCGA-LUAD] 85c794c1-3fd0-4a10-a613-9db7eff3c78f  tumor  placa=1858  sin hebra  métricas extremas: 2
+  [TCGA-LUAD] 82a68e91-48cc-400b-8520-4abcbff1a163  tumor  placa=A41B  sin hebra  métricas extremas: 2
+  [TCGA-LUAD] 3baa9c28-dfb3-4ec3-9e3c-1d2f1421b00f  tumor  placa=A24H  sin hebra  métricas extremas: 2
+  [TCGA-LUAD] bca264e4-3883-409f-ad4e-f56f81c7c93e  tumor  placa=2326  sin hebra  métricas extremas: 2
+  [TCGA-LUAD] 12272d02-341e-43a2-aa23-7232a8dde730  tumor  placa=A24H  sin hebra  métricas extremas: 2
+  [TCGA-LUAD] 36432508-6673-489b-aefe-d172b83abac2  tumor  placa=A262  sin hebra  métricas extremas: 2
+  [TCGA-LUAD] 41f852c7-01e8-46b3-8082-da2e00a4ef9d  tumor  placa=2066  sin hebra  métricas extremas: 2
+  [TCGA-LUAD] 46a5c6c0-f460-4036-b3e6-eea9ec82ea14  tumor  placa=A262  sin hebra  métricas extremas: 2
+  [CPTAC-3] 24f70d4c-3861-489b-83b7-7a75fad38d67  otro  placa=NA  con hebra (reversa)  métricas extremas: 2
+  [CPTAC-3] 4f693c4f-7981-46a6-9201-0b031ce5769c  tumor  placa=NA  con hebra (reversa)  métricas extremas: 2
+  [CPTAC-3] bff0e827-2b15-4f7d-9571-2b795659e825  tumor  placa=NA  con hebra (reversa)  métricas extremas: 2
+  [CPTAC-3] 5bdc82d6-7854-4cc8-83da-10979c9ede05  tumor  placa=NA  con hebra (reversa)  métricas extremas: 2
+  [CPTAC-3] 5b67aca3-b93e-4b81-8e0c-9fde02203a35  tumor  placa=NA  con hebra (reversa)  métricas extremas: 2
+  [CPTAC-3] cc438ab3-8c6b-493a-ae84-f1b10ffa5bd1  tumor  placa=NA  con hebra (reversa)  métricas extremas: 2
+  [CPTAC-3] 3caddfd8-aed3-4ab9-9670-35b553d384a2  tumor  placa=NA  con hebra (reversa)  métricas extremas: 2
+  [CPTAC-3] 0ab4a1bc-c9e6-4ab0-9582-4b364cd029db  tumor  placa=NA  con hebra (reversa)  métricas extremas: 2
+
+==============================================================================
+CAPA 2. Reglas (detalle en capa2_reglas_<tabla>.tsv y capa2_fallas_<tabla>.tsv)
+==============================================================================
+
+[archivos_TCGA-LUAD] 30 reglas: 30 sin fallas, 0 con fallas, 0 con error de evaluación
+  archivos_sobrantes_en_carpeta          0 (ninguno)
+  orden_matriz_igual_al_diseno           TRUE
+  filas_matriz_iguales_a_genes           TRUE
+
+[archivos_CPTAC-3] 30 reglas: 30 sin fallas, 0 con fallas, 0 con error de evaluación
+  archivos_sobrantes_en_carpeta          0 (ninguno)
+  orden_matriz_igual_al_diseno           TRUE
+  filas_matriz_iguales_a_genes           TRUE
+
+[genes] 5 reglas: 5 sin fallas, 0 con fallas, 0 con error de evaluación

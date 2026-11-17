@@ -1,0 +1,36 @@
+# =============================================================================
+# Reglas (invariantes) para la anotación de genes (genes_gencode_v36.tsv).
+# Capa 2 del control de calidad (documentacion/diseno_analisis.md, sección 14).
+# Se lee con: validator(.file = "scripts/reglas/reglas_genes.yaml")
+# Cada regla lleva meta: fuente y referencia (ver reglas_archivos_gdc.yaml).
+# =============================================================================
+rules:
+- name: gen_id_unico
+  expr: "is_unique(gene_id)"
+  description: "Cada gene_id aparece una sola vez."
+  meta:
+    fuente: definicion
+- name: gen_id_formato_ensembl
+  expr: "grepl('^ENSG[0-9]{11}[.][0-9]+(_PAR_Y)?$', gene_id)"
+  description: "gene_id con formato Ensembl versionado (ENSG + 11 dígitos + .versión, con _PAR_Y opcional)."
+  meta:
+    fuente: GENCODE
+    referencia: "Identificadores Ensembl versionados de GENCODE v36 (sufijo _PAR_Y para la copia del cromosoma Y)"
+- name: gen_nombre_presente
+  expr: "!is.na(gene_name) & gene_name != ''"
+  description: "Todo gen tiene nombre."
+  meta:
+    fuente: construccion
+    referencia: "scripts/descargar_gdc.R (anotación leída de los archivos del GDC)"
+- name: gen_tipo_presente
+  expr: "!is.na(gene_type) & gene_type != ''"
+  description: "Todo gen tiene tipo."
+  meta:
+    fuente: construccion
+    referencia: "scripts/descargar_gdc.R (anotación leída de los archivos del GDC)"
+- name: gen_par_y_tiene_copia_x
+  expr: "if (grepl('_PAR_Y$', gene_id)) sub('_PAR_Y$', '', gene_id) %in% gene_id"
+  description: "Cada gen _PAR_Y tiene su copia sin sufijo (la del cromosoma X)."
+  meta:
+    fuente: GENCODE
+    referencia: "GENCODE v36: los genes de la región pseudoautosómica tienen copia en X (ID sin sufijo) e Y (_PAR_Y)"

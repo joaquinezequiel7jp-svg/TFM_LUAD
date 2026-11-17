@@ -1,0 +1,44 @@
+columna	tipo	n	n_na	n_vacio	n_texto_faltante	n_unicos	n_unicos_normalizado	n_parecen_numeros	largo_min	largo_max	mas_frecuentes	n_valores_unicos_una_vez	menos_frecuentes	minimo	mediana	maximo	n_negativos	n_ceros	n_no_enteros	n_extremos_z5
+file_id	character	552	0	0	0	552	552	0	36	36	0052ae83-7ae5-470a-a125-5cd94a9fa9e9 (1) | 023a34d9-c000-4053-b695-5b984b4a6fc1 (1) | 0344d3bb-8bb2-459e-bc1f-ba31c7470d08 (1) | 03680aea-84a2-4775-bb9c-24f8c5907247 (1) | 04778fc1-a821-4029-a383-d88e711f3bee (1)	552	ffec28dd-cc44-4057-bcc3-ccc0cd2331c2 (1) | fdcad604-c1b4-40ff-a652-3c1e5fe5f9a1 (1) | fd52d8a9-e044-4f17-861a-9780752b20ee (1)							
+proyecto	character	552	0	0	0	1	1	0	9	9	TCGA-LUAD (552)	0	TCGA-LUAD (552)							
+file_name	character	552	0	0	0	552	552	0	75	75	00d461ae-a1d8-42f2-abd8-5e159363d857.rna_seq.augmented_star_gene_counts.tsv (1) | 00fabec9-d311-4994-a7e5-eb91178d14f2.rna_seq.augmented_star_gene_counts.tsv (1) | 01ebdef8-920f-4b71-8b44-512598962d6b.rna_seq.augmented_star_gene_counts.tsv (1) | 020a2284-03f3-4439-89bb-2292ebc3ecd2.rna_seq.augmented_star_gene_counts.tsv (1) | 02f6c9d4-8296-4e00-9e78-4f4d8c942340.rna_seq.augmented_star_gene_counts.tsv (1)	552	ff36264d-8485-46e6-8259-0b55f651ed8f.rna_seq.augmented_star_gene_counts.tsv (1) | ff298d6f-071c-417a-acbe-a9ff38494f87.rna_seq.augmented_star_gene_counts.tsv (1) | fec7a02d-1d67-412d-9d69-df7124864e7a.rna_seq.augmented_star_gene_counts.tsv (1)							
+md5	character	552	0	0	0	552	552	0	32	32	0034eb6ad4b9ec6366c326ac93ce4fb7 (1) | 00edf1e747b19b85445caea8a1c2840e (1) | 011ef4fcca6b7ad8d761a1777999dfe5 (1) | 017185517e6f67b97f45eb2f0df21e2e (1) | 0181ebe0b8f91a84d55e9fdcc8a2448b (1)	552	fffb0a4695113dc538e9d0b825c4f5e3 (1) | fff2a6655b234dfc7eee7fb4c1e625d3 (1) | ff5dd71ceb95be5107ecbf1b2ef3f202 (1)							
+tamano	integer	552	0			551								4195970	4236427	4278768	0	0	0	0
+case_id	character	552	0	0	0	476	476	0	36	36	889aec8e-14ba-48d9-8fe1-f2416e82b333 (4) | bab43415-d413-40be-a4c0-2c40a52afe6a (4) | ccda26c1-a6d6-4317-8cf8-8a87e15ce12e (4) | ddeacccf-0953-4952-8a4e-c2617f2e7bcc (4) | fb79c491-7b01-42ae-8369-8364e442e31b (4)	415	ff9def3d-17e5-4ef6-b74e-933f11ed6f00 (1) | ff07ea4b-4e50-410d-99d6-96a351dad7b1 (1) | fe714ac0-f874-426a-924b-a2980232b5f7 (1)							
+paciente	character	552	0	0	0	476	476	0	12	12	TCGA-44-2662 (4) | TCGA-44-2665 (4) | TCGA-44-2668 (4) | TCGA-44-5645 (4) | TCGA-44-6147 (4)	415	TCGA-S2-AA1A (1) | TCGA-O1-A52J (1) | TCGA-NJ-A7XG (1)							
+alicuota	character	552	0	0	0	552	552	0	28	28	TCGA-05-4244-01A-01R-1107-07 (1) | TCGA-05-4245-01A-01R-A96R-41 (1) | TCGA-05-4249-01A-01R-1107-07 (1) | TCGA-05-4250-01A-01R-1107-07 (1) | TCGA-05-4382-01A-01R-1206-07 (1)	552	TCGA-S2-AA1A-01A-12R-A39D-07 (1) | TCGA-O1-A52J-01A-11R-A262-07 (1) | TCGA-NJ-A7XG-01A-12R-A39D-07 (1)							
+muestras	character	552	0	0	0	542	542	0	16	16	TCGA-44-2656-01A (2) | TCGA-44-2662-01A (2) | TCGA-44-2665-01A (2) | TCGA-44-2666-01A (2) | TCGA-44-2668-01A (2)	532	TCGA-S2-AA1A-01A (1) | TCGA-O1-A52J-01A (1) | TCGA-NJ-A7XG-01A (1)							
+sample_type	character	552	0	0	0	3	3	0	13	19	Primary Tumor (496) | Solid Tissue Normal (54) | Recurrent Tumor (2)	0	Recurrent Tumor (2) | Solid Tissue Normal (54) | Primary Tumor (496)							
+is_ffpe	logical	552	0			1					FALSE (552)			0	0	0	0	552	0	
+condicion	character	552	0	0	0	3	3	0	4	6	tumor (496) | normal (54) | otro (2)	0	otro (2) | normal (54) | tumor (496)							
+pareado	character	552	0	0	0	2	2	0	2	2	no (436) | si (116)	0	si (116) | no (436)							
+n_archivos_paciente_condicion	integer	552	0			3								1	1	3	0	0	0	
+duplicado	character	552	0	0	0	2	2	0	2	2	no (520) | si (32)	0	si (32) | no (520)							
+sexo	character	552	0	0	0	2	2	0	4	6	female (306) | male (246)	0	male (246) | female (306)							
+raza	character	552	0	0	64	5	5	0	5	25	white (424) | not reported (60) | black or african american (56) | asian (8) | Unknown (4)	0	Unknown (4) | asian (8) | black or african american (56)							
+etnia	character	552	0	0	135	4	4	0	7	22	not hispanic or latino (407) | not reported (128) | hispanic or latino (10) | Unknown (7)	0	Unknown (7) | hispanic or latino (10) | not reported (128)							
+estado_vital	character	552	0	0	0	2	2	0	4	5	Alive (343) | Dead (209)	0	Dead (209) | Alive (343)							
+edad_diagnostico	numeric	552	35			262								33.3	65.8	88.8	0	0	468	0
+estadio	character	552	0	9	0	10	10	0	0	10	Stage IB (160) | Stage IA (142) | Stage IIIA (79) | Stage IIB (68) | Stage IIA (50)	1	Stage II (1) | Stage I (4) |  (9)							
+diagnostico	character	552	0	0	0	8	8	0	19	43	Adenocarcinoma, NOS (376) | Adenocarcinoma with mixed subtypes (113) | Papillary adenocarcinoma, NOS (25) | Bronchiolo-alveolar carcinoma, non-mucinous (22) | Bronchio-alveolar carcinoma, mucinous (5)	0	Clear cell adenocarcinoma, NOS (3) | Bronchiolo-alveolar adenocarcinoma, NOS (3) | Solid carcinoma, NOS (5)							
+n_diagnosticos	integer	552	0			6								1	1	6	0	0	0	
+criterio_diagnostico	character	552	0	0	0	1	1	0	8	8	primario (552)	0	primario (552)							
+tabaquismo	character	552	0	0	17	7	7	0	7	47	Current Reformed Smoker for < or = 15 yrs (187) | Current Reformed Smoker for > 15 yrs (140) | Current Smoker (125) | Lifelong Non-Smoker (79) | Not Reported (15)	0	Unknown (2) | Current Reformed Smoker, Duration Not Specified (4) | Not Reported (15)							
+paquetes_anio	numeric	552	183			92								0.15	40	154	0	0	16	1
+N_unmapped	integer	552	0			552								503766	1795346.5	53237708	0	0	0	19
+N_multimapping	integer	552	0			552								1710535	4993825	38188628	0	0	0	9
+N_noFeature	integer	552	0			552								573901	2655080	79214895	0	0	0	19
+N_ambiguous	integer	552	0			552								613260	5004783.5	22207323	0	0	0	1
+suma_unstranded	integer	552	0			552								8615501	43069839	103673396	0	0	0	0
+suma_stranded_first	integer	552	0			552								826856	24083601.5	58086162	0	0	0	0
+suma_stranded_second	integer	552	0			552								8379550	24402241	58091500	0	0	0	0
+suma_matriz	numeric	552	0			552								8615501	43069839	103673396	0	0	0	0
+na_matriz	numeric	552	0			1								0	0	0	0	552	0	
+negativos_matriz	numeric	552	0			1								0	0	0	0	552	0	
+no_enteros_matriz	numeric	552	0			1								0	0	0	0	552	0	
+genes_detectados	numeric	552	0			531								26003	32791	46212	0	0	0	0
+pct_mito	numeric	552	0			552								0.215294513920574	3.98505864069191	23.8538736750193	0	0	552	9
+pct_ribosomal	numeric	552	0			552								0.0606392854306519	0.488417028322342	6.03687509671627	0	0	552	25
+pct_gen_top	numeric	552	0			552								0.582899695274885	1.80735445778313	15.7571420600413	0	0	552	6
+archivo_existe	logical	552	0			1					TRUE (552)			1	1	1	0	0	0	
+md5_local	character	552	552	0	0	0	0	0												

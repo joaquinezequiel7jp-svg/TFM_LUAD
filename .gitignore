@@ -1,0 +1,21 @@
+# Archivos que no van al repositorio
+
+# Datos crudos y tablas grandes que se regeneran con los scripts
+# (los datos del GDC están fuera del repositorio, en TFM/datos_gdc)
+resultados/metadatos_gdc/crudo_*.tsv
+*.rds
+
+# Archivos temporales de R y Python
+.Rhistory
+.RData
+.Rproj.user/
+__pycache__/
+*.pyc
+
+# Archivos del sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# PDF de artículos (derechos de autor; las citas están en documentacion/busqueda_bibliografica.md)
+bibliografia/
