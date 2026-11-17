@@ -36,7 +36,7 @@ Pipeline reproducible de RNA-seq y validación funcional (Máster en Bioinformá
 | `pruebas/probar_control_calidad_gdc.R` | Prueba de `control_calidad_gdc.R`: 14 errores conocidos (debe detectar exactamente esos, sin falsos positivos), entradas mal formadas y datos limpios | — (ejecutar desde `TFM_LUAD`) | Líneas OK/FALLA |
 | `explorar_metadatos_gdc.R` | Consulta **todos** los campos que ofrece el GDC (lista de `/files/_mapping`) para los archivos de conteos y sus BAM de origen; clasifica cada campo por etapa de la vida de la muestra y por estado (vacío, constante, único por fila, agrupa) | `--datos`, `--salida` (o `--desde-local`) | `crudo_*_<proyecto>.tsv`, `campos_<proyecto>.tsv`, `metadatos_gdc.txt` |
 | `pruebas/probar_explorar_metadatos_gdc.R` | Prueba de `explorar_metadatos_gdc.R` sin internet (tablas crudas inventadas) | — | Líneas OK/FALLA |
-| `relacionar_metadatos_qc.R` | Segundo informe sobre los metadatos: qué campos (todos, sin filtrar por nombre) separan a los archivos en grupos que difieren en las métricas técnicas de la capa 1b; agrupa campos con la misma partición en familias y las ordena por épsilon² de Kruskal-Wallis | `--metadatos`, `--qc`, `--salida` | `relacion_<p>.tsv`, `familias_<p>.tsv`, `relacion_metadatos_qc.txt` |
+| `relacionar_metadatos_qc.R` | Segundo informe sobre los metadatos: qué campos (todos, sin filtrar por nombre) separan a los archivos en grupos que difieren en las métricas técnicas de la capa 1b; agrupa campos con la misma partición en familias y las ordena por η²_H de Kruskal-Wallis (antes rotulada "épsilon²"; renombrada el 2026-11-10) | `--metadatos`, `--qc`, `--salida` | `relacion_<p>.tsv`, `familias_<p>.tsv`, `relacion_metadatos_qc.txt` |
 | `pruebas/probar_relacionar_metadatos_qc.R` | Prueba con datos inventados (un campo que explica, uno al azar, familias, campos no evaluables) | — | Líneas OK/FALLA |
 | `verificar_galaxy_recortes.py` | Verifica por código los resultados de la comparación de recortes en Galaxy: deduce rama y muestra de cada job por su procedencia, y comprueba estado, salidas no vacías, versión y parámetros iguales a los del workflow (incluidos los relanzamientos manuales); dice qué STAR y featureCounts usar por rama y muestra (BioBlend) | `--invocacion` (o `--desde-json`), `--salida`, `GALAXY_API_KEY` | `registros_galaxy.json`, `jobs_verificados.tsv`, `resumen_por_muestra.tsv`, `verificacion_galaxy.txt` |
 | `pruebas/probar_verificar_galaxy_recortes.py` | Prueba sin conexión (registros inventados: BAM vacío en estado ok, otro parámetro, otra versión, jobs en curso) | — | Líneas OK/FALLA |
@@ -56,7 +56,7 @@ python3 scripts/sortear_pares.py datos/diseno/diseno_corridas_Seo.tsv --semilla 
 
 ## Estado
 
-Ver `documentacion/bitacora_TFM.md`. Paso actual: optimización del recorte (etapa 1 ampliada).
+Estado vigente: `documentacion/estado_actual.md` (cronología en `documentacion/bitacora_TFM.md`).
 
 ## Requisitos de R
 

@@ -6,6 +6,8 @@ Cada versión del conjunto de scripts lleva una etiqueta de git (`vX.Y-descripci
 
 Estado con el que se generaron los informes del 2026-11-10. Etiqueta de git pendiente: se crea al inicializar el repositorio, antes de los cambios de la v0.2.
 
+**Etiqueta creada el 2026-11-16** sobre el commit `4b2bf87` (primer commit del repositorio). Los scripts no cambiaron desde el 2026-11-10, así que la etiqueta corresponde a esta versión; el commit incluye además la documentación al 2026-11-16 (con tres archivos de documentación incompletos, corregidos en el commit siguiente).
+
 | Script | Qué hace | Prueba (resultado) |
 |---|---|---|
 | `descargar_gdc.R` | Descarga de conteos y clínica del GDC (TCGA-LUAD, CPTAC-3) | Probado con datos reales |
@@ -24,8 +26,8 @@ Limitaciones conocidas que motivan la v0.2:
 ## v0.2 (en preparación)
 
 Plan (aprobado el 2026-11-10):
-1. Correr la prueba y el segundo script con los datos reales tal como están (referencia).
-2. Inicializar git, commit y etiqueta `v0.1-qc-inicial`.
+1. Correr la prueba y el segundo script con los datos reales tal como están (referencia). **[16/11: las salidas con datos reales de `relacionar_metadatos_qc.R` son posteriores a los cambios del 10/11; no hay registro de que se haya corrido la prueba.]**
+2. Inicializar git, commit y etiqueta `v0.1-qc-inicial`. **[Hecho el 2026-11-16.]**
 3. Cambio de roles (`diseno_analisis.md` §14.7):
    - `relacionar_metadatos_qc.R` suma todos los bloques del código de la alícuota, la hebra inferida, Fisher sobre extremos y las tablas de 2×2;
    - `control_calidad_gdc.R` deja en la capa 1b solo los archivos sueltos y la comparación entre cohortes;

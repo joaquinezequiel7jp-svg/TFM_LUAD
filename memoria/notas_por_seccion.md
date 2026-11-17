@@ -73,13 +73,13 @@ Alcance: adenocarcinoma vs. tejido pulmonar normal **adyacente** (no "cáncer de
 
 ## Metodología
 
-- Dataset de descubrimiento: Seo et al. (2012), GSE40419 / ERP001058. Identificación de corridas verificada (164/164; 159 verificadas por nombre de archivo, 0 discrepancias); 4 corridas excluidas y por qué.
+- **[Reemplazado el 2026-11-13: ya no hay un "dataset de descubrimiento"; tres cohortes con rotación y panel del trabajo seleccionado con TCGA y CPTAC, probado en Seo.]** Dataset de descubrimiento: Seo et al. (2012), GSE40419 / ERP001058. Identificación de corridas verificada (164/164; 159 verificadas por nombre de archivo, 0 discrepancias); 4 corridas excluidas y por qué.
 - Diseño pareado tumor–normal (77 pares).
 - Preprocesamiento en Galaxy: workflow versionado, índice hg38canon (por qué no hg38 completo), GENCODE v36 (misma anotación que el GDC).
 - Optimización del recorte con criterios de calidad, **nunca con resultados de expresión diferencial**.
 - Verificación empírica de la strandedness (no figura en los metadatos).
-- Diseño del análisis: validación cruzada entre estudios (Seo ↔ TCGA); selección de genes repetida dentro de cada grupo de la validación cruzada; test usado una sola vez; Brier en lugar de MSE.
-- Covariables técnicas: Wilcoxon pareado + correlación con componentes de la expresión dentro de cada condición; análisis de sensibilidad.
+- **[Reemplazado: tres cohortes (TCGA, CPTAC, Seo), rotación dejando una afuera; ver `diseno_analisis.md` §1.]** Diseño del análisis: validación cruzada entre estudios (Seo ↔ TCGA); selección de genes repetida dentro de cada grupo de la validación cruzada; test usado una sola vez; Brier en lugar de MSE.
+- **[Reemplazado el 2026-11-15/16: exploración con tres vías (métricas, ejes de la PCA con η²_H y Spearman, alineación con la condición) y marcado de los genes del panel con P1–P4; ver `diseno_analisis.md` §1.]** Covariables técnicas: Wilcoxon pareado + correlación con componentes de la expresión dentro de cada condición; análisis de sensibilidad.
 - Seguir **TRIPOD+AI** y **STARD** (ver `memoria/guias_reporte/guias_reporte.md`).
 
 ## Resultados

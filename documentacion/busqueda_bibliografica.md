@@ -213,3 +213,11 @@ PMID y PMCID confirmados con búsqueda web el 2026-11-16; volumen y páginas a c
 | **Pendiente de descarga y revisión** | Gallego Romero I, Pai AA, Tung J, Gilad Y. RNA-seq: impact of RNA degradation on transcript quantification. *BMC Biol.* 2014;12:42. doi:10.1186/1741-7007-12-42. PMID 24885439; PMCID PMC4071332. |
 | **Pendiente de descarga y revisión** | Ferreira PG, Muñoz-Aguirre M, Reverter F, et al. The effects of death and post-mortem cold ischemia on human tissue transcriptomes. *Nat Commun.* 2018;9(1):490. doi:10.1038/s41467-017-02772-x. PMID 29440659; PMCID PMC5811508. |
 | **Pendiente de descarga y revisión** | Caboux E, Paciencia M, Durand G, et al. Impact of delay to cryopreservation on RNA integrity and genome-wide expression profiles in resected tumor samples. *PLoS One.* 2013;8(11):e79826. doi:10.1371/journal.pone.0079826. PMID 24278187; PMCID PMC3835918. |
+
+### 7.3 Detección de muestras atípicas en la expresión (anotado el 2026-11-16)
+
+| Estado | Cita | Para qué |
+|---|---|---|
+| Verificado (documento de métodos) | GTEx Consortium. Portal Analysis Methods, release v6p (2016-08-18). https://storage.googleapis.com/gtex-public-data/Portal_Analysis_Methods_v6p_08182016.pdf | d_i = correlación de cada muestra con el perfil mediano del tejido; excluye fuera de 1,5 × IQR; filtro de genes log > 1 en > 10 % de las muestras. No dice Pearson o Spearman. |
+| Verificado (texto completo, PMC) | Kauffmann A, Gentleman R, Huber W. arrayQualityMetrics — a bioconductor package for quality assessment of microarray data. *Bioinformatics.* 2009;25(3):415–416. doi:10.1093/bioinformatics/btn647. PMCID PMC2639074. | Distancia entre arreglos = diferencia absoluta media; suma por arreglo; atípico fuera de los bigotes del diagrama de cajas. |
+| **Pendiente de descarga y revisión** | Wright FA, Sullivan PF, Brooks AI, et al. Heritability and genomics of gene expression in peripheral blood. *Nat Genet.* 2014;46(5):430–437. doi:10.1038/ng.2951. PMCID PMC4012342. | Origen del estadístico que cita GTEx; ver si usa Pearson o Spearman. |

@@ -510,3 +510,17 @@ Invocación `a9fe3f44a05ffc45` completada; todos los trabajos en estado ok. Las 
 ## 2026-11-16 21:00 — Revisión programada de Galaxy (piloto)
 - featureCounts de T1 ERR164486 (job bbd44e69cb8906b5eda9080f427f45e1, HID 472–473): ok, código de salida 0, Counts 1,27 MB, Summary 421 B. Assigned 28 367 063 de 41 884 147 fragmentos (67,7 %; cálculo fuera de los scripts). → **17 de 18 combinaciones completas.**
 - STAR T0 ERR164568, cuarto intento (job bbd44e69cb8906b58830ca078fb408c5, HID 474–478): sigue "running", BAM 0 B, sin actualización desde 2026-11-15 22:51 (~49 h). Probable trabajo trabado. Pendiente de decisión del usuario: esperar, o cancelar y correr en usegalaxy.eu. FASTQ temporales del piloto vencen ~20/11.
+- 21:20 — Con permiso del usuario: cancelado el STAR trabado (job bbd44e69cb8906b58830ca078fb408c5; estado "deleting"). La combinación T0 ERR164568 se correrá en usegalaxy.eu. Parámetros de referencia (job de HID 470): rna_star 2.7.11b+galaxy1, índice integrado hg38canon, GTF de la historia en tiempo de ejecución, sjdbOverhang 100, two-pass Basic, GeneCounts. Hay que comprobar que .eu tenga la misma versión y un índice equivalente.
+- `.gitignore`: agregada la carpeta `bibliografia/` (PDF con derechos de autor). Git todavía sin inicializar.
+
+## 2026-11-16 — Resumen del día (agregado en la revisión general)
+- **Bibliografía:** explicados Lauss et al. (2013; prince plot y gráfico de confusión, respaldo de la pregunta 13 y de la vía de Fisher) y Dvinge et al. (2014; genes de una firma que responden al procesamiento, precedente del marcado). Registradas con cita completa y como pendientes de descarga y revisión: Lauss, Dvinge, Leek, Nygaard (prioridad), Gallego Romero, Ferreira, Caboux y Wright (2014). Verificados GTEx (métodos del portal v6p) y arrayQualityMetrics (Kauffmann 2009). Corrección: el artículo del proyecto que usa arrayQualityMetrics es Alwahaishi y Nisar (2026), no KnowSeq.
+- **Exploración:** tabla única de las 13 preguntas con columna de salida; salidas de las preguntas 1 a 5 decididas. Pregunta 13 corregida para remitir a la decisión 4 (η²_H y Spearman, R² al lado).
+- **Reglas de exclusión reabiertas** (pedido del usuario): la del archivo extremo y la de la hebra se confirman después de ver los archivos marcados.
+- **Peso de cada métrica:** Fisher exacto "extremo en la métrica" contra "atípico en la expresión", por condición (propuesta del usuario). **Cambio de alcance aprobado:** la exploración puede usar la expresión global sin etiqueta para decidir exclusiones.
+- **"Atípico en la expresión":** esquema de GTEx; Pearson o Spearman pendiente.
+- **Tipos de variable (5d):** tres capas.
+- **Preferencia del usuario:** al citar un ítem numerado, escribir también qué dice.
+- **Git:** repositorio inicializado en la carpeta del TFM; commit `4b2bf87` (113 archivos) y etiqueta `v0.1-qc-inicial`. `bibliografia/` agregada al `.gitignore`.
+- **Error encontrado en la revisión general:** tres archivos (`bitacora_TFM.md`, `busqueda_bibliografica.md`, `preguntas_repaso.md`) habían quedado en la computadora sin su última anotación, y así entraron en el commit `4b2bf87`. Corregidos; falta un segundo commit. A partir de ahora, cada escritura se comprueba releyendo el archivo de la computadora.
+- **Revisión general:** marcas de estado agregadas en `diseno_analisis.md` (sin borrar anotaciones), `estado_actual.md`, `versiones.md`, `README.md` y `memoria/notas_por_seccion.md` actualizados.
