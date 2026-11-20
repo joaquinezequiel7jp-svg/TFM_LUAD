@@ -1,0 +1,33 @@
+Verificación de la comparación de recortes - invocación bb7b0b4a0228886a (leído 2026-11-18T18:30:06)
+Combinaciones rama x muestra: 18 | completas (STAR y featureCounts válidos): 18
+Servidor externo 'eu': https://usegalaxy.eu, historia 11ac94870d0bb33a0ed5ed4298cc1e42 (leído 2026-11-20T19:06:34); 3 jobs leídos; STAR comparado con la referencia: usegalaxy.org, historia bbd44e69cb8906b573ae87f97c897fca, job bbd44e69cb8906b50bab581e1ced5a2c (HID 465, STAR T0 ERR164568); parámetros idénticos a HID 470 (T1 ERR164486, terminado ok) salvo las entradas
+
+rama  muestra     estado                    STAR válidos/jobs  featureCounts válidos/jobs
+T0    ERR164486   completo                  1/2                 1/2
+T0    ERR164492   completo                  1/1                 1/1
+T0    ERR164505   completo                  1/1                 1/1
+T0    ERR164568   completo                  1/6                 1/2
+T0    ERR164577   completo                  1/1                 1/1
+T0    ERR164586   completo                  1/1                 1/1
+T1    ERR164486   completo                  1/4                 1/2
+T1    ERR164492   completo                  1/2                 1/2
+T1    ERR164505   completo                  1/1                 1/1
+T1    ERR164568   completo                  1/1                 1/1
+T1    ERR164577   completo                  1/2                 1/2
+T1    ERR164586   completo                  1/2                 1/2
+T4    ERR164486   completo                  1/2                 1/2
+T4    ERR164492   completo                  1/1                 1/1
+T4    ERR164505   completo                  1/1                 1/1
+T4    ERR164568   completo                  1/1                 1/1
+T4    ERR164577   completo                  1/1                 1/1
+T4    ERR164586   completo                  1/1                 1/1
+
+Jobs en estado 'ok' que NO son válidos (Galaxy dice ok, pero algo no cuadra):
+  STAR T0 ERR164568 job bbd44e69cb8906b5f1de3e1f8d31cf07: salidas vacías
+  STAR T0 ERR164568 job bbd44e69cb8906b50bab581e1ced5a2c: salidas vacías
+
+featureCounts fuera de la comparación (su BAM no lo produjo ningún STAR de la historia; p. ej. los del piloto con HISAT2):
+  job bbd44e69cb8906b5ce38c954e94036b2 (creado 2026-10-21T02:40, estado ok)
+  job bbd44e69cb8906b59ee3a65dbf1d486c (creado 2026-10-21T02:40, estado ok)
+  job bbd44e69cb8906b530ba28cba26224e1 (creado 2026-10-21T02:40, estado ok)
+  job bbd44e69cb8906b54ae81da54d4da49e (creado 2026-10-21T02:40, estado ok)

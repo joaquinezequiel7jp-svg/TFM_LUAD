@@ -34,3 +34,15 @@ Plan (aprobado el 2026-11-10):
    - `VERSION` en cada script e impresa en los informes.
 4. Pruebas, nueva corrida y comparación con la referencia: el script nuevo debe encontrar todo lo que encontraban los dos anteriores.
 5. Commit y etiqueta `v0.2`; actualizar la lista de control de hallazgos (`diseno_analisis.md` §14.7).
+
+## v0.2 (en curso, desde el 2026-11-17): exploración
+
+Plan: `documentacion/diseno_analisis.md` §1, "Plan de scripts de la v0.2" (seis piezas y asignación de las 42 salidas de las 13 preguntas).
+
+| Pieza | Estado |
+|---|---|
+| `funciones_comunes.R` + prueba | escrito; prueba corrida por el usuario: 23 OK, 0 FALLA (2026-11-17). **2026-11-20:** agregados `spearman()` y el caso "grupo todo NA" de `z_robusto_doble()`; la prueba pasa a 28 comprobaciones; corrida por el usuario el 2026-11-20: **28 OK, 0 FALLA** |
+| `explorar_inventario.R` + prueba | escrito; prueba: 33 OK, 0 FALLA; corrido con los datos reales (2026-11-17) |
+| `explorar_metricas.R`, `explorar_expresion.R`, `explorar_variables.R`, `explorar_informe.R` | pendientes |
+
+Comparación de recortes de Seo (2026-11-18, fuera de la exploración): `verificar_galaxy_recortes.py` ampliado para usegalaxy.eu (prueba: 27 OK, 0 FALLA, ejecutada en el entorno de Claude) y `comparar_recortes.py` nuevo (prueba: 22 OK, 0 FALLA, ejecutada en el entorno de Claude). Pruebas corridas también por el usuario en su computadora (2026-11-18): 27 OK y 22 OK, 0 FALLA. **2026-11-20:** el verificador marca "fuera de la comparación" los featureCounts cuyo BAM no viene de STAR (piloto con HISAT2) y la comparación suma el Singleton de featureCounts; pruebas en el entorno de Claude y en la computadora del usuario (2026-11-20): **28 OK y 23 OK, 0 FALLA**.

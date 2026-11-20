@@ -115,7 +115,7 @@ Volumen total estimado: ~1.400 Gbases, ~1 TB de FASTQ comprimidos.
 
 ## 4. Pendientes y limitaciones
 
-1. **LC_S1 a LC_S5 (ERR062334–ERR062338) no tienen FASTQ en ENA**, solo los archivos originales. Hay que comprobar si fasterq-dump los obtiene desde NCBI. Si falla, existen 5 corridas resubidas en 2013 (ERR318891–ERR318895), fuera del informe de PRJEB2784, con exactamente el mismo número de bases que las originales, una por una (ERR062334↔ERR318891, 335↔892, 336↔893, 337↔894, 338↔895). Si se usan, hay que documentar el reemplazo.
+1. **LC_S1 a LC_S5 (ERR062334–ERR062338) no tienen FASTQ en ENA**, solo los archivos originales. Hay que comprobar si fasterq-dump los obtiene desde NCBI. Si falla, existen 5 corridas resubidas en 2013 (ERR318891–ERR318895), fuera del informe de PRJEB2784, con exactamente el mismo número de bases que las originales, una por una (ERR062334↔ERR318891, 335↔892, 336↔893, 337↔894, 338↔895). Si se usan, hay que documentar el reemplazo. **[2026-11-18: secuencia confirmada; se ejecuta al empezar la producción, con una prueba sobre una sola corrida; si no se consiguen, se excluyen y Seo queda con 72 pares. El lote 2011/2012 se usa como variable técnica derivada (`diseno_analisis.md` §1).]**
 2. **Strandedness de la librería:** no figura en los metadatos de GEO ni de ENA (en ENA la selección figura como *unspecified*). Se verificará empíricamente en el piloto.
 3. **Largo de lectura:** el paper de Prodduturi reporta lecturas de 101 pb, pero la corrida excluida de AK55 tiene ~85 pb por lectura. En el piloto las 4 corridas miden 101 pb; se verificará por serie en la etapa 1 ampliada.
 

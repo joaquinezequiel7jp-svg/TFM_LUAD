@@ -1,0 +1,155 @@
+{
+ "origen": "usegalaxy.org, historia bbd44e69cb8906b573ae87f97c897fca, job bbd44e69cb8906b50bab581e1ced5a2c (HID 465, STAR T0 ERR164568); parámetros idénticos a HID 470 (T1 ERR164486, terminado ok) salvo las entradas",
+ "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/rgrnastar/rna_star/2.7.11b+galaxy1",
+ "params": {
+  "singlePaired": {
+   "__current_case__": 1,
+   "input1": {
+    "values": [
+     {
+      "id": 185380943,
+      "src": "hda"
+     }
+    ]
+   },
+   "input2": {
+    "values": [
+     {
+      "id": 185380944,
+      "src": "hda"
+     }
+    ]
+   },
+   "sPaired": "paired"
+  },
+  "refGenomeSource": {
+   "GTFconditional": {
+    "GTFselect": "without-gtf-with-gtf",
+    "__current_case__": 1,
+    "genomeDir": "hg38canon",
+    "quantmode_output": {
+     "__current_case__": 1,
+     "quantMode": "GeneCounts"
+    },
+    "sjdbGTFfeatureExon": "exon",
+    "sjdbGTFfile": {
+     "values": [
+      {
+       "id": 184872639,
+       "src": "hda"
+      }
+     ]
+    },
+    "sjdbOverhang": "100"
+   },
+   "__current_case__": 0,
+   "geneSource": "indexed"
+  },
+  "twopass": {
+   "__current_case__": 1,
+   "sj_precalculated": "",
+   "twopassMode": "Basic",
+   "twopass_read_subset": ""
+  },
+  "chimOutType": "Junctions",
+  "oformat": {
+   "HI_offset": "1",
+   "outSAMattributes": [
+    "NH",
+    "HI",
+    "AS",
+    "nM",
+    "NM",
+    "ch"
+   ],
+   "outSAMmapqUnique": "60",
+   "outSAMprimaryFlag": "OneBestScore",
+   "wasp_conditional": {
+    "__current_case__": 1,
+    "waspOutputMode": ""
+   }
+  },
+  "filter": {
+   "basic_filters": null,
+   "output_params2": {
+    "__current_case__": 0,
+    "outFilterMatchNmin": "0",
+    "outFilterMatchNminOverLread": "0.33",
+    "outFilterMismatchNmax": "999",
+    "outFilterMismatchNoverLmax": "0.1",
+    "outFilterMismatchNoverReadLmax": "1.0",
+    "outFilterMultimapNmax": "20",
+    "outFilterMultimapScoreRange": "1",
+    "outFilterScoreMin": "0",
+    "outFilterScoreMinOverLread": "0.33",
+    "outFilterType": true,
+    "outSAMmultNmax": "-1",
+    "outSAMtlen": "1",
+    "output_select2": "yes"
+   }
+  },
+  "algo": {
+   "params": {
+    "__current_case__": 3,
+    "align": {
+     "alignEndsType": "Local",
+     "alignIntronMax": "1000000",
+     "alignIntronMin": "20",
+     "alignMatesGapMax": "1000000",
+     "alignSJDBoverhangMin": "1",
+     "alignSJoverhangMin": "8",
+     "alignSJstitchMismatchNmax": {
+      "alignSJstitchMismatchNmax1": "0",
+      "alignSJstitchMismatchNmax2": "-1",
+      "alignSJstitchMismatchNmax3": "0",
+      "alignSJstitchMismatchNmax4": "0"
+     },
+     "alignSplicedMateMapLmin": "0",
+     "alignSplicedMateMapLminOverLmate": "0.66",
+     "alignTranscriptsPerReadNmax": "10000",
+     "alignTranscriptsPerWindowNmax": "100",
+     "alignWindowsPerReadNmax": "10000",
+     "peOverlapMMp": "0.01",
+     "peOverlapNbasesMin": "0"
+    },
+    "chim_settings": {
+     "chimFilter": true,
+     "chimJunctionOverhangMin": "15",
+     "chimMainSegmentMultNmax": "1",
+     "chimMultimapNmax": "1",
+     "chimMultimapScoreRange": "1",
+     "chimScoreDropMax": "20",
+     "chimScoreJunctionNonGTAG": "-1",
+     "chimScoreMin": "0",
+     "chimScoreSeparation": "10",
+     "chimSegmentMin": "15",
+     "chimSegmentReadGapMax": "0"
+    },
+    "junction_limits": {
+     "limitOutSJcollapsed": "1000000",
+     "limitOutSJoneRead": "1000",
+     "limitSjdbInsertNsj": "1200000"
+    },
+    "seed": {
+     "seedMultimapNmax": "10000",
+     "seedNoneLociPerWindow": "10",
+     "seedPerReadNmax": "1000",
+     "seedPerWindowNmax": "50",
+     "seedSearchLmax": "0",
+     "seedSearchStartLmax": "50",
+     "seedSearchStartLmaxOverLread": "1.0"
+    },
+    "settingsType": "full"
+   }
+  },
+  "perf": {
+   "outBAMsortingBinsN": "50",
+   "winAnchorMultimapNmax": "50"
+  },
+  "outWig": {
+   "__current_case__": 0,
+   "outWigStrand": "false",
+   "outWigType": "None"
+  }
+ }
+}

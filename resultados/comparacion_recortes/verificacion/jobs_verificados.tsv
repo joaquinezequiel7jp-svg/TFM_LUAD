@@ -1,0 +1,61 @@
+paso	rama	muestra	job	origen	estado	creado	salidas_no_vacias	version_ok	parametros_ok	parametros_distintos	entrada_valida	valido	fuera_de_comparacion	bam_bytes
+featureCounts	?	?	bbd44e69cb8906b5ce38c954e94036b2	manual	ok	2026-10-21T02:40	True	False	False	sin referencia	False	False	True	
+featureCounts	?	?	bbd44e69cb8906b59ee3a65dbf1d486c	manual	ok	2026-10-21T02:40	True	False	False	sin referencia	False	False	True	
+featureCounts	?	?	bbd44e69cb8906b530ba28cba26224e1	manual	ok	2026-10-21T02:40	True	False	False	sin referencia	False	False	True	
+featureCounts	?	?	bbd44e69cb8906b54ae81da54d4da49e	manual	ok	2026-10-21T02:40	True	False	False	sin referencia	False	False	True	
+STAR	T0	ERR164486	bbd44e69cb8906b575cde1db0b4d9d32	invocacion	error	2026-11-04T00:26	False	True	True		True	False	False	0
+STAR	T0	ERR164492	bbd44e69cb8906b5552cfee130831ffa	invocacion	ok	2026-11-04T00:26	True	True	True		True	True	False	5378392731
+STAR	T0	ERR164505	bbd44e69cb8906b5254324c191e393f4	invocacion	ok	2026-11-04T00:26	True	True	True		True	True	False	7880704363
+STAR	T0	ERR164568	bbd44e69cb8906b582b827c8742f57be	invocacion	error	2026-11-04T00:26	False	True	True		True	False	False	0
+STAR	T0	ERR164577	bbd44e69cb8906b554d6b8d3344cb555	invocacion	ok	2026-11-04T00:26	True	True	True		True	True	False	9956772614
+STAR	T0	ERR164586	bbd44e69cb8906b56a1aaa2f2e3d6353	invocacion	ok	2026-11-04T00:26	True	True	True		True	True	False	6097275167
+STAR	T1	ERR164486	bbd44e69cb8906b56fe2ab7c30d39d44	invocacion	error	2026-11-04T00:26	False	True	True		True	False	False	0
+STAR	T1	ERR164492	bbd44e69cb8906b5111a383108535104	invocacion	error	2026-11-04T00:26	False	True	True		True	False	False	0
+STAR	T1	ERR164505	bbd44e69cb8906b5a273d84db1dc1bab	invocacion	ok	2026-11-04T00:26	True	True	True		True	True	False	7851533476
+STAR	T1	ERR164568	bbd44e69cb8906b55996a4d4fea36d22	invocacion	ok	2026-11-04T00:26	True	True	True		True	True	False	7266127974
+STAR	T1	ERR164577	bbd44e69cb8906b5826739828aa52efa	invocacion	error	2026-11-04T00:26	False	True	True		True	False	False	0
+STAR	T1	ERR164586	bbd44e69cb8906b5ace5525057b7557d	invocacion	error	2026-11-04T00:26	False	True	True		True	False	False	0
+STAR	T4	ERR164486	bbd44e69cb8906b59781221a0e4ff24d	invocacion	error	2026-11-04T00:26	False	True	True		True	False	False	0
+STAR	T4	ERR164492	bbd44e69cb8906b5c9096d6fba81abc2	invocacion	ok	2026-11-04T00:26	True	True	True		True	True	False	3810486564
+STAR	T4	ERR164505	bbd44e69cb8906b56e6d2eabef9b7bff	invocacion	ok	2026-11-04T00:26	True	True	True		True	True	False	5214347709
+STAR	T4	ERR164568	bbd44e69cb8906b54a0d4e9a3efe66f8	invocacion	ok	2026-11-04T00:26	True	True	True		True	True	False	2877897916
+STAR	T4	ERR164577	bbd44e69cb8906b5c38241991a63287a	invocacion	ok	2026-11-04T00:26	True	True	True		True	True	False	1822409413
+STAR	T4	ERR164586	bbd44e69cb8906b50cbd11e84527b91e	invocacion	ok	2026-11-04T00:26	True	True	True		True	True	False	4269295594
+featureCounts	T0	ERR164486	bbd44e69cb8906b5ad18ff60224ec5e0	invocacion	paused	2026-11-04T00:26	False	True	True		False	False	False	
+featureCounts	T0	ERR164492	bbd44e69cb8906b5759183f16162ff2c	invocacion	ok	2026-11-04T00:26	True	True	True		True	True	False	
+featureCounts	T0	ERR164505	bbd44e69cb8906b5376f774643b05ddc	invocacion	ok	2026-11-04T00:26	True	True	True		True	True	False	
+featureCounts	T0	ERR164568	bbd44e69cb8906b5fb0ba7609c6fd566	invocacion	paused	2026-11-04T00:26	False	True	True		False	False	False	
+featureCounts	T0	ERR164577	bbd44e69cb8906b5dab8585470c346c6	invocacion	ok	2026-11-04T00:26	True	True	True		True	True	False	
+featureCounts	T0	ERR164586	bbd44e69cb8906b5586145987611f016	invocacion	ok	2026-11-04T00:26	True	True	True		True	True	False	
+featureCounts	T1	ERR164486	bbd44e69cb8906b55e7fb897d02c18d8	invocacion	paused	2026-11-04T00:26	False	True	True		False	False	False	
+featureCounts	T1	ERR164492	bbd44e69cb8906b5906985fefa159881	invocacion	paused	2026-11-04T00:26	False	True	True		False	False	False	
+featureCounts	T1	ERR164505	bbd44e69cb8906b5d0a4c702847bc55f	invocacion	ok	2026-11-04T00:26	True	True	True		True	True	False	
+featureCounts	T1	ERR164568	bbd44e69cb8906b5e755b7aaafbc0d4d	invocacion	ok	2026-11-04T00:26	True	True	True		True	True	False	
+featureCounts	T1	ERR164577	bbd44e69cb8906b5df8c2e434f93a70f	invocacion	paused	2026-11-04T00:26	False	True	True		False	False	False	
+featureCounts	T1	ERR164586	bbd44e69cb8906b55ec2859f8e4deb26	invocacion	paused	2026-11-04T00:26	False	True	True		False	False	False	
+featureCounts	T4	ERR164486	bbd44e69cb8906b58776fdc2a3d81d65	invocacion	paused	2026-11-04T00:26	False	True	True		False	False	False	
+featureCounts	T4	ERR164492	bbd44e69cb8906b5502e91a310d7eae8	invocacion	ok	2026-11-04T00:26	True	True	True		True	True	False	
+featureCounts	T4	ERR164505	bbd44e69cb8906b5c4863c35543b25b0	invocacion	ok	2026-11-04T00:26	True	True	True		True	True	False	
+featureCounts	T4	ERR164568	bbd44e69cb8906b54a790dd14c368a0f	invocacion	ok	2026-11-04T00:26	True	True	True		True	True	False	
+featureCounts	T4	ERR164577	bbd44e69cb8906b549b8799fc9a3c429	invocacion	ok	2026-11-04T00:26	True	True	True		True	True	False	
+featureCounts	T4	ERR164586	bbd44e69cb8906b505b12871d3c9a27d	invocacion	ok	2026-11-04T00:26	True	True	True		True	True	False	
+STAR	T1	ERR164486	bbd44e69cb8906b5d6bc48d68fbba76e	manual	error	2026-11-05T14:02	False	True	True		True	False	False	0
+STAR	T1	ERR164492	bbd44e69cb8906b53d29b5fa6c4845ec	manual	ok	2026-11-05T14:02	True	True	True		True	True	False	5356688047
+STAR	T4	ERR164486	bbd44e69cb8906b5c02c9070f54dcb89	manual	ok	2026-11-05T14:02	True	True	True		True	True	False	4779299892
+STAR	T0	ERR164486	bbd44e69cb8906b533a8fedd8c60d028	manual	ok	2026-11-06T19:36	True	True	True		True	True	False	6534461498
+STAR	T0	ERR164568	bbd44e69cb8906b5f1de3e1f8d31cf07	manual	ok	2026-11-06T19:37	False	True	True		True	False	False	0
+STAR	T0	ERR164568	bbd44e69cb8906b5071a53c6ad4d478c	manual	error	2026-11-10T01:38	False	True	True		True	False	False	0
+STAR	T1	ERR164486	bbd44e69cb8906b5241e044995e7f2b0	manual	error	2026-11-10T01:38	False	True	True		True	False	False	0
+STAR	T1	ERR164577	bbd44e69cb8906b50844794030183dcb	manual	ok	2026-11-10T01:38	True	True	True		True	True	False	9950029074
+STAR	T1	ERR164586	bbd44e69cb8906b5108cba89c5334d08	manual	ok	2026-11-10T01:38	True	True	True		True	True	False	6075014416
+featureCounts	T0	ERR164486	bbd44e69cb8906b5e6ec93e187785668	manual	ok	2026-11-10T01:39	True	True	True		True	True	False	
+featureCounts	T1	ERR164492	bbd44e69cb8906b5ca138f713ed68d85	manual	ok	2026-11-10T01:39	True	True	True		True	True	False	
+featureCounts	T4	ERR164486	bbd44e69cb8906b5d3eff504067be4b4	manual	ok	2026-11-10T01:39	True	True	True		True	True	False	
+featureCounts	T1	ERR164577	bbd44e69cb8906b523b1e023b65306ed	manual	ok	2026-11-13T23:27	True	True	True		True	True	False	
+featureCounts	T1	ERR164586	bbd44e69cb8906b5d8419fd388b2ac98	manual	ok	2026-11-13T23:28	True	True	True		True	True	False	
+STAR	T0	ERR164568	bbd44e69cb8906b50bab581e1ced5a2c	manual	ok	2026-11-13T23:28	False	True	True		True	False	False	0
+STAR	T1	ERR164486	bbd44e69cb8906b5ecd8df47d57c7d2e	manual	ok	2026-11-13T23:28	True	True	True		True	True	False	6521227824
+featureCounts	T1	ERR164486	bbd44e69cb8906b5eda9080f427f45e1	manual	ok	2026-11-15T22:48	True	True	True		True	True	False	
+STAR	T0	ERR164568	bbd44e69cb8906b58830ca078fb408c5	manual	deleted	2026-11-15T22:48	False	True	True		True	False	False	0
+STAR	T0	ERR164568	eu:4838ba20a6d867659dbb5672a4436477	externo (eu)	ok	2026-11-17T20:53	True	True	True		True	True	False	7274483767
+featureCounts	T0	ERR164568	eu:4838ba20a6d867651b70e65487bcce53	externo (eu)	ok	2026-11-20T15:59	True	True	True		True	True	False	

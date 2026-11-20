@@ -21,6 +21,21 @@ Rama y muestra se deducen de la procedencia, no del nombre que uno le puso:
           de la invocación; T0 si la entrada es el FASTQ crudo.
   muestra = código ERR del nombre del dataset de entrada.
 
+Combinación corrida en otro servidor (agregado el 2026-11-18): T0 de ERR164568
+falló cuatro veces en usegalaxy.org y se corrió en usegalaxy.eu, fuera de la
+invocación. Con --externo-url y --externo-historia el script lee también los
+jobs de STAR y featureCounts de esa historia y los evalúa igual que los demás,
+con dos diferencias:
+  - STAR externo: sus parámetros se comparan con la referencia guardada de
+    .org (--referencia-externa, por defecto
+    galaxy/parametros_referencia_STAR_T0_ERR164568_org.json), porque no hay un
+    job de la invocación en ese servidor;
+  - featureCounts externo: se compara con el featureCounts de la invocación de
+    su rama, como cualquier relanzamiento manual.
+  La muestra sale del nombre del dataset de entrada o, si no lo tiene, de los
+  parámetros del job que lo creó (la accesión de fasterq_dump). Los
+  identificadores del servidor externo llevan delante su alias (p. ej. "eu:").
+
 Salidas (en --salida):
   registros_galaxy.json     todo lo leído de Galaxy (permite repetir la
                             evaluación sin conexión con --desde-json)
@@ -33,6 +48,10 @@ Uso (desde la carpeta TFM_LUAD, con el entorno de conda que tiene GALAXY_API_KEY
   python scripts/verificar_galaxy_recortes.py --invocacion bb7b0b4a0228886a \
       --salida resultados/comparacion_recortes/verificacion
   python scripts/verificar_galaxy_recortes.py --desde-json <registros_galaxy.json> --salida <carpeta>
+  Con la combinación de usegalaxy.eu (clave de .eu en la variable GALAXY_API_KEY_EU):
+  python scripts/verificar_galaxy_recortes.py --desde-json <registros_galaxy.json> \
+      --externo-url https://usegalaxy.eu --externo-historia 11ac94870d0bb33a0ed5ed4298cc1e42 \
+      --salida resultados/comparacion_recortes/verificacion
 Prueba: python scripts/pruebas/probar_verificar_galaxy_recortes.py
 """
 import argparse
@@ -79,6 +98,38 @@ def recolectar(url, clave, invocacion):
             "pasos": pasos, "jobs": jobs, "datasets": datasets}
 
 
+def recolectar_externo(url, clave, historia, alias, referencia):
+    """Jobs de STAR, featureCounts, Trimmomatic y fasterq_dump de una historia de otro
+    servidor. Los ids llevan delante el alias para que no choquen con los de .org."""
+    from bioblend.galaxy import GalaxyInstance
+    gi = GalaxyInstance(url, key=clave)
+    pre = f"{alias}:"
+    jobs, datasets = {}, {}
+    for j in gi.jobs.get_jobs(history_id=historia, limit=2000):
+        if not re.search(r"/(rna_star|featurecounts|trimmomatic|fasterq_dump)/", j["tool_id"]):
+            continue
+        f = gi.jobs.show_job(j["id"], full_details=True)
+        reg = {k: f.get(k) for k in ("id", "tool_id", "state", "create_time", "params", "inputs", "outputs")}
+        reg["id"] = pre + reg["id"]
+        for lado in ("inputs", "outputs"):
+            nuevo = {}
+            for k, io in (reg.get(lado) or {}).items():
+                io = dict(io)
+                if io.get("src") == "hda":
+                    if pre + io["id"] not in datasets:
+                        ds = gi.datasets.show_dataset(io["id"])
+                        d = {k2: ds.get(k2) for k2 in ("id", "hid", "name", "state", "file_size", "creating_job")}
+                        d["id"] = pre + d["id"]
+                        d["creating_job"] = pre + d["creating_job"] if d.get("creating_job") else None
+                        datasets[d["id"]] = d
+                    io["id"] = pre + io["id"]
+                nuevo[k] = io
+            reg[lado] = nuevo
+        jobs[reg["id"]] = reg
+    return {"alias": alias, "url": url, "historia": historia, "leido": datetime.now().isoformat(timespec="seconds"),
+            "referencia_star": referencia, "jobs": jobs, "datasets": datasets}
+
+
 # ------------------------------------------------------------------ evaluación (sin red)
 def _limpiar(x):
     """Quita referencias a datasets ({'values': [...]}, {'id':..,'src':..}) para comparar parámetros."""
@@ -111,8 +162,14 @@ def _diferencias(a, b, pre=""):
 
 
 def evaluar(reg, herramientas_workflow):
-    jobs, ds, pasos = reg["jobs"], reg["datasets"], reg["pasos"]
+    jobs, ds, pasos = dict(reg["jobs"]), dict(reg["datasets"]), reg["pasos"]
     paso_de_job = {jid: et for et, ids in pasos.items() for jid in ids}
+    externo_de_job, ref_externa = {}, {}
+    for ex in reg.get("externos", []):
+        jobs.update(ex["jobs"]); ds.update(ex["datasets"])
+        for jid in ex["jobs"]:
+            externo_de_job[jid] = ex["alias"]
+        ref_externa[ex["alias"]] = ex.get("referencia_star")
 
     def entrada(job, patron):
         for k, v in (job.get("inputs") or {}).items():
@@ -141,30 +198,44 @@ def evaluar(reg, herramientas_workflow):
             continue
         if tipo == "STAR":
             e = entrada(j, r"input1$|input\|")
-            muestra = (re.search(r"ERR\d+", e["name"]).group(0) if e and re.search(r"ERR\d+", e["name"] or "") else "?")
             crea = e.get("creating_job") if e else None
+            m_err = re.search(r"ERR\d+", (e or {}).get("name") or "")
+            if not m_err and crea in jobs:   # p. ej. en .eu: accesión en los parámetros de fasterq_dump
+                m_err = re.search(r"ERR\d+", json.dumps(jobs[crea].get("params") or {}))
+            muestra = m_err.group(0) if m_err else "?"
             rama = "T0"
             if crea and crea in jobs and "/trimmomatic/" in jobs[crea]["tool_id"]:
                 et = paso_de_job.get(crea, "")
                 rama = "T1" if et.endswith("T1") else "T4" if et.endswith("T4") else "?"
             salidas_ok = all(tam(j, s) > 0 for s in SALIDAS_STAR)
             star_valido_previo = True
+            fuera = False
         else:
             bam = entrada(j, r"^alignment$")
             sj = jobs.get(bam.get("creating_job")) if bam else None
             si = star_info.get(sj["id"]) if sj else None
             rama, muestra = (si["rama"], si["muestra"]) if si else ("?", "?")
+            # (2026-11-18) BAM que no produjo ningún STAR leído (p. ej. el piloto con HISAT2): fuera de la comparación
+            fuera = bam is not None and sj is None
             salidas_ok = all(tam(j, s) > 0 for s in SALIDAS_FC)
             star_valido_previo = bool(si and si["valido"])
         paso = f"{tipo} {rama}"
         version_ok = j["tool_id"] == herramientas_workflow.get(paso)
-        dif = _diferencias(_parametros(j), referencia[paso]) if paso in referencia else ["sin referencia"]
+        alias = externo_de_job.get(j["id"])
+        if alias and tipo == "STAR":
+            ref = ref_externa.get(alias)
+            dif = (_diferencias(_parametros(j), _parametros({"params": ref["params"]})) if ref else ["sin referencia"])
+            if ref and ref.get("tool_id") and ref["tool_id"] != j["tool_id"]:
+                version_ok = False
+        else:
+            dif = _diferencias(_parametros(j), referencia[paso]) if paso in referencia else ["sin referencia"]
         valido = j["state"] == "ok" and salidas_ok and version_ok and not dif and star_valido_previo
         fila = {"paso": tipo, "rama": rama, "muestra": muestra, "job": j["id"],
-                "origen": "invocacion" if j["id"] in paso_de_job else "manual", "estado": j["state"],
+                "origen": ("invocacion" if j["id"] in paso_de_job else f"externo ({alias})" if alias else "manual"),
+                "estado": j["state"],
                 "creado": j["create_time"][:16], "salidas_no_vacias": salidas_ok, "version_ok": version_ok,
                 "parametros_ok": not dif, "parametros_distintos": ";".join(dif[:10]),
-                "entrada_valida": star_valido_previo, "valido": valido}
+                "entrada_valida": star_valido_previo, "valido": valido, "fuera_de_comparacion": fuera}
         if tipo == "STAR":
             fila["bam_bytes"] = tam(j, "mapped_reads")
             star_info[j["id"]] = fila
@@ -188,7 +259,8 @@ def evaluar(reg, herramientas_workflow):
                 estado = "falta STAR válido"
             resumen.append({"rama": r, "muestra": m, "estado": estado,
                             "star_jobs": len(st), "star_validos": len(st_ok), "fc_jobs": len(fc), "fc_validos": len(fc_ok),
-                            "star_a_usar": st_ok[-1]["job"] if st_ok else "", "fc_a_usar": fc_ok[-1]["job"] if fc_ok else ""})
+                            "star_a_usar": st_ok[-1]["job"] if st_ok else "", "fc_a_usar": fc_ok[-1]["job"] if fc_ok else "",
+                            "servidor_star": (externo_de_job.get(st_ok[-1]["job"], "org") if st_ok else "")})
     return filas, resumen
 
 
@@ -206,17 +278,26 @@ def escribir(filas, resumen, reg, salida):
             w.writeheader(); w.writerows(tabla)
     completos = sum(r["estado"] == "completo" for r in resumen)
     inf = [f"Verificación de la comparación de recortes - invocación {reg['invocacion']} (leído {reg['leido']})",
-           f"Combinaciones rama x muestra: {len(resumen)} | completas (STAR y featureCounts válidos): {completos}", ""]
+           f"Combinaciones rama x muestra: {len(resumen)} | completas (STAR y featureCounts válidos): {completos}"]
+    for ex in reg.get("externos", []):
+        ref = ex.get("referencia_star") or {}
+        inf.append(f"Servidor externo '{ex['alias']}': {ex['url']}, historia {ex['historia']} (leído {ex['leido']}); "
+                   f"{len(ex['jobs'])} jobs leídos; STAR comparado con la referencia: {ref.get('origen', 'SIN REFERENCIA')}")
+    inf.append("")
     inf.append("rama  muestra     estado                    STAR válidos/jobs  featureCounts válidos/jobs")
     for r in resumen:
         inf.append(f"{r['rama']:5} {r['muestra']:11} {r['estado']:25} {r['star_validos']}/{r['star_jobs']:<17} {r['fc_validos']}/{r['fc_jobs']}")
-    malos = [f for f in filas if f["estado"] == "ok" and not f["valido"]]
+    fuera = [f for f in filas if f.get("fuera_de_comparacion")]
+    malos = [f for f in filas if f["estado"] == "ok" and not f["valido"] and not f.get("fuera_de_comparacion")]
     inf += ["", "Jobs en estado 'ok' que NO son válidos (Galaxy dice ok, pero algo no cuadra):"]
     inf += [f"  {f['paso']} {f['rama']} {f['muestra']} job {f['job']}: "
             + ", ".join(x for x, c in (("salidas vacías", not f["salidas_no_vacias"]), ("otra versión", not f["version_ok"]),
                                        (f"parámetros distintos ({f['parametros_distintos']})", not f["parametros_ok"]),
                                        ("su BAM no es de un STAR válido", not f["entrada_valida"])) if c)
             for f in malos] or ["  Ninguno."]
+    inf += ["", "featureCounts fuera de la comparación (su BAM no lo produjo ningún STAR de la historia; "
+            "p. ej. los del piloto con HISAT2):"]
+    inf += [f"  job {f['job']} (creado {f['creado']}, estado {f['estado']})" for f in fuera] or ["  Ninguno."]
     (salida / "verificacion_galaxy.txt").write_text("\n".join(inf) + "\n", encoding="utf-8")
     return completos
 
@@ -228,6 +309,13 @@ def main():
     ap.add_argument("--salida", required=True)
     ap.add_argument("--url", default="https://usegalaxy.org")
     ap.add_argument("--workflow", default=str(WORKFLOW))
+    ap.add_argument("--externo-url", help="servidor de una combinación corrida fuera de la invocación (p. ej. https://usegalaxy.eu)")
+    ap.add_argument("--externo-historia", help="id de la historia en ese servidor")
+    ap.add_argument("--externo-alias", default="eu")
+    ap.add_argument("--externo-clave-var", default="GALAXY_API_KEY_EU",
+                    help="variable de entorno con la clave de API de ese servidor")
+    ap.add_argument("--referencia-externa", default="galaxy/parametros_referencia_STAR_T0_ERR164568_org.json")
+    ap.add_argument("--externo-desde-json", help="registros de un servidor externo ya leídos (para pruebas o sin conexión)")
     a = ap.parse_args()
     salida = Path(a.salida)
     if a.desde_json:
@@ -240,6 +328,24 @@ def main():
             sys.exit("Definí la variable de entorno GALAXY_API_KEY con tu clave de API de Galaxy.")
         print("Leyendo jobs y datasets de Galaxy (puede tardar unos minutos)...")
         reg = recolectar(a.url, clave, a.invocacion)
+        salida.mkdir(parents=True, exist_ok=True)
+        (salida / "registros_galaxy.json").write_text(json.dumps(reg, indent=1), encoding="utf-8")
+    if a.externo_desde_json or a.externo_url:
+        if a.externo_desde_json:
+            ex = json.loads(Path(a.externo_desde_json).read_text(encoding="utf-8"))
+        else:
+            if not a.externo_historia:
+                sys.exit("Falta --externo-historia.")
+            ruta_ref = Path(a.referencia_externa)
+            if not ruta_ref.exists():
+                sys.exit(f"No existe la referencia de parámetros: {ruta_ref}")
+            clave_ex = os.environ.get(a.externo_clave_var)
+            if not clave_ex:
+                sys.exit(f"Definí la variable de entorno {a.externo_clave_var} con tu clave de API de {a.externo_url}.")
+            print(f"Leyendo la historia {a.externo_historia} de {a.externo_url}...")
+            ex = recolectar_externo(a.externo_url, clave_ex, a.externo_historia, a.externo_alias,
+                                    json.loads(ruta_ref.read_text(encoding="utf-8")))
+        reg["externos"] = [e for e in reg.get("externos", []) if e["alias"] != ex["alias"]] + [ex]
         salida.mkdir(parents=True, exist_ok=True)
         (salida / "registros_galaxy.json").write_text(json.dumps(reg, indent=1), encoding="utf-8")
     filas, resumen = evaluar(reg, herramientas_del_workflow(a.workflow))

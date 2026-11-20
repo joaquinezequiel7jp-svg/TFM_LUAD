@@ -1,0 +1,168 @@
+EXPLORACIÓN v0.2 · SCRIPT 1 · INVENTARIO (preguntas 1, 8 y 9)
+Fecha: 2026-11-17 19:49
+
+Este informe describe; no excluye ningún archivo.
+
+PREGUNTA 1. ¿Qué archivos hay, de qué pacientes y de qué tipo de muestra?
+
+Archivos y pacientes por cohorte y tipo de muestra (entra = tumor primario o normal sólido):
+ cohorte   tipo_muestra        archivos pacientes entra
+ CPTAC-3   Primary Tumor       228      228       si   
+ CPTAC-3   Solid Tissue Normal 215      215       si   
+ CPTAC-3   Metastatic            3        2       no   
+ Seo       Primary Tumor        87       87       si   
+ Seo       Solid Tissue Normal  77       77       si   
+ TCGA-LUAD Primary Tumor       496      475       si   
+ TCGA-LUAD Solid Tissue Normal  54       54       si   
+ TCGA-LUAD Recurrent Tumor       2        2       no   
+
+Pacientes, contando solo los archivos que entran:
+ cohorte   pacientes con_par solo_tumor solo_normal con_archivos_repetidos
+ TCGA-LUAD 476        53     422        1           11                    
+ CPTAC-3   228       215      13        0            0                    
+ Seo        87        77      10        0            0                    
+
+Tabla por archivo: inventario_archivos.tsv
+
+PREGUNTA 8. ¿Qué pacientes tienen varios archivos de la misma condición, y en qué difieren?
+
+Resumen por cohorte, condición y tipo de repetición:
+ cohorte   condicion tipo                         pacientes archivos con_par
+ TCGA-LUAD tumor     muestras distintas y réplica 10        30       5      
+ TCGA-LUAD tumor     muestras distintas            1         2       0      
+
+Cada paciente (repetidos_pacientes.tsv):
+ cohorte   paciente     condicion n_archivos n_muestras tipo                         muestras                            pareado
+ TCGA-LUAD TCGA-44-2656 tumor     3          2          muestras distintas y réplica TCGA-44-2656-01A | TCGA-44-2656-01B no     
+ TCGA-LUAD TCGA-44-2662 tumor     3          2          muestras distintas y réplica TCGA-44-2662-01A | TCGA-44-2662-01B si     
+ TCGA-LUAD TCGA-44-2665 tumor     3          2          muestras distintas y réplica TCGA-44-2665-01A | TCGA-44-2665-01B si     
+ TCGA-LUAD TCGA-44-2666 tumor     3          2          muestras distintas y réplica TCGA-44-2666-01A | TCGA-44-2666-01B no     
+ TCGA-LUAD TCGA-44-2668 tumor     3          2          muestras distintas y réplica TCGA-44-2668-01A | TCGA-44-2668-01B si     
+ TCGA-LUAD TCGA-44-3917 tumor     2          2          muestras distintas           TCGA-44-3917-01A | TCGA-44-3917-01B no     
+ TCGA-LUAD TCGA-44-3918 tumor     3          2          muestras distintas y réplica TCGA-44-3918-01A | TCGA-44-3918-01B no     
+ TCGA-LUAD TCGA-44-4112 tumor     3          2          muestras distintas y réplica TCGA-44-4112-01A | TCGA-44-4112-01B no     
+ TCGA-LUAD TCGA-44-5645 tumor     3          2          muestras distintas y réplica TCGA-44-5645-01A | TCGA-44-5645-01B si     
+ TCGA-LUAD TCGA-44-6147 tumor     3          2          muestras distintas y réplica TCGA-44-6147-01A | TCGA-44-6147-01B si     
+ TCGA-LUAD TCGA-44-6775 tumor     3          2          muestras distintas y réplica TCGA-44-6775-01A | TCGA-44-6775-01C no     
+
+Nivel en el que difieren, para cada par de archivos del mismo paciente (identificadores del modelo de datos del GDC):
+  muestra = otro trozo del tumor; porción = misma muestra, otro trozo; analito = otra extracción;
+  alícuota = mismo analito, otra alícuota. Placa (solo TCGA, derivada del código de barras): misma o distinta tanda de procesamiento.
+ cohorte   condicion nivel_diferencia misma_placa pares
+ TCGA-LUAD tumor     muestra          no          21   
+ TCGA-LUAD tumor     alícuota         no          10   
+
+Cada par (repetidos_pares.tsv):
+ cohorte   paciente     condicion archivo_1                            archivo_2                            alicuota_1                   alicuota_2                   nivel_diferencia placa_1 placa_2 misma_placa
+ TCGA-LUAD TCGA-44-5645 tumor     091d2c9e-a8cb-4212-a434-7c7d4fd75f7b 1c9ada61-d900-4498-9ef1-14a91212faf6 TCGA-44-5645-01B-04R-A277-07 TCGA-44-5645-01A-01R-A278-07 muestra          A277    A278    no         
+ TCGA-LUAD TCGA-44-5645 tumor     091d2c9e-a8cb-4212-a434-7c7d4fd75f7b 5601dc73-ba9b-4f53-95ef-5fc3de23640c TCGA-44-5645-01B-04R-A277-07 TCGA-44-5645-01A-01R-1628-07 muestra          A277    1628    no         
+ TCGA-LUAD TCGA-44-5645 tumor     1c9ada61-d900-4498-9ef1-14a91212faf6 5601dc73-ba9b-4f53-95ef-5fc3de23640c TCGA-44-5645-01A-01R-A278-07 TCGA-44-5645-01A-01R-1628-07 alícuota         A278    1628    no         
+ TCGA-LUAD TCGA-44-2662 tumor     1ab1279d-7ccd-4450-8de8-9987bf6627dd 2bf191f1-b880-427e-996c-0e75df13d738 TCGA-44-2662-01B-02R-A277-07 TCGA-44-2662-01A-01R-0946-07 muestra          A277    0946    no         
+ TCGA-LUAD TCGA-44-2662 tumor     1ab1279d-7ccd-4450-8de8-9987bf6627dd 946692ad-ed52-4bd8-85ac-efe5178b15b4 TCGA-44-2662-01B-02R-A277-07 TCGA-44-2662-01A-01R-A278-07 muestra          A277    A278    no         
+ TCGA-LUAD TCGA-44-2662 tumor     2bf191f1-b880-427e-996c-0e75df13d738 946692ad-ed52-4bd8-85ac-efe5178b15b4 TCGA-44-2662-01A-01R-0946-07 TCGA-44-2662-01A-01R-A278-07 alícuota         0946    A278    no         
+ TCGA-LUAD TCGA-44-4112 tumor     1e2233cf-4391-433c-9ef0-c215056ad02e 978939fa-a27f-46ff-9120-7a43e3588b28 TCGA-44-4112-01A-01R-1107-07 TCGA-44-4112-01B-06R-A277-07 muestra          1107    A277    no         
+ TCGA-LUAD TCGA-44-4112 tumor     1e2233cf-4391-433c-9ef0-c215056ad02e 9af8b2eb-3dbb-4688-a5fd-15abc0460f57 TCGA-44-4112-01A-01R-1107-07 TCGA-44-4112-01A-01R-A278-07 alícuota         1107    A278    no         
+ TCGA-LUAD TCGA-44-4112 tumor     978939fa-a27f-46ff-9120-7a43e3588b28 9af8b2eb-3dbb-4688-a5fd-15abc0460f57 TCGA-44-4112-01B-06R-A277-07 TCGA-44-4112-01A-01R-A278-07 muestra          A277    A278    no         
+ TCGA-LUAD TCGA-44-2656 tumor     201c0fbc-124c-4ef0-b767-393443a47892 77819b24-ea90-427b-8a99-c9a90417c903 TCGA-44-2656-01A-02R-A278-07 TCGA-44-2656-01A-02R-0946-07 alícuota         A278    0946    no         
+ TCGA-LUAD TCGA-44-2656 tumor     201c0fbc-124c-4ef0-b767-393443a47892 c4bcc6b0-96a1-452b-9169-b4a16bcb9403 TCGA-44-2656-01A-02R-A278-07 TCGA-44-2656-01B-06R-A277-07 muestra          A278    A277    no         
+ TCGA-LUAD TCGA-44-2656 tumor     77819b24-ea90-427b-8a99-c9a90417c903 c4bcc6b0-96a1-452b-9169-b4a16bcb9403 TCGA-44-2656-01A-02R-0946-07 TCGA-44-2656-01B-06R-A277-07 muestra          0946    A277    no         
+ TCGA-LUAD TCGA-44-2666 tumor     36c7d3a4-193f-49fd-b367-e7aacc4eebe2 52363b7b-f157-4fbe-8388-169b6152c9fe TCGA-44-2666-01A-01R-A278-07 TCGA-44-2666-01A-01R-0946-07 alícuota         A278    0946    no         
+ TCGA-LUAD TCGA-44-2666 tumor     36c7d3a4-193f-49fd-b367-e7aacc4eebe2 f0890456-1013-4e8a-9132-f05e2a1be5f2 TCGA-44-2666-01A-01R-A278-07 TCGA-44-2666-01B-02R-A277-07 muestra          A278    A277    no         
+ TCGA-LUAD TCGA-44-2666 tumor     52363b7b-f157-4fbe-8388-169b6152c9fe f0890456-1013-4e8a-9132-f05e2a1be5f2 TCGA-44-2666-01A-01R-0946-07 TCGA-44-2666-01B-02R-A277-07 muestra          0946    A277    no         
+ TCGA-LUAD TCGA-44-6147 tumor     3c9960fd-92f3-4bab-9771-933c95edc37f 9a64a124-9787-4378-ba01-b79aa183f25f TCGA-44-6147-01A-11R-A278-07 TCGA-44-6147-01A-11R-1755-07 alícuota         A278    1755    no         
+ TCGA-LUAD TCGA-44-6147 tumor     3c9960fd-92f3-4bab-9771-933c95edc37f 9a6d8661-241e-4a3e-a6fa-e2eb1962b758 TCGA-44-6147-01A-11R-A278-07 TCGA-44-6147-01B-06R-A277-07 muestra          A278    A277    no         
+ TCGA-LUAD TCGA-44-6147 tumor     9a64a124-9787-4378-ba01-b79aa183f25f 9a6d8661-241e-4a3e-a6fa-e2eb1962b758 TCGA-44-6147-01A-11R-1755-07 TCGA-44-6147-01B-06R-A277-07 muestra          1755    A277    no         
+ TCGA-LUAD TCGA-44-2668 tumor     3e6105ba-3a23-4ac6-bf0d-1193fb2e679e 5f2d965a-25df-4736-a675-efeb59341a04 TCGA-44-2668-01B-02R-A277-07 TCGA-44-2668-01A-01R-A278-07 muestra          A277    A278    no         
+ TCGA-LUAD TCGA-44-2668 tumor     3e6105ba-3a23-4ac6-bf0d-1193fb2e679e f47927c5-e1e9-4152-9817-79aa6e64111a TCGA-44-2668-01B-02R-A277-07 TCGA-44-2668-01A-01R-0946-07 muestra          A277    0946    no         
+ TCGA-LUAD TCGA-44-2668 tumor     5f2d965a-25df-4736-a675-efeb59341a04 f47927c5-e1e9-4152-9817-79aa6e64111a TCGA-44-2668-01A-01R-A278-07 TCGA-44-2668-01A-01R-0946-07 alícuota         A278    0946    no         
+ TCGA-LUAD TCGA-44-3917 tumor     88885dc7-5edd-4fac-95f8-9586880078a8 b0b5b05d-f782-449d-94cf-8fd74a4bd30c TCGA-44-3917-01B-02R-A277-07 TCGA-44-3917-01A-01R-A278-07 muestra          A277    A278    no         
+ TCGA-LUAD TCGA-44-3918 tumor     ac98f8d2-fdc4-4925-8fce-7e86d7b89dec cc1174cd-f902-46f0-9e69-b285b2b1317c TCGA-44-3918-01B-02R-A277-07 TCGA-44-3918-01A-01R-1107-07 muestra          A277    1107    no         
+ TCGA-LUAD TCGA-44-3918 tumor     ac98f8d2-fdc4-4925-8fce-7e86d7b89dec cff4fca2-d0e1-4e90-9d3c-639f995fc9ed TCGA-44-3918-01B-02R-A277-07 TCGA-44-3918-01A-01R-A278-07 muestra          A277    A278    no         
+ TCGA-LUAD TCGA-44-3918 tumor     cc1174cd-f902-46f0-9e69-b285b2b1317c cff4fca2-d0e1-4e90-9d3c-639f995fc9ed TCGA-44-3918-01A-01R-1107-07 TCGA-44-3918-01A-01R-A278-07 alícuota         1107    A278    no         
+ TCGA-LUAD TCGA-44-6775 tumor     b9610938-1f47-4556-ae92-794df8ae6401 bbea4239-0ce8-4540-8818-d73d076b3aa6 TCGA-44-6775-01C-02R-A277-07 TCGA-44-6775-01A-11R-A278-07 muestra          A277    A278    no         
+ TCGA-LUAD TCGA-44-6775 tumor     b9610938-1f47-4556-ae92-794df8ae6401 beb3712d-76e3-4c3a-becb-c94048ea8a7f TCGA-44-6775-01C-02R-A277-07 TCGA-44-6775-01A-11R-1858-07 muestra          A277    1858    no         
+ TCGA-LUAD TCGA-44-6775 tumor     bbea4239-0ce8-4540-8818-d73d076b3aa6 beb3712d-76e3-4c3a-becb-c94048ea8a7f TCGA-44-6775-01A-11R-A278-07 TCGA-44-6775-01A-11R-1858-07 alícuota         A278    1858    no         
+ TCGA-LUAD TCGA-44-2665 tumor     ba8aebd8-07de-46c0-a28f-b2408c36f07f e8da0b02-8b75-4a85-b91a-6f8d1582a95c TCGA-44-2665-01A-01R-0946-07 TCGA-44-2665-01A-01R-A278-07 alícuota         0946    A278    no         
+ TCGA-LUAD TCGA-44-2665 tumor     ba8aebd8-07de-46c0-a28f-b2408c36f07f fc732523-d387-4a1d-ab81-34e44e869bac TCGA-44-2665-01A-01R-0946-07 TCGA-44-2665-01B-06R-A277-07 muestra          0946    A277    no         
+ TCGA-LUAD TCGA-44-2665 tumor     e8da0b02-8b75-4a85-b91a-6f8d1582a95c fc732523-d387-4a1d-ab81-34e44e869bac TCGA-44-2665-01A-01R-A278-07 TCGA-44-2665-01B-06R-A277-07 muestra          A278    A277    no         
+
+Campos que más difieren entre los archivos de un mismo paciente (sin los identificadores, que difieren siempre):
+ cohorte   campo                                                                          identificador pacientes total
+ TCGA-LUAD analysis.input_files.0.average_insert_size                                     no            11        11   
+ TCGA-LUAD bam.analysis.metadata.read_groups.0.read_group_qcs.0.created_datetime          no            11        11   
+ TCGA-LUAD bam.analysis.metadata.read_groups.0.read_group_qcs.0.fastq_name                no            11        11   
+ TCGA-LUAD bam.analysis.metadata.read_groups.0.read_group_qcs.0.percent_gc_content        no            11        11   
+ TCGA-LUAD bam.analysis.metadata.read_groups.0.read_group_qcs.0.read_group_qc_id          no            11        11   
+ TCGA-LUAD bam.analysis.metadata.read_groups.0.read_group_qcs.0.submitter_id              no            11        11   
+ TCGA-LUAD bam.analysis.metadata.read_groups.0.read_group_qcs.0.total_sequences           no            11        11   
+ TCGA-LUAD bam.analysis.metadata.read_groups.0.read_group_qcs.1.created_datetime          no            11        11   
+ TCGA-LUAD bam.analysis.metadata.read_groups.0.read_group_qcs.1.fastq_name                no            11        11   
+ TCGA-LUAD bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_tile_sequence_quality no            11        11   
+ TCGA-LUAD bam.analysis.metadata.read_groups.0.read_group_qcs.1.percent_gc_content        no            11        11   
+ TCGA-LUAD bam.analysis.metadata.read_groups.0.read_group_qcs.1.read_group_qc_id          no            11        11   
+ TCGA-LUAD bam.analysis.metadata.read_groups.0.read_group_qcs.1.submitter_id              no            11        11   
+ TCGA-LUAD bam.analysis.metadata.read_groups.0.read_group_qcs.1.total_sequences           no            11        11   
+ TCGA-LUAD bam.analysis.updated_datetime                                                  no            11        11   
+ TCGA-LUAD bam.average_insert_size                                                        no            11        11   
+ TCGA-LUAD bam.cases.0.samples.0.days_to_collection                                       no            11        11   
+ TCGA-LUAD bam.cases.0.samples.0.intermediate_dimension                                   no            11        11   
+ TCGA-LUAD bam.cases.0.samples.0.longest_dimension                                        no            11        11   
+ TCGA-LUAD bam.cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_quantity        no            11        11   
+ TCGA-LUAD bam.cases.0.samples.0.portions.0.analytes.0.analyte_id                         no            11        11   
+ TCGA-LUAD bam.cases.0.samples.0.portions.0.analytes.0.experimental_protocol_type         no            11        11   
+ TCGA-LUAD bam.cases.0.samples.0.portions.0.analytes.0.ribosomal_rna_28s_18s_ratio        no            11        11   
+ TCGA-LUAD bam.cases.0.samples.0.portions.0.analytes.0.rna_integrity_number               no            11        11   
+ TCGA-LUAD bam.cases.0.samples.0.portions.0.analytes.0.submitter_id                       no            11        11   
+ TCGA-LUAD bam.cases.0.samples.0.portions.0.creation_datetime                             no            11        11   
+ TCGA-LUAD bam.cases.0.samples.0.portions.0.is_ffpe                                       no            11        11   
+ TCGA-LUAD bam.cases.0.samples.0.portions.0.portion_id                                    no            11        11   
+ TCGA-LUAD bam.cases.0.samples.0.portions.0.portion_number                                no            11        11   
+ TCGA-LUAD bam.cases.0.samples.0.portions.0.slides.0.percent_monocyte_infiltration        no            11        11   
+ TCGA-LUAD bam.cases.0.samples.0.portions.0.slides.0.percent_stromal_cells                no            11        11   
+ TCGA-LUAD bam.cases.0.samples.0.portions.0.slides.0.percent_tumor_cells                  no            11        11   
+ TCGA-LUAD bam.cases.0.samples.0.portions.0.slides.0.slide_id                             no            11        11   
+ TCGA-LUAD bam.cases.0.samples.0.portions.0.slides.0.submitter_id                         no            11        11   
+ TCGA-LUAD bam.cases.0.samples.0.portions.0.slides.1.percent_lymphocyte_infiltration      no            11        11   
+ TCGA-LUAD bam.cases.0.samples.0.portions.0.slides.1.percent_monocyte_infiltration        no            11        11   
+ TCGA-LUAD bam.cases.0.samples.0.portions.0.slides.1.percent_necrosis                     no            11        11   
+ TCGA-LUAD bam.cases.0.samples.0.portions.0.slides.1.percent_tumor_cells                  no            11        11   
+ TCGA-LUAD bam.cases.0.samples.0.portions.0.slides.1.percent_tumor_nuclei                 no            11        11   
+ TCGA-LUAD bam.cases.0.samples.0.portions.0.slides.1.slide_id                             no            11        11   
+
+Lista completa: repetidos_campos_distintos.tsv y repetidos_campos_resumen.tsv
+
+PREGUNTA 9. ¿Qué anotaciones del GDC tienen los pacientes y las muestras?
+
+Lugares de los metadatos con anotaciones (descubiertos por el script: columnas que contienen 'annotation'):
+ lugar                    campos                                                                                                                                                                                   anotaciones_max cohorte  
+ annotations.             annotation_id, case_id, case_submitter_id, category, classification, created_datetime, entity_id, entity_submitter_id, entity_type, notes, state, status, submitter_id, updated_datetime 3               TCGA-LUAD
+ cases.0.annotations.     annotation_id, case_id, case_submitter_id, category, classification, created_datetime, entity_id, entity_submitter_id, entity_type, notes, state, status, submitter_id, updated_datetime 3               TCGA-LUAD
+ bam.annotations.         annotation_id, case_id, case_submitter_id, category, classification, created_datetime, entity_id, entity_submitter_id, entity_type, notes, state, status, submitter_id, updated_datetime 3               TCGA-LUAD
+ bam.cases.0.annotations. annotation_id, case_id, case_submitter_id, category, classification, created_datetime, entity_id, entity_submitter_id, entity_type, notes, state, status, submitter_id, updated_datetime 3               TCGA-LUAD
+ annotations.             annotation_id, case_id, case_submitter_id, category, classification, created_datetime, entity_id, entity_submitter_id, entity_type, notes, state, status, updated_datetime               1               CPTAC-3  
+ bam.annotations.         annotation_id, case_id, case_submitter_id, category, classification, created_datetime, entity_id, entity_submitter_id, entity_type, notes, state, status, updated_datetime               1               CPTAC-3  
+
+En qué lugares aparece cada anotación (unificadas por annotation_id; una anotación en varios lugares cuenta una vez):
+ cohorte   en                                                                                anotaciones
+ CPTAC-3   annotations. y bam.annotations.                                                    1         
+ TCGA-LUAD annotations. y bam.annotations. y bam.cases.0.annotations. y cases.0.annotations. 99         
+
+Anotaciones sin identificador (unificadas por contenido): 0. Sin categoría: 0.
+
+Conflictos (misma anotación, contenido distinto según el lugar): ninguno.
+
+Por cohorte, categoría, clasificación y nivel:
+ cohorte   categoria                                                                   clasificacion nivel    archivos pacientes en_tumores en_normales en_pacientes_con_par
+ CPTAC-3   General                                                                     Notification  alícuota  1        1         1         0           1                   
+ TCGA-LUAD Prior malignancy                                                            Notification  paciente 56       47        49         7           7                   
+ TCGA-LUAD Synchronous malignancy                                                      Notification  paciente 17       14        14         3           3                   
+ TCGA-LUAD History of unacceptable prior treatment related to a prior/other malignancy Notification  paciente 10        6         8         2           2                   
+ TCGA-LUAD History of acceptable prior treatment related to a prior/other malignancy   Notification  paciente  7        7         7         0           0                   
+ TCGA-LUAD Neoadjuvant therapy                                                         Notification  paciente  5        4         4         1           1                   
+ TCGA-LUAD Qualification metrics changed                                               Notification  paciente  3        2         3         0           0                   
+ TCGA-LUAD Item may not meet study protocol                                            Observation   paciente  1        1         1         0           0                   
+
+Texto completo de cada nota: anotaciones.tsv
+
+Seo no tiene anotaciones del GDC (sus metadatos vienen de GEO y ENA).
+
