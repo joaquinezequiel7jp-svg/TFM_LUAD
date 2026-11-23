@@ -1,0 +1,158 @@
+{
+  "a_galaxy_workflow": "true",
+  "format-version": "0.1",
+  "name": "LUAD_Seo_produccion_desde_BAM_v1",
+  "version": 1,
+  "annotation": "Corridas de Seo reusadas de la comparación de recortes (decisión B del 2026-11-21): featureCounts y flagstat idénticos a LUAD_Seo_produccion_v1. Generado por scripts/armar_workflow_produccion.py.",
+  "tags": [
+    "RNA-seq",
+    "LUAD",
+    "TFM",
+    "produccion"
+  ],
+  "uuid": "cc3222ff-7996-46dd-b2a6-dc515778fd7e",
+  "steps": {
+    "0": {
+      "id": 0,
+      "type": "data_collection_input",
+      "label": "bam_STAR",
+      "name": "Input dataset collection",
+      "annotation": "Colección (list) de BAM de STAR T0 de las corridas reusadas.",
+      "inputs": [
+        {
+          "name": "bam_STAR",
+          "description": "Colección (list) de BAM de STAR T0 de las corridas reusadas."
+        }
+      ],
+      "input_connections": {},
+      "outputs": [],
+      "tool_id": null,
+      "tool_version": null,
+      "content_id": null,
+      "errors": null,
+      "when": null,
+      "tool_state": "{\"optional\": false, \"tag\": null, \"collection_type\": \"list\"}",
+      "uuid": "9f3500a6-d468-49bf-bba9-e0933582f4a4",
+      "position": {
+        "left": 0,
+        "top": 0
+      },
+      "workflow_outputs": []
+    },
+    "1": {
+      "id": 1,
+      "type": "data_input",
+      "label": "gencode_v36.gtf",
+      "name": "Input dataset",
+      "annotation": "GENCODE v36 (gencode.v36.annotation.gtf, descomprimido, 1 383 072 363 B).",
+      "inputs": [
+        {
+          "name": "gencode_v36.gtf",
+          "description": "GENCODE v36 (gencode.v36.annotation.gtf, descomprimido, 1 383 072 363 B)."
+        }
+      ],
+      "input_connections": {},
+      "outputs": [],
+      "tool_id": null,
+      "tool_version": null,
+      "content_id": null,
+      "errors": null,
+      "when": null,
+      "tool_state": "{\"optional\": false, \"tag\": null}",
+      "uuid": "0204fa33-d185-4beb-b40e-335cf165b462",
+      "position": {
+        "left": 0,
+        "top": 200
+      },
+      "workflow_outputs": []
+    },
+    "2": {
+      "id": 2,
+      "type": "tool",
+      "label": "featureCounts",
+      "name": "featureCounts",
+      "annotation": "featureCounts como en la comparación de recortes (exon/gene_id, PE_fragments, sin quiméricos, MAPQ>=10, sin hebra), contando también los pares con una sola lectura alineada (only_both_ends = false; decisión del 2026-11-21).",
+      "uuid": "91dfbbd8-cb8b-45cc-8ac3-21131445f105",
+      "position": {
+        "left": 440,
+        "top": 200
+      },
+      "input_connections": {
+        "alignment": [
+          {
+            "id": 0,
+            "output_name": "output"
+          }
+        ],
+        "anno|reference_gene_sets": [
+          {
+            "id": 1,
+            "output_name": "output"
+          }
+        ]
+      },
+      "inputs": [],
+      "outputs": [],
+      "errors": null,
+      "workflow_outputs": [
+        {
+          "label": "fc_conteos",
+          "output_name": "output_short",
+          "uuid": "fca0bc65-dc74-4aa7-a38e-92f07786b7dd"
+        },
+        {
+          "label": "fc_resumen",
+          "output_name": "output_summary",
+          "uuid": "da415e37-a8ca-470b-a596-12b400d1f3d3"
+        }
+      ],
+      "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/featurecounts/featurecounts/2.1.1+galaxy1",
+      "tool_version": "2.1.1+galaxy1",
+      "tool_state": "{\"__input_ext\": \"input\", \"alignment\": {\"__class__\": \"ConnectedValue\"}, \"anno\": {\"anno_select\": \"history\", \"__current_case__\": 2, \"reference_gene_sets\": {\"__class__\": \"ConnectedValue\"}, \"gff_feature_type\": \"exon\", \"gff_feature_attribute\": \"gene_id\", \"summarization_level\": false}, \"chromInfo\": \"/cvmfs/data.galaxyproject.org/managed/len/ucsc/?.len\", \"extended_parameters\": {\"multifeatures\": {\"multifeat\": \"\", \"__current_case__\": 0}, \"exon_exon_junction_read_counting_enabled\": {\"count_exon_exon_junction_reads\": \"\", \"__current_case__\": 1}, \"long_reads\": false, \"by_read_group\": false, \"largest_overlap\": false, \"min_overlap\": \"1\", \"frac_overlap\": \"0\", \"frac_overlap_feature\": \"0\", \"read_extension_5p\": \"0\", \"read_extension_3p\": \"0\", \"read_reduction\": \"\", \"R\": false}, \"format\": \"tabdel_short\", \"include_feature_length_file\": false, \"pe_parameters\": {\"paired_end_status\": \"PE_fragments\", \"__current_case__\": 2, \"check_distance_enabled\": {\"P\": \"false\", \"__current_case__\": 1}, \"only_both_ends\": false, \"exclude_chimerics\": true}, \"read_filtering_parameters\": {\"mapping_quality\": \"10\", \"splitonly\": \"\", \"primary\": false, \"ignore_dup\": false}, \"strand_specificity\": \"0\", \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+      "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/featurecounts/featurecounts/2.1.1+galaxy1",
+      "post_job_actions": {}
+    },
+    "3": {
+      "id": 3,
+      "type": "tool",
+      "label": "flagstat",
+      "name": "flagstat",
+      "annotation": "Resumen de banderas del BAM de STAR (incluye singletons; decisión del 2026-11-21).",
+      "tool_id": "toolshed.g2.bx.psu.edu/repos/devteam/samtools_flagstat/samtools_flagstat/2.0.8",
+      "content_id": "toolshed.g2.bx.psu.edu/repos/devteam/samtools_flagstat/samtools_flagstat/2.0.8",
+      "tool_version": "2.0.8",
+      "tool_shed_repository": {
+        "changeset_revision": "a0d8e49a018c",
+        "name": "samtools_flagstat",
+        "owner": "devteam",
+        "tool_shed": "toolshed.g2.bx.psu.edu"
+      },
+      "tool_state": "{\"input1\": {\"__class__\": \"ConnectedValue\"}, \"output_fmt\": \"txt\", \"__page__\": null, \"__rerun_remap_job_id__\": null}",
+      "input_connections": {
+        "input1": [
+          {
+            "id": 0,
+            "output_name": "output"
+          }
+        ]
+      },
+      "inputs": [],
+      "outputs": [],
+      "errors": null,
+      "when": null,
+      "post_job_actions": {},
+      "uuid": "aa97b48e-c980-4395-8779-97ebc76cec7b",
+      "position": {
+        "left": 660,
+        "top": 200
+      },
+      "workflow_outputs": [
+        {
+          "label": "flagstat",
+          "output_name": "output1",
+          "uuid": "0f5c18c8-12e5-4cbd-ba69-9e7c575604f3"
+        }
+      ]
+    }
+  }
+}

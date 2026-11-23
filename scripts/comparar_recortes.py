@@ -32,7 +32,21 @@ por paciente entre configuraciones, STAR contra featureCounts y genes que más
 cambian entre T0 y cada recorte. STAR no informa concordancia ni Singleton; el
 Singleton (pares con una sola lectura alineada) sale del resumen de featureCounts.
 
-Dos modos:
+Sensibilidad del featureCounts con los pares Singleton (agregado el 2026-11-21):
+  si en <rama>_<muestra>/ están fc_singleton_resumen.tsv (featureCounts con
+  only_both_ends = false: cuenta también los pares con una sola lectura alineada),
+  el script agrega la tabla featurecounts_singleton.tsv y una sección del informe:
+  % asignadas de STAR, de featureCounts solo con pares completos y de featureCounts
+  con Singleton (sobre pares crudos), el reparto de cada categoría del resumen antes
+  y después, el control de que el total del resumen no cambie, y las diferencias de
+  parámetros entre los dos featureCounts (con fc_referencia_job.json y
+  fc_singleton_job.json; la única esperada es only_both_ends).
+
+Tres modos:
+  --descargar-singleton <lista.tsv>  baja los featureCounts con Singleton declarados en
+                la lista (servidor, job_id, rama, muestra; galaxy/featurecounts_con_singleton.tsv)
+                y guarda sus parámetros y los del featureCounts de referencia
+                (el elegido por la verificación, de --verificacion).
   --descargar   baja de Galaxy, para cada combinación, las salidas que la
                 verificación (verificar_galaxy_recortes.py) eligió como válidas:
                 <datos>/<rama>_<muestra>/star_log.txt, star_genecounts.tab,
@@ -47,6 +61,9 @@ Uso (desde la carpeta TFM_LUAD):
   python scripts/comparar_recortes.py --datos resultados/comparacion_recortes/salidas_galaxy \
       --diseno datos/diseno/diseno_corridas_Seo.tsv --fastqc resultados/etapa1/metricas_fastqc.tsv \
       --salida resultados/comparacion_recortes/comparacion
+  python scripts/comparar_recortes.py --descargar-singleton galaxy/featurecounts_con_singleton.tsv \
+      --verificacion resultados/comparacion_recortes/verificacion \
+      --datos resultados/comparacion_recortes/salidas_galaxy
 Prueba: python scripts/pruebas/probar_comparar_recortes.py
 """
 import argparse
@@ -64,6 +81,11 @@ UMBRAL_PUNTOS = 5.0        # elegido por nosotros
 MIN_CONTEOS = 10           # elegido por nosotros
 UMBRAL_R = 0.99            # criterio "Robusto" de la memoria
 N_GENES_TOP = 20
+# Categorías del resumen de featureCounts que se comparan antes / después (nombre corto)
+CATEGORIAS_FC = [("Assigned", "asignadas"), ("Unassigned_Unmapped", "sin_mapear"),
+                 ("Unassigned_Singleton", "singleton"), ("Unassigned_MappingQuality", "calidad_mapeo"),
+                 ("Unassigned_MultiMapping", "multimapeo"), ("Unassigned_NoFeatures", "sin_gen"),
+                 ("Unassigned_Ambiguity", "ambiguas")]
 
 
 # ------------------------------------------------------------------ lectura de archivos
@@ -206,6 +228,52 @@ def descargar(verif, datos, clave_var_externo):
                     gi.datasets.download_dataset(did, file_path=str(carpeta / nombre), use_default_filename=False)
 
 
+def descargar_singleton(lista, verif, datos, clave_var_externo):
+    """featureCounts con Singleton declarados en <lista>: resumen, conteos y parámetros;
+    además, los parámetros del featureCounts de referencia (elegido por la verificación)."""
+    from bioblend.galaxy import GalaxyInstance
+    reg = json.loads((verif / "registros_galaxy.json").read_text(encoding="utf-8"))
+    jobs = dict(reg["jobs"])
+    for ex in reg.get("externos", []):
+        jobs.update(ex["jobs"])
+    ref = {(f["rama"], f["muestra"]): f.get("fc_a_usar") for f in leer_tsv(verif / "resumen_por_muestra.tsv")}
+    servidores = {"org": ("https://usegalaxy.org", os.environ.get("GALAXY_API_KEY")),
+                  "eu": ("https://usegalaxy.eu", os.environ.get(clave_var_externo))}
+    for fila in leer_tsv(lista):
+        url, clave = servidores[fila["servidor"]]
+        if not clave:
+            sys.exit(f"Falta la clave de API para {url}.")
+        gi = GalaxyInstance(url, key=clave)
+        j = gi.jobs.show_job(fila["job_id"], full_details=True)
+        if j.get("state") != "ok":
+            sys.exit(f"{fila['job_id']} ({fila['muestra']}): estado {j.get('state')}, no 'ok'.")
+        carpeta = datos / f"{fila['rama']}_{fila['muestra']}"
+        carpeta.mkdir(parents=True, exist_ok=True)
+        guardado = {k: j.get(k) for k in ("id", "tool_id", "tool_version", "state", "create_time", "params", "inputs", "outputs")}
+        guardado["servidor"], guardado["cambio_declarado"] = url, fila.get("cambio", "")
+        (carpeta / "fc_singleton_job.json").write_text(json.dumps(guardado, indent=1), encoding="utf-8")
+        jr = ref.get((fila["rama"], fila["muestra"]))
+        if jr and jr in jobs:
+            (carpeta / "fc_referencia_job.json").write_text(json.dumps(jobs[jr], indent=1), encoding="utf-8")
+        else:
+            print(f"  AVISO: sin featureCounts de referencia para {fila['rama']} {fila['muestra']}")
+        for salida, nombre in (("output_summary", "fc_singleton_resumen.tsv"), ("output_short", "fc_singleton_conteos.tsv")):
+            o = (j.get("outputs") or {}).get(salida)
+            if not o:
+                sys.exit(f"{fila['job_id']}: no tiene la salida {salida}")
+            print(f"  {fila['rama']} {fila['muestra']}: {nombre} ({fila['servidor']})")
+            gi.datasets.download_dataset(o["id"], file_path=str(carpeta / nombre), use_default_filename=False)
+
+
+def diferencias_parametros(ruta_ref, ruta_nuevo):
+    """Lista de parámetros distintos entre dos jobs guardados (misma limpieza que el verificador)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from verificar_galaxy_recortes import _parametros, _diferencias
+    a = json.loads(Path(ruta_ref).read_text(encoding="utf-8"))
+    b = json.loads(Path(ruta_nuevo).read_text(encoding="utf-8"))
+    return _diferencias(_parametros(a), _parametros(b))
+
+
 # ------------------------------------------------------------------ comparación
 def comparar(datos, diseno, fastqc, salida):
     dis = {f["run"]: f for f in leer_tsv(diseno)}
@@ -232,6 +300,12 @@ def comparar(datos, diseno, fastqc, salida):
         if (carpeta / "fc_conteos.tsv").exists() and (carpeta / "fc_resumen.tsv").exists():
             e["fc"] = leer_fc_conteos(carpeta / "fc_conteos.tsv")
             e["fc_res"] = leer_fc_resumen(carpeta / "fc_resumen.tsv")
+        if (carpeta / "fc_singleton_resumen.tsv").exists():
+            e["fcs_res"] = leer_fc_resumen(carpeta / "fc_singleton_resumen.tsv")
+            if (carpeta / "fc_singleton_conteos.tsv").exists():
+                e["fcs"] = leer_fc_conteos(carpeta / "fc_singleton_conteos.tsv")
+            if (carpeta / "fc_referencia_job.json").exists() and (carpeta / "fc_singleton_job.json").exists():
+                e["fcs_param"] = diferencias_parametros(carpeta / "fc_referencia_job.json", carpeta / "fc_singleton_job.json")
         comb[(rama, muestra)] = e
     muestras = sorted({k[1] for k in comb})
     if not muestras:
@@ -282,6 +356,37 @@ def comparar(datos, diseno, fastqc, salida):
                 fila.update({"pct_asignadas_fc": r3(pct(fa, crudos)), "dif_star_menos_fc": r3(pct(asign, crudos) - pct(fa, crudos)),
                              "r_star_vs_fc": r3(rr), "pct_singleton_fc": r3(pct(sg, crudos)) if sg is not None else ""})
             filas.append(fila)
+
+    # ---- sensibilidad: featureCounts contando los pares Singleton (2026-11-21)
+    sing = []
+    for (r, m), e in sorted(comb.items(), key=lambda kv: (kv[0][1], kv[0][0])):
+        if "fcs_res" not in e:
+            continue
+        f = next((x for x in filas if x["rama"] == r and x["muestra"] == m), {})
+        crudos = f.get("crudos") or None
+        antes, ahora = e.get("fc_res"), e["fcs_res"]
+        fila = {"rama": r, "muestra": m, "paciente": f.get("paciente", ""), "condicion": f.get("condicion", ""),
+                "crudos": crudos or "", "pct_asignadas_star": f.get("pct_asignadas", ""),
+                "pct_asignadas_fc_pares_completos": r3(pct(antes.get("Assigned", 0), crudos)) if antes and crudos else "",
+                "pct_asignadas_fc_con_singleton": r3(pct(ahora.get("Assigned", 0), crudos)) if crudos else ""}
+        if crudos and "pct_asig" in e:
+            fila["dif_con_singleton_menos_star"] = r3(pct(ahora.get("Assigned", 0), crudos) - e["pct_asig"])
+        for cat, corto in CATEGORIAS_FC:
+            if antes and crudos:
+                fila[f"pct_{corto}_antes"] = r3(pct(antes.get(cat, 0), crudos))
+            if crudos:
+                fila[f"pct_{corto}_ahora"] = r3(pct(ahora.get(cat, 0), crudos))
+        fila["control_total_igual"] = (sum(antes.values()) == sum(ahora.values())) if antes else ""
+        if "fcs" in e and "genes" in e:
+            rr, ng = r_conteos({g: v[0] for g, v in e["genes"].items()}, e["fcs"])
+            fila["r_star_vs_fc_con_singleton"], fila["genes_r"] = r3(rr), ng
+        if "fcs_param" in e:
+            d = e["fcs_param"]
+            fila["parametros_distintos"] = "; ".join(d) if d else "ninguno"
+            fila["solo_cambia_only_both_ends"] = len(d) == 1 and "only_both_ends" in d[0]
+        else:
+            fila["parametros_distintos"] = "sin datos de parámetros"
+        sing.append(fila)
 
     # ---- regla
     def problema(a, b):
@@ -368,6 +473,8 @@ def comparar(datos, diseno, fastqc, salida):
             w.writeheader(); w.writerows(tabla)
     tsv("metricas_por_combinacion.tsv", filas)
     tsv("pares_tumor_normal.tsv", pares)
+    if sing:
+        tsv("featurecounts_singleton.tsv", sing)
     tsv(f"genes_que_mas_cambian_{comparada}_vs_T0.tsv", [{k: r3(v) if isinstance(v, float) else v for k, v in t.items()} for t in top])
 
     inf = ["Comparación de recortes de Seo (regla aprobada el 2026-11-18; diseno_analisis.md §1)", "",
@@ -423,6 +530,22 @@ def comparar(datos, diseno, fastqc, salida):
     inf.append(f"Genes que más cambian entre T0 y {comparada} (mediana del cambio en log2(CPM + 1); "
                f"tabla genes_que_mas_cambian_{comparada}_vs_T0.tsv):")
     inf += [f"  {t['gen']}: {t['mediana_log2_cambio']:.3f} ({t['muestras']} muestras)" for t in top[:10]]
+    if sing:
+        inf += ["", "SENSIBILIDAD: featureCounts contando también los pares Singleton (only_both_ends = false; tabla featurecounts_singleton.tsv)",
+                "% asignadas sobre pares crudos: STAR | featureCounts solo pares completos | featureCounts con Singleton (diferencia con STAR)"]
+        for x in sing:
+            inf.append(f"  {x['rama']} {x['muestra']} ({x['condicion']}): {x['pct_asignadas_star']} | "
+                       f"{x['pct_asignadas_fc_pares_completos']} | {x['pct_asignadas_fc_con_singleton']} "
+                       f"({x.get('dif_con_singleton_menos_star', '')})")
+        inf.append("Reparto del resumen de featureCounts, % de los pares crudos (antes -> ahora):")
+        for x in sing:
+            partes = [f"{corto} {x.get(f'pct_{corto}_antes', '')} -> {x.get(f'pct_{corto}_ahora', '')}" for _, corto in CATEGORIAS_FC]
+            inf.append(f"  {x['muestra']}: " + "; ".join(partes))
+        inf.append("Control: el total del resumen es el mismo antes y después: " +
+                   ("se cumple en todas" if all(x["control_total_igual"] is True for x in sing) else
+                    "NO se cumple en " + ", ".join(x["muestra"] for x in sing if x["control_total_igual"] is not True)))
+        inf.append("Parámetros distintos del featureCounts de referencia (esperado: solo only_both_ends):")
+        inf += [f"  {x['muestra']}: {x['parametros_distintos']}" for x in sing]
     inf += ["", "STAR no informa concordancia de pares ni Singleton; el Singleton sale del resumen de featureCounts.",
             f"Umbrales elegidos por nosotros: {UMBRAL_PUNTOS:g} puntos (regla) y {MIN_CONTEOS} conteos (correlaciones)."]
     (salida / "comparacion_recortes.txt").write_text("\n".join(str(x) for x in inf) + "\n", encoding="utf-8")
@@ -432,6 +555,7 @@ def comparar(datos, diseno, fastqc, salida):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--descargar", action="store_true")
+    ap.add_argument("--descargar-singleton", metavar="LISTA", help="lista declarada de featureCounts con Singleton (TSV)")
     ap.add_argument("--verificacion", help="carpeta de salida de verificar_galaxy_recortes.py")
     ap.add_argument("--clave-var-externo", default="GALAXY_API_KEY_EU")
     ap.add_argument("--datos", required=True, help="carpeta con <rama>_<muestra>/ (salidas de Galaxy)")
@@ -440,6 +564,11 @@ def main():
     ap.add_argument("--salida")
     a = ap.parse_args()
     datos = Path(a.datos)
+    if a.descargar_singleton:
+        if not a.verificacion:
+            sys.exit("Falta --verificacion (carpeta de salida de verificar_galaxy_recortes.py).")
+        descargar_singleton(Path(a.descargar_singleton), Path(a.verificacion), datos, a.clave_var_externo)
+        return
     if a.descargar:
         if not a.verificacion:
             sys.exit("Falta --verificacion (carpeta de salida de verificar_galaxy_recortes.py).")

@@ -8,38 +8,45 @@
 #       pacientes con par, solo tumor, solo normal y con más de un archivo de la
 #       misma condición. Los tipos que no son tumor primario ni normal sólido se
 #       cuentan y se marcan "no entra".
-#     - inventario_archivos.tsv: una fila por archivo (cohorte, archivo, paciente,
+#     - 1a (informe + tablas/1a_archivos_por_tipo.tsv y 1a_pacientes_por_cohorte.tsv).
+#     - 1b tablas/1b_inventario_por_archivo.tsv: una fila por archivo (cohorte, archivo, paciente,
 #       tipo de muestra, condición, entra, si el paciente tiene par, cuántos
 #       archivos tiene de esa condición, observación). Incluye Seo (desde
 #       diseno_corridas_Seo.tsv); en Seo, "observación" marca las corridas sin FASTQ en ENA.
 #   Pregunta 8. ¿Qué pacientes tienen varios archivos de la misma condición, y en
 #     qué difieren?  (la tabla con métricas, extremo y atípico la agrega el script 5)
-#     - repetidos_pacientes.tsv + informe: por cohorte y condición, cada paciente con
+#     - 8a tablas/8a_repetidos_por_paciente.tsv (+ 8a_repetidos_resumen.tsv) e informe: por cohorte y condición, cada paciente con
 #       más de un archivo, cuántos tiene y de cuántas muestras, si son la MISMA
 #       muestra (réplica: mismo código de muestra), MUESTRAS DISTINTAS (un archivo
 #       por muestra) o MUESTRAS DISTINTAS Y RÉPLICA (más archivos que muestras),
 #       y si tiene par.
-#     - repetidos_pares.tsv + informe: para cada par de archivos del mismo paciente,
+#     - 8a tablas/8a_repetidos_por_par.tsv (+ 8a_nivel_diferencia_resumen.tsv) e informe: para cada par de archivos del mismo paciente,
 #       el primer nivel del modelo de datos del GDC en que difieren (muestra, porción,
 #       analito, alícuota; "sin dato a nivel x" si falta), y la placa derivada del
 #       código de barras (solo TCGA; en otras cohortes "no disponible").
-#     - repetidos_campos_distintos.tsv: por paciente, TODOS los campos del GDC
+#     - 8c tablas/8c_campos_distintos.tsv: por paciente, TODOS los campos del GDC
 #       (archivo de conteos y BAM de origen) cuyo valor difiere entre sus archivos.
-#     - repetidos_campos_resumen.tsv: en cuántos pacientes difiere cada campo; se
+#     - 8c tablas/8c_campos_resumen.tsv: en cuántos pacientes difiere cada campo; se
 #       marca "identificador" el campo que tiene un valor distinto en cada archivo
 #       de la cohorte (difiere siempre, no informa).
 #   Pregunta 9. ¿Qué anotaciones del GDC tienen los pacientes y las muestras?
 #     (las columnas "extremo" y "atípico" y el Fisher descriptivo los agrega el script 5)
-#     - anotaciones.tsv: una fila por anotación y archivo, con el texto completo.
+#     - 9b tablas/9b_anotaciones.tsv: una fila por anotación y archivo, con el texto completo.
 #       Los lugares se DESCUBREN (toda columna que contenga "annotation", del archivo
 #       y del BAM: hoy annotations., cases.0.annotations., bam.annotations.,
 #       bam.cases.0.annotations.); se unifican por annotation_id; columnas "en"
 #       (lugares), "sin_id" y "conflicto". El informe lista los lugares y sus campos,
 #       las columnas no interpretadas y los conflictos.
-#     - Informe: archivos y pacientes anotados por categoría, clasificación y nivel
+#     - 9a (informe + tablas/9a_*.tsv): archivos y pacientes anotados por categoría, clasificación y nivel
 #       (paciente, muestra, alícuota; un valor desconocido se informa con su nombre
 #       original), y cuántas en tumores, normales y pacientes con par. Seo no tiene
 #       anotaciones del GDC: se declara.
+#
+# Salidas (estructura aprobada el 2026-11-20): <salida>/inventario.txt (informe) y
+#   sessionInfo_inventario.txt; <salida>/tablas/ (TODA tabla del informe, con el
+#   código de la salida al comienzo del nombre: 1a, 1b, 8a, 8c, 9a, 9b).
+#   Antes del 2026-11-20 la tabla por archivo se llamaba inventario_archivos.tsv
+#   y estaba en <salida>/ (la usa scripts/explorar_metricas.R con --inventario).
 #
 # Uso (desde la carpeta TFM_LUAD):
 #   Rscript scripts/explorar_inventario.R --datos ../datos_gdc \
@@ -70,7 +77,7 @@ opc <- list(datos = leer_opcion("datos"), metadatos = leer_opcion("metadatos"),
             proyectos = leer_opcion("proyectos", c("TCGA-LUAD", "CPTAC-3"), multiple = TRUE))
 for (o in c("datos", "metadatos", "salida"))
   if (is.null(opc[[o]])) stop("Falta la opción --", o, call. = FALSE)
-dir.create(opc$salida, recursive = TRUE, showWarnings = FALSE)
+preparar_salida(opc$salida, figuras = FALSE)   # este script no hace figuras
 
 # Tipos de muestra que entran (decisión b del conjunto de análisis)
 TIPO_ENTRA <- c("Primary Tumor" = "tumor", "Solid Tissue Normal" = "normal")
@@ -119,7 +126,7 @@ inv[, entra := ifelse(condicion %in% c("tumor", "normal"), "si", "no")]
 inv[, pareado := "no"]
 inv[entra == "si", pareado := ifelse(all(c("tumor", "normal") %in% condicion), "si", "no"), by = .(cohorte, paciente)]
 inv[, n_archivos_condicion := .N, by = .(cohorte, paciente, condicion)]
-fwrite(inv, file.path(opc$salida, "inventario_archivos.tsv"), sep = "\t")
+guardar_tabla(inv, opc$salida, "1b_inventario_por_archivo.tsv")
 
 por_tipo <- inv[, .(archivos = .N, pacientes = uniqueN(paciente), entra = entra[1]),
                 by = .(cohorte, tipo_muestra)][order(cohorte, -archivos)]
@@ -127,6 +134,8 @@ pac <- inv[entra == "si", .(tumor = any(condicion == "tumor"), normal = any(cond
                             repetido = any(n_archivos_condicion > 1)), by = .(cohorte, paciente)]
 por_paciente <- pac[, .(pacientes = .N, con_par = sum(tumor & normal), solo_tumor = sum(tumor & !normal),
                         solo_normal = sum(normal & !tumor), con_archivos_repetidos = sum(repetido)), by = cohorte]
+guardar_tabla(por_tipo, opc$salida, "1a_archivos_por_tipo.tsv")
+guardar_tabla(por_paciente, opc$salida, "1a_pacientes_por_cohorte.tsv")
 
 # ------------------------------------------------------------ pregunta 8 ----
 rep_pac <- inv[entra == "si" & n_archivos_condicion > 1 & cohorte %in% opc$proyectos]
@@ -141,7 +150,10 @@ repetidos <- rep_pac[, .(n_archivos = .N, n_muestras = uniqueN(muestra),
                                        ifelse(.N > uniqueN(muestra), "muestras distintas y réplica", "muestras distintas")),
                          muestras = paste(sort(unique(muestra)), collapse = " | "), pareado = pareado[1]),
                      by = .(cohorte, paciente, condicion)][order(cohorte, condicion, paciente)]
-fwrite(repetidos, file.path(opc$salida, "repetidos_pacientes.tsv"), sep = "\t")
+guardar_tabla(repetidos, opc$salida, "8a_repetidos_por_paciente.tsv")
+rep_resumen <- repetidos[, .(pacientes = .N, archivos = sum(n_archivos), con_par = sum(pareado == "si")),
+                         by = .(cohorte, condicion, tipo)]
+guardar_tabla(rep_resumen, opc$salida, "8a_repetidos_resumen.tsv")
 
 # Nivel en el que difieren dos archivos del mismo paciente. Se usan los
 # IDENTIFICADORES del modelo de datos del GDC, que es el mismo para todas las
@@ -193,7 +205,9 @@ if (!nrow(pares_rep)) pares_rep <- data.table(cohorte = character(), paciente = 
                                               archivo_1 = character(), archivo_2 = character(),
                                               alicuota_1 = character(), alicuota_2 = character(), nivel_diferencia = character(),
                                               placa_1 = character(), placa_2 = character(), misma_placa = character())
-fwrite(pares_rep, file.path(opc$salida, "repetidos_pares.tsv"), sep = "\t")
+guardar_tabla(pares_rep, opc$salida, "8a_repetidos_por_par.tsv")
+nivel_resumen <- pares_rep[, .(pares = .N), by = .(cohorte, condicion, nivel_diferencia, misma_placa)]
+guardar_tabla(nivel_resumen, opc$salida, "8a_nivel_diferencia_resumen.tsv")
 
 # Campos que difieren entre los archivos de cada paciente repetido (todos los campos)
 igual <- function(v) { v <- as.character(v); v[is.na(v)] <- "<vacío>"; uniqueN(v) == 1 }
@@ -215,11 +229,11 @@ campos_dif <- rbindlist(lapply(opc$proyectos, function(p) {
 }))
 if (!nrow(campos_dif)) campos_dif <- data.table(cohorte = character(), paciente = character(), condicion = character(),
                                                 campo = character(), identificador = character())
-fwrite(campos_dif, file.path(opc$salida, "repetidos_campos_distintos.tsv"), sep = "\t")
+guardar_tabla(campos_dif, opc$salida, "8c_campos_distintos.tsv")
 campos_res <- campos_dif[, .(pacientes = uniqueN(paste(paciente, condicion))), by = .(cohorte, campo, identificador)]
 campos_res <- merge(campos_res, repetidos[, .(total = .N), by = cohorte], by = "cohorte")
 setorder(campos_res, cohorte, identificador, -pacientes, campo)
-fwrite(campos_res, file.path(opc$salida, "repetidos_campos_resumen.tsv"), sep = "\t")
+guardar_tabla(campos_res, opc$salida, "8c_campos_resumen.tsv")
 
 # ------------------------------------------------------------ pregunta 9 ----
 # Regla del 2026-11-17 (datos en varios lugares de los metadatos): los lugares se
@@ -270,7 +284,8 @@ if (nrow(anot_todas)) {
   conflictos <- anot_todas[clave %in% anot[conflicto == "si", clave]][order(cohorte, archivo, clave, lugar)]
   anot[, c("lugar", "numero", "firma", "clave") := NULL]
 } else {
-  comparacion_anot <- data.table(); conflictos <- data.table(); anot <- data.table()
+  comparacion_anot <- data.table(cohorte = character(), en = character(), anotaciones = integer())
+  conflictos <- data.table(); anot <- data.table()
 }
 if (nrow(anot)) {
   anot[, nivel := ifelse(nivel_gdc %in% names(NIVEL), NIVEL[nivel_gdc], paste0("desconocido: ", nivel_gdc))]
@@ -278,61 +293,81 @@ if (nrow(anot)) {
   setcolorder(anot, c("cohorte", "archivo", "paciente", "condicion", "pareado", "nivel", "nivel_gdc",
                       "categoria", "clasificacion", "entidad", "nota", "annotation_id", "en", "sin_id", "conflicto"))
 }
-fwrite(anot, file.path(opc$salida, "anotaciones.tsv"), sep = "\t")
+guardar_tabla(anot, opc$salida, "9b_anotaciones.tsv")
+anot_cat <- if (nrow(anot)) anot[, .(archivos = uniqueN(archivo), pacientes = uniqueN(paciente),
+                                     en_tumores = uniqueN(archivo[condicion == "tumor"]), en_normales = uniqueN(archivo[condicion == "normal"]),
+                                     en_pacientes_con_par = uniqueN(paciente[pareado == "si"])),
+                                 by = .(cohorte, categoria, clasificacion, nivel)][order(cohorte, -archivos)] else data.table()
+# Tablas del informe de la pregunta 9 (vacías si no hay anotaciones: se guardan igual)
+if (!nrow(anot_lugares)) anot_lugares <- data.table(lugar = character(), campos = character(),
+                                                    anotaciones_max = integer(), cohorte = character())
+if (!nrow(anot_no_interp)) anot_no_interp <- data.table(cohorte = character(), columna = character())
+conflictos_inf <- if (nrow(conflictos)) conflictos[, .(cohorte, archivo, annotation_id, lugar, firma)] else
+  data.table(cohorte = character(), archivo = character(), annotation_id = character(), lugar = character(), firma = character())
+guardar_tabla(anot_lugares, opc$salida, "9a_lugares_de_anotaciones.tsv")
+guardar_tabla(comparacion_anot, opc$salida, "9a_lugares_por_anotacion.tsv")
+guardar_tabla(conflictos_inf, opc$salida, "9a_conflictos.tsv")
+guardar_tabla(anot_cat, opc$salida, "9a_por_categoria.tsv")
+guardar_tabla(anot_no_interp, opc$salida, "9a_columnas_no_interpretadas.tsv")
 
 # ---------------------------------------------------------------- informe ----
 L <- character(0); add <- function(...) L <<- c(L, ...)
-# Tablas del informe: sin cortar columnas anchas y sin las filas de tipos de data.table
-tabla_txt <- function(t) {
-  if (is.null(t) || !nrow(t)) return("(sin filas)")
-  ant <- options(width = 10000); on.exit(options(ant))
-  capture.output(print(as.data.frame(t), row.names = FALSE, right = FALSE))
-}
+# tabla_txt (funciones_comunes.R): sin cortar columnas anchas y sin las filas de tipos de data.table.
+# Cada tabla mostrada cita su archivo en tablas/.
 add("EXPLORACIÓN v0.2 · SCRIPT 1 · INVENTARIO (preguntas 1, 8 y 9)",
     paste("Fecha:", format(Sys.time(), "%Y-%m-%d %H:%M")), "",
-    "Este informe describe; no excluye ningún archivo.", "")
+    "Este informe describe; no excluye ningún archivo.",
+    "Cada tabla del informe está también en tablas/ (el nombre empieza con el código de la salida).", "")
 add("PREGUNTA 1. ¿Qué archivos hay, de qué pacientes y de qué tipo de muestra?", "",
-    "Archivos y pacientes por cohorte y tipo de muestra (entra = tumor primario o normal sólido):",
+    "1a. Archivos y pacientes por cohorte y tipo de muestra (entra = tumor primario o normal sólido)",
+    "    [tablas/1a_archivos_por_tipo.tsv]:",
     tabla_txt(por_tipo), "",
-    "Pacientes, contando solo los archivos que entran:", tabla_txt(por_paciente), "",
-    "Tabla por archivo: inventario_archivos.tsv", "")
+    "1a. Pacientes, contando solo los archivos que entran [tablas/1a_pacientes_por_cohorte.tsv]:", tabla_txt(por_paciente), "",
+    "1b. Tabla por archivo: tablas/1b_inventario_por_archivo.tsv", "")
 add("PREGUNTA 8. ¿Qué pacientes tienen varios archivos de la misma condición, y en qué difieren?", "")
 if (nrow(repetidos)) {
-  add("Resumen por cohorte, condición y tipo de repetición:",
-      tabla_txt(repetidos[, .(pacientes = .N, archivos = sum(n_archivos), con_par = sum(pareado == "si")),
-                          by = .(cohorte, condicion, tipo)]), "",
-      "Cada paciente (repetidos_pacientes.tsv):", tabla_txt(repetidos), "",
+  add("8a. Resumen por cohorte, condición y tipo de repetición [tablas/8a_repetidos_resumen.tsv]:",
+      tabla_txt(rep_resumen), "",
+      "8a. Cada paciente [tablas/8a_repetidos_por_paciente.tsv]:", tabla_txt(repetidos), "",
       "Nivel en el que difieren, para cada par de archivos del mismo paciente (identificadores del modelo de datos del GDC):",
       "  muestra = otro trozo del tumor; porción = misma muestra, otro trozo; analito = otra extracción;",
       "  alícuota = mismo analito, otra alícuota. Placa (solo TCGA, derivada del código de barras): misma o distinta tanda de procesamiento.",
-      tabla_txt(pares_rep[, .(pares = .N), by = .(cohorte, condicion, nivel_diferencia, misma_placa)]), "",
-      "Cada par (repetidos_pares.tsv):", tabla_txt(pares_rep), "",
-      "Campos que más difieren entre los archivos de un mismo paciente (sin los identificadores, que difieren siempre):",
+      "  [tablas/8a_nivel_diferencia_resumen.tsv]",
+      tabla_txt(nivel_resumen), "",
+      "8a. Cada par [tablas/8a_repetidos_por_par.tsv]:", tabla_txt(pares_rep), "",
+      "8c. Campos que más difieren entre los archivos de un mismo paciente (sin los identificadores, que difieren siempre;",
+      "    las primeras 40 filas de tablas/8c_campos_resumen.tsv):",
       tabla_txt(head(campos_res[identificador == "no"], 40)), "",
-      "Lista completa: repetidos_campos_distintos.tsv y repetidos_campos_resumen.tsv", "")
-} else add("Ningún paciente tiene más de un archivo de la misma condición.", "")
+      "8c. Lista completa: tablas/8c_campos_distintos.tsv y tablas/8c_campos_resumen.tsv", "")
+} else add("Ningún paciente tiene más de un archivo de la misma condición.",
+           "  (tablas vacías, solo con encabezado: tablas/8a_repetidos_resumen.tsv, tablas/8a_repetidos_por_paciente.tsv,",
+           "   tablas/8a_nivel_diferencia_resumen.tsv, tablas/8a_repetidos_por_par.tsv, tablas/8c_campos_distintos.tsv,",
+           "   tablas/8c_campos_resumen.tsv)", "")
 add("PREGUNTA 9. ¿Qué anotaciones del GDC tienen los pacientes y las muestras?", "")
 if (nrow(anot)) {
-  add("Lugares de los metadatos con anotaciones (descubiertos por el script: columnas que contienen 'annotation'):",
+  add("9a. Lugares de los metadatos con anotaciones (descubiertos por el script: columnas que contienen 'annotation')",
+      "    [tablas/9a_lugares_de_anotaciones.tsv]:",
       tabla_txt(anot_lugares), "",
-      "En qué lugares aparece cada anotación (unificadas por annotation_id; una anotación en varios lugares cuenta una vez):",
+      "9a. En qué lugares aparece cada anotación (unificadas por annotation_id; una anotación en varios lugares cuenta una vez)",
+      "    [tablas/9a_lugares_por_anotacion.tsv]:",
       tabla_txt(comparacion_anot), "",
       sprintf("Anotaciones sin identificador (unificadas por contenido): %d. Sin categoría: %d.",
               sum(anot$sin_id == "si"), sum(is.na(anot$categoria))), "")
-  if (nrow(conflictos)) add("ATENCIÓN: misma anotación con contenido distinto según el lugar (conflictos):",
-                            tabla_txt(conflictos[, .(cohorte, archivo, annotation_id, lugar, firma)]), "")
-  else add("Conflictos (misma anotación, contenido distinto según el lugar): ninguno.", "")
-  add("Por cohorte, categoría, clasificación y nivel:",
-      tabla_txt(anot[, .(archivos = uniqueN(archivo), pacientes = uniqueN(paciente),
-                         en_tumores = uniqueN(archivo[condicion == "tumor"]), en_normales = uniqueN(archivo[condicion == "normal"]),
-                         en_pacientes_con_par = uniqueN(paciente[pareado == "si"])),
-                     by = .(cohorte, categoria, clasificacion, nivel)][order(cohorte, -archivos)]), "",
-      "Texto completo de cada nota: anotaciones.tsv", "")
+  if (nrow(conflictos)) add("ATENCIÓN: misma anotación con contenido distinto según el lugar (conflictos) [tablas/9a_conflictos.tsv]:",
+                            tabla_txt(conflictos_inf), "")
+  else add("Conflictos (misma anotación, contenido distinto según el lugar): ninguno [tablas/9a_conflictos.tsv, vacía].", "")
+  add("9a. Por cohorte, categoría, clasificación y nivel [tablas/9a_por_categoria.tsv]:",
+      tabla_txt(anot_cat), "",
+      "9b. Texto completo de cada nota: tablas/9b_anotaciones.tsv", "")
   desconocidos <- unique(anot[startsWith(nivel, "desconocido"), nivel_gdc])
   if (length(desconocidos)) add(paste("ATENCIÓN: niveles de anotación no previstos:", paste(desconocidos, collapse = ", ")), "")
-} else add("Ningún archivo tiene anotaciones del GDC.", "")
-if (nrow(anot_no_interp)) add("ATENCIÓN: columnas que contienen 'annotation' pero no tienen la forma lugar.N.campo (no interpretadas):",
-                              tabla_txt(anot_no_interp), "")
+} else add("Ningún archivo tiene anotaciones del GDC.",
+           "  (tablas vacías: tablas/9a_lugares_de_anotaciones.tsv, tablas/9a_lugares_por_anotacion.tsv, tablas/9a_conflictos.tsv,",
+           "   tablas/9a_por_categoria.tsv, tablas/9b_anotaciones.tsv)", "")
+if (nrow(anot_no_interp)) add("ATENCIÓN: columnas que contienen 'annotation' pero no tienen la forma lugar.N.campo (no interpretadas)",
+                              "    [tablas/9a_columnas_no_interpretadas.tsv]:",
+                              tabla_txt(anot_no_interp), "") else
+  add("Columnas que contienen 'annotation' sin la forma lugar.N.campo: ninguna [tablas/9a_columnas_no_interpretadas.tsv, vacía].", "")
 if (!is.null(opc$seo)) add("Seo no tiene anotaciones del GDC (sus metadatos vienen de GEO y ENA).", "")
 writeLines(L, file.path(opc$salida, "inventario.txt"), useBytes = TRUE)
 writeLines(capture.output(sessionInfo()), file.path(opc$salida, "sessionInfo_inventario.txt"))

@@ -1,0 +1,165 @@
+run	corrida_a_descargar	paciente	condicion	serie	pareado	tanda_20_10	tanda	servidor	servidor_par	origen	estado	ena_read_count	ena_base_count	ena_fastq	ena_fuente	nota
+ERR164568	ERR164568	LC_C19	tumor	C	si	tanda_02	reusadas	eu	mixto	reusada	reusada (STAR de la comparación)	39607756	8000766712	si	PRJEB2784	
+ERR164486	ERR164486	LC_C19	normal	C	si	tanda_02	reusadas	org	mixto	reusada	reusada (STAR de la comparación)	37810104	7637641008	si	PRJEB2784	
+ERR164577	ERR164577	LC_C28	tumor	C	si	tanda_02	reusadas	org	org	reusada	reusada (STAR de la comparación)	52965117	10698953634	si	PRJEB2784	
+ERR164492	ERR164492	LC_C28	normal	C	si	tanda_02	reusadas	org	org	reusada	reusada (STAR de la comparación)	31118616	6285960432	si	PRJEB2784	
+ERR164586	ERR164586	LC_S6	tumor	S	si	tanda_04	reusadas	org	org	reusada	reusada (STAR de la comparación)	35597808	7190757216	si	PRJEB2784	
+ERR164505	ERR164505	LC_S6	normal	S	si	tanda_04	reusadas	org	org	reusada	reusada (STAR de la comparación)	45440332	9178947064	si	PRJEB2784	
+ERR164561	ERR164561	LC_C12	tumor	C	si	piloto	piloto	org	org	produccion	listo	33751833	6817870266	si	PRJEB2784	
+ERR164481	ERR164481	LC_C12	normal	C	si	piloto	piloto	org	org	produccion	listo	27199448	5494288496	si	PRJEB2784	
+ERR164622	ERR164622	LC_S40	tumor	S	si	piloto	piloto	org	org	produccion	listo	33747468	6816988536	si	PRJEB2784	
+ERR164537	ERR164537	LC_S40	normal	S	si	piloto	piloto	org	org	produccion	listo	28086427	5673458254	si	PRJEB2784	
+ERR164550	ERR164550	LC_C1	tumor	C	si	tanda_01	tanda_01	eu	eu	produccion	listo	38747243	7826943086	si	PRJEB2784	
+ERR164473	ERR164473	LC_C1	normal	C	si	tanda_01	tanda_01	eu	eu	produccion	listo	22844380	4614564760	si	PRJEB2784	
+ERR164559	ERR164559	LC_C10	tumor	C	si	tanda_01	tanda_01	eu	eu	produccion	listo	45442873	9179460346	si	PRJEB2784	
+ERR164479	ERR164479	LC_C10	normal	C	si	tanda_01	tanda_01	eu	eu	produccion	listo	28952003	5848304606	si	PRJEB2784	
+ERR164560	ERR164560	LC_C11	tumor	C	si	tanda_01	tanda_01	eu	eu	produccion	listo	36345502	7341791404	si	PRJEB2784	
+ERR164480	ERR164480	LC_C11	normal	C	si	tanda_01	tanda_01	eu	eu	produccion	listo	30034560	6066981120	si	PRJEB2784	
+ERR164563	ERR164563	LC_C14	tumor	C	si	tanda_01	tanda_01	eu	eu	produccion	listo	39577218	7994598036	si	PRJEB2784	
+ERR164482	ERR164482	LC_C14	normal	C	si	tanda_01	tanda_01	eu	eu	produccion	listo	33297988	6726193576	si	PRJEB2784	
+ERR164565	ERR164565	LC_C16	tumor	C	si	tanda_01	tanda_01	eu	eu	produccion	listo	38599387	7797076174	si	PRJEB2784	
+ERR164483	ERR164483	LC_C16	normal	C	si	tanda_01	tanda_01	eu	eu	produccion	listo	30379431	6136645062	si	PRJEB2784	
+ERR164551	ERR164551	LC_C2	tumor	C	si	tanda_01	tanda_01	eu	eu	produccion	listo	53607774	10828770348	si	PRJEB2784	
+ERR164474	ERR164474	LC_C2	normal	C	si	tanda_01	tanda_01	eu	eu	produccion	listo	42022150	8488474300	si	PRJEB2784	
+ERR164552	ERR164552	LC_C3	tumor	C	si	tanda_01	tanda_01	eu	eu	produccion	listo	41576054	8398362908	si	PRJEB2784	
+ERR164475	ERR164475	LC_C3	normal	C	si	tanda_01	tanda_01	eu	eu	produccion	listo	36558196	7384755592	si	PRJEB2784	
+ERR164554	ERR164554	LC_C5	tumor	C	si	tanda_01	tanda_01	eu	eu	produccion	listo	39009132	7879844664	si	PRJEB2784	
+ERR164476	ERR164476	LC_C5	normal	C	si	tanda_01	tanda_01	eu	eu	produccion	listo	32065580	6477247160	si	PRJEB2784	
+ERR164556	ERR164556	LC_C7	tumor	C	si	tanda_01	tanda_01	eu	eu	produccion	listo	45536591	9198391382	si	PRJEB2784	
+ERR164477	ERR164477	LC_C7	normal	C	si	tanda_01	tanda_01	eu	eu	produccion	listo	35823521	7236351242	si	PRJEB2784	
+ERR164558	ERR164558	LC_C9	tumor	C	si	tanda_01	tanda_01	eu	eu	produccion	listo	37259703	7526460006	si	PRJEB2784	
+ERR164478	ERR164478	LC_C9	normal	C	si	tanda_01	tanda_01	eu	eu	produccion	listo	42992272	8684438944	si	PRJEB2784	
+ERR164566	ERR164566	LC_C17	tumor	C	si	tanda_02	tanda_02	org	org	produccion	listo	37570412	7589223224	si	PRJEB2784	
+ERR164484	ERR164484	LC_C17	normal	C	si	tanda_02	tanda_02	org	org	produccion	listo	33270003	6720540606	si	PRJEB2784	
+ERR164567	ERR164567	LC_C18	tumor	C	si	tanda_02	tanda_02	org	org	produccion	listo	43603998	8808007596	si	PRJEB2784	
+ERR164485	ERR164485	LC_C18	normal	C	si	tanda_02	tanda_02	org	org	produccion	listo	36204547	7313318494	si	PRJEB2784	
+ERR164569	ERR164569	LC_C20	tumor	C	si	tanda_02	tanda_02	org	org	produccion	listo	36620521	7397345242	si	PRJEB2784	
+ERR164487	ERR164487	LC_C20	normal	C	si	tanda_02	tanda_02	org	org	produccion	listo	34810994	7031820788	si	PRJEB2784	
+ERR164570	ERR164570	LC_C21	tumor	C	si	tanda_02	tanda_02	org	org	produccion	listo	33031428	6672348456	si	PRJEB2784	
+ERR164488	ERR164488	LC_C21	normal	C	si	tanda_02	tanda_02	org	org	produccion	listo	38877376	7853229952	si	PRJEB2784	
+ERR164571	ERR164571	LC_C22	tumor	C	si	tanda_02	tanda_02	org	org	produccion	listo	36827801	7439215802	si	PRJEB2784	
+ERR164489	ERR164489	LC_C22	normal	C	si	tanda_02	tanda_02	org	org	produccion	listo	29768181	6013172562	si	PRJEB2784	
+ERR164573	ERR164573	LC_C24	tumor	C	si	tanda_02	tanda_02	org	org	produccion	listo	34446009	6958093818	si	PRJEB2784	
+ERR164490	ERR164490	LC_C24	normal	C	si	tanda_02	tanda_02	org	org	produccion	listo	30552607	6171626614	si	PRJEB2784	
+ERR164574	ERR164574	LC_C25	tumor	C	si	tanda_02	tanda_02	org	org	produccion	listo	40862036	8254131272	si	PRJEB2784	
+ERR164491	ERR164491	LC_C25	normal	C	si	tanda_02	tanda_02	org	org	produccion	listo	40061444	8092411688	si	PRJEB2784	
+ERR164578	ERR164578	LC_C29	tumor	C	si	tanda_02	tanda_02	org	org	produccion	listo	52251114	10554725028	si	PRJEB2784	
+ERR164493	ERR164493	LC_C29	normal	C	si	tanda_02	tanda_02	org	org	produccion	listo	30267534	6114041868	si	PRJEB2784	
+ERR164579	ERR164579	LC_C30	tumor	C	si	tanda_03	tanda_03	eu	eu	produccion	listo	50680901	10237542002	si	PRJEB2784	
+ERR164494	ERR164494	LC_C30	normal	C	si	tanda_03	tanda_03	eu	eu	produccion	listo	32973203	6660587006	si	PRJEB2784	
+ERR164580	ERR164580	LC_C31	tumor	C	si	tanda_03	tanda_03	eu	eu	produccion	listo	53023203	10710687006	si	PRJEB2784	
+ERR164495	ERR164495	LC_C31	normal	C	si	tanda_03	tanda_03	eu	eu	produccion	listo	29426650	5944183300	si	PRJEB2784	
+ERR164582	ERR164582	LC_C33	tumor	C	si	tanda_03	tanda_03	eu	eu	produccion	listo	56634311	11440130822	si	PRJEB2784	
+ERR164496	ERR164496	LC_C33	normal	C	si	tanda_03	tanda_03	eu	eu	produccion	listo	27604788	5576167176	si	PRJEB2784	
+ERR164583	ERR164583	LC_C34	tumor	C	si	tanda_03	tanda_03	eu	eu	produccion	listo	49876146	10074981492	si	PRJEB2784	
+ERR164497	ERR164497	LC_C34	normal	C	si	tanda_03	tanda_03	eu	eu	produccion	listo	25731489	5197760778	si	PRJEB2784	
+ERR164584	ERR164584	LC_C35	tumor	C	si	tanda_03	tanda_03	eu	eu	produccion	listo	50381230	10177008460	si	PRJEB2784	
+ERR164498	ERR164498	LC_C35	normal	C	si	tanda_03	tanda_03	eu	eu	produccion	listo	31485881	6360147962	si	PRJEB2784	
+ERR164585	ERR164585	LC_C36	tumor	C	si	tanda_03	tanda_03	eu	eu	produccion	listo	41887225	8461219450	si	PRJEB2784	
+ERR164499	ERR164499	LC_C36	normal	C	si	tanda_03	tanda_03	eu	eu	produccion	listo	28180652	5692491704	si	PRJEB2784	
+ERR164590	ERR164590	LC_S10	tumor	S	si	tanda_04	tanda_04	org	org	produccion	listo	25639079	5179093958	si	PRJEB2784	
+ERR164508	ERR164508	LC_S10	normal	S	si	tanda_04	tanda_04	org	org	produccion	listo	36929327	7459724054	si	PRJEB2784	
+ERR164591	ERR164591	LC_S11	tumor	S	si	tanda_04	tanda_04	org	org	produccion	listo	40642669	8209819138	si	PRJEB2784	
+ERR164509	ERR164509	LC_S11	normal	S	si	tanda_04	tanda_04	org	org	produccion	listo	44219885	8932416770	si	PRJEB2784	
+ERR164593	ERR164593	LC_S13	tumor	S	si	tanda_04	tanda_04	org	org	produccion	listo	39817881	8043211962	si	PRJEB2784	
+ERR164510	ERR164510	LC_S13	normal	S	si	tanda_04	tanda_04	org	org	produccion	listo	31899940	6443787880	si	PRJEB2784	
+ERR164594	ERR164594	LC_S14	tumor	S	si	tanda_04	tanda_04	org	org	produccion	listo	35208393	7112095386	si	PRJEB2784	
+ERR164511	ERR164511	LC_S14	normal	S	si	tanda_04	tanda_04	org	org	produccion	listo	31290309	6320642418	si	PRJEB2784	
+ERR164595	ERR164595	LC_S15	tumor	S	si	tanda_04	tanda_04	org	org	produccion	listo	55195368	11149464336	si	PRJEB2784	
+ERR164512	ERR164512	LC_S15	normal	S	si	tanda_04	tanda_04	org	org	produccion	listo	39920425	8063925850	si	PRJEB2784	
+ERR164596	ERR164596	LC_S16	tumor	S	si	tanda_04	tanda_04	org	org	produccion	listo	10939116	2209701432	si	PRJEB2784	
+ERR164513	ERR164513	LC_S16	normal	S	si	tanda_04	tanda_04	org	org	produccion	listo	36408281	7354472762	si	PRJEB2784	
+ERR164588	ERR164588	LC_S8	tumor	S	si	tanda_04	tanda_04	org	org	produccion	listo	22541432	4553369264	si	PRJEB2784	
+ERR164506	ERR164506	LC_S8	normal	S	si	tanda_04	tanda_04	org	org	produccion	listo	41766400	8436812800	si	PRJEB2784	
+ERR164589	ERR164589	LC_S9	tumor	S	si	tanda_04	tanda_04	org	org	produccion	listo	109352960	22089297920	si	PRJEB2784	
+ERR164507	ERR164507	LC_S9	normal	S	si	tanda_04	tanda_04	org	org	produccion	listo	36620147	7397269694	si	PRJEB2784	
+ERR164598	ERR164598	LC_S17	tumor	S	si	tanda_05	tanda_05	eu	eu	produccion	listo	16098438	3251884476	si	PRJEB2784	
+ERR164514	ERR164514	LC_S17	normal	S	si	tanda_05	tanda_05	eu	eu	produccion	listo	35726514	7216755828	si	PRJEB2784	
+ERR164600	ERR164600	LC_S18	tumor	S	si	tanda_05	tanda_05	eu	eu	produccion	listo	96081958	19408555516	si	PRJEB2784	
+ERR164515	ERR164515	LC_S18	normal	S	si	tanda_05	tanda_05	eu	eu	produccion	listo	31497329	6362460458	si	PRJEB2784	
+ERR164601	ERR164601	LC_S19	tumor	S	si	tanda_05	tanda_05	eu	eu	produccion	listo	60414304	12203689408	si	PRJEB2784	
+ERR164516	ERR164516	LC_S19	normal	S	si	tanda_05	tanda_05	eu	eu	produccion	listo	34642008	6997685616	si	PRJEB2784	
+ERR164602	ERR164602	LC_S20	tumor	S	si	tanda_05	tanda_05	eu	eu	produccion	listo	57662415	11647807830	si	PRJEB2784	
+ERR164517	ERR164517	LC_S20	normal	S	si	tanda_05	tanda_05	eu	eu	produccion	listo	31193217	6301029834	si	PRJEB2784	
+ERR164603	ERR164603	LC_S21	tumor	S	si	tanda_05	tanda_05	eu	eu	produccion	listo	63856760	12899065520	si	PRJEB2784	
+ERR164518	ERR164518	LC_S21	normal	S	si	tanda_05	tanda_05	eu	eu	produccion	listo	36693314	7412049428	si	PRJEB2784	
+ERR164604	ERR164604	LC_S22	tumor	S	si	tanda_05	tanda_05	eu	eu	produccion	listo	52237502	10551975404	si	PRJEB2784	
+ERR164519	ERR164519	LC_S22	normal	S	si	tanda_05	tanda_05	eu	eu	produccion	listo	34871202	7043982804	si	PRJEB2784	
+ERR164605	ERR164605	LC_S23	tumor	S	si	tanda_05	tanda_05	eu	eu	produccion	listo	55302491	11171103182	si	PRJEB2784	
+ERR164520	ERR164520	LC_S23	normal	S	si	tanda_05	tanda_05	eu	eu	produccion	listo	35109105	7092039210	si	PRJEB2784	
+ERR164606	ERR164606	LC_S24	tumor	S	si	tanda_05	tanda_05	eu	eu	produccion	listo	65138060	13157888120	si	PRJEB2784	
+ERR164521	ERR164521	LC_S24	normal	S	si	tanda_05	tanda_05	eu	eu	produccion	listo	36070935	7286328870	si	PRJEB2784	
+ERR164607	ERR164607	LC_S25	tumor	S	si	tanda_05	tanda_05	eu	eu	produccion	listo	61863976	12496523152	si	PRJEB2784	
+ERR164522	ERR164522	LC_S25	normal	S	si	tanda_05	tanda_05	eu	eu	produccion	listo	37385715	7551914430	si	PRJEB2784	
+ERR164608	ERR164608	LC_S26	tumor	S	si	tanda_05	tanda_05	eu	eu	produccion	listo	60720273	12265495146	si	PRJEB2784	
+ERR164523	ERR164523	LC_S26	normal	S	si	tanda_05	tanda_05	eu	eu	produccion	listo	33943554	6856597908	si	PRJEB2784	
+ERR164609	ERR164609	LC_S27	tumor	S	si	tanda_06	tanda_06	org	org	produccion	listo	57606955	11636604910	si	PRJEB2784	
+ERR164524	ERR164524	LC_S27	normal	S	si	tanda_06	tanda_06	org	org	produccion	listo	29128935	5884044870	si	PRJEB2784	
+ERR164610	ERR164610	LC_S28	tumor	S	si	tanda_06	tanda_06	org	org	produccion	listo	54933146	11096495492	si	PRJEB2784	
+ERR164525	ERR164525	LC_S28	normal	S	si	tanda_06	tanda_06	org	org	produccion	listo	37843199	7644326198	si	PRJEB2784	
+ERR164611	ERR164611	LC_S29	tumor	S	si	tanda_06	tanda_06	org	org	produccion	listo	63317174	12790069148	si	PRJEB2784	
+ERR164526	ERR164526	LC_S29	normal	S	si	tanda_06	tanda_06	org	org	produccion	listo	31527488	6368552576	si	PRJEB2784	
+ERR164612	ERR164612	LC_S30	tumor	S	si	tanda_06	tanda_06	org	org	produccion	listo	55724222	11256292844	si	PRJEB2784	
+ERR164527	ERR164527	LC_S30	normal	S	si	tanda_06	tanda_06	org	org	produccion	listo	33656997	6798713394	si	PRJEB2784	
+ERR164613	ERR164613	LC_S31	tumor	S	si	tanda_06	tanda_06	org	org	produccion	listo	67129037	13560065474	si	PRJEB2784	
+ERR164528	ERR164528	LC_S31	normal	S	si	tanda_06	tanda_06	org	org	produccion	listo	38815656	7840762512	si	PRJEB2784	
+ERR164614	ERR164614	LC_S32	tumor	S	si	tanda_06	tanda_06	org	org	produccion	listo	57751163	11665734926	si	PRJEB2784	
+ERR164529	ERR164529	LC_S32	normal	S	si	tanda_06	tanda_06	org	org	produccion	listo	39369979	7952735758	si	PRJEB2784	
+ERR164615	ERR164615	LC_S33	tumor	S	si	tanda_06	tanda_06	org	org	produccion	listo	63332457	12793156314	si	PRJEB2784	
+ERR164530	ERR164530	LC_S33	normal	S	si	tanda_06	tanda_06	org	org	produccion	listo	28568100	5770756200	si	PRJEB2784	
+ERR164616	ERR164616	LC_S34	tumor	S	si	tanda_06	tanda_06	org	org	produccion	listo	61887903	12501356406	si	PRJEB2784	
+ERR164531	ERR164531	LC_S34	normal	S	si	tanda_06	tanda_06	org	org	produccion	listo	33008257	6667667914	si	PRJEB2784	
+ERR164617	ERR164617	LC_S35	tumor	S	si	tanda_06	tanda_06	org	org	produccion	listo	54159676	10940254552	si	PRJEB2784	
+ERR164532	ERR164532	LC_S35	normal	S	si	tanda_06	tanda_06	org	org	produccion	listo	34867292	7043192984	si	PRJEB2784	
+ERR164618	ERR164618	LC_S36	tumor	S	si	tanda_06	tanda_06	org	org	produccion	listo	49749450	10049388900	si	PRJEB2784	
+ERR164533	ERR164533	LC_S36	normal	S	si	tanda_06	tanda_06	org	org	produccion	listo	38983377	7874642154	si	PRJEB2784	
+ERR164619	ERR164619	LC_S37	tumor	S	si	tanda_07	tanda_07	eu	eu	produccion	listo	67385676	13611906552	si	PRJEB2784	
+ERR164534	ERR164534	LC_S37	normal	S	si	tanda_07	tanda_07	eu	eu	produccion	listo	35282174	7126999148	si	PRJEB2784	
+ERR164620	ERR164620	LC_S38	tumor	S	si	tanda_07	tanda_07	eu	eu	produccion	listo	60253340	12171174680	si	PRJEB2784	
+ERR164535	ERR164535	LC_S38	normal	S	si	tanda_07	tanda_07	eu	eu	produccion	listo	17270628	3488666856	si	PRJEB2784	
+ERR164621	ERR164621	LC_S39	tumor	S	si	tanda_07	tanda_07	eu	eu	produccion	listo	66588273	13450831146	si	PRJEB2784	
+ERR164536	ERR164536	LC_S39	normal	S	si	tanda_07	tanda_07	eu	eu	produccion	listo	38797818	7837159236	si	PRJEB2784	
+ERR164623	ERR164623	LC_S41	tumor	S	si	tanda_07	tanda_07	eu	eu	produccion	listo	34223354	6913117508	si	PRJEB2784	
+ERR164538	ERR164538	LC_S41	normal	S	si	tanda_07	tanda_07	eu	eu	produccion	listo	35274948	7125539496	si	PRJEB2784	
+ERR164624	ERR164624	LC_S42	tumor	S	si	tanda_07	tanda_07	eu	eu	produccion	listo	41045273	8291145146	si	PRJEB2784	
+ERR164539	ERR164539	LC_S42	normal	S	si	tanda_07	tanda_07	eu	eu	produccion	listo	52034997	10511069394	si	PRJEB2784	
+ERR164625	ERR164625	LC_S43	tumor	S	si	tanda_07	tanda_07	eu	eu	produccion	listo	34893898	7048567396	si	PRJEB2784	
+ERR164540	ERR164540	LC_S43	normal	S	si	tanda_07	tanda_07	eu	eu	produccion	listo	47760113	9647542826	si	PRJEB2784	
+ERR164626	ERR164626	LC_S44	tumor	S	si	tanda_07	tanda_07	eu	eu	produccion	listo	34779422	7025443244	si	PRJEB2784	
+ERR164541	ERR164541	LC_S44	normal	S	si	tanda_07	tanda_07	eu	eu	produccion	listo	46858874	9465492548	si	PRJEB2784	
+ERR164627	ERR164627	LC_S45	tumor	S	si	tanda_07	tanda_07	eu	eu	produccion	listo	37334315	7541531630	si	PRJEB2784	
+ERR164542	ERR164542	LC_S45	normal	S	si	tanda_07	tanda_07	eu	eu	produccion	listo	50435154	10187901108	si	PRJEB2784	
+ERR164628	ERR164628	LC_S46	tumor	S	si	tanda_07	tanda_07	eu	eu	produccion	listo	36607936	7394803072	si	PRJEB2784	
+ERR164543	ERR164543	LC_S46	normal	S	si	tanda_07	tanda_07	eu	eu	produccion	listo	43998403	8887677406	si	PRJEB2784	
+ERR164629	ERR164629	LC_S47	tumor	S	si	tanda_07	tanda_07	eu	eu	produccion	listo	32000887	6464179174	si	PRJEB2784	
+ERR164544	ERR164544	LC_S47	normal	S	si	tanda_07	tanda_07	eu	eu	produccion	listo	45519810	9195001620	si	PRJEB2784	
+ERR164630	ERR164630	LC_S48	tumor	S	si	tanda_08	tanda_08	org	org	produccion	listo	32015184	6467067168	si	PRJEB2784	
+ERR164545	ERR164545	LC_S48	normal	S	si	tanda_08	tanda_08	org	org	produccion	listo	52624636	10630176472	si	PRJEB2784	
+ERR164631	ERR164631	LC_S49	tumor	S	si	tanda_08	tanda_08	org	org	produccion	listo	35692599	7209904998	si	PRJEB2784	
+ERR164546	ERR164546	LC_S49	normal	S	si	tanda_08	tanda_08	org	org	produccion	listo	38877419	7853238638	si	PRJEB2784	
+ERR164632	ERR164632	LC_S50	tumor	S	si	tanda_08	tanda_08	org	org	produccion	listo	35163857	7103099114	si	PRJEB2784	
+ERR164547	ERR164547	LC_S50	normal	S	si	tanda_08	tanda_08	org	org	produccion	listo	37039026	7481883252	si	PRJEB2784	
+ERR164633	ERR164633	LC_S51	tumor	S	si	tanda_08	tanda_08	org	org	produccion	listo	38627258	7802706116	si	PRJEB2784	
+ERR164548	ERR164548	LC_S51	normal	S	si	tanda_08	tanda_08	org	org	produccion	listo	39530504	7985161808	si	PRJEB2784	
+ERR164634	ERR164634	LC_S52	tumor	S	si	tanda_08	tanda_08	org	org	produccion	listo	33115066	6689243332	si	PRJEB2784	
+ERR164549	ERR164549	LC_S52	normal	S	si	tanda_08	tanda_08	org	org	produccion	listo	46480356	9389031912	si	PRJEB2784	
+ERR062334	ERR062334	LC_S1	tumor	S	si	tanda_03	lote_2011	eu	eu	produccion	espera prueba de descarga	0	0	no	PRJEB2784	resubida declarada: ERR318891
+ERR164500	ERR164500	LC_S1	normal	S	si	tanda_03	lote_2011	eu	eu	produccion	espera prueba de descarga	49956366	10091185932	si	PRJEB2784	
+ERR062335	ERR062335	LC_S2	tumor	S	si	tanda_03	lote_2011	eu	eu	produccion	espera prueba de descarga	0	0	no	PRJEB2784	resubida declarada: ERR318892
+ERR164501	ERR164501	LC_S2	normal	S	si	tanda_03	lote_2011	eu	eu	produccion	espera prueba de descarga	46875690	9468889380	si	PRJEB2784	
+ERR062336	ERR062336	LC_S3	tumor	S	si	tanda_03	lote_2011	eu	eu	produccion	espera prueba de descarga	0	0	no	PRJEB2784	resubida declarada: ERR318893
+ERR164502	ERR164502	LC_S3	normal	S	si	tanda_03	lote_2011	eu	eu	produccion	espera prueba de descarga	50624081	10226064362	si	PRJEB2784	
+ERR062337	ERR062337	LC_S4	tumor	S	si	tanda_03	lote_2011	eu	eu	produccion	espera prueba de descarga	0	0	no	PRJEB2784	resubida declarada: ERR318894
+ERR164503	ERR164503	LC_S4	normal	S	si	tanda_03	lote_2011	eu	eu	produccion	espera prueba de descarga	45655261	9222362722	si	PRJEB2784	
+ERR062338	ERR062338	LC_S5	tumor	S	si	tanda_04	lote_2011	eu	eu	produccion	espera prueba de descarga	0	0	no	PRJEB2784	resubida declarada: ERR318895
+ERR164504	ERR164504	LC_S5	normal	S	si	tanda_04	lote_2011	eu	eu	produccion	espera prueba de descarga	45700930	9231587860	si	PRJEB2784	
+ERR164562	ERR164562	LC_C13	tumor	C	no	opcional_sin_par	tanda_09_opcional	org	org	produccion	opcional	31575026	6378155252	si	PRJEB2784	
+ERR164564	ERR164564	LC_C15	tumor	C	no	opcional_sin_par	tanda_09_opcional	org	org	produccion	opcional	60172566	12154858332	si	PRJEB2784	
+ERR164572	ERR164572	LC_C23	tumor	C	no	opcional_sin_par	tanda_09_opcional	org	org	produccion	opcional	41793708	8442329016	si	PRJEB2784	
+ERR164575	ERR164575	LC_C26	tumor	C	no	opcional_sin_par	tanda_09_opcional	org	org	produccion	opcional	41035150	8289100300	si	PRJEB2784	
+ERR164576	ERR164576	LC_C27	tumor	C	no	opcional_sin_par	tanda_09_opcional	org	org	produccion	opcional	40104031	8101014262	si	PRJEB2784	
+ERR164581	ERR164581	LC_C32	tumor	C	no	opcional_sin_par	tanda_09_opcional	org	org	produccion	opcional	57411180	11597058360	si	PRJEB2784	
+ERR164553	ERR164553	LC_C4	tumor	C	no	opcional_sin_par	tanda_09_opcional	org	org	produccion	opcional	46328052	9358266504	si	PRJEB2784	
+ERR164555	ERR164555	LC_C6	tumor	C	no	opcional_sin_par	tanda_09_opcional	org	org	produccion	opcional	46362952	9365316304	si	PRJEB2784	
+ERR164557	ERR164557	LC_C8	tumor	C	no	opcional_sin_par	tanda_09_opcional	org	org	produccion	opcional	47239973	9542474546	si	PRJEB2784	
+ERR164592	ERR164592	LC_S12	tumor	S	no	opcional_sin_par	tanda_09_opcional	org	org	produccion	opcional	86232574	17418979948	si	PRJEB2784	

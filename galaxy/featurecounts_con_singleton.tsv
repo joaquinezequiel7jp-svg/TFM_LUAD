@@ -1,0 +1,4 @@
+servidor	job_id	rama	muestra	condicion	cambio	lanzado
+eu	4838ba20a6d8676508a93c5dfb9e5efb	T0	ERR164568	tumor	only_both_ends = false	2026-11-20
+org	bbd44e69cb8906b532e99fe986da56af	T0	ERR164577	tumor	only_both_ends = false	2026-11-20
+org	bbd44e69cb8906b5cfa05873c66f5391	T0	ERR164486	normal (control)	only_both_ends = false	2026-11-20

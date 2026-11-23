@@ -25,6 +25,8 @@
 #                                                           -> listada como no interpretada
 #     total: 5 anotaciones; nivel raro avisado en el informe
 #   Seo: S1 tumor y normal; S2 tumor sin FASTQ    -> S1 con par; S2 con observación
+# Salidas (estructura del 2026-11-20): cada tabla citada en el informe existe en
+#   tablas/ y cada archivo de tablas/ está citado; ningún .tsv suelto fuera de tablas/.
 # Escenario de error: un archivo del diseño que no está en los metadatos -> se detiene.
 #
 # Uso (desde la carpeta TFM_LUAD):
@@ -144,9 +146,9 @@ fSeo <- file.path(base, "diseno_corridas_Seo.tsv"); fwrite(seo, fSeo, sep = "\t"
 cat("Escenario A: datos correctos\n")
 r <- correr(dD, dM, fSeo, dS)
 comprobar("termina sin error", r$estado == 0, r$texto)
-leer <- function(x) fread(file.path(dS, x), sep = "\t", na.strings = c("", "NA"))
+leer <- function(x) fread(file.path(dS, "tablas", x), sep = "\t", na.strings = c("", "NA"))
 if (r$estado == 0) {
-  inv <- leer("inventario_archivos.tsv")
+  inv <- leer("1b_inventario_por_archivo.tsv")
   comprobar("18 archivos en el inventario (15 + 3 de Seo)", nrow(inv) == 18)
   comprobar("f9 (Recurrent Tumor) no entra", inv[archivo == "f9", entra] == "no")
   pp <- inv[entra == "si" & cohorte == "TCGA-LUAD", .(t = any(condicion == "tumor"), n = any(condicion == "normal")), by = paciente]
@@ -155,7 +157,7 @@ if (r$estado == 0) {
   comprobar("Seo: S1 con par y R3 'sin FASTQ en ENA'",
             all(inv[cohorte == "Seo" & paciente == "S1", pareado] == "si") &&
               identical(inv[archivo == "R3", observacion], "sin FASTQ en ENA"))
-  rp <- leer("repetidos_pacientes.tsv")
+  rp <- leer("8a_repetidos_por_paciente.tsv")
   comprobar("cuatro pacientes repetidos: P2, P3, P6 y P7", identical(sort(rp$paciente), c("P2", "P3", "P6", "P7")))
   comprobar("P6: 3 archivos de 2 muestras -> 'muestras distintas y réplica'",
             rp[paciente == "P6", tipo] == "muestras distintas y réplica" && rp[paciente == "P6", n_archivos] == 3 &&
@@ -163,7 +165,7 @@ if (r$estado == 0) {
   comprobar("P2: misma muestra, 2 archivos, con par",
             rp[paciente == "P2", tipo] == "misma muestra" && rp[paciente == "P2", n_archivos] == 2 && rp[paciente == "P2", pareado] == "si")
   comprobar("P3: muestras distintas, sin par", rp[paciente == "P3", tipo] == "muestras distintas" && rp[paciente == "P3", pareado] == "no")
-  pr <- leer("repetidos_pares.tsv")
+  pr <- leer("8a_repetidos_por_par.tsv")
   comprobar("P2: difieren en la alícuota, con distinta placa",
             identical(pr[paciente == "P2", nivel_diferencia], "alícuota") && identical(pr[paciente == "P2", misma_placa], "no"))
   comprobar("P3: difieren en la muestra, misma placa",
@@ -173,7 +175,7 @@ if (r$estado == 0) {
   comprobar("P7: sin dato a nivel analito; placa no disponible (código que no es de TCGA)",
             identical(pr[paciente == "P7", nivel_diferencia], "sin dato a nivel analito") &&
               identical(pr[paciente == "P7", misma_placa], "no disponible"))
-  cd <- leer("repetidos_campos_distintos.tsv")
+  cd <- leer("8c_campos_distintos.tsv")
   comprobar("P2: difieren exactamente campo_x y campo_y (sin contar identificadores)",
             identical(sort(cd[paciente == "P2" & identificador == "no", campo]), c("campo_x", "campo_y")),
             paste(cd[paciente == "P2", campo], collapse = ", "))
@@ -181,7 +183,7 @@ if (r$estado == 0) {
             "cases.0.samples.0.submitter_id" %in% cd[paciente == "P3" & identificador == "no", campo])
   comprobar("file_name y bam_id marcados como identificador",
             all(c("file_name", "bam_id") %in% cd[identificador == "si", campo]))
-  an <- leer("anotaciones.tsv")
+  an <- leer("9b_anotaciones.tsv")
   comprobar("5 anotaciones (las repetidas en varios lugares se cuentan una vez)", nrow(an) == 5, paste(nrow(an), "filas"))
   comprobar("f1 'Prior malignancy' está en los dos lugares",
             an[archivo == "f1" & categoria == "Prior malignancy", en] == "annotations. y cases.0.annotations.")
@@ -203,6 +205,16 @@ if (r$estado == 0) {
   comprobar("el informe muestra el nivel en que difieren", grepl("Nivel en el que difieren", inf, fixed = TRUE))
   comprobar("el informe no corta las tablas (sin filas de tipos '<char>')", !grepl("<char>", inf, fixed = TRUE))
   comprobar("el informe lista la columna no interpretada", grepl("no interpretadas", inf, fixed = TRUE) && grepl("num_annotations", inf, fixed = TRUE))
+  # (2026-11-20) Estructura de salidas: toda tabla del informe es un archivo, y al revés
+  citadas <- unique(unlist(regmatches(inf, gregexpr("tablas/[A-Za-z0-9_.-]+\\.tsv", inf))))
+  en_carpeta <- file.path("tablas", list.files(file.path(dS, "tablas")))
+  comprobar("cada tabla citada en el informe existe en tablas/ (al menos 15)",
+            length(citadas) >= 15 && all(file.exists(file.path(dS, citadas))),
+            paste(setdiff(citadas, en_carpeta), collapse = ", "))
+  comprobar("cada archivo de tablas/ está citado en el informe", all(en_carpeta %in% citadas),
+            paste(setdiff(en_carpeta, citadas), collapse = ", "))
+  comprobar("ningún .tsv suelto en la carpeta de salida (todos en tablas/)",
+            !length(list.files(dS, pattern = "\\.tsv$")), paste(list.files(dS, pattern = "\\.tsv$"), collapse = ", "))
 }
 
 # ----------------------------------------------------------------- escenario B ----

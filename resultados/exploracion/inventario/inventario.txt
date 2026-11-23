@@ -1,11 +1,13 @@
 EXPLORACIÓN v0.2 · SCRIPT 1 · INVENTARIO (preguntas 1, 8 y 9)
-Fecha: 2026-11-17 19:49
+Fecha: 2026-11-21 13:16
 
 Este informe describe; no excluye ningún archivo.
+Cada tabla del informe está también en tablas/ (el nombre empieza con el código de la salida).
 
 PREGUNTA 1. ¿Qué archivos hay, de qué pacientes y de qué tipo de muestra?
 
-Archivos y pacientes por cohorte y tipo de muestra (entra = tumor primario o normal sólido):
+1a. Archivos y pacientes por cohorte y tipo de muestra (entra = tumor primario o normal sólido)
+    [tablas/1a_archivos_por_tipo.tsv]:
  cohorte   tipo_muestra        archivos pacientes entra
  CPTAC-3   Primary Tumor       228      228       si   
  CPTAC-3   Solid Tissue Normal 215      215       si   
@@ -16,22 +18,22 @@ Archivos y pacientes por cohorte y tipo de muestra (entra = tumor primario o nor
  TCGA-LUAD Solid Tissue Normal  54       54       si   
  TCGA-LUAD Recurrent Tumor       2        2       no   
 
-Pacientes, contando solo los archivos que entran:
+1a. Pacientes, contando solo los archivos que entran [tablas/1a_pacientes_por_cohorte.tsv]:
  cohorte   pacientes con_par solo_tumor solo_normal con_archivos_repetidos
  TCGA-LUAD 476        53     422        1           11                    
  CPTAC-3   228       215      13        0            0                    
  Seo        87        77      10        0            0                    
 
-Tabla por archivo: inventario_archivos.tsv
+1b. Tabla por archivo: tablas/1b_inventario_por_archivo.tsv
 
 PREGUNTA 8. ¿Qué pacientes tienen varios archivos de la misma condición, y en qué difieren?
 
-Resumen por cohorte, condición y tipo de repetición:
+8a. Resumen por cohorte, condición y tipo de repetición [tablas/8a_repetidos_resumen.tsv]:
  cohorte   condicion tipo                         pacientes archivos con_par
  TCGA-LUAD tumor     muestras distintas y réplica 10        30       5      
  TCGA-LUAD tumor     muestras distintas            1         2       0      
 
-Cada paciente (repetidos_pacientes.tsv):
+8a. Cada paciente [tablas/8a_repetidos_por_paciente.tsv]:
  cohorte   paciente     condicion n_archivos n_muestras tipo                         muestras                            pareado
  TCGA-LUAD TCGA-44-2656 tumor     3          2          muestras distintas y réplica TCGA-44-2656-01A | TCGA-44-2656-01B no     
  TCGA-LUAD TCGA-44-2662 tumor     3          2          muestras distintas y réplica TCGA-44-2662-01A | TCGA-44-2662-01B si     
@@ -48,11 +50,12 @@ Cada paciente (repetidos_pacientes.tsv):
 Nivel en el que difieren, para cada par de archivos del mismo paciente (identificadores del modelo de datos del GDC):
   muestra = otro trozo del tumor; porción = misma muestra, otro trozo; analito = otra extracción;
   alícuota = mismo analito, otra alícuota. Placa (solo TCGA, derivada del código de barras): misma o distinta tanda de procesamiento.
+  [tablas/8a_nivel_diferencia_resumen.tsv]
  cohorte   condicion nivel_diferencia misma_placa pares
  TCGA-LUAD tumor     muestra          no          21   
  TCGA-LUAD tumor     alícuota         no          10   
 
-Cada par (repetidos_pares.tsv):
+8a. Cada par [tablas/8a_repetidos_por_par.tsv]:
  cohorte   paciente     condicion archivo_1                            archivo_2                            alicuota_1                   alicuota_2                   nivel_diferencia placa_1 placa_2 misma_placa
  TCGA-LUAD TCGA-44-5645 tumor     091d2c9e-a8cb-4212-a434-7c7d4fd75f7b 1c9ada61-d900-4498-9ef1-14a91212faf6 TCGA-44-5645-01B-04R-A277-07 TCGA-44-5645-01A-01R-A278-07 muestra          A277    A278    no         
  TCGA-LUAD TCGA-44-5645 tumor     091d2c9e-a8cb-4212-a434-7c7d4fd75f7b 5601dc73-ba9b-4f53-95ef-5fc3de23640c TCGA-44-5645-01B-04R-A277-07 TCGA-44-5645-01A-01R-1628-07 muestra          A277    1628    no         
@@ -86,7 +89,8 @@ Cada par (repetidos_pares.tsv):
  TCGA-LUAD TCGA-44-2665 tumor     ba8aebd8-07de-46c0-a28f-b2408c36f07f fc732523-d387-4a1d-ab81-34e44e869bac TCGA-44-2665-01A-01R-0946-07 TCGA-44-2665-01B-06R-A277-07 muestra          0946    A277    no         
  TCGA-LUAD TCGA-44-2665 tumor     e8da0b02-8b75-4a85-b91a-6f8d1582a95c fc732523-d387-4a1d-ab81-34e44e869bac TCGA-44-2665-01A-01R-A278-07 TCGA-44-2665-01B-06R-A277-07 muestra          A278    A277    no         
 
-Campos que más difieren entre los archivos de un mismo paciente (sin los identificadores, que difieren siempre):
+8c. Campos que más difieren entre los archivos de un mismo paciente (sin los identificadores, que difieren siempre;
+    las primeras 40 filas de tablas/8c_campos_resumen.tsv):
  cohorte   campo                                                                          identificador pacientes total
  TCGA-LUAD analysis.input_files.0.average_insert_size                                     no            11        11   
  TCGA-LUAD bam.analysis.metadata.read_groups.0.read_group_qcs.0.created_datetime          no            11        11   
@@ -129,11 +133,12 @@ Campos que más difieren entre los archivos de un mismo paciente (sin los identi
  TCGA-LUAD bam.cases.0.samples.0.portions.0.slides.1.percent_tumor_nuclei                 no            11        11   
  TCGA-LUAD bam.cases.0.samples.0.portions.0.slides.1.slide_id                             no            11        11   
 
-Lista completa: repetidos_campos_distintos.tsv y repetidos_campos_resumen.tsv
+8c. Lista completa: tablas/8c_campos_distintos.tsv y tablas/8c_campos_resumen.tsv
 
 PREGUNTA 9. ¿Qué anotaciones del GDC tienen los pacientes y las muestras?
 
-Lugares de los metadatos con anotaciones (descubiertos por el script: columnas que contienen 'annotation'):
+9a. Lugares de los metadatos con anotaciones (descubiertos por el script: columnas que contienen 'annotation')
+    [tablas/9a_lugares_de_anotaciones.tsv]:
  lugar                    campos                                                                                                                                                                                   anotaciones_max cohorte  
  annotations.             annotation_id, case_id, case_submitter_id, category, classification, created_datetime, entity_id, entity_submitter_id, entity_type, notes, state, status, submitter_id, updated_datetime 3               TCGA-LUAD
  cases.0.annotations.     annotation_id, case_id, case_submitter_id, category, classification, created_datetime, entity_id, entity_submitter_id, entity_type, notes, state, status, submitter_id, updated_datetime 3               TCGA-LUAD
@@ -142,16 +147,17 @@ Lugares de los metadatos con anotaciones (descubiertos por el script: columnas q
  annotations.             annotation_id, case_id, case_submitter_id, category, classification, created_datetime, entity_id, entity_submitter_id, entity_type, notes, state, status, updated_datetime               1               CPTAC-3  
  bam.annotations.         annotation_id, case_id, case_submitter_id, category, classification, created_datetime, entity_id, entity_submitter_id, entity_type, notes, state, status, updated_datetime               1               CPTAC-3  
 
-En qué lugares aparece cada anotación (unificadas por annotation_id; una anotación en varios lugares cuenta una vez):
+9a. En qué lugares aparece cada anotación (unificadas por annotation_id; una anotación en varios lugares cuenta una vez)
+    [tablas/9a_lugares_por_anotacion.tsv]:
  cohorte   en                                                                                anotaciones
  CPTAC-3   annotations. y bam.annotations.                                                    1         
  TCGA-LUAD annotations. y bam.annotations. y bam.cases.0.annotations. y cases.0.annotations. 99         
 
 Anotaciones sin identificador (unificadas por contenido): 0. Sin categoría: 0.
 
-Conflictos (misma anotación, contenido distinto según el lugar): ninguno.
+Conflictos (misma anotación, contenido distinto según el lugar): ninguno [tablas/9a_conflictos.tsv, vacía].
 
-Por cohorte, categoría, clasificación y nivel:
+9a. Por cohorte, categoría, clasificación y nivel [tablas/9a_por_categoria.tsv]:
  cohorte   categoria                                                                   clasificacion nivel    archivos pacientes en_tumores en_normales en_pacientes_con_par
  CPTAC-3   General                                                                     Notification  alícuota  1        1         1         0           1                   
  TCGA-LUAD Prior malignancy                                                            Notification  paciente 56       47        49         7           7                   
@@ -162,7 +168,9 @@ Por cohorte, categoría, clasificación y nivel:
  TCGA-LUAD Qualification metrics changed                                               Notification  paciente  3        2         3         0           0                   
  TCGA-LUAD Item may not meet study protocol                                            Observation   paciente  1        1         1         0           0                   
 
-Texto completo de cada nota: anotaciones.tsv
+9b. Texto completo de cada nota: tablas/9b_anotaciones.tsv
+
+Columnas que contienen 'annotation' sin la forma lugar.N.campo: ninguna [tablas/9a_columnas_no_interpretadas.tsv, vacía].
 
 Seo no tiene anotaciones del GDC (sus metadatos vienen de GEO y ENA).
 

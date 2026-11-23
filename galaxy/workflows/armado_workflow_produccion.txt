@@ -1,0 +1,25 @@
+Armado de los workflows de producción de Seo (scripts/armar_workflow_produccion.py)
+Origen: LUAD_Seo_RNAseq_conteos_v2.ga y LUAD_Seo_comparacion_recortes_v1.ga
+
+Estado de cada herramienta comparado con su paso de origen (se ignoran __page__, chromInfo, __input_ext):
+  fasterq_dump (v2 'Descarga SRA'): 0 diferencia(s) con el origen
+  FastQC (v2 'FastQC crudas'): 0 diferencia(s) con el origen
+  STAR (comparación 'STAR T0'): 0 diferencia(s) con el origen
+  featureCounts (comparación 'featureCounts T0'): 1 diferencia(s) con el origen: pe_parameters.only_both_ends True -> False
+  featureCounts desde BAM: idéntico al paso del workflow principal
+  flagstat desde BAM: idéntico al paso del workflow principal
+Conexiones: cada paso se conecta solo con pasos anteriores (se cumple en los dos workflows).
+LUAD_Seo_produccion_v1:
+  0 lista_corridas_ERR.txt: data_input | salidas marcadas: -
+  1 gencode_v36.gtf: data_input | salidas marcadas: -
+  2 Descarga SRA: toolshed.g2.bx.psu.edu/repos/iuc/sra_tools/fasterq_dump/3.1.1+galaxy1 | salidas marcadas: log_descarga
+  3 Aplanar pares: __FLATTEN__ | salidas marcadas: -
+  4 FastQC crudas: toolshed.g2.bx.psu.edu/repos/devteam/fastqc/fastqc/0.74+galaxy1 | salidas marcadas: fastqc_crudas_datos
+  5 STAR: toolshed.g2.bx.psu.edu/repos/iuc/rgrnastar/rna_star/2.7.11b+galaxy1 | salidas marcadas: star_log, star_genecounts, star_quimericos
+  6 featureCounts: toolshed.g2.bx.psu.edu/repos/iuc/featurecounts/featurecounts/2.1.1+galaxy1 | salidas marcadas: fc_conteos, fc_resumen
+  7 flagstat: toolshed.g2.bx.psu.edu/repos/devteam/samtools_flagstat/samtools_flagstat/2.0.8 | salidas marcadas: flagstat
+LUAD_Seo_produccion_desde_BAM_v1:
+  0 bam_STAR: data_collection_input | salidas marcadas: -
+  1 gencode_v36.gtf: data_input | salidas marcadas: -
+  2 featureCounts: toolshed.g2.bx.psu.edu/repos/iuc/featurecounts/featurecounts/2.1.1+galaxy1 | salidas marcadas: fc_conteos, fc_resumen
+  3 flagstat: toolshed.g2.bx.psu.edu/repos/devteam/samtools_flagstat/samtools_flagstat/2.0.8 | salidas marcadas: flagstat

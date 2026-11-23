@@ -15,6 +15,8 @@
 #   prob_A           x todo por encima de y -> A = 1; x igual a y -> A = 0,5
 #   fisher_2x2       11/0 contra 23/518, una cola: p = phyper(10, 34, 518, 11, cola superior)
 #   binomial_50      14 de 16 -> p = 274/65536 = 0,00418 (ejemplo de la placa 1758)
+#   categoria_A      (2026-11-20) 0,5 despreciable; 0,44 y 0,60 pequeño; 0,36 mediano;
+#                    0,75 y 0,17 grande; NA -> NA
 #   spearman         (2026-11-18) muestra E contra el perfil típico = 0,829; con un
 #                    empate = 0,638 (ejemplos de preguntas_repaso.md); vector
 #                    constante -> NA; descarta los pares con NA
@@ -23,6 +25,10 @@
 #   grupos_validos   grupos de 3, 2 y 1 elementos y un NA
 #   leer_tabla_validada  tabla correcta -> la lee; columna faltante, columna no
 #                    numérica y archivo inexistente -> se detiene (controles de error)
+#   salidas          (2026-11-20) preparar_salida crea tablas/ y figuras/; guardar_tabla
+#                    guarda en tablas/ (también una tabla sin filas, con su encabezado) y
+#                    se detiene si el nombre no termina en .tsv; guardar_figura deja el
+#                    PNG y el PDF; tabla_txt de una tabla vacía -> "(sin filas)"
 #
 # Uso (desde la carpeta TFM_LUAD):
 #   Rscript scripts/pruebas/probar_funciones_comunes.R
@@ -81,6 +87,11 @@ comprobar("un solo grupo -> NA", is.na(eta2_h(1:5, rep("A", 5))$eta2_H))
 comprobar("A = 1 si x está todo por encima", cerca(prob_A(6:10, 1:5)$A, 1))
 comprobar("A = 0,5 si x e y son iguales", cerca(prob_A(1:5, 1:5)$A, 0.5))
 
+comprobar("categoria_A: 0,5 / 0,44 / 0,60 / 0,36 / 0,75 / 0,17 / NA",
+          identical(categoria_A(c(0.5, 0.44, 0.60, 0.36, 0.75, 0.17, NA)),
+                    c("despreciable", "pequeño", "pequeño", "mediano", "grande", "grande", NA)),
+          paste(categoria_A(c(0.5, 0.44, 0.60, 0.36, 0.75, 0.17, NA)), collapse = ", "))
+
 cat("fisher_2x2 y binomial_50\n")
 f1 <- fisher_2x2(11, 0, 23, 518, cola = "mayor")
 comprobar("Fisher de una cola = hipergeométrica", cerca(f1$p, phyper(10, 34, 518, 11, lower.tail = FALSE), 1e-6),
@@ -116,6 +127,23 @@ comprobar("tabla correcta: la lee", !is.null(t) && nrow(t) == 2)
 comprobar("columna faltante: se detiene", se_detiene(leer_tabla_validada(tmp, c("archivo", "no_existe"))))
 comprobar("columna no numérica: se detiene", se_detiene(leer_tabla_validada(tmp, c("texto"), numericas = "texto")))
 comprobar("archivo inexistente: se detiene", se_detiene(leer_tabla_validada(file.path(tempdir(), "no_hay.tsv"), "a")))
+
+cat("salidas: preparar_salida, guardar_tabla, guardar_figura, tabla_txt\n")
+dsal <- file.path(tempdir(), "prueba_salidas"); unlink(dsal, recursive = TRUE)
+preparar_salida(dsal)
+comprobar("crea tablas/ y figuras/", all(dir.exists(file.path(dsal, c("tablas", "figuras")))))
+r1 <- guardar_tabla(data.table::data.table(a = 1:2, b = c("x", "y")), dsal, "2a_prueba.tsv")
+comprobar("guarda la tabla en tablas/ y devuelve la ruta relativa",
+          identical(r1, file.path("tablas", "2a_prueba.tsv")) &&
+            nrow(data.table::fread(file.path(dsal, r1))) == 2)
+guardar_tabla(data.table::data.table(cohorte = character(0), archivo = character(0)), dsal, "2c_vacia.tsv")
+comprobar("una tabla sin filas queda con su encabezado",
+          identical(readLines(file.path(dsal, "tablas", "2c_vacia.tsv")), "cohorte\tarchivo"))
+comprobar("nombre sin .tsv: se detiene", se_detiene(guardar_tabla(data.table::data.table(a = 1), dsal, "2a_prueba")))
+rf <- guardar_figura(function() plot(1:3), dsal, "2d_prueba", ancho = 600, alto = 400)
+comprobar("guardar_figura deja el PNG y el PDF en figuras/",
+          all(file.exists(file.path(dsal, rf))) && identical(basename(rf), c("2d_prueba.png", "2d_prueba.pdf")))
+comprobar("tabla_txt de una tabla vacía -> (sin filas)", identical(tabla_txt(data.table::data.table()), "(sin filas)"))
 
 cat(sprintf("\nResumen: %d OK, %d FALLA\n", n_ok, n_falla))
 if (n_falla > 0) quit(status = 1)

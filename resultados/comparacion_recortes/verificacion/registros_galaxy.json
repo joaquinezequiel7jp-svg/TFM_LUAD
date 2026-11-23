@@ -6416,7 +6416,7 @@
    "alias": "eu",
    "url": "https://usegalaxy.eu",
    "historia": "11ac94870d0bb33a0ed5ed4298cc1e42",
-   "leido": "2026-11-20T19:06:34",
+   "leido": "2026-11-20T19:18:45",
    "referencia_star": {
     "origen": "usegalaxy.org, historia bbd44e69cb8906b573ae87f97c897fca, job bbd44e69cb8906b50bab581e1ced5a2c (HID 465, STAR T0 ERR164568); par\u00e1metros id\u00e9nticos a HID 470 (T1 ERR164486, terminado ok) salvo las entradas",
     "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/rgrnastar/rna_star/2.7.11b+galaxy1",

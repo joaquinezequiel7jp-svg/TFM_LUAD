@@ -1,0 +1,42 @@
+{
+ "id": "eu:4838ba20a6d867651b70e65487bcce53",
+ "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/featurecounts/featurecounts/2.1.1+galaxy1",
+ "state": "ok",
+ "create_time": "2026-11-20T15:59:17.300776",
+ "params": {
+  "strand_specificity": "\"0\"",
+  "anno": "{\"__current_case__\": 2, \"anno_select\": \"history\", \"gff_feature_attribute\": \"gene_id\", \"gff_feature_type\": \"exon\", \"reference_gene_sets\": {\"values\": [{\"id\": 307998426, \"src\": \"hda\"}]}, \"summarization_level\": false}",
+  "format": "\"tabdel_short\"",
+  "include_feature_length_file": "false",
+  "pe_parameters": "{\"__current_case__\": 2, \"check_distance_enabled\": {\"P\": \"false\", \"__current_case__\": 1}, \"exclude_chimerics\": true, \"only_both_ends\": true, \"paired_end_status\": \"PE_fragments\"}",
+  "read_filtering_parameters": "{\"ignore_dup\": false, \"mapping_quality\": \"10\", \"primary\": false, \"splitonly\": \"\"}",
+  "extended_parameters": "{\"R\": false, \"by_read_group\": false, \"exon_exon_junction_read_counting_enabled\": {\"__current_case__\": 1, \"count_exon_exon_junction_reads\": \"\"}, \"frac_overlap\": \"0\", \"frac_overlap_feature\": \"0\", \"largest_overlap\": false, \"long_reads\": false, \"min_overlap\": \"1\", \"multifeatures\": {\"__current_case__\": 0, \"multifeat\": \"\"}, \"read_extension_3p\": \"0\", \"read_extension_5p\": \"0\", \"read_reduction\": \"\"}",
+  "chromInfo": "\"/data/db/reference_genomes/hg38/len/hg38.len\"",
+  "dbkey": "\"hg38\"",
+  "__input_ext": "\"input\""
+ },
+ "inputs": {
+  "alignment": {
+   "id": "eu:40160950115d555e616119c25511a957",
+   "src": "hda",
+   "uuid": "c304a851-25f5-4bf4-a1f3-3a7e8676bfe8"
+  },
+  "anno|reference_gene_sets": {
+   "id": "eu:40160950115d555e6e336784b8898392",
+   "src": "hda",
+   "uuid": "f8492ad1-2135-4ffc-8a4a-d6bbc2de7034"
+  }
+ },
+ "outputs": {
+  "output_short": {
+   "id": "eu:40160950115d555e9e411561f77357f9",
+   "src": "hda",
+   "uuid": "20a721e2-d095-46d4-b48e-c8354d2e1aad"
+  },
+  "output_summary": {
+   "id": "eu:40160950115d555e8c3bab331013d606",
+   "src": "hda",
+   "uuid": "98939a7c-e439-4296-9810-1e393ec16c6d"
+  }
+ }
+}

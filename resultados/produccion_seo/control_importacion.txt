@@ -1,0 +1,19 @@
+Control de importación de workflows (2026-11-23 08:04)
+
+LUAD_Seo_produccion_v1 (LUAD_Seo_produccion_v1.ga, sha256 9edd433af931):
+  importado en org: id f912e661fee3d39d
+  org (id f912e661fee3d39d): COINCIDE
+    STAR: completado por org (id f912e661fee3d39d) (valor por defecto del servidor): perf = {}
+  importado en eu: id 2a2dd5e1a4f4323a
+  eu (id 2a2dd5e1a4f4323a): COINCIDE
+    STAR: completado por eu (id 2a2dd5e1a4f4323a) (valor por defecto del servidor): perf = {}
+  eu contra org: COINCIDE (copias de los dos servidores)
+
+LUAD_Seo_produccion_desde_BAM_v1 (LUAD_Seo_produccion_desde_BAM_v1.ga, sha256 efcc5603e7b5):
+  importado en org: id 89a90413144f51ab
+  org (id 89a90413144f51ab): COINCIDE
+  importado en eu: id 098c1fd19d3e1be0
+  eu (id 098c1fd19d3e1be0): COINCIDE
+  eu contra org: COINCIDE (copias de los dos servidores)
+
+RESULTADO: todas las copias coinciden con el repositorio

@@ -15,12 +15,17 @@
 #   marcar_extremos(z, ...)   extremo sí/no para cada umbral, con el lado que corresponda
 #   eta2_h(valores, grupos)   Kruskal-Wallis y eta2_H
 #   prob_A(x, y)              A = P(x > y) (Mann-Whitney) y su p
+#   categoria_A(A)            tamaño del efecto de A: despreciable / pequeño / mediano / grande (agregada el 2026-11-20)
 #   fisher_2x2(a, b, c, d)    Fisher de una o dos colas, con razón de odds
 #   spearman(x, y)            correlación de Spearman (rho, p, n) sin los pares con NA (agregada el 2026-11-18)
 #   binomial_50(k, n)         binomial contra 50 %
 #   ajustar_bh(p)             q de Benjamini-Hochberg (respeta los NA)
 #   grupos_validos(g, minimo) qué elementos pertenecen a grupos con al menos `minimo`
 #   leer_tabla_validada(...)  lee una tabla y se detiene si falta algo
+#   preparar_salida(salida)   crea <salida>, <salida>/tablas y <salida>/figuras (agregadas el 2026-11-20:
+#   guardar_tabla(t, ...)       cada tabla del informe también queda como archivo en tablas/;
+#   guardar_figura(...)         cada figura en PNG y PDF en figuras/)
+#   tabla_txt(t)              una tabla como texto para el informe, sin cortar columnas anchas
 #
 # Prueba: scripts/pruebas/probar_funciones_comunes.R
 # =============================================================================
@@ -31,6 +36,7 @@ CONSTANTE_MAD <- 1.4826          # hace que la MAD equivalga al desvío estánda
 UMBRALES_EXTREMO <- c(2.5, 3.5, 5)   # Leys et al. 2013 (2,5); Iglewicz y Hoaglin 1993 (3,5); propio (5)
 MIN_GRUPO <- 3                   # mínimo de archivos por grupo para probar (convención declarada)
 CORTE_BOWLEY <- 0.2              # |Bowley| > 0,2 = "muy asimétrica" (convención declarada, revisable)
+CORTES_A <- c(pequeno = 0.06, mediano = 0.14, grande = 0.21)  # |A - 0,5|: Vargha y Delaney (2000), POR VERIFICAR en el original
 
 # -----------------------------------------------------------------------------
 # z robusto. Si la MAD es 0 (más de la mitad de los valores iguales a la mediana),
@@ -120,6 +126,16 @@ prob_A <- function(x, y) {
   list(A = A, p = p)
 }
 
+# Tamaño del efecto de A según la distancia a 0,5 (cortes CORTES_A; el lado no cambia la categoría).
+# Se redondea a 10 decimales para que, p. ej., A = 0,44 cuente como 0,06 y no como 0,0599999.
+categoria_A <- function(A) {
+  d <- round(abs(A - 0.5), 10)
+  ifelse(is.na(d), NA_character_,
+         ifelse(d >= CORTES_A[["grande"]], "grande",
+                ifelse(d >= CORTES_A[["mediano"]], "mediano",
+                       ifelse(d >= CORTES_A[["pequeno"]], "pequeño", "despreciable"))))
+}
+
 # -----------------------------------------------------------------------------
 # Fisher para una tabla 2x2:            evento sí | evento no
 #                         en el grupo       a     |     b
@@ -184,4 +200,40 @@ leer_tabla_validada <- function(ruta, columnas, numericas = character(0)) {
   if (length(no_num)) stop("Columnas que deberían ser numéricas y no lo son en ", ruta, ": ",
                            paste(no_num, collapse = ", "), call. = FALSE)
   t
+}
+
+# -----------------------------------------------------------------------------
+# Salidas de los scripts (2026-11-20, aprobado por el usuario). Estructura:
+#   <salida>/<informe>.txt y sessionInfo_<script>.txt
+#   <salida>/tablas/<código>_<nombre>.tsv   (TODA tabla que aparece en el informe)
+#   <salida>/figuras/<código>_<nombre>.png y .pdf
+# El código es el de la salida en la "Tabla única de las 13 preguntas" (p. ej., 2a, 3b).
+# guardar_tabla y guardar_figura devuelven la ruta relativa a <salida>, para citarla
+# en el informe. Una tabla sin filas se guarda igual (solo el encabezado): así se ve
+# que se calculó y dio vacía.
+# -----------------------------------------------------------------------------
+preparar_salida <- function(salida, figuras = TRUE) {
+  for (d in c(salida, file.path(salida, c("tablas", if (figuras) "figuras"))))
+    dir.create(d, recursive = TRUE, showWarnings = FALSE)
+  invisible(salida)
+}
+guardar_tabla <- function(t, salida, nombre) {
+  if (!grepl("\\.tsv$", nombre)) stop("El nombre de la tabla debe terminar en .tsv: ", nombre, call. = FALSE)
+  ruta <- file.path(salida, "tablas", nombre)
+  t <- as.data.table(t)
+  if (!ncol(t)) file.create(ruta) else fwrite(t, ruta, sep = "\t")   # tabla sin columnas: archivo vacío
+  invisible(file.path("tablas", nombre))   # invisible: Rscript no la imprime en la consola
+}
+guardar_figura <- function(dibujar, salida, nombre, ancho = 1800, alto = 1400, res = 130) {
+  base <- file.path(salida, "figuras", nombre)
+  png(paste0(base, ".png"), width = ancho, height = alto, res = res)
+  tryCatch(dibujar(), finally = dev.off())
+  pdf(paste0(base, ".pdf"), width = ancho / res, height = alto / res)
+  tryCatch(dibujar(), finally = dev.off())
+  invisible(file.path("figuras", paste0(nombre, c(".png", ".pdf"))))
+}
+tabla_txt <- function(t) {
+  if (is.null(t) || !nrow(t)) return("(sin filas)")
+  ant <- options(width = 10000); on.exit(options(ant))
+  capture.output(print(as.data.frame(t), row.names = FALSE, right = FALSE))
 }

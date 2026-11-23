@@ -1,0 +1,45 @@
+{
+ "id": "bbd44e69cb8906b532e99fe986da56af",
+ "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/featurecounts/featurecounts/2.1.1+galaxy1",
+ "tool_version": null,
+ "state": "ok",
+ "create_time": "2026-11-20T22:56:25.901142",
+ "params": {
+  "strand_specificity": "\"0\"",
+  "anno": "{\"__current_case__\": 2, \"anno_select\": \"history\", \"gff_feature_attribute\": \"gene_id\", \"gff_feature_type\": \"exon\", \"reference_gene_sets\": {\"values\": [{\"id\": 187224944, \"src\": \"hda\"}]}, \"summarization_level\": false}",
+  "format": "\"tabdel_short\"",
+  "include_feature_length_file": "false",
+  "pe_parameters": "{\"__current_case__\": 2, \"check_distance_enabled\": {\"P\": \"false\", \"__current_case__\": 1}, \"exclude_chimerics\": true, \"only_both_ends\": false, \"paired_end_status\": \"PE_fragments\"}",
+  "read_filtering_parameters": "{\"ignore_dup\": false, \"mapping_quality\": \"10\", \"primary\": false, \"splitonly\": \"\"}",
+  "extended_parameters": "{\"R\": false, \"by_read_group\": false, \"exon_exon_junction_read_counting_enabled\": {\"__current_case__\": 1, \"count_exon_exon_junction_reads\": \"\"}, \"frac_overlap\": \"0\", \"frac_overlap_feature\": \"0\", \"largest_overlap\": false, \"long_reads\": false, \"min_overlap\": \"1\", \"multifeatures\": {\"__current_case__\": 0, \"multifeat\": \"\"}, \"read_extension_3p\": \"0\", \"read_extension_5p\": \"0\", \"read_reduction\": \"\"}",
+  "chromInfo": "\"/cvmfs/data.galaxyproject.org/managed/len/ucsc/hg38.len\"",
+  "dbkey": "\"hg38\"",
+  "__input_ext": "\"input\""
+ },
+ "inputs": {
+  "alignment": {
+   "id": "f9cad7b01a472135b41855045f62d780",
+   "src": "hda",
+   "uuid": "eb9e9e9b-cf45-4221-b884-bcd82ea7dbb1"
+  },
+  "anno|reference_gene_sets": {
+   "id": "f9cad7b01a4721356c809208159a0202",
+   "src": "hda",
+   "uuid": "6edfe103-6feb-4863-8c61-73b0a588881c"
+  }
+ },
+ "outputs": {
+  "output_short": {
+   "id": "f9cad7b01a472135301170265b78694e",
+   "src": "hda",
+   "uuid": "e84f0a88-2ea0-4fe7-b496-1517576f217d"
+  },
+  "output_summary": {
+   "id": "f9cad7b01a4721350932f3bceb1056af",
+   "src": "hda",
+   "uuid": "e0bd3ca6-d7e0-421c-bce9-fbc354ffa8e2"
+  }
+ },
+ "servidor": "https://usegalaxy.org",
+ "cambio_declarado": "only_both_ends = false"
+}

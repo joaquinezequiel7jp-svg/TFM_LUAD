@@ -1,0 +1,12 @@
+cohorte	paciente	condicion	n_archivos	n_muestras	tipo	muestras	pareado
+TCGA-LUAD	TCGA-44-2656	tumor	3	2	muestras distintas y réplica	TCGA-44-2656-01A | TCGA-44-2656-01B	no
+TCGA-LUAD	TCGA-44-2662	tumor	3	2	muestras distintas y réplica	TCGA-44-2662-01A | TCGA-44-2662-01B	si
+TCGA-LUAD	TCGA-44-2665	tumor	3	2	muestras distintas y réplica	TCGA-44-2665-01A | TCGA-44-2665-01B	si
+TCGA-LUAD	TCGA-44-2666	tumor	3	2	muestras distintas y réplica	TCGA-44-2666-01A | TCGA-44-2666-01B	no
+TCGA-LUAD	TCGA-44-2668	tumor	3	2	muestras distintas y réplica	TCGA-44-2668-01A | TCGA-44-2668-01B	si
+TCGA-LUAD	TCGA-44-3917	tumor	2	2	muestras distintas	TCGA-44-3917-01A | TCGA-44-3917-01B	no
+TCGA-LUAD	TCGA-44-3918	tumor	3	2	muestras distintas y réplica	TCGA-44-3918-01A | TCGA-44-3918-01B	no
+TCGA-LUAD	TCGA-44-4112	tumor	3	2	muestras distintas y réplica	TCGA-44-4112-01A | TCGA-44-4112-01B	no
+TCGA-LUAD	TCGA-44-5645	tumor	3	2	muestras distintas y réplica	TCGA-44-5645-01A | TCGA-44-5645-01B	si
+TCGA-LUAD	TCGA-44-6147	tumor	3	2	muestras distintas y réplica	TCGA-44-6147-01A | TCGA-44-6147-01B	si
+TCGA-LUAD	TCGA-44-6775	tumor	3	2	muestras distintas y réplica	TCGA-44-6775-01A | TCGA-44-6775-01C	no

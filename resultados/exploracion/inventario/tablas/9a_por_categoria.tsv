@@ -1,0 +1,9 @@
+cohorte	categoria	clasificacion	nivel	archivos	pacientes	en_tumores	en_normales	en_pacientes_con_par
+CPTAC-3	General	Notification	alícuota	1	1	1	0	1
+TCGA-LUAD	Prior malignancy	Notification	paciente	56	47	49	7	7
+TCGA-LUAD	Synchronous malignancy	Notification	paciente	17	14	14	3	3
+TCGA-LUAD	History of unacceptable prior treatment related to a prior/other malignancy	Notification	paciente	10	6	8	2	2
+TCGA-LUAD	History of acceptable prior treatment related to a prior/other malignancy	Notification	paciente	7	7	7	0	0
+TCGA-LUAD	Neoadjuvant therapy	Notification	paciente	5	4	4	1	1
+TCGA-LUAD	Qualification metrics changed	Notification	paciente	3	2	3	0	0
+TCGA-LUAD	Item may not meet study protocol	Observation	paciente	1	1	1	0	0

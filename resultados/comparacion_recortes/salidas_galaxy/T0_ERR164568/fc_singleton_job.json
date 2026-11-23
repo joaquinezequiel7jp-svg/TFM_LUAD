@@ -1,0 +1,45 @@
+{
+ "id": "4838ba20a6d8676508a93c5dfb9e5efb",
+ "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/featurecounts/featurecounts/2.1.1+galaxy1",
+ "tool_version": null,
+ "state": "ok",
+ "create_time": "2026-11-20T22:35:13.594030",
+ "params": {
+  "strand_specificity": "\"0\"",
+  "anno": "{\"__current_case__\": 2, \"anno_select\": \"history\", \"gff_feature_attribute\": \"gene_id\", \"gff_feature_type\": \"exon\", \"reference_gene_sets\": {\"values\": [{\"id\": 307998426, \"src\": \"hda\"}]}, \"summarization_level\": false}",
+  "format": "\"tabdel_short\"",
+  "include_feature_length_file": "false",
+  "pe_parameters": "{\"__current_case__\": 2, \"check_distance_enabled\": {\"P\": \"false\", \"__current_case__\": 1}, \"exclude_chimerics\": true, \"only_both_ends\": false, \"paired_end_status\": \"PE_fragments\"}",
+  "read_filtering_parameters": "{\"ignore_dup\": false, \"mapping_quality\": \"10\", \"primary\": false, \"splitonly\": \"\"}",
+  "extended_parameters": "{\"R\": false, \"by_read_group\": false, \"exon_exon_junction_read_counting_enabled\": {\"__current_case__\": 1, \"count_exon_exon_junction_reads\": \"\"}, \"frac_overlap\": \"0\", \"frac_overlap_feature\": \"0\", \"largest_overlap\": false, \"long_reads\": false, \"min_overlap\": \"1\", \"multifeatures\": {\"__current_case__\": 0, \"multifeat\": \"\"}, \"read_extension_3p\": \"0\", \"read_extension_5p\": \"0\", \"read_reduction\": \"\"}",
+  "chromInfo": "\"/data/db/reference_genomes/hg38/len/hg38.len\"",
+  "dbkey": "\"hg38\"",
+  "__input_ext": "\"input\""
+ },
+ "inputs": {
+  "alignment": {
+   "id": "40160950115d555e616119c25511a957",
+   "src": "hda",
+   "uuid": "c304a851-25f5-4bf4-a1f3-3a7e8676bfe8"
+  },
+  "anno|reference_gene_sets": {
+   "id": "40160950115d555e6e336784b8898392",
+   "src": "hda",
+   "uuid": "f8492ad1-2135-4ffc-8a4a-d6bbc2de7034"
+  }
+ },
+ "outputs": {
+  "output_short": {
+   "id": "40160950115d555e79b2f2f9cbd420a0",
+   "src": "hda",
+   "uuid": "c378cba1-aa35-40c7-815b-9d41cd8347c4"
+  },
+  "output_summary": {
+   "id": "40160950115d555e5fa58d6bf15b1ea0",
+   "src": "hda",
+   "uuid": "12a1b589-275c-4231-b959-91c498e20dbb"
+  }
+ },
+ "servidor": "https://usegalaxy.eu",
+ "cambio_declarado": "only_both_ends = false"
+}

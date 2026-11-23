@@ -1,0 +1,5 @@
+cohorte	clase_hebra	N
+CPTAC-3	con hebra (> 0,9)	443
+TCGA-LUAD	sin hebra	527
+TCGA-LUAD	con hebra (> 0,9)	22
+TCGA-LUAD	sin clasificar	1

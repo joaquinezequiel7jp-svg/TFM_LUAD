@@ -1,6 +1,6 @@
 Verificación de la comparación de recortes - invocación bb7b0b4a0228886a (leído 2026-11-18T18:30:06)
 Combinaciones rama x muestra: 18 | completas (STAR y featureCounts válidos): 18
-Servidor externo 'eu': https://usegalaxy.eu, historia 11ac94870d0bb33a0ed5ed4298cc1e42 (leído 2026-11-20T19:06:34); 3 jobs leídos; STAR comparado con la referencia: usegalaxy.org, historia bbd44e69cb8906b573ae87f97c897fca, job bbd44e69cb8906b50bab581e1ced5a2c (HID 465, STAR T0 ERR164568); parámetros idénticos a HID 470 (T1 ERR164486, terminado ok) salvo las entradas
+Servidor externo 'eu': https://usegalaxy.eu, historia 11ac94870d0bb33a0ed5ed4298cc1e42 (leído 2026-11-20T19:18:45); 3 jobs leídos; STAR comparado con la referencia: usegalaxy.org, historia bbd44e69cb8906b573ae87f97c897fca, job bbd44e69cb8906b50bab581e1ced5a2c (HID 465, STAR T0 ERR164568); parámetros idénticos a HID 470 (T1 ERR164486, terminado ok) salvo las entradas
 
 rama  muestra     estado                    STAR válidos/jobs  featureCounts válidos/jobs
 T0    ERR164486   completo                  1/2                 1/2

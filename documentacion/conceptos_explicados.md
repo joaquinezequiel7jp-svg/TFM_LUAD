@@ -603,3 +603,12 @@ Los p-valores dicen si se rechaza la hipótesis nula. A, η² y las proporciones
 | Confusión técnica contra tumor/normal | Ahora | Si hay que excluir o corregir para que el clasificador no aprenda el artefacto |
 | Efecto de cohorte (poli-A contra depleción de ribosomal) | Ya incorporado | Diseño LOCO y centrado por cohorte; genes que difieren por protocolo (p. ej., histonas sin cola poli-A) |
 | Genes del panel sensibles a lo técnico | Después de tener el panel | Marcar y reportar (el LOCO ya prueba la reproducibilidad) |
+
+## 16. Galaxy: historias, almacenamientos, purga y controles de la producción (2026-11-23)
+
+- **Historia:** la "carpeta" de Galaxy donde quedan los datasets. Un workflow usa datasets de la historia en que corre; por eso cada historia necesita su GTF. Producción: una historia por servidor (D2).
+- **Almacenamientos:** permanente (cuota de 268 GB por servidor) y temporal (se borra solo: 30 días en .org, 60 en .eu). Una historia tiene un almacenamiento "preferido" (donde va lo que se sube); una invocación puede mandar intermedios y salidas a almacenamientos distintos. El GTF del piloto venció porque la historia tenía preferido el temporal.
+- **Purgar:** borrar de forma permanente y liberar espacio (no se deshace). Galaxy guarda cada archivo físico una vez; si dos elementos lo comparten (p. ej., el FASTQ y su copia en la colección aplanada), el espacio se libera recién cuando se purgan los dos (D5).
+- **UUID:** identificador único de 32 caracteres hexadecimales. La versión está escrita dentro del código (primer dígito del tercer bloque): versión 4 = al azar; versión 5 = calculado a partir de un nombre (el mismo nombre da el mismo UUID). Galaxy exige versión 4; el generador toma el UUID calculado del nombre y le pone la marca de versión 4 (reproducible y válido; error y corrección del 22/11).
+- **Parámetros completados por el servidor:** lo que el `.ga` no fija, Galaxy lo completa con su valor por defecto al importar o al correr (p. ej., `perf` de STAR: `outBAMsortingBinsN = 50`). Por eso cada trabajo se controla con tres reglas: lo que fija el `.ga` (R-a), lo completado igual en toda la producción (R-b) y STAR y featureCounts contra sus trabajos de referencia (R-c) (D3).
+- **Relanzar:** relanzar un trabajo dentro de la misma invocación (`rerun_remap_job_id`) dejó los pasos siguientes en pausa el 9/11; por eso la producción relanza con una invocación nueva de una sola corrida en el otro servidor (D1).

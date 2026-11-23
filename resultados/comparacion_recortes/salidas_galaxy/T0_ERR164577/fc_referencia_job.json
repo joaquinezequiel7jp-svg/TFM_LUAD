@@ -1,0 +1,43 @@
+{
+ "id": "bbd44e69cb8906b5dab8585470c346c6",
+ "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/featurecounts/featurecounts/2.1.1+galaxy1",
+ "state": "ok",
+ "create_time": "2026-11-04T00:26:52.649776",
+ "params": {
+  "pe_parameters": "{\"__current_case__\": 2, \"check_distance_enabled\": {\"P\": \"false\", \"__current_case__\": 1}, \"exclude_chimerics\": true, \"only_both_ends\": true, \"paired_end_status\": \"PE_fragments\"}",
+  "read_filtering_parameters": "{\"ignore_dup\": false, \"mapping_quality\": \"10\", \"primary\": false, \"splitonly\": \"\"}",
+  "strand_specificity": "\"0\"",
+  "__workflow_invocation_uuid__": "\"69b83cccd7e611f1a434bc24110164aa\"",
+  "dbkey": "\"hg38\"",
+  "__input_ext": "\"input\"",
+  "anno": "{\"__current_case__\": 2, \"anno_select\": \"history\", \"gff_feature_attribute\": \"gene_id\", \"gff_feature_type\": \"exon\", \"reference_gene_sets\": {\"values\": [{\"id\": 184872639, \"src\": \"hda\"}]}, \"summarization_level\": false}",
+  "chromInfo": "\"/cvmfs/data.galaxyproject.org/managed/len/ucsc/hg38.len\"",
+  "extended_parameters": "{\"R\": false, \"by_read_group\": false, \"exon_exon_junction_read_counting_enabled\": {\"__current_case__\": 1, \"count_exon_exon_junction_reads\": \"\"}, \"frac_overlap\": \"0\", \"frac_overlap_feature\": \"0\", \"largest_overlap\": false, \"long_reads\": false, \"min_overlap\": \"1\", \"multifeatures\": {\"__current_case__\": 0, \"multifeat\": \"\"}, \"read_extension_3p\": \"0\", \"read_extension_5p\": \"0\", \"read_reduction\": \"\"}",
+  "format": "\"tabdel_short\"",
+  "include_feature_length_file": "false"
+ },
+ "inputs": {
+  "alignment": {
+   "id": "f9cad7b01a472135b41855045f62d780",
+   "src": "hda",
+   "uuid": "eb9e9e9b-cf45-4221-b884-bcd82ea7dbb1"
+  },
+  "anno|reference_gene_sets": {
+   "id": "f9cad7b01a472135ca10e8647740ffc3",
+   "src": "hda",
+   "uuid": "77e3ef64-9346-48b5-84e4-ecbe066810cf"
+  }
+ },
+ "outputs": {
+  "output_short": {
+   "id": "f9cad7b01a472135179b009a7d396e1b",
+   "src": "hda",
+   "uuid": "c5cd3271-5abe-42fb-bc34-579e4e98d3a7"
+  },
+  "output_summary": {
+   "id": "f9cad7b01a472135450d2f421a473fdc",
+   "src": "hda",
+   "uuid": "aeedbcf4-c906-434f-9fb6-dca487dfeb42"
+  }
+ }
+}

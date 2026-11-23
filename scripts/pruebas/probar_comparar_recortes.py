@@ -14,10 +14,17 @@ Los resultados esperados se calculan aquí por otro camino, no con el script.
   Escenario C  como A, sin T0 de ERR1 (plan B)                         -> T0, ERR1 fuera de la regla
   Escenario D  como B, y T1 de ERR3 con 10 % de "too short" (T4: 1 %)  -> T4
   Escenario E  errores de entrada: falta --salida; carpeta de datos inexistente
+  Escenario F  (2026-11-21) como A, más featureCounts contando los pares Singleton:
+               T0 ERR1: los 20 000 Singleton pasan a asignadas (12 000) y a calidad de
+               mapeo (8 000); total igual; un solo parámetro distinto (only_both_ends)
+               -> control del total se cumple, "solo cambia only_both_ends" = True;
+               T0 ERR2: 5 000 más asignadas pero desaparecen 20 000 Singleton (total
+               distinto) y dos parámetros distintos -> el control y los parámetros lo avisan
 
 Uso (desde la carpeta TFM_LUAD):  python scripts/pruebas/probar_comparar_recortes.py
 """
 import csv
+import json
 import math
 import subprocess
 import sys
@@ -76,10 +83,27 @@ def escribir_star(carpeta, rama, muestra, esc):
               "N_noFeature\t50000\t60000\t60000", "N_ambiguous\t30000\t1000\t1000"]
     lineas += [f"{g}\t{v}\t{round(v * (1 - h2))}\t{round(v * h2)}" for g, v in c.items()]
     (carpeta / "star_genecounts.tab").write_text("\n".join(lineas) + "\n", encoding="utf-8")
-    if esc in ("A",) and rama == "T0" and muestra == "ERR1":
-        (carpeta / "fc_conteos.tsv").write_text("Geneid\tERR1\n" + "".join(f"{g}\t{v}\n" for g, v in c.items()), encoding="utf-8")
-        (carpeta / "fc_resumen.tsv").write_text(f"Status\tERR1\nAssigned\t{int(sum(c.values()) * 0.98)}\nUnassigned_Singleton\t20000\nUnassigned_NoFeatures\t100\n",
+    if esc in ("A", "F") and rama == "T0" and muestra in (("ERR1",) if esc == "A" else ("ERR1", "ERR2")):
+        (carpeta / "fc_conteos.tsv").write_text(f"Geneid\t{muestra}\n" + "".join(f"{g}\t{v}\n" for g, v in c.items()), encoding="utf-8")
+        asig = int(sum(c.values()) * 0.98)
+        (carpeta / "fc_resumen.tsv").write_text(f"Status\t{muestra}\nAssigned\t{asig}\nUnassigned_Singleton\t20000\nUnassigned_NoFeatures\t100\n",
                                                 encoding="utf-8")
+        if esc == "F":
+            if muestra == "ERR1":   # los 20 000 Singleton se reparten: 12 000 asignadas, 8 000 calidad de mapeo
+                res = f"Assigned\t{asig + 12000}\nUnassigned_Singleton\t0\nUnassigned_MappingQuality\t8000\nUnassigned_NoFeatures\t100\n"
+                pe_nuevo = {"only_both_ends": "false", "exclude_chimerics": "true"}
+            else:                   # total distinto (control negativo) y dos parámetros distintos
+                res = f"Assigned\t{asig + 5000}\nUnassigned_Singleton\t0\nUnassigned_NoFeatures\t100\n"
+                pe_nuevo = {"only_both_ends": "false", "exclude_chimerics": "false"}
+            (carpeta / "fc_singleton_resumen.tsv").write_text(f"Status\t{muestra}\n" + res, encoding="utf-8")
+            (carpeta / "fc_singleton_conteos.tsv").write_text(f"Geneid\t{muestra}\n" + "".join(f"{g}\t{v}\n" for g, v in c.items()),
+                                                              encoding="utf-8")
+            def job(pe):
+                return {"id": "x", "tool_id": "featurecounts", "params": {
+                    "pe_parameters": json.dumps(pe), "anno": json.dumps({"reference_gene_sets": {"values": [{"id": "gtf", "src": "hda"}]}}),
+                    "alignment": json.dumps({"values": [{"id": "bam", "src": "hda"}]}), "chromInfo": "\"/x/hg38.len\""}}
+            (carpeta / "fc_referencia_job.json").write_text(json.dumps(job({"only_both_ends": "true", "exclude_chimerics": "true"})), encoding="utf-8")
+            (carpeta / "fc_singleton_job.json").write_text(json.dumps(job(pe_nuevo)), encoding="utf-8")
     return c
 
 
@@ -186,6 +210,36 @@ with tempfile.TemporaryDirectory() as tmp:
     sal = Path(tmp) / "sal_D"
     r = correr(preparar(tmp, "D"), sal, dis, fq)
     comprobar("elige T4", r.returncode == 0 and "elegida por la regla: T4" in r.stdout, r.stderr[-600:] + r.stdout)
+
+    print("\nEscenario F: featureCounts contando los pares Singleton")
+    sal = Path(tmp) / "sal_F"
+    r = correr(preparar(tmp, "F"), sal, dis, fq)
+    comprobar("termina sin error y sigue eligiendo T0", r.returncode == 0 and "elegida por la regla: T0" in r.stdout, r.stderr[-600:] + r.stdout)
+    if r.returncode == 0:
+        s1 = {x["muestra"]: x for x in leer(sal / "featurecounts_singleton.tsv")}
+        suma1 = sum(base("ERR1").values()); asig1 = int(suma1 * 0.98)
+        x = s1.get("ERR1", {})
+        comprobar(f"ERR1: fc pares completos {100 * asig1 / CRUDOS:.3f} %, con Singleton {100 * (asig1 + 12000) / CRUDOS:.3f} %, "
+                  f"diferencia con STAR {100 * (asig1 + 12000 - suma1) / CRUDOS:.3f}",
+                  abs(float(x.get("pct_asignadas_fc_pares_completos", "nan")) - 100 * asig1 / CRUDOS) < 0.001
+                  and abs(float(x.get("pct_asignadas_fc_con_singleton", "nan")) - 100 * (asig1 + 12000) / CRUDOS) < 0.001
+                  and abs(float(x.get("dif_con_singleton_menos_star", "nan")) - 100 * (asig1 + 12000 - suma1) / CRUDOS) < 0.001, x)
+        comprobar("ERR1: Singleton 2,0 -> 0,0 %; calidad de mapeo 0,0 -> 0,8 %",
+                  x.get("pct_singleton_antes") == "2.0" and x.get("pct_singleton_ahora") == "0.0"
+                  and x.get("pct_calidad_mapeo_antes") == "0.0" and x.get("pct_calidad_mapeo_ahora") == "0.8", x)
+        comprobar("ERR1: control del total se cumple; un solo parámetro distinto (only_both_ends)",
+                  x.get("control_total_igual") == "True" and x.get("solo_cambia_only_both_ends") == "True"
+                  and x.get("parametros_distintos") == "pe_parameters|only_both_ends", x)
+        y = s1.get("ERR2", {})
+        comprobar("ERR2 (control negativo): total distinto y dos parámetros distintos",
+                  y.get("control_total_igual") == "False" and y.get("solo_cambia_only_both_ends") == "False"
+                  and "exclude_chimerics" in y.get("parametros_distintos", ""), y)
+        txt = (sal / "comparacion_recortes.txt").read_text(encoding="utf-8")
+        comprobar("informe: sección de sensibilidad, control que nombra ERR2 y los parámetros",
+                  "SENSIBILIDAD: featureCounts contando también los pares Singleton" in txt and "NO se cumple en ERR2" in txt
+                  and "ERR1: pe_parameters|only_both_ends" in txt, txt[txt.find("SENSIBILIDAD"):][:900])
+        comprobar("sin archivos de Singleton (escenario A) no hay tabla de sensibilidad",
+                  not (Path(tmp) / "sal_A" / "featurecounts_singleton.tsv").exists())
 
     print("\nEscenario E: errores de entrada")
     r = subprocess.run([sys.executable, str(SCRIPT), "--datos", str(Path(tmp) / "datos_A")], capture_output=True, text=True)

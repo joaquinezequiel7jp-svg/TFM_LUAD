@@ -1,0 +1,52 @@
+Plan de producción de Seo (scripts/armar_plan_produccion.py)
+Corridas del diseño: 164 (87 tumores, 77 normales).
+
+Por tanda (pares = pacientes con tumor y normal en la tanda):
+  reusadas: 6 corridas, 3 pares, serie C 4 / S 2, servidor eu, org; estado: {'reusada (STAR de la comparación)': 6}
+  piloto: 4 corridas, 2 pares, serie C 2 / S 2, servidor org; estado: {'listo': 4}
+  tanda_01: 20 corridas, 10 pares, serie C 20 / S 0, servidor eu; estado: {'listo': 20}
+  tanda_02: 16 corridas, 8 pares, serie C 16 / S 0, servidor org; estado: {'listo': 16}
+  tanda_03: 12 corridas, 6 pares, serie C 12 / S 0, servidor eu; estado: {'listo': 12}
+  tanda_04: 16 corridas, 8 pares, serie C 0 / S 16, servidor org; estado: {'listo': 16}
+  tanda_05: 20 corridas, 10 pares, serie C 0 / S 20, servidor eu; estado: {'listo': 20}
+  tanda_06: 20 corridas, 10 pares, serie C 0 / S 20, servidor org; estado: {'listo': 20}
+  tanda_07: 20 corridas, 10 pares, serie C 0 / S 20, servidor eu; estado: {'listo': 20}
+  tanda_08: 10 corridas, 5 pares, serie C 0 / S 10, servidor org; estado: {'listo': 10}
+  lote_2011: 10 corridas, 5 pares, serie C 0 / S 10, servidor eu; estado: {'espera prueba de descarga': 10}
+  tanda_09_opcional: 10 corridas, 0 pares, serie C 9 / S 1, servidor org; estado: {'opcional': 10}
+
+Reusadas (R3; STAR de la comparación de recortes):
+  LC_C19: ERR164568 (tumor, eu), ERR164486 (normal, org) -> servidor mixto (aceptado y declarado, 22/11)
+  LC_C28: ERR164577 (tumor, org), ERR164492 (normal, org)
+  LC_S6: ERR164586 (tumor, org), ERR164505 (normal, org)
+
+Balance de pares por serie y servidor (sin reusadas ni opcionales):
+  org: serie C 9, serie S 24
+  eu: serie C 16, serie S 25
+
+Lote 2011 (R4): tumores sin FASTQ en ENA y su resubida declarada:
+  LC_S1:
+    original ERR062334: ENA 0 pares, 0 bases, FASTQ no | NCBI 35853815 pares, 7242470630 bases
+    resubida ERR318891: ENA 35853815 pares, 7242470630 bases, FASTQ si | NCBI 35853815 pares, 7242470630 bases | archivo subido: LC_S1_cRNA_sequence_R1.txt.gz
+    control de equivalencia: pasa (nombre LC_S1_cRNA y mismo tamaño en NCBI (35853815 pares, 7242470630 bases))
+  LC_S2:
+    original ERR062335: ENA 0 pares, 0 bases, FASTQ no | NCBI 44654797 pares, 9020268994 bases
+    resubida ERR318892: ENA 44654797 pares, 9020268994 bases, FASTQ si | NCBI 44654797 pares, 9020268994 bases | archivo subido: LC_S2_cRNA_sequence_R1.txt.gz
+    control de equivalencia: pasa (nombre LC_S2_cRNA y mismo tamaño en NCBI (44654797 pares, 9020268994 bases))
+  LC_S3:
+    original ERR062336: ENA 0 pares, 0 bases, FASTQ no | NCBI 52449083 pares, 10594714766 bases
+    resubida ERR318893: ENA 52449083 pares, 10594714766 bases, FASTQ si | NCBI 52449083 pares, 10594714766 bases | archivo subido: LC_S3_cRNA_sequence_R1.txt.gz
+    control de equivalencia: pasa (nombre LC_S3_cRNA y mismo tamaño en NCBI (52449083 pares, 10594714766 bases))
+  LC_S4:
+    original ERR062337: ENA 0 pares, 0 bases, FASTQ no | NCBI 48421741 pares, 9781191682 bases
+    resubida ERR318894: ENA 48421741 pares, 9781191682 bases, FASTQ si | NCBI 48421741 pares, 9781191682 bases | archivo subido: LC_S4_cRNA_sequence_R1.txt.gz
+    control de equivalencia: pasa (nombre LC_S4_cRNA y mismo tamaño en NCBI (48421741 pares, 9781191682 bases))
+  LC_S5:
+    original ERR062338: ENA 0 pares, 0 bases, FASTQ no | NCBI 46449533 pares, 9382805666 bases
+    resubida ERR318895: ENA 46449533 pares, 9382805666 bases, FASTQ si | NCBI 46449533 pares, 9382805666 bases | archivo subido: LC_S5_cRNA_sequence_R1.txt.gz
+    control de equivalencia: pasa (nombre LC_S5_cRNA y mismo tamaño en NCBI (46449533 pares, 9382805666 bases))
+  Prueba de descarga: sin resultado todavía (la tanda lote_2011 espera)
+
+Corridas a descargar sin lecturas de ENA (no se podrá comprobar que la descarga esté completa): ninguna
+
+Listas escritas (solo corridas listas para lanzar u opcionales): piloto__org.txt (4), tanda_01__eu.txt (20), tanda_02__org.txt (16), tanda_03__eu.txt (12), tanda_04__org.txt (16), tanda_05__eu.txt (20), tanda_06__org.txt (20), tanda_07__eu.txt (20), tanda_08__org.txt (10), tanda_09_opcional__org.txt (10)
