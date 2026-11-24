@@ -1,0 +1,8 @@
+Producción de Seo: preparar historias (2026-11-24 12:05)  [--sin-lanzar]
+
+[org] crearía la historia 'TFM LUAD Seo - produccion (org)', con almacenamiento preferido corral4,
+  y subiría el GTF desde https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_36/gencode.v36.annotation.gtf.gz (descomprimido; control 1383072363 bytes)
+
+[eu] crearía la historia 'TFM LUAD Seo - produccion (eu)', con almacenamiento preferido files38,
+  y subiría el GTF desde https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_36/gencode.v36.annotation.gtf.gz (descomprimido; control 1383072363 bytes)
+

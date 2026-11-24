@@ -1,0 +1,4 @@
+Producción de Seo, piloto (2026-11-24 20:04)  [--sin-lanzar]
+
+[org] historia bbd44e69cb8906b51cd59621a2615bb2; workflow f912e661fee3d39d; GTF f9cad7b01a47213551034200d544eaa5 (hid 1, 1383072363 bytes); 4 corridas; lista igual al plan
+  lanzaría una invocación con las 4 corridas: ERR164561, ERR164481, ERR164622, ERR164537

@@ -1,0 +1,7 @@
+corrida	servidor	invocacion	resultado	control_singleton_21_11	detalle
+ERR164486	org	1da93dded02f0e15	ok	idénticos	featureCounts: R-b referencia creada (referencia_produccion_featurecounts.json: 0 valor(es)); flagstat: R-b referencia creada (referencia_produccion_samtools_flagstat.json: 0 valor(es))
+ERR164492	org	1da93dded02f0e15	ok	no aplica	featureCounts: R-b igual a referencia_produccion_featurecounts.json; flagstat: R-b igual a referencia_produccion_samtools_flagstat.json
+ERR164505	org	1da93dded02f0e15	ok	no aplica	featureCounts: R-b igual a referencia_produccion_featurecounts.json; flagstat: R-b igual a referencia_produccion_samtools_flagstat.json
+ERR164577	org	1da93dded02f0e15	ok	idénticos	featureCounts: R-b igual a referencia_produccion_featurecounts.json; flagstat: R-b igual a referencia_produccion_samtools_flagstat.json
+ERR164586	org	1da93dded02f0e15	ok	no aplica	featureCounts: R-b igual a referencia_produccion_featurecounts.json; flagstat: R-b igual a referencia_produccion_samtools_flagstat.json
+ERR164568	eu	6211ee8bef445710	ok	idénticos	featureCounts: R-b igual a referencia_produccion_featurecounts.json; flagstat: R-b igual a referencia_produccion_samtools_flagstat.json

@@ -1,0 +1,12 @@
+Producción de Seo: preparar historias (2026-11-24 12:07)
+
+[org] historia 'TFM LUAD Seo - produccion (org)' creada: bbd44e69cb8906b51cd59621a2615bb2
+  almacenamiento preferido fijado: corral4
+  GTF subido: f9cad7b01a47213551034200d544eaa5 (hid 1, 1383072363 bytes, igual al del 20/11)
+  almacenamiento del GTF: corral4
+
+[eu] historia 'TFM LUAD Seo - produccion (eu)' creada: 11ac94870d0bb33a9eb19f0c1fe52a84
+  almacenamiento preferido fijado: files38
+  GTF subido: 40160950115d555e6974fc7baa91500b (hid 1, 1383072363 bytes, igual al del 20/11)
+  almacenamiento del GTF: files38
+

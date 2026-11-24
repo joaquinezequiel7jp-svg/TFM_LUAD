@@ -1,0 +1,33 @@
+Producción de Seo, modo --reusadas (2026-11-24 12:01)
+
+[org] historia bbd44e69cb8906b573ae87f97c897fca; workflow 89a90413144f51ab; GTF f9cad7b01a4721356c809208159a0202 (hid 480; 1 candidato(s) válido(s))
+  ERR164486: STAR bbd44e69cb8906b533a8fedd8c60d028 ok y igual a la referencia; BAM f9cad7b01a4721352e4d962c74c40ded (hid 425, 6534461498 bytes)
+      descarga completa: sí (FastQC R1 37810104 / R2 37810104 contra 37810104 (NCBI))
+      log de la descarga: f9cad7b01a47213573ec8c4c04147e3b del fasterq-dump bbd44e69cb8906b55055295b1ca86a68
+  ERR164492: STAR bbd44e69cb8906b5552cfee130831ffa ok y igual a la referencia; BAM f9cad7b01a47213552e795d342f7a3dc (hid 267, 5378392731 bytes)
+      descarga completa: sí (FastQC R1 31118616 / R2 31118616 contra 31118616 (NCBI))
+      log de la descarga: f9cad7b01a47213573ec8c4c04147e3b del fasterq-dump bbd44e69cb8906b55055295b1ca86a68
+  ERR164505: STAR bbd44e69cb8906b5254324c191e393f4 ok y igual a la referencia; BAM f9cad7b01a4721357b274a5bb1d8c23b (hid 272, 7880704363 bytes)
+      descarga completa: sí (FastQC R1 45440332 / R2 45440332 contra 45440332 (NCBI))
+      log de la descarga: f9cad7b01a47213573ec8c4c04147e3b del fasterq-dump bbd44e69cb8906b55055295b1ca86a68
+  ERR164577: STAR bbd44e69cb8906b554d6b8d3344cb555 ok y igual a la referencia; BAM f9cad7b01a472135b41855045f62d780 (hid 282, 9956772614 bytes)
+      descarga completa: sí (FastQC R1 52965117 / R2 52965117 contra 52965117 (NCBI))
+      log de la descarga: f9cad7b01a47213573ec8c4c04147e3b del fasterq-dump bbd44e69cb8906b55055295b1ca86a68
+  ERR164586: STAR bbd44e69cb8906b56a1aaa2f2e3d6353 ok y igual a la referencia; BAM f9cad7b01a4721356a1a2010106e0146 (hid 287, 6097275167 bytes)
+      descarga completa: sí (FastQC R1 35597808 / R2 35597808 contra 35597808 (NCBI))
+      log de la descarga: f9cad7b01a47213573ec8c4c04147e3b del fasterq-dump bbd44e69cb8906b55055295b1ca86a68
+  retoma la invocación registrada 1da93dded02f0e15
+  ERR164486: ok (featureCounts: R-b referencia creada (referencia_produccion_featurecounts.json: 0 valor(es)); flagstat: R-b referencia creada (referencia_produccion_samtools_flagstat.json: 0 valor(es)))
+  ERR164492: ok (featureCounts: R-b igual a referencia_produccion_featurecounts.json; flagstat: R-b igual a referencia_produccion_samtools_flagstat.json)
+  ERR164505: ok (featureCounts: R-b igual a referencia_produccion_featurecounts.json; flagstat: R-b igual a referencia_produccion_samtools_flagstat.json)
+  ERR164577: ok (featureCounts: R-b igual a referencia_produccion_featurecounts.json; flagstat: R-b igual a referencia_produccion_samtools_flagstat.json)
+  ERR164586: ok (featureCounts: R-b igual a referencia_produccion_featurecounts.json; flagstat: R-b igual a referencia_produccion_samtools_flagstat.json)
+
+[eu] historia 11ac94870d0bb33a0ed5ed4298cc1e42; workflow 098c1fd19d3e1be0; GTF 40160950115d555e6e336784b8898392 (hid 1; 1 candidato(s) válido(s))
+  ERR164568: STAR 4838ba20a6d867659dbb5672a4436477 ok y igual a la referencia; BAM 40160950115d555e616119c25511a957 (hid 11, 7274483767 bytes)
+      descarga completa: sí (FastQC R1 39607756 / R2 39607756 contra 39607756 (NCBI))
+      log de la descarga: 40160950115d555e7d13a13f9717e918 del fasterq-dump 4838ba20a6d86765fda59873057c298e
+  lanzada la invocación 6211ee8bef445710 (colección d396658bf1d6b493)
+  ERR164568: ok (featureCounts: R-b igual a referencia_produccion_featurecounts.json; flagstat: R-b igual a referencia_produccion_samtools_flagstat.json)
+
+RESULTADO: las 6 corridas reusadas quedaron completas y verificadas
