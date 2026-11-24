@@ -1,0 +1,305 @@
+{
+ "_origen": "Respuestas reales de la API de usegalaxy.org (Galaxy 26.1/26.2), leídas el 2026-11-24 con el navegador (solo lectura), recortadas a los campos que usa procesar_tandas.py y sin datos personales. Sirven para que las pruebas usen la forma real de las respuestas.",
+ "invocacion_completada": {
+  "model_class": "WorkflowInvocation",
+  "id": "1da93dded02f0e15",
+  "create_time": "2026-11-23T14:38:04.877670",
+  "update_time": "2026-11-23T14:52:30.258366",
+  "workflow_id": "95ea4839553164eb",
+  "history_id": "bbd44e69cb8906b573ae87f97c897fca",
+  "uuid": "7e0d1c96-e74b-11f1-8316-bc24110164aa",
+  "state": "completed",
+  "landing_uuid": null,
+  "on_complete": null,
+  "steps": [
+   {
+    "model_class": "WorkflowInvocationStep",
+    "id": "bbd44e69cb8906b51b5ed645d7075f24",
+    "update_time": "2026-11-23T14:38:06.436311",
+    "job_id": null,
+    "workflow_step_id": "bbd44e69cb8906b567a3be8ebefc98a1",
+    "subworkflow_invocation_id": null,
+    "state": "scheduled",
+    "action": null,
+    "order_index": 0,
+    "workflow_step_label": "bam_STAR",
+    "workflow_step_uuid": "9f3500a6-d468-49bf-bba9-e0933582f4a4",
+    "outputs": {},
+    "output_collections": {},
+    "jobs": [],
+    "implicit_collection_jobs_id": null
+   },
+   {
+    "model_class": "WorkflowInvocationStep",
+    "id": "bbd44e69cb8906b5f138265d483dc77c",
+    "update_time": "2026-11-23T14:38:06.436317",
+    "job_id": null,
+    "workflow_step_id": "bbd44e69cb8906b5c173617d63591ee2",
+    "subworkflow_invocation_id": null,
+    "state": "scheduled",
+    "action": null,
+    "order_index": 1,
+    "workflow_step_label": "gencode_v36.gtf",
+    "workflow_step_uuid": "0204fa33-d185-4beb-b40e-335cf165b462",
+    "outputs": {},
+    "output_collections": {},
+    "jobs": [],
+    "implicit_collection_jobs_id": null
+   },
+   {
+    "model_class": "WorkflowInvocationStep",
+    "id": "bbd44e69cb8906b52ffd23d05165515f",
+    "update_time": "2026-11-23T14:41:53.098009",
+    "job_id": null,
+    "workflow_step_id": "bbd44e69cb8906b5b130985f65b50cdf",
+    "subworkflow_invocation_id": null,
+    "state": "scheduled",
+    "action": null,
+    "order_index": 2,
+    "workflow_step_label": "flagstat",
+    "workflow_step_uuid": "aa97b48e-c980-4395-8779-97ebc76cec7b",
+    "outputs": {},
+    "output_collections": {},
+    "jobs": [],
+    "implicit_collection_jobs_id": "979fde58dbae963a"
+   },
+   {
+    "model_class": "WorkflowInvocationStep",
+    "id": "bbd44e69cb8906b5ade7c7921b49f9d5",
+    "update_time": "2026-11-23T14:52:14.135768",
+    "job_id": null,
+    "workflow_step_id": "bbd44e69cb8906b599f7a4f8c549bf8f",
+    "subworkflow_invocation_id": null,
+    "state": "scheduled",
+    "action": null,
+    "order_index": 3,
+    "workflow_step_label": "featureCounts",
+    "workflow_step_uuid": "91dfbbd8-cb8b-45cc-8ac3-21131445f105",
+    "outputs": {},
+    "output_collections": {},
+    "jobs": [],
+    "implicit_collection_jobs_id": "58d1d8c7fbcb7311"
+   }
+  ],
+  "inputs": {
+   "0": {
+    "id": "08098c33f1cbf42d",
+    "workflow_step_id": "bbd44e69cb8906b567a3be8ebefc98a1",
+    "label": "bam_STAR",
+    "src": "hdca"
+   },
+   "1": {
+    "id": "f9cad7b01a4721356c809208159a0202",
+    "workflow_step_id": "bbd44e69cb8906b5c173617d63591ee2",
+    "label": "gencode_v36.gtf",
+    "src": "hda"
+   }
+  },
+  "input_step_parameters": {},
+  "outputs": {},
+  "output_collections": {
+   "flagstat": {
+    "id": "be07f00b8fef4209",
+    "workflow_step_id": "bbd44e69cb8906b5b130985f65b50cdf",
+    "src": "hdca"
+   },
+   "fc_conteos": {
+    "id": "fc9aa66a280da7dd",
+    "workflow_step_id": "bbd44e69cb8906b599f7a4f8c549bf8f",
+    "src": "hdca"
+   },
+   "fc_resumen": {
+    "id": "34caa5c0e68295ff",
+    "workflow_step_id": "bbd44e69cb8906b599f7a4f8c549bf8f",
+    "src": "hdca"
+   }
+  },
+  "output_values": {},
+  "messages": []
+ },
+ "trabajo_flagstat_ok": {
+  "id": "bbd44e69cb8906b569679e179419654c",
+  "history_id": "bbd44e69cb8906b573ae87f97c897fca",
+  "tool_id": "toolshed.g2.bx.psu.edu/repos/devteam/samtools_flagstat/samtools_flagstat/2.0.8",
+  "state": "ok",
+  "exit_code": 0,
+  "galaxy_version": "26.2",
+  "params": {
+   "output_fmt": "\"txt\"",
+   "__workflow_invocation_uuid__": "\"7e0d1c96e74b11f18316bc24110164aa\"",
+   "chromInfo": "\"/cvmfs/data.galaxyproject.org/managed/len/ucsc/hg38.len\"",
+   "dbkey": "\"hg38\"",
+   "__input_ext": "\"input\""
+  },
+  "inputs": {
+   "input1": {
+    "id": "f9cad7b01a4721351bc5a5a7b657cfe8",
+    "src": "hda",
+    "uuid": "fa067a2a-5fc0-4931-a725-fc8b25894043"
+   }
+  },
+  "outputs": {
+   "output1": {
+    "id": "f9cad7b01a472135b693e71c18150e07",
+    "src": "hda",
+    "uuid": "5b11b1a6-ad24-4671-9600-dc9ce861431a"
+   }
+  },
+  "output_collections": {
+   "output1": {
+    "src": "hdca",
+    "id": "be07f00b8fef4209"
+   }
+  },
+  "implicit_collection_jobs_id": "979fde58dbae963a",
+  "tool_stderr": "",
+  "job_stderr": "",
+  "stderr": "",
+  "job_messages": []
+ },
+ "trabajo_star_falla_servidor": {
+  "id": "bbd44e69cb8906b5ace5525057b7557d",
+  "history_id": "bbd44e69cb8906b573ae87f97c897fca",
+  "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/rgrnastar/rna_star/2.7.11b+galaxy1",
+  "state": "error",
+  "exit_code": null,
+  "galaxy_version": "26.1",
+  "inputs": {
+   "singlePaired|input1": {
+    "id": "f9cad7b01a472135d445de20da9e0107",
+    "src": "hda",
+    "uuid": "90a6aa81-ffd8-42e9-9a45-c627d5f58b0a"
+   },
+   "singlePaired|input2": {
+    "id": "f9cad7b01a4721354f31099140a7e668",
+    "src": "hda",
+    "uuid": "197cd6e5-5294-4109-96b7-5cc48d04fb19"
+   },
+   "refGenomeSource|GTFconditional|sjdbGTFfile": {
+    "id": "f9cad7b01a472135ca10e8647740ffc3",
+    "src": "hda",
+    "uuid": "77e3ef64-9346-48b5-84e4-ecbe066810cf"
+   }
+  },
+  "outputs": {
+   "output_log": {
+    "id": "f9cad7b01a472135e24a6b625fb80090",
+    "src": "hda",
+    "uuid": "abd06aff-f831-4e0d-88b6-2e2a91ea00ca"
+   },
+   "chimeric_junctions": {
+    "id": "f9cad7b01a472135ffd9d750c8ebf6d7",
+    "src": "hda",
+    "uuid": "4acd34df-326a-4e53-a8d7-4a7a92735595"
+   },
+   "splice_junctions": {
+    "id": "f9cad7b01a472135a723218c76fdcd1a",
+    "src": "hda",
+    "uuid": "b7a86a21-f2f7-4f58-85c3-fea3795ad8fa"
+   },
+   "mapped_reads": {
+    "id": "f9cad7b01a472135966008649c42be32",
+    "src": "hda",
+    "uuid": "4ea4f08c-92f0-4e7e-aeb6-3c6da2383d73"
+   },
+   "reads_per_gene": {
+    "id": "f9cad7b01a4721354f09caf7369ce5d8",
+    "src": "hda",
+    "uuid": "ce377e9c-7561-4f84-bec0-c31d2f61870f"
+   }
+  },
+  "output_collections": {
+   "output_log": {
+    "src": "hdca",
+    "id": "4c05055430f7b311"
+   },
+   "chimeric_junctions": {
+    "src": "hdca",
+    "id": "49d3f726df848256"
+   },
+   "splice_junctions": {
+    "src": "hdca",
+    "id": "1da6c21c025c62f7"
+   },
+   "mapped_reads": {
+    "src": "hdca",
+    "id": "1115540275beb59c"
+   },
+   "reads_per_gene": {
+    "src": "hdca",
+    "id": "bc014a7df0353dbf"
+   }
+  },
+  "implicit_collection_jobs_id": "c9e0b32ef07f3e37",
+  "tool_stderr": "",
+  "job_stderr": null,
+  "stderr": "",
+  "job_messages": null
+ },
+ "dataset_star_falla_servidor": {
+  "id": "f9cad7b01a472135e24a6b625fb80090",
+  "hid": 319,
+  "name": "RNA STAR on dataset 6: log",
+  "state": "error",
+  "file_size": 0,
+  "creating_job": "bbd44e69cb8906b5ace5525057b7557d",
+  "misc_info": "Remote job server indicated a problem running or monitoring this job.",
+  "misc_blurb": "tool error",
+  "history_id": "bbd44e69cb8906b573ae87f97c897fca",
+  "object_store_id": "corral4",
+  "deleted": true,
+  "purged": true,
+  "history_content_type": "dataset"
+ },
+ "trabajo_aplanado": {
+  "id": "bbd44e69cb8906b557850219c580483a",
+  "history_id": "bbd44e69cb8906b573ae87f97c897fca",
+  "tool_id": "__FLATTEN__",
+  "state": "ok",
+  "exit_code": null,
+  "galaxy_version": "26.1",
+  "params": {
+   "input": "{\"values\": [{\"id\": 5782217, \"src\": \"hdca\"}]}",
+   "join_identifier": "\"_\""
+  },
+  "inputs": {
+   "input1": {
+    "id": "f9cad7b01a472135bf3cb41fe9efd3ea",
+    "src": "hda",
+    "uuid": "d2da3536-f039-4d6d-96da-4add0bcb6b3f"
+   },
+   "input2": {
+    "id": "f9cad7b01a472135b92b635960fe1f94",
+    "src": "hda",
+    "uuid": "ad04cd9f-f4c4-44c8-8468-3bb8523b83ec"
+   }
+  },
+  "outputs": {},
+  "output_collections": {
+   "output": {
+    "src": "hdca",
+    "id": "218edfcfa989678f"
+   }
+  },
+  "implicit_collection_jobs_id": null,
+  "tool_stderr": null,
+  "job_stderr": null,
+  "stderr": "",
+  "job_messages": null
+ },
+ "dataset_aplanado": {
+  "id": "f9cad7b01a472135273e024681039497",
+  "hid": 124,
+  "name": "ERR164486:forward",
+  "state": "ok",
+  "file_size": 3230961556,
+  "creating_job": "bbd44e69cb8906b55055295b1ca86a68",
+  "misc_info": null,
+  "misc_blurb": "3.2 GB",
+  "history_id": "bbd44e69cb8906b573ae87f97c897fca",
+  "object_store_id": "corral4-scratch",
+  "deleted": false,
+  "purged": false,
+  "history_content_type": "dataset"
+ }
+}

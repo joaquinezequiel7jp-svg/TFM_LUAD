@@ -47,6 +47,8 @@ Lote 2011 (R4): tumores sin FASTQ en ENA y su resubida declarada:
     control de equivalencia: pasa (nombre LC_S5_cRNA y mismo tamaño en NCBI (46449533 pares, 9382805666 bases))
   Prueba de descarga: sin resultado todavía (la tanda lote_2011 espera)
 
-Corridas a descargar sin lecturas de ENA (no se podrá comprobar que la descarga esté completa): ninguna
+Referencia de descarga completa (R6, D8 del 23/11: pares de NCBI; si no, de ENA): NCBI 164 (de 164 corridas)
+  Corridas sin cantidad de referencia (no se podrá comprobar la descarga): ninguna
+  Corridas en que ENA y NCBI difieren: ninguna
 
 Listas escritas (solo corridas listas para lanzar u opcionales): piloto__org.txt (4), tanda_01__eu.txt (20), tanda_02__org.txt (16), tanda_03__eu.txt (12), tanda_04__org.txt (16), tanda_05__eu.txt (20), tanda_06__org.txt (20), tanda_07__eu.txt (20), tanda_08__org.txt (10), tanda_09_opcional__org.txt (10)

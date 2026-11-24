@@ -5,8 +5,11 @@ Prueba de scripts/procesar_tandas.py (etapa 1: modo --reusadas) con un Galaxy si
 Usa los workflows reales del repositorio (galaxy/workflows/*.ga) y la referencia real de STAR
 (galaxy/parametros_referencia_STAR_T0_ERR164568_org.json). Los parámetros de los trabajos de
 featureCounts y flagstat simulados se arman a partir del .ga, en el formato que devuelve
-Galaxy (valores de primer nivel como texto JSON), y el servidor "completa" addthreads en
-flagstat. Todo lo demás (BAM, GTF, conteos) es inventado.
+Galaxy (valores de primer nivel como texto JSON). Todo lo demás (BAM, GTF, conteos) es inventado.
+(24/11) El simulador imita lo que devuelve la API real (comprobado en usegalaxy.org): la invocación
+termina en "completed"; el mensaje de una falla del servidor está en el misc_info del dataset de
+salida; el trabajo no trae tool_version; flagstat no completa ningún parámetro. Además, el
+escenario R usa respuestas reales guardadas en scripts/pruebas/datos/respuestas_galaxy_reales.json.
 
 Escenarios:
   A  --sin-lanzar: informa 5 BAM en .org y 1 en .eu, historias y GTF; no crea nada en Galaxy
@@ -18,7 +21,7 @@ Escenarios:
      flagstat con addthreads).
   C  volver a correrlo: retoma las invocaciones registradas, sin crear nada nuevo.
   D  featureCounts con only_both_ends = true en una corrida: FALLA (R-a y R-c) y no se guarda.
-  E  flagstat de .eu con addthreads distinto del de .org: FALLA por R-b.
+  E  flagstat de .eu con un valor completado (addthreads) que el de .org no tiene: FALLA por R-b.
   F  flagstat con el error del servidor remoto: FALLA, "no se relanza".
   G  un BAM purgado: se detiene antes de lanzar, nombrando la corrida.
   H  el plan no tiene las mismas reusadas: se detiene.
@@ -36,6 +39,10 @@ Escenarios:
   P  el log de la etapa 1 de .org fue purgado: las 5 corridas de .org siguen ok, con el log
      "NO DISPONIBLE" y el motivo; la de .eu, con su log.
   Q  el plan no tiene pares de referencia: se detiene pidiendo regenerarlo con NCBI.
+  (24/11, corrección de los errores encontrados en el control)
+  R  respuestas reales: la invocación "completed" de --reusadas termina la espera; el STAR que falló
+     el 9/11 se reconoce como falla de servidor por el misc_info de su salida; el flagstat real
+     cumple R-a contra el .ga; trabajos.json guarda la versión sacada del tool_id.
 
 Uso (desde la carpeta TFM_LUAD): python scripts/pruebas/probar_procesar_tandas.py
 """
@@ -164,8 +171,7 @@ class Galaxy:
             self.m["jobs"][jf] = {"id": jf, "state": "ok", "tool_id": pasos["featureCounts"]["tool_id"],
                                   "params": params_desde_ga(pasos["featureCounts"], "x")}
             jg = self.nuevo("job")
-            pf = params_desde_ga(pasos["flagstat"], "x")
-            pf["addthreads"] = json.dumps("1")            # lo que "completa" el servidor
+            pf = params_desde_ga(pasos["flagstat"], "x")     # como en .org, el servidor no completa nada
             self.m["jobs"][jg] = {"id": jg, "state": "ok", "tool_id": pasos["flagstat"]["tool_id"], "params": pf}
             semilla = self.m["semillas"][err]
             for s, j, cont in (("fc_conteos", jf, conteos(semilla)),
@@ -190,7 +196,9 @@ class Galaxy:
     def show_invocation(self, iid):
         inv = self.m["invocaciones"][iid]
         inv["consultas"] += 1
-        estado = "ready" if inv["consultas"] == 1 else "scheduled"
+        if inv["consultas"] > 50:            # si la espera no reconoce el estado final, la prueba falla en vez de colgarse
+            raise pt.Detener("la espera no termina (más de 50 consultas)")
+        estado = "ready" if inv["consultas"] == 1 else "completed"      # Galaxy 26 (24/11)
         return {"id": iid, "state": estado, "output_collections": inv["output_collections"]}
 
     # --- collections
@@ -348,8 +356,11 @@ def main():
               and inv_org["inputs"]["1"]["id"] == "org-gtf", col)
     rfc = json.loads((tmp / "ref" / "referencia_produccion_featurecounts.json").read_text(encoding="utf-8"))
     rfl = json.loads((tmp / "ref" / "referencia_produccion_samtools_flagstat.json").read_text(encoding="utf-8"))
-    comprobar("R-b: referencias creadas (featureCounts sin completados; flagstat con addthreads)",
-              rfc["completados"] == {} and rfl["completados"] == {"addthreads": 1.0}, (rfc, rfl))
+    comprobar("R-b: referencias creadas (featureCounts y flagstat sin valores completados, como en .org)",
+              rfc["completados"] == {} and rfl["completados"] == {}, (rfc, rfl))
+    comprobar("trabajos.json: versión de cada paso sacada del tool_id (la API no trae tool_version)",
+              trab["featureCounts"]["version"] == "2.1.1+galaxy1" and trab["flagstat"]["version"] == "2.0.8"
+              and trab["STAR"]["version"] == "2.7.11b+galaxy1", {k: v.get("version") for k, v in trab.items() if isinstance(v, dict)})
 
     print("\nEscenario C: volver a correrlo (retoma)")
     n_antes = {s: len(g.llamadas) for s, g in inst.items()}
@@ -376,12 +387,15 @@ def main():
     tmp, con, inst, _ = escenario("E: flagstat de .eu con otro valor completado", hilos)
     cod, txt = correr(tmp, con)
     f = fila(tmp, "ERR164568")
-    comprobar("FALLA por R-b en .eu (addthreads 1 contra 4); las de .org, ok", cod == 1 and f["resultado"] == "FALLA"
+    comprobar("FALLA por R-b en .eu (addthreads que la referencia no tiene); las de .org, ok", cod == 1 and f["resultado"] == "FALLA"
               and "R-b" in f["detalle"] and "addthreads" in f["detalle"] and fila(tmp, "ERR164577")["resultado"] == "ok", f)
 
     def remoto(tipo, err, o):
         if err == "ERR164492":
-            o["g"].m["jobs"][o["jg"]].update(state="error", info="Remote job server indicated a problem running or monitoring this job.")
+            o["g"].m["jobs"][o["jg"]]["state"] = "error"       # como en .org: el trabajo no trae el mensaje
+            o["g"].m["datasets"][o["salidas"]["flagstat"][err]].update(
+                state="error", file_size=0, contenido="",
+                misc_info="Remote job server indicated a problem running or monitoring this job.")
     tmp, con, inst, _ = escenario("F: error del servidor remoto en flagstat", remoto)
     cod, txt = correr(tmp, con)
     f = fila(tmp, "ERR164492")
@@ -466,6 +480,35 @@ def main():
     cod, txt = correr(tmp, con)
     comprobar("se detiene pidiendo regenerar el plan con NCBI", cod == 2 and "regenerar el plan" in txt, txt[-300:])
 
+    print("\nEscenario R: respuestas reales de usegalaxy.org")
+    real = json.loads((RAIZ / "scripts" / "pruebas" / "datos" / "respuestas_galaxy_reales.json").read_text(encoding="utf-8"))
+
+    class GalaxyReal:
+        def __init__(self):
+            self.invocations = self.jobs = self
+
+        def show_invocation(self, iid):
+            return real["invocacion_completada"]
+
+        def get_jobs(self, invocation_id=None, **kw):
+            return [{"id": f"j{i}", "state": "ok"} for i in range(10)]
+    avisos = []
+    inv = pt.esperar(GalaxyReal(), "1da93dded02f0e15", 10, 0, dormir=lambda s: avisos.append("durmió"), avisar=avisos.append)
+    comprobar("la invocación 'completed' de --reusadas termina la espera sin dormir", inv["state"] == "completed" and not avisos, avisos)
+    comprobar("el STAR del 9/11 se reconoce como falla de servidor (mensaje en el misc_info de su salida)",
+              pt.es_falla_servidor(real["trabajo_star_falla_servidor"], [real["dataset_star_falla_servidor"]])
+              == "error del servidor remoto", real["dataset_star_falla_servidor"]["misc_info"])
+    comprobar("un flagstat real ok, con salida no vacía, no es falla de servidor",
+              pt.es_falla_servidor(real["trabajo_flagstat_ok"], [{"file_size": 512, "misc_info": None}]) == "", "")
+    _, pasos_b = pt.pasos_ga(GA_B)
+    tmp_r = Path(tempfile.mkdtemp())
+    TEMPORALES.append(tmp_r)
+    prob, av = pt.reglas_trabajo(real["trabajo_flagstat_ok"], pasos_b["flagstat"], "flagstat", "real", tmp_r)
+    comprobar("el flagstat real cumple R-a contra el .ga y no tiene valores completados (R-b)", prob == []
+              and json.loads((tmp_r / "referencia_produccion_samtools_flagstat.json").read_text(encoding="utf-8"))["completados"] == {},
+              (prob, av))
+    for t in TEMPORALES:
+        shutil.rmtree(t, ignore_errors=True)
     print(f"\nResumen: {n_ok} OK, {n_falla} FALLA")
     sys.exit(1 if n_falla else 0)
 
