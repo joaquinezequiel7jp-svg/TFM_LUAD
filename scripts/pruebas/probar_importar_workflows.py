@@ -18,6 +18,16 @@ Escenario E  solo control, con el registro de A -> COINCIDE; si el .ga cambió d
 Escenario F  solo control sin registro -> se detiene.
 Escenario G  .ga con un uuid de versión 5 (el error real del 22/11) -> se detiene antes
              de conectarse, nombrando el paso; sin registro.
+Escenario H  (24/11, P1 y P2) reintentos de consultas con un GET simulado: plazo vencido dos veces
+             y después bien -> devuelve la respuesta con 2 avisos; 4 plazos vencidos -> deja pasar
+             el error después del 4.º intento; 503 y después bien -> sigue; 404 -> sin reintento;
+             503 cuatro veces -> devuelve el 503 en el último intento; conexión cortada -> reintenta;
+             los argumentos llegan iguales a cada intento.
+Escenario I  (24/11, P1 y P2, necesita BioBlend: se saltea si no está) conectar() con la BioBlend
+             instalada y requests simulado (sin red, con una clave de prueba): plazo de 300 s en el
+             atributo y en cada pedido; una consulta de historia que nunca responde se intenta 4
+             veces y termina en error (antes quedaba colgada); un POST que vence se intenta una sola
+             vez (nunca se reintenta lo que crea algo).
 
 Uso (desde la carpeta TFM_LUAD): python scripts/pruebas/probar_importar_workflows.py
 """
@@ -87,6 +97,108 @@ def con_cambio(cambio):
         instancias.setdefault(s, Galaxy(s, cambio))
         return instancias[s]
     return conectar, instancias
+
+
+class RespuestaSimulada:
+    def __init__(self, codigo):
+        self.status_code = codigo
+
+
+def get_simulado(secuencia):
+    """Devuelve un GET que, en cada llamada, lanza la excepción o devuelve la respuesta que sigue."""
+    llamadas = []
+
+    def get(url, **kw):
+        llamadas.append((url, kw))
+        x = secuencia[min(len(llamadas), len(secuencia)) - 1]
+        if isinstance(x, Exception):
+            raise x
+        return RespuestaSimulada(x)
+    return get, llamadas
+
+
+def probar_conexion():
+    import requests
+    vence = requests.exceptions.ReadTimeout("Read timed out. (read timeout=300)")
+    print("\nEscenario H: reintentos de consultas (P2)")
+
+    def envolver(secuencia):
+        get, llamadas = get_simulado(secuencia)
+        avisos, esperas = [], []
+        return iw.con_reintentos(get, dormir=esperas.append, avisar=avisos.append), llamadas, avisos, esperas
+
+    f, ll, av, es = envolver([vence, vence, 200])
+    r = f("https://x/api/histories/1", params={"keys": "id"}, stream=False)
+    comprobar("plazo vencido 2 veces y después bien: devuelve la respuesta, 3 intentos, 2 avisos, esperas de 60 s",
+              r.status_code == 200 and len(ll) == 3 and len(av) == 2 and es == [60, 60] and "ReadTimeout" in av[0]
+              and "intento 2 de 4" in av[0], av)
+    comprobar("los argumentos llegan iguales a cada intento",
+              all(x == ("https://x/api/histories/1", {"params": {"keys": "id"}, "stream": False}) for x in ll), ll)
+    f, ll, av, es = envolver([vence] * 4)
+    try:
+        f("https://x/api/histories/1")
+        paso = False
+    except requests.exceptions.ReadTimeout:
+        paso = True
+    comprobar("4 plazos vencidos: después del 4.º intento deja pasar el error (el script se detiene)",
+              paso and len(ll) == 4 and len(av) == 3, (len(ll), av))
+    f, ll, av, es = envolver([503, 200])
+    comprobar("503 y después bien: sigue", f("u").status_code == 200 and len(ll) == 2 and "error 503" in av[0], av)
+    f, ll, av, es = envolver([404])
+    comprobar("404: se devuelve enseguida, sin reintento ni aviso", f("u").status_code == 404 and len(ll) == 1 and not av)
+    f, ll, av, es = envolver([503] * 4)
+    comprobar("503 cuatro veces: devuelve el 503 en el 4.º intento (BioBlend lo convierte en error)",
+              f("u").status_code == 503 and len(ll) == 4 and len(av) == 3)
+    f, ll, av, es = envolver([requests.exceptions.ConnectionError("cortada"), 200])
+    comprobar("conexión cortada y después bien: reintenta", f("u").status_code == 200 and len(ll) == 2)
+
+    print("\nEscenario I: conectar() con la BioBlend instalada (P1 y P2)")
+    try:
+        import bioblend
+    except ImportError:
+        print("  (BioBlend no está instalada aquí: escenario salteado; correr esta prueba en el entorno tfm_luad)")
+        return
+    import os
+    var = iw.SERVIDORES["org"][1]
+    antes = os.environ.get(var)
+    get_orig, post_orig, sleep_orig = requests.get, requests.post, iw.time.sleep
+    try:
+        os.environ[var] = "clave-de-prueba"          # no se usa la clave real; no hay pedidos a la red
+        iw.time.sleep = lambda s: None
+        gets, posts = [], []
+
+        def get_colgado(url, **kw):
+            gets.append(kw.get("timeout"))
+            raise requests.exceptions.ReadTimeout("Read timed out. (read timeout=300)")
+
+        def post_colgado(url, **kw):
+            posts.append(kw.get("timeout"))
+            raise requests.exceptions.ReadTimeout("Read timed out. (read timeout=300)")
+        requests.get, requests.post = get_colgado, post_colgado
+        gi = iw.conectar("org")
+        comprobar(f"BioBlend {bioblend.__version__}: plazo de {iw.PLAZO_S} s y reintento propio de BioBlend en 1",
+                  gi.timeout == 300 and getattr(gi, "max_get_attempts", getattr(gi, "_max_get_attempts", None)) == 1,
+                  gi.timeout)
+        try:
+            gi.histories.show_history("h1", keys=["id", "preferred_object_store_id"])
+            termina = False
+        except requests.exceptions.ReadTimeout:
+            termina = True
+        comprobar("la consulta que se colgó el 24/11 ahora se intenta 4 veces con plazo de 300 s y termina en error",
+                  termina and gets == [300] * 4, gets)
+        try:
+            gi.make_post_request(f"{gi.url}/workflows/w1/invocations", payload={"x": 1})
+            termina = False
+        except requests.exceptions.ReadTimeout:
+            termina = True
+        comprobar("un POST (crea algo) que vence se intenta una sola vez, con plazo de 300 s",
+                  termina and posts == [300], posts)
+    finally:
+        requests.get, requests.post, iw.time.sleep = get_orig, post_orig, sleep_orig
+        if antes is None:
+            os.environ.pop(var, None)
+        else:
+            os.environ[var] = antes
 
 
 def main():
@@ -184,6 +296,7 @@ def main():
                   r.returncode != 0 and "no es versión 4" in r.stderr + r.stdout and "flagstat" in r.stderr + r.stdout
                   and not (tmp / "G.tsv").exists(), (r.stderr + r.stdout)[-400:])
 
+    probar_conexion()
     print(f"\nResumen: {n_ok} OK, {n_falla} FALLA")
     sys.exit(1 if n_falla else 0)
 

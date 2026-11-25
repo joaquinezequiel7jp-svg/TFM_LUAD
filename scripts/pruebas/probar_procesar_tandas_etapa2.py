@@ -44,6 +44,17 @@ Escenarios:
   TQ  ya hay carpetas de la tanda en --datos pero la tanda no está en el registro: se detiene.
   TR  (24/11) el paso de la invocación no trae el trabajo del aplanado: se encuentra entre los
       trabajos de la invocación por la herramienta; si tampoco está, FALLA nombrando el aplanado.
+  TT  (24/11, P3 y P4) fallas de comunicación con Galaxy (el reintento de las consultas, P2, se
+      prueba en probar_importar_workflows.py):
+      TT1 vence el plazo al lanzar: se detiene con código 3, "NO volver a correr", sin registro,
+          con una sola subida y sin segundo lanzamiento;
+      TT2 vence al subir la lista: código 3, "volver a correr es seguro", sin lanzar;
+      TT3 vence la consulta del almacenamiento preferido (lo que pasó el 24/11): código 3, nombra
+          la etapa, sin subir ni lanzar;
+      TT4 error de BioBlend al purgar: código 3, "purgar lo ya purgado no cambia nada"; la lista
+          de purga quedó registrada antes;
+      TT5 un error que no es de comunicación no se esconde (sale como error de programa);
+      TT6 avance visible: las etapas aparecen en orden, con la hora.
 
 Uso (desde la carpeta TFM_LUAD): python scripts/pruebas/probar_procesar_tandas_etapa2.py
 """
@@ -61,6 +72,9 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / "scripts"))
 import procesar_tandas as pt  # noqa: E402
+import requests  # noqa: E402
+
+ErrorBioBlend = type("ConnectionError", (Exception,), {"__module__": "bioblend"})   # como bioblend.ConnectionError
 
 GA_P = RAIZ / "galaxy" / "workflows" / "LUAD_Seo_produccion_v1.ga"
 REF_STAR = RAIZ / "galaxy" / "parametros_referencia_STAR_T0_ERR164568_org.json"
@@ -153,6 +167,8 @@ class Galaxy:
         return {"id": hid}
 
     def show_history(self, hid, contents=False, deleted=None, keys=None, **kw):
+        if keys and self.opc.get("vence") == "almacenamiento":
+            raise requests.exceptions.ReadTimeout("Read timed out. (read timeout=300)")
         h = self.m["historias"][hid]
         if contents:
             return [{"id": d, "name": self.m["datasets"][d]["name"], "history_content_type": "dataset"} for d in h["items"]
@@ -165,6 +181,8 @@ class Galaxy:
 
     def delete_dataset(self, hid, did, purge=False):
         self.llamadas.append(("purgar", did))
+        if self.opc.get("vence") == "purga":
+            raise ErrorBioBlend("Unexpected HTTP status code: 502")
         self.m["datasets"][did].update(deleted=True, purged=purge)
 
     # --- jobs / datasets / collections
@@ -197,6 +215,11 @@ class Galaxy:
 
     # --- POST: subida (fetch) o invocación
     def make_post_request(self, url, payload):
+        self.llamadas.append(("post", url))
+        if self.opc.get("vence") == ("subida" if url.endswith("/tools/fetch") else "invocacion"):
+            raise requests.exceptions.ReadTimeout("Read timed out. (read timeout=300)")
+        if self.opc.get("error_programa") and not url.endswith("/tools/fetch"):
+            raise KeyError("id")
         if url.endswith("/tools/fetch"):
             return self.subida(payload)
         return self.invocacion(url, payload)
@@ -618,6 +641,56 @@ def main():
     comprobar("FALLA nombrando el aplanado, sin purgar", cod == 1 and all("aplanado: no se encontró el trabajo" in x["detalle"]
                                                                        for x in ver(tmp).values()) and "no se purga nada" in txt,
               txt[-500:])
+
+    # ---------------------------------------------------------------- P3 y P4 (24/11)
+    def posts(inst, tipo):
+        return [c for g in inst.values() for c in g.llamadas if c[0] == "post" and c[1].endswith("/tools/fetch") == (tipo == "subida")]
+
+    tmp, con, inst, m = escenario("TT1: vence el plazo al lanzar", opc={"vence": "invocacion"})
+    cod, txt = correr(tmp, con, PILOTO_T)
+    comprobar("código 3, nombra la etapa y dice NO volver a correr sin comprobar en Galaxy",
+              cod == 3 and "durante «[org] lanzando la invocación" in txt and "NO volver a correr" in txt
+              and "ReadTimeout" in txt, txt[-600:])
+    comprobar("sin registro, una sola subida y un solo intento de lanzamiento (no reintenta lo que crea algo)",
+              not (tmp / "registro.tsv").exists() and len(posts(inst, "subida")) == 1 and len(posts(inst, "invocacion")) == 1,
+              (len(posts(inst, "subida")), len(posts(inst, "invocacion"))))
+
+    tmp, con, inst, m = escenario("TT2: vence el plazo al subir la lista", opc={"vence": "subida"})
+    cod, txt = correr(tmp, con, PILOTO_T)
+    comprobar("código 3, «subiendo la lista», volver a correr es seguro; sin lanzar ni registrar",
+              cod == 3 and "subiendo la lista lista_piloto__org.txt" in txt and "es seguro (sube otra)" in txt
+              and not posts(inst, "invocacion") and not (tmp / "registro.tsv").exists(), txt[-600:])
+
+    tmp, con, inst, m = escenario("TT3: no responde la consulta del almacenamiento (24/11)", opc={"vence": "almacenamiento"})
+    cod, txt = correr(tmp, con, PILOTO_T)
+    comprobar("código 3, nombra la etapa, retoma desde el registro; sin subir ni lanzar",
+              cod == 3 and "comprobando el almacenamiento preferido" in txt and "retoma desde el registro" in txt
+              and not posts(inst, "subida") and not posts(inst, "invocacion"), txt[-600:])
+
+    tmp, con, inst, m = escenario("TT4: error de BioBlend al purgar", opc={"vence": "purga"})
+    cod, txt = correr(tmp, con, PILOTO_T, ["--purgar"])
+    comprobar("código 3, «purgando», volver a correr es seguro; la lista quedó registrada antes",
+              cod == 3 and "purgando 24 datasets" in txt and "purgar lo que ya está purgado" in txt
+              and len(leer(tmp / "purgas.tsv")) == 24, txt[-600:])
+
+    tmp, con, inst, m = escenario("TT5: error de programa (no de comunicación)", opc={"error_programa": True})
+    try:
+        cod, txt = correr(tmp, con, PILOTO_T)
+        escondido = True
+    except KeyError:
+        escondido = False
+    comprobar("no se esconde como falla de comunicación: sale el error de programa", not escondido)
+
+    tmp, con, inst, m = escenario("TT6: avance visible")
+    cod, txt = correr(tmp, con, PILOTO_T)
+    marcas = ["[org] conectando", "[org] buscando la historia de producción", "[org] comprobando el almacenamiento preferido",
+              "[org] buscando el GTF", "[org] subiendo la lista", "[org] verificando la lista subida",
+              "[org] lanzando la invocación (intento 1; 4 corrida(s))", "[org] esperando la invocación",
+              "[org] verificando y descargando ERR164561", "piloto: armando la lista de purga"]
+    pos = [txt.find(x) for x in marcas]
+    comprobar("las 10 etapas aparecen en orden, cada una con la hora, y el piloto termina bien",
+              cod == 0 and -1 not in pos and pos == sorted(pos)
+              and all(f"{pt.ahora()[:10]}" in txt[max(0, i - 20):i] for i in pos), list(zip(marcas, pos)))
 
     print("\nEscenario TS: respuestas reales de usegalaxy.org (aplanado)")
     real = json.loads((RAIZ / "scripts" / "pruebas" / "datos" / "respuestas_galaxy_reales.json").read_text(encoding="utf-8"))

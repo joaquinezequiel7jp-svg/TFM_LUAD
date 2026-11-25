@@ -13,6 +13,15 @@ API real de usegalaxy.org): (1) la invocación termina en "completed" (Galaxy 26
 está en el misc_info del dataset de salida, no en el trabajo; (3) el trabajo del aplanado se toma del
 paso de la invocación (el FASTQ aplanado figura creado por fasterq-dump); (4) la versión de cada paso
 sale del tool_id (la API no devuelve tool_version).
+CONEXIÓN (24/11, P1–P4 aprobados por el usuario después de que el piloto quedara colgado ~1 h en una
+consulta a usegalaxy.org que nunca respondió; sin plazo, Ctrl+C no lo cortaba en Windows):
+  P1 plazo máximo de 300 s sin recibir datos y P2 reintentos solo de consultas (GET): en conectar()
+     de importar_workflows.py.
+  P3 los pedidos que crean o borran algo (subir la lista, lanzar, purgar) nunca se reintentan solos:
+     si falla la comunicación, el script se detiene (código 3) diciendo en qué etapa estaba y qué hacer;
+     si estaba lanzando, NO volver a correr antes de comprobar en Galaxy si la invocación se creó.
+  P4 una línea con la hora en cada etapa (conectando, historia, almacenamiento, GTF, subida de la
+     lista, verificación, lanzamiento, espera, verificación y descarga, purga).
 
 Modo --preparar-historias (N3; paso aparte, con su propio permiso): en cada servidor, la historia
 "TFM LUAD Seo - produccion (org|eu)" (D2: nombre exacto; si hay dos, se detiene; la crea si no
@@ -172,6 +181,35 @@ class Detener(Exception):
 
 def ahora():
     return datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+
+
+# P3/P4 (24/11): etapa en curso, para el aviso de avance y para el mensaje si falla la comunicación
+ETAPA = {"texto": "inicio", "tipo": "consulta"}
+QUE_HACER = {
+    "consulta": "volver a correr el mismo comando es seguro: solo se estaba leyendo Galaxy y el script retoma "
+                "desde el registro.",
+    "subida": "puede haber quedado en la historia una lista subida sin usar; no molesta. Volver a correr el mismo "
+              "comando es seguro (sube otra).",
+    "creacion": "Galaxy pudo haber creado lo que se estaba pidiendo. Antes de repetir, correr el mismo comando con "
+                "--sin-lanzar para ver qué hay.",
+    "lanzamiento": "NO volver a correr todavía: Galaxy pudo haber creado la invocación sin que quedara en el registro "
+                   "(se lanzaría dos veces). Primero comprobar en la historia de producción si hay una invocación nueva "
+                   "del workflow; si la hay, se anota en el registro antes de seguir.",
+    "purga": "volver a correr es seguro: purgar lo que ya está purgado no cambia nada.",
+}
+
+
+def etapa(texto, tipo="consulta"):
+    """P4: muestra la etapa con la hora; P3: la recuerda por si falla la comunicación."""
+    ETAPA.update(texto=texto, tipo=tipo)
+    print(f"  {ahora()} {texto}", flush=True)
+
+
+def es_falla_comunicacion(e):
+    """P3: plazo vencido, conexión cortada o respuesta de error de Galaxy (requests o BioBlend)."""
+    import requests
+    return isinstance(e, (requests.exceptions.RequestException, TimeoutError, ConnectionError)) or \
+        (type(e).__name__ == "ConnectionError" and type(e).__module__.split(".")[0] == "bioblend")
 
 
 def sha256(p):
@@ -700,6 +738,7 @@ def correr_reusadas(a, conectar=iw.conectar, dormir=time.sleep):
             inv_id = previas[-1]["invocacion"]
             informe.append(f"  retoma la invocación registrada {inv_id}")
         else:
+            etapa(f"[{servidor}] creando la colección de BAM y lanzando la invocación", "lanzamiento")
             col = gi.histories.create_dataset_collection(historia, {
                 "collection_type": "list", "name": f"reusadas_BAM_{servidor}",
                 "element_identifiers": [{"name": e, "src": "hda", "id": i["bam"]["id"]} for e, i in sorted(info.items())]})
@@ -711,6 +750,7 @@ def correr_reusadas(a, conectar=iw.conectar, dormir=time.sleep):
                                 "intento": "1", "motivo": ""}, CAMPOS_REGISTRO)
             informe.append(f"  lanzada la invocación {inv_id} (colección {col['id']})")
             print("\n".join(informe[-1:]))
+        etapa(f"[{servidor}] esperando la invocación {inv_id}")
         inv = esperar(gi, inv_id, 2 * len(info), a.intervalo, dormir)
         cols = inv.get("output_collections") or {}
         faltan = [s for s in ("fc_conteos", "fc_resumen", "flagstat") if s not in cols]
@@ -800,6 +840,7 @@ def correr_preparar(a, conectar, dormir):
                 informe += [f"[{servidor}] crearía la historia '{nombre}', con almacenamiento preferido {perm},",
                             f"  y subiría el GTF desde {GTF_URL} (descomprimido; control {GTF_BYTES} bytes)", ""]
                 continue
+            etapa(f"[{servidor}] creando la historia '{nombre}'", "creacion")
             hid = gi.histories.create_history(nombre)["id"]
             informe.append(f"[{servidor}] historia '{nombre}' creada: {hid}")
         else:
@@ -811,6 +852,7 @@ def correr_preparar(a, conectar, dormir):
         elif a.sin_lanzar:
             informe.append(f"  almacenamiento preferido {pref!r}: lo cambiaría a {perm}")
         else:
+            etapa(f"[{servidor}] fijando el almacenamiento preferido {perm}", "creacion")
             gi.histories.update_history(hid, preferred_object_store_id=perm)
             pref = almacen_preferido(gi, hid)
             if pref != perm:
@@ -824,6 +866,7 @@ def correr_preparar(a, conectar, dormir):
         if gtf is None and a.sin_lanzar:
             informe.append(f"  subiría el GTF desde {GTF_URL} (descomprimido; control {GTF_BYTES} bytes)")
         elif gtf is None:
+            etapa(f"[{servidor}] subiendo el GTF desde GENCODE", "creacion")
             gtf = subir(gi, hid, {"src": "url", "url": GTF_URL, "ext": "gtf", "dbkey": "hg38", "name": GTF_NOMBRE,
                                   "auto_decompress": True}, dormir)
             if gtf.get("file_size") != GTF_BYTES:
@@ -883,15 +926,18 @@ def corridas_tanda(plan, tanda, listas):
 def contexto(gi, servidor, a):
     """Historia de producción (D2), su GTF (tamaño, antes de cada tanda) y el workflow importado."""
     nombre = NOMBRE_HISTORIA.format(servidor)
+    etapa(f"[{servidor}] buscando la historia de producción")
     hs = historias_con_nombre(gi, nombre)
     if len(hs) != 1:
         raise Detener(f"{servidor}: hay {len(hs)} historias '{nombre}'; tiene que haber una: correr antes "
                       "--preparar-historias (N3)")
     hid = hs[0]["id"]
+    etapa(f"[{servidor}] comprobando el almacenamiento preferido de la historia {hid}")
     pref = almacen_preferido(gi, hid)
     if pref != ALMACENES[servidor]["permanente"]:
         raise Detener(f"{servidor}: la historia {hid} tiene almacenamiento preferido {pref!r}, no "
                       f"{ALMACENES[servidor]['permanente']} (D2): correr --preparar-historias")
+    etapa(f"[{servidor}] buscando el GTF")
     gtf, _ = buscar_gtf(gi, hid)
     wid, huella = workflow_registrado(servidor, a.ga_principal, a.registro_wf)
     return {"gi": gi, "servidor": servidor, "historia": hid, "gtf": gtf, "wid": wid, "huella": huella}
@@ -901,15 +947,18 @@ def lanzar_intento(c, a, tanda, corridas, intento, motivo, dormir):
     """Sube la lista (fines de línea de Linux), la vuelve a bajar y la compara, lanza y registra."""
     nombre = (f"lista_{tanda}__{c['servidor']}.txt" if intento == 1
               else f"lista_{tanda}_{corridas[0]}_intento{intento}__{c['servidor']}.txt")
+    etapa(f"[{c['servidor']}] subiendo la lista {nombre}", "subida")
     d = subir(c["gi"], c["historia"], {"src": "pasted", "paste_content": "".join(e + "\n" for e in corridas),
                                        "ext": "txt", "name": nombre, "to_posix_lines": True}, dormir)
     control = Path(a.salida_tandas) / tanda / "listas_subidas" / f"{c['servidor']}_{d['id']}.txt"
     control.parent.mkdir(parents=True, exist_ok=True)
+    etapa(f"[{c['servidor']}] verificando la lista subida {d['id']}")
     c["gi"].datasets.download_dataset(d["id"], file_path=str(control), use_default_filename=False)
     crudo = control.read_bytes()
     if b"\r" in crudo or crudo.decode("utf-8").splitlines() != list(corridas):
         raise Detener(f"la lista subida {d['id']} ({nombre}) no dice exactamente {list(corridas)}, una por línea y sin "
                       f"retorno de carro (copia en {control}): no se lanza")
+    etapa(f"[{c['servidor']}] lanzando la invocación (intento {intento}; {len(corridas)} corrida(s))", "lanzamiento")
     inv = lanzar(c["gi"], c["wid"], c["historia"], {"0": {"src": "hda", "id": d["id"]}, "1": {"src": "hda", "id": c["gtf"]["id"]}},
                  c["servidor"])
     anotar_seguro(a.registro, {"fecha": ahora(), "modo": "tanda", "tanda": tanda, "servidor": c["servidor"],
@@ -1150,6 +1199,7 @@ def purgar_tanda(a, tanda, filas_reg, final, contextos, informe):
         return True
     if pendientes:
         anotar_seguro(a.registro_purgas, pendientes, CAMPOS_PURGA)      # la lista queda registrada antes de purgar
+        etapa(f"purgando {len(pendientes)} datasets de {tanda}", "purga")
     for f in pendientes:
         contextos(f["servidor"])["gi"].histories.delete_dataset(f["historia"], f["dataset"], purge=True)
     quedan = [f["dataset"] for f in pendientes if not contextos(f["servidor"])["gi"].datasets.show_dataset(f["dataset"]).get("purged")]
@@ -1168,6 +1218,7 @@ def correr_tanda(a, tanda, conectar, dormir):
 
     def contextos(s):
         if s not in ctx:
+            etapa(f"[{s}] conectando")
             ctx[s] = contexto(conectar(s), s, a)
         return ctx[s]
     c = contextos(servidor)
@@ -1207,8 +1258,10 @@ def correr_tanda(a, tanda, conectar, dormir):
             pendientes.setdefault(ultimo[e]["invocacion"], (ultimo[e], []))[1].append(e)
         for inv_id, (row, errs) in pendientes.items():
             gi = contextos(row["servidor"])["gi"]
+            etapa(f"[{row['servidor']}] esperando la invocación {inv_id} (consulta cada {a.intervalo} s)")
             # 5 trabajos por corrida + fasterq-dump (el aplanado no se cuenta: puede no figurar en la lista de trabajos)
             inv = esperar(gi, inv_id, 5 * len(row["corridas"].split(",")) + 1, a.intervalo, dormir, atascada=3)
+            etapa(f"[{row['servidor']}] verificando y descargando {', '.join(errs)}")
             por, log_id, aplanado_id = salidas_invocacion(gi, inv)
             cache = {}
             for e in errs:
@@ -1254,6 +1307,7 @@ def correr_tanda(a, tanda, conectar, dormir):
     todo_ok = all(final[e]["res"]["estado"] == "ok" for e in corridas)
     informe.append("")
     if todo_ok:
+        etapa(f"{tanda}: armando la lista de purga")
         todo_ok = purgar_tanda(a, tanda, reg, final, contextos, informe)
     else:
         informe.append("PURGA: no se purga nada: hay corridas sin verificar (D5-2)")
@@ -1316,6 +1370,7 @@ def main(argv=None, conectar=iw.conectar, dormir=time.sleep):
         ap.error("varias tandas en un mismo comando solo con --purgar (N2: sin purga, el temporal de .org se llena)")
     if a.purgar and not a.tanda:
         ap.error("--purgar es solo para el modo de tandas")
+    ETAPA.update(texto="inicio", tipo="consulta")
     try:
         if a.reusadas:
             ok = correr_reusadas(a, conectar=conectar, dormir=dormir)
@@ -1326,6 +1381,13 @@ def main(argv=None, conectar=iw.conectar, dormir=time.sleep):
     except Detener as e:
         print(f"DETENIDO: {e}")
         sys.exit(2)
+    except Exception as e:                      # P3: falla de comunicación con Galaxy, sin reintento automático
+        if not es_falla_comunicacion(e):
+            raise
+        print(f"DETENIDO: falló la comunicación con Galaxy durante «{ETAPA['texto']}» "
+              f"({type(e).__name__}: {str(e)[:300]})")
+        print(f"Qué hacer: {QUE_HACER[ETAPA['tipo']]}")
+        sys.exit(3)
     sys.exit(0 if ok else 1)
 
 

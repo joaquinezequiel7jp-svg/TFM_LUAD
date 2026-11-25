@@ -32,6 +32,16 @@ Qué compara, paso por paso (los pasos se emparejan por etiqueta):
 Claves de API: en variables del entorno de conda tfm_luad (GALAXY_API_KEY para .org,
 GALAXY_API_KEY_EU para .eu), nunca en archivos.
 
+Conexión (P1 y P2, aprobados el 24/11 después de que el piloto quedara colgado esperando una
+respuesta de usegalaxy.org que nunca llegó; BioBlend 1.9.0 no pone plazo por defecto):
+  - plazo máximo: un pedido que pasa PLAZO_S segundos sin recibir ningún dato da error
+    (atributo timeout de GalaxyClient, que usan GET y POST). Una descarga larga que sigue
+    recibiendo datos no se corta.
+  - reintentos solo en consultas (GET, que no crean nada): plazo vencido, conexión cortada o
+    error del servidor (código >= 500) se reintentan hasta INTENTOS_GET veces en total, con
+    ESPERA_GET_S segundos entre intentos, avisando en pantalla. Un 404 no se reintenta.
+    Los pedidos que crean o borran algo (POST, DELETE) nunca se reintentan solos.
+
 Uso (desde la carpeta TFM_LUAD):
   python scripts/importar_workflows.py --importar \\
       --ga galaxy/workflows/LUAD_Seo_produccion_v1.ga galaxy/workflows/LUAD_Seo_produccion_desde_BAM_v1.ga \\
@@ -45,6 +55,7 @@ import hashlib
 import json
 import os
 import sys
+import time
 import uuid
 from pathlib import Path
 
@@ -52,6 +63,9 @@ SERVIDORES = {"org": ("https://usegalaxy.org", "GALAXY_API_KEY"),
               "eu": ("https://usegalaxy.eu", "GALAXY_API_KEY_EU")}
 IGNORAR = {"__page__", "__rerun_remap_job_id__", "chromInfo", "__input_ext"}
 CAMPOS_REGISTRO = ["servidor", "workflow", "workflow_id", "importado", "sha256_ga"]
+PLAZO_S = 300        # P1 (24/11): segundos sin recibir datos antes de dar por vencido un pedido
+INTENTOS_GET = 4     # P2 (24/11): intentos en total de cada consulta (GET)
+ESPERA_GET_S = 60    # P2: segundos entre intentos
 
 
 def fallar(msg):
@@ -177,13 +191,46 @@ def anotar_registro(p, fila):
         w.writerow(fila)
 
 
+def con_reintentos(get, intentos=INTENTOS_GET, espera=ESPERA_GET_S, dormir=None, avisar=None):
+    """P2: envuelve make_get_request (solo consultas GET, que no crean nada). Reintenta ante plazo
+    vencido, conexión cortada o error del servidor (>= 500); en el último intento devuelve la
+    respuesta o deja pasar el error. Un 404 u otro 4xx se devuelve enseguida: repetir no lo arregla."""
+    import requests
+    pasajeros = (requests.exceptions.Timeout, requests.exceptions.ConnectionError,
+                 requests.exceptions.ChunkedEncodingError)
+    avisar = avisar or (lambda m: print(m, flush=True))
+    dormir = dormir or time.sleep
+
+    def get_con_reintentos(url, **kw):
+        for i in range(1, intentos + 1):
+            try:
+                r = get(url, **kw)
+            except pasajeros as e:
+                if i == intentos:
+                    raise
+                motivo = type(e).__name__
+            else:
+                if r.status_code < 500 or i == intentos:
+                    return r
+                motivo = f"error {r.status_code} del servidor"
+            avisar(f"  aviso {datetime.datetime.now():%H:%M}: consulta a Galaxy sin respuesta válida ({motivo}); "
+                   f"intento {i + 1} de {intentos} en {espera} s")
+            dormir(espera)
+    return get_con_reintentos
+
+
 def conectar(servidor):
     from bioblend.galaxy import GalaxyInstance
     url, var = SERVIDORES[servidor]
     clave = os.environ.get(var)
     if not clave:
         fallar(f"falta la variable {var} con la clave de API de {url}")
-    return GalaxyInstance(url, key=clave)
+    gi = GalaxyInstance(url, key=clave)
+    if not hasattr(gi, "timeout"):          # comprobado en BioBlend 1.9.0 (24/11)
+        fallar("esta versión de BioBlend no tiene el atributo 'timeout': no se trabaja sin plazo máximo (P1)")
+    gi.timeout = PLAZO_S                                    # P1
+    gi.make_get_request = con_reintentos(gi.make_get_request)   # P2 (el reintento propio de BioBlend queda en 1)
+    return gi
 
 
 def correr(ga_paths, servidores, registro, informe, importar, conectar_fn=conectar):
