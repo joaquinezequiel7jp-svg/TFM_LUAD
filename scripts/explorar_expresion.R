@@ -22,18 +22,33 @@
 #     XIST contra el promedio de RPS4Y1, DDX3Y, KDM5D, UTY y EIF1AY (VST).
 #     11a figura por cohorte (color = sexo registrado; forma = tumor/normal);
 #     11b_sexo_por_archivo.tsv; 11c_sexo_resumen.tsv, 11c_discordancias.tsv,
-#     11c_percentiles.tsv (las dos nubes, para elegir los cortes).
-#     Cortes (N4): se eligen DESPUÉS de ver 11a. Sin cortes, el sexo por expresión dice
-#     "sin corte (pendiente)". Con cortes (por cohorte): mujer = XIST > corte_xist y
-#     Y < corte_y; hombre = XIST <= corte_xist y Y >= corte_y; si no, "ambiguo" (los dos
-#     altos o los dos bajos; en tumores puede ser pérdida del Y o de XIST). "ambiguo" no
-#     cuenta como discordancia.
+#     11c_percentiles.tsv (las dos nubes por sexo registrado y condición).
+#     Cortes (24/11, opción A; reemplaza a N4, que pedía pasarlos a mano después de ver 11a):
+#       0_huecos_sexo.tsv: en cada cohorte y eje (XIST, promedio Y), el hueco más ancho entre
+#       valores consecutivos ordenados, entre los NORMALES (base del corte) y entre todos los
+#       archivos (solo para comparar): límites, ancho, punto medio, archivos que lo bordean y
+#       cuántos archivos quedan a cada lado. El sexo registrado NO participa en el cálculo: solo
+#       se cuenta a cada lado, como control ("separa_sexos" = hay normales de los dos sexos
+#       registrados y la mayoría de cada uno queda de su lado: mujeres arriba en XIST y abajo en
+#       el Y; hombres al revés).
+#       Corte automático = punto medio del hueco de los normales, si separa los sexos en los dos
+#       ejes; si no, la cohorte queda "sin corte (pendiente)" y el informe pide revisar.
+#       --corte-xist y --corte-y (manuales) reemplazan al automático; 0_cortes_sexo.tsv dice el
+#       origen y si el corte cae dentro del hueco de los normales (control de tipeo).
+#     Clasificación: mujer = XIST > corte_xist y Y < corte_y; hombre = XIST <= corte_xist y
+#     Y >= corte_y; si no, "ambiguo" (los dos altos o los dos bajos; en tumores puede ser
+#     pérdida del Y o de XIST). "ambiguo" no cuenta como discordancia.
 #   Pregunta 12. ¿El tumor y el normal de cada par muestran el mismo sexo?
 #     12a_sexo_por_par.tsv: una fila por cada combinación tumor–normal de cada paciente con
 #     par (N3). Patrón (reglas escritas, en este orden):
-#       sin corte (pendiente)  si no hay cortes;
-#       sospecha de intercambio  si tumor y normal tienen sexos distintos (ninguno ambiguo),
-#                                o alguno contradice al sexo registrado;
+#       sin corte (pendiente)  si la cohorte no tiene corte;
+#       sospecha de intercambio (tumor y normal de personas distintas)  si tumor y normal
+#                                tienen sexos definidos y distintos entre sí (el par está roto);
+#       tumor y normal coinciden entre sí, no con el registro  (25/11) mismo sexo definido en
+#                                los dos, distinto del registrado: el par parece de una misma
+#                                persona; lo dudoso es la ficha clínica (o el paciente entero);
+#       no coincide con el registro; el otro archivo es ambiguo  (25/11) uno contradice el
+#                                registro y el otro es ambiguo: no se sabe si el par está entero;
 #       compatible con pérdida del Y en el tumor  normal hombre (y registrado hombre o sin
 #                                dato) y tumor con XIST <= corte y Y < corte;
 #       concordante            tumor y normal con el mismo sexo, igual al registrado (o sin dato);
@@ -52,7 +67,7 @@
 #   Rscript scripts/explorar_expresion.R --datos ../datos_gdc \
 #           --inventario resultados/exploracion/inventario/tablas/1b_inventario_por_archivo.tsv \
 #           --salida resultados/exploracion/expresion
-#   con cortes (después de ver 11a; uno para todas las cohortes o uno por cohorte):
+#   cortes manuales (reemplazan al automático; uno para todas las cohortes o uno por cohorte):
 #           --corte-xist TCGA-LUAD=6.5 CPTAC-3=6 --corte-y TCGA-LUAD=5 CPTAC-3=4.5
 #   (en la PC del autor: "C:/PROGRA~1/R/R-45~1.3/bin/x64/Rscript.exe")
 # Opciones: --proyectos TCGA-LUAD CPTAC-3 (por defecto); --datos acepta varias carpetas.
@@ -106,7 +121,7 @@ leer_cortes <- function(v, nombre) {
 }
 cx <- leer_cortes(opc$corte_xist, "corte-xist")
 cy <- leer_cortes(opc$corte_y, "corte-y")
-hay_cortes <- !is.null(cx)
+manual <- !is.null(cx)
 preparar_salida(opc$salida)
 
 GENES_Y <- c("RPS4Y1", "DDX3Y", "KDM5D", "UTY", "EIF1AY")
@@ -272,12 +287,64 @@ guardar_tabla(at_sexo, opc$salida, "4atipico_por_sexo.tsv")
 
 # Pregunta 11
 sexo <- rbindlist(lapply(resultados, `[[`, "sexo"))
-clasificar <- function(xist, y, c_x, c_y) {
-  if (is.null(c_x)) return(rep(SIN_CORTE, length(xist)))
-  fifelse(xist > c_x & y < c_y, "mujer", fifelse(xist <= c_x & y >= c_y, "hombre", "ambiguo"))
+
+# Huecos y cortes (24/11, opción A). El sexo registrado no entra en el cálculo del hueco: solo se cuenta.
+hueco_mayor <- function(d, e) {
+  v <- d[[e]]; n <- length(v)
+  if (n < 2) return(NULL)
+  o <- order(v); v <- v[o]
+  i <- which.max(diff(v))
+  abajo <- d$sexo_registrado[o[seq_len(i)]]; arriba <- d$sexo_registrado[o[(i + 1):n]]
+  data.table(eje = e, archivos = n, debajo = i, encima = n - i,
+             limite_inferior = v[i], limite_superior = v[i + 1], ancho = v[i + 1] - v[i],
+             punto_medio = (v[i] + v[i + 1]) / 2,
+             archivo_inferior = d$archivo[o[i]], paciente_inferior = d$paciente[o[i]],
+             archivo_superior = d$archivo[o[i + 1]], paciente_superior = d$paciente[o[i + 1]],
+             mujeres_debajo = sum(abajo == "mujer"), hombres_debajo = sum(abajo == "hombre"),
+             mujeres_encima = sum(arriba == "mujer"), hombres_encima = sum(arriba == "hombre"))
 }
-sexo[, `:=`(corte_xist = if (hay_cortes) unname(cx[cohorte]) else NA_real_, corte_y = if (hay_cortes) unname(cy[cohorte]) else NA_real_)]
-sexo[, sexo_por_expresion := if (hay_cortes) clasificar(XIST, promedio_Y, corte_xist, corte_y) else SIN_CORTE]
+huecos <- rbindlist(lapply(opc$proyectos, function(coh) rbindlist(lapply(c("normales", "todos"), function(b) {
+  d <- if (b == "normales") sexo[cohorte == coh & condicion == "normal"] else sexo[cohorte == coh]
+  rbindlist(lapply(c("XIST", "promedio_Y"), function(e) {
+    h <- hueco_mayor(d, e)
+    if (is.null(h)) NULL else cbind(data.table(cohorte = coh, base = b), h)
+  }))
+}))))
+if (nrow(huecos)) {
+  # lado esperado: en XIST, mujeres arriba y hombres abajo; en el Y, al revés
+  huecos[, frac_mujeres_en_su_lado := fifelse(eje == "XIST", mujeres_encima, mujeres_debajo) / (mujeres_debajo + mujeres_encima)]
+  huecos[, frac_hombres_en_su_lado := fifelse(eje == "XIST", hombres_debajo, hombres_encima) / (hombres_debajo + hombres_encima)]
+  huecos[, separa_sexos := fifelse(mujeres_debajo + mujeres_encima > 0 & hombres_debajo + hombres_encima > 0 &
+                                     frac_mujeres_en_su_lado > 0.5 & frac_hombres_en_su_lado > 0.5, "sí", "no", na = "no")]
+}
+guardar_tabla(huecos, opc$salida, "0_huecos_sexo.tsv")
+hueco_normales <- function(coh, e) if (nrow(huecos)) huecos[cohorte == coh & base == "normales" & eje == e] else huecos
+cortes_tab <- rbindlist(lapply(opc$proyectos, function(coh) {
+  hx <- hueco_normales(coh, "XIST"); hy <- hueco_normales(coh, "promedio_Y")
+  if (manual) {
+    kx <- unname(cx[coh]); ky <- unname(cy[coh]); origen <- "manual (--corte-xist y --corte-y)"
+  } else if (nrow(hx) == 1 && nrow(hy) == 1 && hx$separa_sexos == "sí" && hy$separa_sexos == "sí") {
+    kx <- hx$punto_medio; ky <- hy$punto_medio; origen <- "automático (punto medio del hueco de los normales)"
+  } else {
+    kx <- NA_real_; ky <- NA_real_
+    origen <- "sin corte: el hueco de los normales no separa los sexos registrados (revisar 0_huecos_sexo)"
+  }
+  dentro <- function(h, k) nrow(h) == 1 && !is.na(k) && k > h$limite_inferior && k < h$limite_superior
+  data.table(cohorte = coh, corte_xist = kx, corte_y = ky, origen = origen,
+             hueco_xist_normales = if (nrow(hx) == 1) sprintf("%.4g a %.4g", hx$limite_inferior, hx$limite_superior) else NA_character_,
+             hueco_y_normales = if (nrow(hy) == 1) sprintf("%.4g a %.4g", hy$limite_inferior, hy$limite_superior) else NA_character_,
+             dentro_hueco_normales = if (is.na(kx)) "no evaluable" else if (dentro(hx, kx) && dentro(hy, ky)) "sí" else "no")
+}))
+guardar_tabla(cortes_tab, opc$salida, "0_cortes_sexo.tsv")
+cxv <- setNames(cortes_tab$corte_xist, cortes_tab$cohorte)
+cyv <- setNames(cortes_tab$corte_y, cortes_tab$cohorte)
+hay_alguno <- any(!is.na(cxv))
+
+clasificar <- function(xist, y, c_x, c_y)
+  fifelse(is.na(c_x) | is.na(c_y), SIN_CORTE,
+          fifelse(xist > c_x & y < c_y, "mujer", fifelse(xist <= c_x & y >= c_y, "hombre", "ambiguo")))
+sexo[, `:=`(corte_xist = unname(cxv[cohorte]), corte_y = unname(cyv[cohorte]))]
+sexo[, sexo_por_expresion := clasificar(XIST, promedio_Y, corte_xist, corte_y)]
 sexo[, coincide := fifelse(sexo_por_expresion %in% c("mujer", "hombre") & sexo_registrado %in% c("mujer", "hombre"),
                            fifelse(sexo_por_expresion == sexo_registrado, "sí", "no"), "no evaluable")]
 guardar_tabla(sexo, opc$salida, "11b_sexo_por_archivo.tsv")
@@ -294,11 +361,6 @@ perc <- melt(sexo, id.vars = c("cohorte", "condicion", "sexo_registrado"), measu
   .(archivos = .N, p05 = q[1], p25 = q[2], p50 = q[3], p75 = q[4], p95 = q[5], minimo = min(valor), maximo = max(valor))
 }, by = .(cohorte, medida, sexo_registrado, condicion)][order(cohorte, medida, sexo_registrado, condicion)]
 guardar_tabla(perc, opc$salida, "11c_percentiles.tsv")
-cortes_tab <- data.table(cohorte = opc$proyectos,
-                         corte_xist = if (hay_cortes) unname(cx) else NA_real_,
-                         corte_y = if (hay_cortes) unname(cy) else NA_real_,
-                         estado = if (hay_cortes) "dados por opción" else SIN_CORTE)
-guardar_tabla(cortes_tab, opc$salida, "0_cortes_sexo.tsv")
 
 # Pregunta 12: cada combinación tumor–normal de cada paciente con par (N3)
 tu <- sexo[condicion == "tumor"]; no <- sexo[condicion == "normal"]
@@ -310,8 +372,11 @@ pares <- merge(tu[, .(cohorte, paciente, archivo_tumor = archivo, sexo_registrad
 patron_par <- function(reg, st, sn, xt, yt, c_x, c_y) {
   if (st == SIN_CORTE) return(SIN_CORTE)
   definidos <- c(st, sn)[c(st, sn) %in% c("mujer", "hombre")]
-  if (length(definidos) == 2 && st != sn) return("sospecha de intercambio")
-  if (reg %in% c("mujer", "hombre") && length(definidos) && any(definidos != reg)) return("sospecha de intercambio")
+  if (length(definidos) == 2 && st != sn) return("sospecha de intercambio (tumor y normal de personas distintas)")
+  if (reg %in% c("mujer", "hombre") && length(definidos) == 2 && st != reg)        # aquí st == sn
+    return("tumor y normal coinciden entre sí, no con el registro")
+  if (reg %in% c("mujer", "hombre") && length(definidos) == 1 && definidos != reg)
+    return("no coincide con el registro; el otro archivo es ambiguo")
   if (sn == "hombre" && reg %in% c("hombre", "sin dato") && xt <= c_x && yt < c_y)
     return("compatible con pérdida del Y en el tumor")
   if (length(definidos) == 2 && st == sn && (reg == "sin dato" || st == reg)) return("concordante")
@@ -349,7 +414,7 @@ dibujar_sexo <- function(d, p, con_pares = FALSE) {
     segments(pp$Y_normal, pp$XIST_normal, pp$Y_tumor, pp$XIST_tumor, col = "grey60")
   }
   points(d$promedio_Y, d$XIST, col = COLOR_SEXO[d$sexo_registrado], pch = PCH_COND[d$condicion])
-  if (hay_cortes) abline(v = cy[p], h = cx[p], lty = 2)
+  if (!is.na(cxv[p])) abline(v = cyv[p], h = cxv[p], lty = 2)
   legend("topright", bty = "n", cex = 0.85,
          legend = c("mujer (registrado)", "hombre (registrado)", "sin dato", "tumor", "normal"),
          col = c(COLOR_SEXO, "black", "black"), pch = c(16, 16, 16, 17, 1))
@@ -385,23 +450,33 @@ add("Atípicos por sexo registrado (control del 24/11: los genes del sexo pueden
     "Tabla por archivo: tablas/4atipico_por_archivo.tsv", "")
 add("PREGUNTA 11. ¿El sexo que indica la expresión coincide con el registrado?", "",
     "XIST contra el promedio de RPS4Y1, DDX3Y, KDM5D, UTY y EIF1AY (VST, sin filtro).",
-    "Cortes [tablas/0_cortes_sexo.tsv]:", tabla_txt(cortes_tab), "")
-if (!hay_cortes)
-  add("Sin cortes: se eligen DESPUÉS de mirar figuras/11a_sexo_<cohorte>.png, en el hueco entre las dos nubes,",
-      "y se pasan con --corte-xist y --corte-y. Para elegirlos, las dos nubes por sexo registrado y condición:", "")
+    "Hueco más ancho de cada eje entre valores ordenados: entre los normales (el corte automático es su punto medio) y",
+    "entre todos los archivos (solo para comparar). El sexo registrado no participa en el cálculo: se cuenta a cada lado;",
+    "separa_sexos = hay normales de los dos sexos registrados y la mayoría de cada uno queda de su lado [tablas/0_huecos_sexo.tsv]:",
+    tabla_txt(red(huecos)), "",
+    "Cortes (origen y control de que caigan dentro del hueco de los normales) [tablas/0_cortes_sexo.tsv]:",
+    tabla_txt(red(cortes_tab)), "")
+sin_corte_coh <- cortes_tab[is.na(corte_xist), cohorte]
+if (length(sin_corte_coh))
+  add(paste0("AVISO: sin corte en ", paste(sin_corte_coh, collapse = ", "), ": el hueco de los normales no separa los sexos",
+             " registrados. Revisar 0_huecos_sexo y la figura 11a; si corresponde, pasar cortes con --corte-xist y --corte-y."), "")
+fuera <- cortes_tab[dentro_hueco_normales == "no", cohorte]
+if (length(fuera))
+  add(paste0("AVISO: el corte de ", paste(fuera, collapse = ", "), " no cae dentro del hueco de los normales: revisar el valor",
+             " (¿error de tipeo?) antes de usar la clasificación."), "")
 add("Percentiles de XIST y del promedio Y por cohorte, sexo registrado y condición [tablas/11c_percentiles.tsv]:",
     tabla_txt(red(perc)), "",
     "11c. Por cohorte y condición (ambiguo no cuenta como discordancia; en tumores leer con cuidado:",
     "     pérdida del Y o de XIST) [tablas/11c_sexo_resumen.tsv]:", tabla_txt(res11), "",
     "Archivos cuyo sexo por expresión no coincide con el registrado [tablas/11c_discordancias.tsv]:")
-if (nrow(disc11)) add(tabla_txt(red(disc11)), "") else add(if (hay_cortes) "  Ninguno." else "  (sin cortes: no evaluado)", "")
+if (nrow(disc11)) add(tabla_txt(red(disc11)), "") else add(if (hay_alguno) "  Ninguno." else "  (sin cortes: no evaluado)", "")
 add("11b. Tabla por archivo: tablas/11b_sexo_por_archivo.tsv. 11a. Figuras: figuras/11a_sexo_<cohorte>.png y .pdf", "")
 add("PREGUNTA 12. ¿El tumor y el normal de cada par muestran el mismo sexo?", "",
     "Una fila por cada combinación tumor-normal de cada paciente con par. No detecta un intercambio entre dos personas",
     "del mismo sexo ni un tumor y un normal cruzados del mismo paciente.",
     "12b. Combinaciones y pacientes por patrón [tablas/12b_pares_por_patron.tsv]:", tabla_txt(res12), "",
     "Combinaciones no concordantes [tablas/12b_pares_no_concordantes.tsv]:")
-if (nrow(no_conc)) add(tabla_txt(red(no_conc)), "") else add(if (hay_cortes) "  Ninguna." else "  (sin cortes: no evaluado)", "")
+if (nrow(no_conc)) add(tabla_txt(red(no_conc)), "") else add(if (hay_alguno) "  Ninguna." else "  (sin cortes: no evaluado)", "")
 add("12a. Tabla por par: tablas/12a_sexo_por_par.tsv. 12c. Figuras: figuras/12c_pares_<cohorte>.png y .pdf", "")
 add("BASE DE LA PREGUNTA 13. PCA por cohorte (todos, tumores, normales), genes filtrados, centrados, sin escalar", "",
     "% de variación de cada eje [tablas/13base_pca_varianza.tsv]:", tabla_txt(red(pca_var)), "",

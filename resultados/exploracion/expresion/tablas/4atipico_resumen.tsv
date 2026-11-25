@@ -1,0 +1,13 @@
+cohorte	condicion	umbral	archivos	atipicos_spearman	atipicos_pearson	en_ambas	solo_spearman	solo_pearson	fuera_iqr_spearman	fuera_iqr_pearson
+CPTAC-3	normal	2.5	215	19	20	19	0	1	14	15
+CPTAC-3	normal	3.5	215	12	12	12	0	0	14	15
+CPTAC-3	normal	5	215	6	6	6	0	0	14	15
+CPTAC-3	tumor	2.5	228	10	13	10	0	3	10	10
+CPTAC-3	tumor	3.5	228	4	5	4	0	1	10	10
+CPTAC-3	tumor	5	228	3	4	3	0	1	10	10
+TCGA-LUAD	normal	2.5	54	7	6	6	1	0	4	3
+TCGA-LUAD	normal	3.5	54	2	1	1	1	0	4	3
+TCGA-LUAD	normal	5	54	1	0	0	1	0	4	3
+TCGA-LUAD	tumor	2.5	496	35	33	32	3	1	25	25
+TCGA-LUAD	tumor	3.5	496	15	16	15	0	1	25	25
+TCGA-LUAD	tumor	5	496	10	10	10	0	0	25	25

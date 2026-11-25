@@ -1,0 +1,6 @@
+cohorte	patron	combinaciones	pacientes
+CPTAC-3	ambiguo	3	3
+CPTAC-3	concordante	211	211
+CPTAC-3	tumor y normal coinciden entre sí, no con el registro	1	1
+TCGA-LUAD	ambiguo	4	4
+TCGA-LUAD	concordante	59	50
