@@ -1,0 +1,5 @@
+corrida	paciente	condicion	serie	servidor	intento	pares_referencia	fastqc_r1	fastqc_r2	star_entrada	star_unicas_pct	star_multi_pct	fc_asignadas_pct	flagstat_singletons_pct
+ERR164561	LC_C12	tumor	C	eu	2	33751833	33751833	33751833	33751833	90.29	5.19	56.53	7.40
+ERR164481	LC_C12	normal	C	eu	2	27199448	27199448	27199448	27199448	92.15	4.86	69.98	1.44
+ERR164622	LC_S40	tumor	S	org	1	33747468	33747468	33747468	33747468	90.56	5.91	56.84	5.85
+ERR164537	LC_S40	normal	S	eu	2	28086427	28086427	28086427	28086427	92.39	5.22	69.18	1.45

@@ -1,0 +1,48 @@
+Producción de Seo, tanda_01 (2026-12-01 12:48)
+
+[eu] historia 11ac94870d0bb33a9eb19f0c1fe52a84; workflow 2a2dd5e1a4f4323a; GTF 40160950115d555e6974fc7baa91500b (hid 1, 1383072363 bytes); 20 corridas; lista igual al plan
+  retoma lo registrado: [('eu', 'd27ca07d19b50935', '1'), ('eu', 'c38b2f81f189aec4', '1'), ('eu', 'cf9926724844c298', '1'), ('eu', '65e37920af07e6be', '1'), ('eu', 'c519616cfa115175', '1'), ('eu', 'c0cbe068c59fab8b', '1'), ('eu', '7a1b65030e4ca8f4', '1'), ('eu', 'b17d643dced40760', '1'), ('eu', 'b8e7a5478befec9c', '1'), ('eu', 'a75cfe1bd5c64382', '1')]
+  ERR164550: ok (servidor eu, intento 1, invocación d27ca07d19b50935)
+  ERR164473: ok (servidor eu, intento 1, invocación d27ca07d19b50935)
+  ERR164559: ok (servidor eu, intento 1, invocación c38b2f81f189aec4)
+  ERR164479: ok (servidor eu, intento 1, invocación c38b2f81f189aec4)
+  ERR164560: ok (servidor eu, intento 1, invocación cf9926724844c298)
+  ERR164480: ok (servidor eu, intento 1, invocación cf9926724844c298)
+  ERR164563: ok (servidor eu, intento 1, invocación 65e37920af07e6be)
+  ERR164482: ok (servidor eu, intento 1, invocación 65e37920af07e6be)
+  ERR164565: ok (servidor eu, intento 1, invocación c519616cfa115175)
+  ERR164483: ok (servidor eu, intento 1, invocación c519616cfa115175)
+  ERR164551: ok (servidor eu, intento 1, invocación c0cbe068c59fab8b)
+  ERR164474: ok (servidor eu, intento 1, invocación c0cbe068c59fab8b)
+  ERR164552: ok (servidor eu, intento 1, invocación 7a1b65030e4ca8f4)
+  ERR164475: ok (servidor eu, intento 1, invocación 7a1b65030e4ca8f4)
+  ERR164554: ok (servidor eu, intento 1, invocación b17d643dced40760)
+  ERR164476: ok (servidor eu, intento 1, invocación b17d643dced40760)
+  ERR164556: ok (servidor eu, intento 1, invocación b8e7a5478befec9c)
+  ERR164477: ok (servidor eu, intento 1, invocación b8e7a5478befec9c)
+  ERR164558: ok (servidor eu, intento 1, invocación a75cfe1bd5c64382)
+  ERR164478: ok (servidor eu, intento 1, invocación a75cfe1bd5c64382)
+
+Invocaciones de la tanda: 10 (0 relanzamiento(s): D1 o descarga por par)
+  eu d27ca07d19b50935 intento 1: ERR164550,ERR164473
+  eu c38b2f81f189aec4 intento 1: ERR164559,ERR164479
+  eu cf9926724844c298 intento 1: ERR164560,ERR164480
+  eu 65e37920af07e6be intento 1: ERR164563,ERR164482
+  eu c519616cfa115175 intento 1: ERR164565,ERR164483
+  eu c0cbe068c59fab8b intento 1: ERR164551,ERR164474
+  eu 7a1b65030e4ca8f4 intento 1: ERR164552,ERR164475
+  eu b17d643dced40760 intento 1: ERR164554,ERR164476
+  eu b8e7a5478befec9c intento 1: ERR164556,ERR164477
+  eu a75cfe1bd5c64382 intento 1: ERR164558,ERR164478
+
+Parámetros (D3), valores completados por el servidor:
+  FastQC R1: R-b igual a referencia_produccion_fastqc.json
+  FastQC R2: R-b igual a referencia_produccion_fastqc.json
+  STAR: R-b igual a referencia_produccion_rna_star.json
+  aplanado: R-b igual a referencia_produccion_flatten.json
+  descarga: R-b igual a referencia_produccion_fasterq_dump.json
+  featureCounts: R-b igual a referencia_produccion_featurecounts.json
+  flagstat: R-b igual a referencia_produccion_samtools_flagstat.json
+
+PURGA (--purgar): 160 de 160 datasets purgados (399.9 GB), registrados en registro_purgas.tsv
+RESULTADO: las 20 corridas de tanda_01 quedaron verificadas y descargadas

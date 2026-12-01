@@ -1,0 +1,26 @@
+Producción de Seo, piloto (2026-11-30 15:06)
+
+[org] historia bbd44e69cb8906b51cd59621a2615bb2; workflow f912e661fee3d39d; GTF f9cad7b01a47213551034200d544eaa5 (hid 1, 1383072363 bytes); 4 corridas; lista igual al plan
+  retoma lo registrado: [('org', '0496dcbeec72d792', '1'), ('eu', 'e704b4d0e09f21d4', '2'), ('eu', '0a50c7fa7bf67a64', '2'), ('eu', '298ca9cd749af670', '2')]
+  ERR164561: ok (servidor eu, intento 2, invocación e704b4d0e09f21d4)
+  ERR164481: ok (servidor eu, intento 2, invocación 0a50c7fa7bf67a64)
+  ERR164622: ok (servidor org, intento 1, invocación 0496dcbeec72d792)
+  ERR164537: ok (servidor eu, intento 2, invocación 298ca9cd749af670)
+
+Invocaciones de la tanda: 4 (3 relanzamiento(s): D1 o descarga por par)
+  org 0496dcbeec72d792 intento 1: ERR164561,ERR164481,ERR164622,ERR164537
+  eu e704b4d0e09f21d4 intento 2: ERR164561 (falla de servidor en org (invocación 0496dcbeec72d792): featureCounts: ok con salidas vacías (trabajo bbd44e69cb8906b5a1c9af71dd8aec19))
+  eu 0a50c7fa7bf67a64 intento 2: ERR164481 (falla de servidor en org (invocación 0496dcbeec72d792): STAR: error del servidor remoto (trabajo bbd44e69cb8906b54dc3e6761d5900e3))
+  eu 298ca9cd749af670 intento 2: ERR164537 (falla de servidor en org (invocación 0496dcbeec72d792): STAR: error del servidor remoto (trabajo bbd44e69cb8906b54e8a175cade79c08))
+
+Parámetros (D3), valores completados por el servidor:
+  FastQC R1: R-b igual a referencia_produccion_fastqc.json
+  FastQC R2: R-b igual a referencia_produccion_fastqc.json
+  STAR: R-b igual a referencia_produccion_rna_star.json
+  aplanado: R-b igual a referencia_produccion_flatten.json
+  descarga: R-b igual a referencia_produccion_fasterq_dump.json
+  featureCounts: R-b igual a referencia_produccion_featurecounts.json
+  flagstat: R-b igual a referencia_produccion_samtools_flagstat.json
+
+PURGA (--purgar): no queda nada por purgar (todo lo de la lista ya figura purgado en Galaxy)
+RESULTADO: las 4 corridas de piloto quedaron verificadas y descargadas

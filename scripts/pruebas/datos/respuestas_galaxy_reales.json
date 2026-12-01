@@ -1,5 +1,5 @@
 {
- "_origen": "Respuestas reales de la API de usegalaxy.org (Galaxy 26.1/26.2), leídas el 2026-11-24 con el navegador (solo lectura), recortadas a los campos que usa procesar_tandas.py y sin datos personales. Sirven para que las pruebas usen la forma real de las respuestas.",
+ "_origen": "Respuestas reales de la API de usegalaxy.org (Galaxy 26.1/26.2), leídas el 2026-11-24 con el navegador (solo lectura), recortadas a los campos que usa procesar_tandas.py y sin datos personales. Sirven para que las pruebas usen la forma real de las respuestas. (26/11, 22:50) invocacion_descarga_fallida, trabajos_invocacion_descarga_fallida, trabajo_descarga_fallida y dataset_log_descarga_fallida: invocación 89aa579332eb1f48 de la tanda_02 en usegalaxy.org (fasterq-dump con 'Disk quota exceeded', código 122; stderr y stdout recortados; sin datos personales). (30/11, 14:58) trabajo_star_limite_tiempo, dataset_star_limite_tiempo, trabajo_fastqc_limite_tiempo y dataset_fastqc_limite_tiempo: STAR de ERR164573 (invocación 2f48cb1538cf8bb2) y FastQC R1 de ERR164574 (invocación 14e3515195d94fc2) de la tanda_02 en usegalaxy.org (Galaxy 26.2), cortados por el límite de tiempo del clúster el 28/11 (SLURM 'DUE TO TIME LIMIT'; misc_info de las salidas); stdout y la traza de Java recortados; sin datos personales.",
  "invocacion_completada": {
   "model_class": "WorkflowInvocation",
   "id": "1da93dded02f0e15",
@@ -298,6 +298,236 @@
   "misc_blurb": "3.2 GB",
   "history_id": "bbd44e69cb8906b573ae87f97c897fca",
   "object_store_id": "corral4-scratch",
+  "deleted": false,
+  "purged": false,
+  "history_content_type": "dataset"
+ },
+ "invocacion_descarga_fallida": {
+  "id": "89aa579332eb1f48",
+  "state": "failed",
+  "messages": [
+   {
+    "dependent_workflow_step_id": 2,
+    "hdca_id": "bbf2c5fb0ecc1d81",
+    "reason": "collection_failed",
+    "workflow_step_id": 3,
+    "workflow_step_index_path": null
+   }
+  ],
+  "output_collections": {},
+  "outputs": {
+   "log_descarga": {
+    "id": "f9cad7b01a472135a2d56797280093cd",
+    "src": "hda",
+    "workflow_step_id": "bbd44e69cb8906b5c5108e35f57c8d62"
+   }
+  },
+  "steps": [
+   {
+    "job_id": null,
+    "order_index": 0,
+    "state": "scheduled",
+    "workflow_step_label": "lista_corridas_ERR.txt"
+   },
+   {
+    "job_id": null,
+    "order_index": 1,
+    "state": "scheduled",
+    "workflow_step_label": "gencode_v36.gtf"
+   },
+   {
+    "job_id": "bbd44e69cb8906b5acf409640a650466",
+    "order_index": 2,
+    "state": "scheduled",
+    "workflow_step_label": "Descarga SRA"
+   },
+   {
+    "job_id": null,
+    "order_index": 3,
+    "state": "new",
+    "workflow_step_label": "Aplanar pares"
+   },
+   {
+    "job_id": null,
+    "order_index": 4,
+    "state": "new",
+    "workflow_step_label": "STAR"
+   },
+   {
+    "job_id": null,
+    "order_index": 5,
+    "state": "new",
+    "workflow_step_label": "FastQC crudas"
+   },
+   {
+    "job_id": null,
+    "order_index": 6,
+    "state": "new",
+    "workflow_step_label": "featureCounts"
+   },
+   {
+    "job_id": null,
+    "order_index": 7,
+    "state": "new",
+    "workflow_step_label": "flagstat"
+   }
+  ]
+ },
+ "trabajos_invocacion_descarga_fallida": [
+  {
+   "id": "bbd44e69cb8906b5acf409640a650466",
+   "state": "error",
+   "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/sra_tools/fasterq_dump/3.1.1+galaxy1"
+  }
+ ],
+ "trabajo_descarga_fallida": {
+  "id": "bbd44e69cb8906b5acf409640a650466",
+  "state": "error",
+  "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/sra_tools/fasterq_dump/3.1.1+galaxy1",
+  "exit_code": 122,
+  "job_messages": [
+   {
+    "code_desc": "",
+    "desc": "Fatal error: Exit code 122 ()",
+    "error_level": 3,
+    "exit_code": 122,
+    "type": "exit_code"
+   }
+  ],
+  "stderr": "  File \"/cvmfs/main.galaxyproject.org/deps/_conda/envs/__python@3.13/lib/python3.13/shutil.py\", line 262, in copyfile\n    with open(dst, 'wb') as fdst:\n         ~~~~^^^^^^^^^^^\nOSError: [Errno 122] Disk quota exceeded\n",
+  "job_stderr": "OSError: [Errno 122] Disk quota exceeded\n",
+  "tool_stderr": "",
+  "stdout": "Downloading accession: ERR164567...\n2026-11-26T16:43:46 fasterq-dump.3.1.1 err: unknown while writing file within file system module - unknown system error errno='Disk quota exceeded(122)'\n2026-11-26T16:44:16 fasterq-dump.3.1.1 err: you have exhausted your space\n...\nfasterq-dump quit with error code 3\nPrefetch attempt 3 of 3 exited with code 1\nThere are 2 fastq files\n",
+  "outputs": {
+   "__new_primary_file_list_paired|ERR164484:forward__": {
+    "id": "f9cad7b01a472135d03db4595df826c4",
+    "src": "hda"
+   },
+   "__new_primary_file_list_paired|ERR164484:reverse__": {
+    "id": "f9cad7b01a4721350283aa4b7b93ce83",
+    "src": "hda"
+   },
+   "__new_primary_file_list_paired|ERR164566:forward__": {
+    "id": "f9cad7b01a4721352e30a71c0812a9b4",
+    "src": "hda"
+   },
+   "log": {
+    "id": "f9cad7b01a472135a2d56797280093cd",
+    "src": "hda"
+   }
+  },
+  "output_collections": {
+   "list_paired": {
+    "id": "bbf2c5fb0ecc1d81",
+    "src": "hdca"
+   },
+   "output_collection": {
+    "id": "bc737b4c117234df",
+    "src": "hdca"
+   },
+   "output_collection_other": {
+    "id": "0503fe0b8ae66d32",
+    "src": "hdca"
+   }
+  }
+ },
+ "dataset_log_descarga_fallida": {
+  "id": "f9cad7b01a472135a2d56797280093cd",
+  "state": "error",
+  "deleted": true,
+  "purged": true,
+  "file_size": 6876,
+  "creating_job": "bbd44e69cb8906b5acf409640a650466",
+  "misc_info": "Downloading accession: ERR164566...\nspots read      : 37,570,412\nreads read      : 75,140,824\nreads written   : 75,140,824\nThere are 2 fastq files\nDownloading accession: ERR164484...\nspots read      : 33,270,003\nreads read      : 66,540,006\nreads written"
+ },
+ "trabajo_star_limite_tiempo": {
+  "id": "bbd44e69cb8906b557572b6b142ee66f",
+  "history_id": "bbd44e69cb8906b51cd59621a2615bb2",
+  "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/rgrnastar/rna_star/2.7.11b+galaxy1",
+  "state": "error",
+  "exit_code": null,
+  "galaxy_version": "26.2",
+  "stderr": "\nslurmstepd: error: *** JOB 5894063 ON js2-2xl7 CANCELLED AT 2026-11-28T15:00:02 DUE TO TIME LIMIT ***\n",
+  "job_stderr": "slurmstepd: error: *** JOB 5894063 ON js2-2xl7 CANCELLED AT 2026-11-28T15:00:02 DUE TO TIME LIMIT ***\n",
+  "tool_stderr": "",
+  "job_messages": null,
+  "stdout": "[recortado: línea de comando de STAR] ...\nNov 27 03:00:06 ..... started STAR run\nNov 27 03:00:06 ..... loading genome\nNov 27 03:02:52 ..... processing annotations GTF\nNov 27 03:03:45 ..... inserting junctions into the genome indices\nNov 27 03:15:08 ..... started 1st pass mapping\nNov 27 14:26:23 ..... finished 1st pass mapping\nNov 27 14:26:25 ..... inserting junctions into the genome indices\nNov 27 14:29:47 ..... started mapping\n",
+  "create_time": "2026-11-27T02:47:09.740164",
+  "update_time": "2026-11-28T15:05:53.349268",
+  "outputs": {
+   "output_log": {
+    "id": "f9cad7b01a472135e06ebc3ba145c80f",
+    "src": "hda"
+   },
+   "chimeric_junctions": {
+    "id": "f9cad7b01a472135559355ab86c19b6b",
+    "src": "hda"
+   },
+   "splice_junctions": {
+    "id": "f9cad7b01a47213502fd1cc1183ee997",
+    "src": "hda"
+   },
+   "mapped_reads": {
+    "id": "f9cad7b01a472135cdedc46b1ee946e4",
+    "src": "hda"
+   },
+   "reads_per_gene": {
+    "id": "f9cad7b01a472135c16c9db7a32a197d",
+    "src": "hda"
+   }
+  }
+ },
+ "dataset_star_limite_tiempo": {
+  "id": "f9cad7b01a472135cdedc46b1ee946e4",
+  "hid": 150,
+  "name": "RNA STAR on dataset 1: mapped.bam",
+  "state": "error",
+  "file_size": 0,
+  "creating_job": "bbd44e69cb8906b557572b6b142ee66f",
+  "misc_info": "This job was terminated because it ran longer than the maximum allowed job run time.",
+  "misc_blurb": "tool error",
+  "history_id": "bbd44e69cb8906b51cd59621a2615bb2",
+  "object_store_id": "corral4-scratch",
+  "deleted": false,
+  "purged": false,
+  "history_content_type": "dataset"
+ },
+ "trabajo_fastqc_limite_tiempo": {
+  "id": "bbd44e69cb8906b5b4a544e26e8d8a8c",
+  "history_id": "bbd44e69cb8906b51cd59621a2615bb2",
+  "tool_id": "toolshed.g2.bx.psu.edu/repos/devteam/fastqc/fastqc/0.74+galaxy1",
+  "state": "error",
+  "exit_code": null,
+  "galaxy_version": "26.2",
+  "stderr": "Picked up _JAVA_OPTIONS: -Djava.io.tmpdir=/anvil/scratch/x-xcgalaxy/jobs/main/81670829/tmp -Xmx21197m -Xms256m \nException in thread \"Thread-1\" java.lang.ClassFormatError: Incompatible magic value 1784772193 in class file org/w3c/dom/Node\n\tat java.base/java.lang.ClassLoader.findBootstrapClass(Native Method)\n\t[recortado]\n\n[2026-11-28T11:27:58.003] error: *** JOB 22436011 ON a201 CANCELLED AT 2026-11-28T11:27:58 DUE TO TIME LIMIT ***\n",
+  "job_stderr": "[2026-11-28T11:27:58.003] error: *** JOB 22436011 ON a201 CANCELLED AT 2026-11-28T11:27:58 DUE TO TIME LIMIT ***\n",
+  "tool_stderr": "Picked up _JAVA_OPTIONS: -Djava.io.tmpdir=/anvil/scratch/x-xcgalaxy/jobs/main/81670829/tmp -Xmx21197m -Xms256m \nException in thread \"Thread-1\" java.lang.ClassFormatError: Incompatible magic value 1784772193 in class file org/w3c/dom/Node\n\tat java.base/java.lang.ClassLoader.findBootstrapClass(Native Method)\n\t[recortado]\n\n",
+  "job_messages": null,
+  "stdout": "application/gzip\n\n[recortado: montaje de CernVM-FS]\n",
+  "create_time": "2026-11-27T02:57:36.325666",
+  "update_time": "2026-11-28T16:31:58.152861",
+  "outputs": {
+   "html_file": {
+    "id": "f9cad7b01a47213532ec3bec3e8bf62a",
+    "src": "hda"
+   },
+   "text_file": {
+    "id": "f9cad7b01a472135f7e8036ef5803717",
+    "src": "hda"
+   }
+  }
+ },
+ "dataset_fastqc_limite_tiempo": {
+  "id": "f9cad7b01a472135f7e8036ef5803717",
+  "hid": 335,
+  "name": "FastQC on : RawData",
+  "state": "error",
+  "file_size": 0,
+  "creating_job": "bbd44e69cb8906b5b4a544e26e8d8a8c",
+  "misc_info": "This job was terminated because it ran longer than the maximum allowed job run time.",
+  "misc_blurb": "tool error",
+  "history_id": "bbd44e69cb8906b51cd59621a2615bb2",
+  "object_store_id": "corral4",
   "deleted": false,
   "purged": false,
   "history_content_type": "dataset"

@@ -1,0 +1,13 @@
+Producción de Seo, tanda_02 (2026-11-30 19:22)  [--sin-lanzar]
+
+[org] historia bbd44e69cb8906b51cd59621a2615bb2; workflow f912e661fee3d39d; GTF f9cad7b01a47213551034200d544eaa5 (hid 1, 1383072363 bytes); 16 corridas; lista igual al plan
+  ya registrada: [('org', '89aa579332eb1f48', '1'), ('org', '04d423651898fadc', '2'), ('org', 'ffcb35a4f3411a1f', '2'), ('org', '49bca1fd2681d17a', '2'), ('org', '97d05ab344ed6275', '2'), ('org', '6098e3f059f0e3be', '2'), ('org', '2f48cb1538cf8bb2', '2'), ('org', '14e3515195d94fc2', '2'), ('org', '39ee77f286b08a7a', '2')]
+    org 89aa579332eb1f48: estado failed; DESCARGA FALLIDA: se relanza por par solo con --relanzar-descarga
+    org 04d423651898fadc: estado completed
+    org ffcb35a4f3411a1f: estado completed
+    org 49bca1fd2681d17a: estado completed
+    org 97d05ab344ed6275: estado completed
+    org 6098e3f059f0e3be: estado completed
+    org 2f48cb1538cf8bb2: estado completed
+    org 14e3515195d94fc2: estado completed
+    org 39ee77f286b08a7a: estado completed

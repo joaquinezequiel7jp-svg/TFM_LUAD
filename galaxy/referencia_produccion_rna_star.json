@@ -1,0 +1,9 @@
+{
+ "completados": {
+  "outWig|outWigStrand": false,
+  "perf|outBAMsortingBinsN": 50.0,
+  "perf|winAnchorMultimapNmax": 50.0
+ },
+ "creada": "2026-11-26 10:18",
+ "origen": "ERR164622 bbd44e69cb8906b5ee875354fc1fa252"
+}

@@ -1,0 +1,49 @@
+Producción de Seo, tanda_02 (2026-11-30 22:20)
+
+[org] historia bbd44e69cb8906b51cd59621a2615bb2; workflow f912e661fee3d39d; GTF f9cad7b01a47213551034200d544eaa5 (hid 1, 1383072363 bytes); 16 corridas; lista igual al plan
+  retoma lo registrado: [('org', '89aa579332eb1f48', '1'), ('org', '04d423651898fadc', '2'), ('org', 'ffcb35a4f3411a1f', '2'), ('org', '49bca1fd2681d17a', '2'), ('org', '97d05ab344ed6275', '2'), ('org', '6098e3f059f0e3be', '2'), ('org', '2f48cb1538cf8bb2', '2'), ('org', '14e3515195d94fc2', '2'), ('org', '39ee77f286b08a7a', '2'), ('eu', '2ee93897252758c5', '3'), ('eu', '2754e5065d6b9146', '3'), ('eu', 'e022da9e00e43077', '3'), ('eu', 'd9e483d48b376583', '3'), ('eu', 'f16c5128263282c7', '3'), ('eu', 'd0df3d01386774f0', '3')]
+  ERR164566: ok (servidor org, intento 2, invocación 04d423651898fadc)
+  ERR164484: ok (servidor org, intento 2, invocación 04d423651898fadc)
+  ERR164567: ok (servidor org, intento 2, invocación ffcb35a4f3411a1f)
+  ERR164485: ok (servidor org, intento 2, invocación ffcb35a4f3411a1f)
+  ERR164569: ok (servidor eu, intento 3, invocación 2ee93897252758c5)
+  ERR164487: ok (servidor eu, intento 3, invocación 2754e5065d6b9146)
+  ERR164570: ok (servidor org, intento 2, invocación 97d05ab344ed6275)
+  ERR164488: ok (servidor eu, intento 3, invocación e022da9e00e43077)
+  ERR164571: ok (servidor org, intento 2, invocación 6098e3f059f0e3be)
+  ERR164489: ok (servidor org, intento 2, invocación 6098e3f059f0e3be)
+  ERR164573: ok (servidor eu, intento 3, invocación d9e483d48b376583)
+  ERR164490: ok (servidor org, intento 2, invocación 2f48cb1538cf8bb2)
+  ERR164574: ok (servidor eu, intento 3, invocación f16c5128263282c7)
+  ERR164491: ok (servidor eu, intento 3, invocación d0df3d01386774f0)
+  ERR164578: ok (servidor org, intento 2, invocación 39ee77f286b08a7a)
+  ERR164493: ok (servidor org, intento 2, invocación 39ee77f286b08a7a)
+
+Invocaciones de la tanda: 15 (14 relanzamiento(s): D1 o descarga por par)
+  org 89aa579332eb1f48 intento 1: ERR164566,ERR164484,ERR164567,ERR164485,ERR164569,ERR164487,ERR164570,ERR164488,ERR164571,ERR164489,ERR164573,ERR164490,ERR164574,ERR164491,ERR164578,ERR164493
+  org 04d423651898fadc intento 2: ERR164566,ERR164484 (falla de la descarga en org (invocación 89aa579332eb1f48): descarga: el trabajo de fasterq-dump (bbd44e69cb8906b5acf409640a650466) está en estado error: Disk quota exceeded (código de salida 122))
+  org ffcb35a4f3411a1f intento 2: ERR164567,ERR164485 (falla de la descarga en org (invocación 89aa579332eb1f48): descarga: el trabajo de fasterq-dump (bbd44e69cb8906b5acf409640a650466) está en estado error: Disk quota exceeded (código de salida 122))
+  org 49bca1fd2681d17a intento 2: ERR164569,ERR164487 (falla de la descarga en org (invocación 89aa579332eb1f48): descarga: el trabajo de fasterq-dump (bbd44e69cb8906b5acf409640a650466) está en estado error: Disk quota exceeded (código de salida 122))
+  org 97d05ab344ed6275 intento 2: ERR164570,ERR164488 (falla de la descarga en org (invocación 89aa579332eb1f48): descarga: el trabajo de fasterq-dump (bbd44e69cb8906b5acf409640a650466) está en estado error: Disk quota exceeded (código de salida 122))
+  org 6098e3f059f0e3be intento 2: ERR164571,ERR164489 (falla de la descarga en org (invocación 89aa579332eb1f48): descarga: el trabajo de fasterq-dump (bbd44e69cb8906b5acf409640a650466) está en estado error: Disk quota exceeded (código de salida 122))
+  org 2f48cb1538cf8bb2 intento 2: ERR164573,ERR164490 (falla de la descarga en org (invocación 89aa579332eb1f48): descarga: el trabajo de fasterq-dump (bbd44e69cb8906b5acf409640a650466) está en estado error: Disk quota exceeded (código de salida 122))
+  org 14e3515195d94fc2 intento 2: ERR164574,ERR164491 (falla de la descarga en org (invocación 89aa579332eb1f48): descarga: el trabajo de fasterq-dump (bbd44e69cb8906b5acf409640a650466) está en estado error: Disk quota exceeded (código de salida 122))
+  org 39ee77f286b08a7a intento 2: ERR164578,ERR164493 (falla de la descarga en org (invocación 89aa579332eb1f48): descarga: el trabajo de fasterq-dump (bbd44e69cb8906b5acf409640a650466) está en estado error: Disk quota exceeded (código de salida 122))
+  eu 2ee93897252758c5 intento 3: ERR164569 (falla de servidor en org (invocación 49bca1fd2681d17a): STAR: ok con salidas vacías (trabajo bbd44e69cb8906b5ca8f65f226f695a0))
+  eu 2754e5065d6b9146 intento 3: ERR164487 (falla de servidor en org (invocación 49bca1fd2681d17a): STAR: ok con salidas vacías (trabajo bbd44e69cb8906b5e8ab6d61336dd849))
+  eu e022da9e00e43077 intento 3: ERR164488 (falla de servidor en org (invocación 97d05ab344ed6275): STAR: ok con salidas vacías (trabajo bbd44e69cb8906b511b2a96c55a7ea6a))
+  eu d9e483d48b376583 intento 3: ERR164573 (falla de servidor en org (invocación 2f48cb1538cf8bb2): STAR: límite de tiempo del clúster (trabajo bbd44e69cb8906b557572b6b142ee66f))
+  eu f16c5128263282c7 intento 3: ERR164574 (falla de servidor en org (invocación 14e3515195d94fc2): FastQC R1: límite de tiempo del clúster (trabajo bbd44e69cb8906b5b4a544e26e8d8a8c))
+  eu d0df3d01386774f0 intento 3: ERR164491 (falla de servidor en org (invocación 14e3515195d94fc2): STAR: ok con salidas vacías (trabajo bbd44e69cb8906b5c0fd86a021b51ddb))
+
+Parámetros (D3), valores completados por el servidor:
+  FastQC R1: R-b igual a referencia_produccion_fastqc.json
+  FastQC R2: R-b igual a referencia_produccion_fastqc.json
+  STAR: R-b igual a referencia_produccion_rna_star.json
+  aplanado: R-b igual a referencia_produccion_flatten.json
+  descarga: R-b igual a referencia_produccion_fasterq_dump.json
+  featureCounts: R-b igual a referencia_produccion_featurecounts.json
+  flagstat: R-b igual a referencia_produccion_samtools_flagstat.json
+
+PURGA (--purgar): 224 de 224 datasets purgados (389.5 GB), registrados en registro_purgas.tsv
+RESULTADO: las 16 corridas de tanda_02 quedaron verificadas y descargadas

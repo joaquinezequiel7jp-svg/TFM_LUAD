@@ -20,8 +20,9 @@ Escenarios:
       GTF por URL pidiendo la descompresión y comprueba el tamaño; volver a correrlo no crea nada.
   PC  el GTF queda sin descomprimir (como el 20/11): se detiene.
   PD  dos historias con el mismo nombre: se detiene.
-  TA  tanda piloto --sin-lanzar: dice qué lanzaría; no sube ni lanza nada.
-  TB  piloto completo: 4 corridas ok; 11 archivos por corrida; lista subida sin retorno de carro;
+  TA  tanda piloto --sin-lanzar: dice qué lanzaría (una invocación por par); no sube ni lanza nada.
+  TB  piloto completo (26/11: dos invocaciones, una por par): 4 corridas ok; 11 archivos por corrida;
+      listas subidas sin retorno de carro;
       almacenamientos de la invocación; registro; métricas; referencias R-b; sin --purgar no
       borra nada y lista lo que purgaría (FASTQ, aplanados, BAM, HTML, uniones de empalme), nunca
       la lista, el GTF, el log ni las salidas marcadas.
@@ -30,7 +31,37 @@ Escenarios:
       lo que quedó del intento fallido en .org.
   TE  la falla de servidor se repite: 6 intentos alternando .org y .eu, después FALLA; sin purga.
   TF  featureCounts con only_both_ends = true: FALLA por R-a y R-c, sin relanzar ni purgar.
-  TG  falla el fasterq-dump de la tanda: FALLA ("no está decidido"), sin relanzar.
+  TV  (30/11, T1) límite de tiempo del clúster = falla de servidor (forma real: STAR de ERR164573 y
+      FastQC R1 de ERR164574, tanda_02 en .org, 28/11):
+      TV1 datos reales: los dos trabajos reales se reconocen como «límite de tiempo del clúster»;
+          alcanza con el mensaje en uno de los dos lugares (misc_info o stderr de SLURM); control
+          negativo: el error real de la descarga y un error común de la herramienta no lo son; las
+          fallas de F siguen igual;
+      TV2 STAR de una corrida y FastQC R1 de otra cortados por tiempo: cada una relanzada sola en
+          .eu (intento 2, con el motivo); todo ok;
+      TV3 la misma falla por tiempo junto a una FALLA común en la tanda: no se relanza nada (regla
+          de siempre) y la corrida queda "FALLA DE SERVIDOR (sin relanzar…)".
+  TW  (30/11, T3 y T4) Galaxy purga en segundo plano:
+      TW1 marca la purga con atraso: el script vuelve a consultar (solo lectura), no vuelve a purgar,
+          y termina bien (código 0);
+      TW2 no la marca nunca: "PURGA INCOMPLETA", las corridas figuran verificadas, código 4 (no 1),
+          GB solo de lo purgado, nunca vuelve a purgar (P3);
+      TW3 Galaxy terminó; volver a correr con --purgar: "no queda nada por purgar", código 0, sin
+          purgar ni registrar de nuevo.
+  TG  (26/11, punto i = opción c, I1–I6) falla la descarga (forma real de la invocación 89aa… de .org:
+      invocación "failed", sin colecciones de salida, log purgado, fasterq-dump en error con
+      "Disk quota exceeded", código 122):
+      TG1 sin --relanzar-descarga: las corridas quedan "DESCARGA FALLIDA" con el motivo y la
+          indicación de la opción; no se relanza nada;
+      TG2 --sin-lanzar después: dice que la descarga falló y que se relanza solo con la opción;
+      TG3 invocación vieja de 4 corridas (como la tanda_02) + --relanzar-descarga: dos invocaciones
+          de un par en el MISMO servidor (intento 2, con el motivo); todo ok; la purga pendiente
+          incluye los FASTQ que dejó la invocación fallida;
+      TG4 falla la descarga de una invocación que ya era de un par: el par va al OTRO servidor (I5);
+      TG5 datos reales: la invocación real queda "failed", el trabajo real se reconoce como descarga
+          fallida y el motivo es "Disk quota exceeded (código de salida 122)".
+  TU  (26/11, I1–I3) una invocación por par: TU1 el lanzamiento se corta en el segundo par (código 3)
+      y al volver a correr se lanza solo el par sin registro; TU2 una corrida sin par va sola.
   TH  FastQC con otra cantidad de pares que NCBI: FALLA "descarga incompleta".
   TI  la lista del disco no coincide con el plan: se detiene antes de subir.
   TJ  la lista vuelve de Galaxy con retorno de carro: se detiene antes de lanzar.
@@ -74,6 +105,7 @@ sys.path.insert(0, str(RAIZ / "scripts"))
 import procesar_tandas as pt  # noqa: E402
 import requests  # noqa: E402
 
+REAL = json.loads((RAIZ / "scripts" / "pruebas" / "datos" / "respuestas_galaxy_reales.json").read_text(encoding="utf-8"))
 ErrorBioBlend = type("ConnectionError", (Exception,), {"__module__": "bioblend"})   # como bioblend.ConnectionError
 
 GA_P = RAIZ / "galaxy" / "workflows" / "LUAD_Seo_produccion_v1.ga"
@@ -183,6 +215,10 @@ class Galaxy:
         self.llamadas.append(("purgar", did))
         if self.opc.get("vence") == "purga":
             raise ErrorBioBlend("Unexpected HTTP status code: 502")
+        if self.opc.get("purga_lenta"):      # (30/11) como el 30/11 en .org: la purga se marca después
+            self.m["datasets"][did].update(deleted=True)
+            self.m.setdefault("purga_en_curso", {})[did] = self.opc["purga_lenta"]
+            return
         self.m["datasets"][did].update(deleted=True, purged=purge)
 
     # --- jobs / datasets / collections
@@ -194,6 +230,12 @@ class Galaxy:
                 for j in self.m["invocaciones"][invocation_id]["jobs"] if j not in self.opc.get("ocultar_trabajos", ())]
 
     def show_dataset(self, did):
+        pend = self.m.get("purga_en_curso", {})
+        if did in pend:                      # cada consulta acerca la purga en segundo plano
+            pend[did] -= 1
+            if pend[did] <= 0:
+                del pend[did]
+                self.m["datasets"][did]["purged"] = True
         return copy.deepcopy(self.m["datasets"][did])
 
     def download_dataset(self, did, file_path, use_default_filename=False):
@@ -216,6 +258,10 @@ class Galaxy:
     # --- POST: subida (fetch) o invocación
     def make_post_request(self, url, payload):
         self.llamadas.append(("post", url))
+        if not url.endswith("/tools/fetch") and self.opc.get("vence_invocacion_n"):
+            self.m.setdefault("lanzamientos", [0])[0] += 1
+            if self.m["lanzamientos"][0] == self.opc["vence_invocacion_n"]:
+                raise requests.exceptions.ReadTimeout("Read timed out. (read timeout=300)")
         if self.opc.get("vence") == ("subida" if url.endswith("/tools/fetch") else "invocacion"):
             raise requests.exceptions.ReadTimeout("Read timed out. (read timeout=300)")
         if self.opc.get("error_programa") and not url.endswith("/tools/fetch"):
@@ -256,13 +302,24 @@ class Galaxy:
         self.m["jobs"][jfq]["outputs"] = {"log": {"id": log, "src": "hda"}}     # los FASTQ no figuran como salidas
         jfl = self.job("__FLATTEN__", params_desde_ga(pasos["Aplanar pares"]), {}, {})
         jobs += [jfq, jfl]
-        if self.opc.get("falla_descarga"):
-            self.m["jobs"][jfq]["state"] = "error"          # el mensaje queda en el dataset, como en .org
-            self.m["datasets"][log].update(state="error", file_size=0,
-                                           misc_info="Remote job server indicated a problem running or monitoring this job.")
+        fd = self.opc.get("falla_descarga")
+        if fd is True or (isinstance(fd, int) and self.m.setdefault("descargas_fallidas", [0])[0] < fd):
+            if isinstance(fd, int) and fd is not True:
+                self.m["descargas_fallidas"][0] += 1
+            # forma real (invocación 89aa579332eb1f48, .org, 26/11): trabajo en error con código 122 y el error de
+            # espacio en stderr; dos FASTQ como salidas; log purgado; invocación "failed" sin colecciones
+            real = self.m["real"]["trabajo_descarga_fallida"]
+            self.m["jobs"][jfq].update(state="error", exit_code=122, stderr=real["stderr"], stdout=real["stdout"],
+                                       job_messages=real["job_messages"])
+            for lado in ("forward", "reverse"):
+                f = self.ds(f"{corridas[0]}:{lado}", "@r\nAC\n", hist, jfq, estado="error")
+                self.m["jobs"][jfq]["outputs"][f"__new_primary_file_list_paired|{corridas[0]}:{lado}__"] = {"id": f, "src": "hda"}
+            self.m["datasets"][log].update(state="error", deleted=True, purged=True)
             iid = self.nuevo("inv")
             self.m["invocaciones"][iid] = {"jobs": [jfq], "outputs": {"log_descarga": {"id": log, "src": "hda"}},
-                                           "output_collections": {}, "consultas": 0, "estado_fijo": "ready"}
+                                           "output_collections": {}, "consultas": 0, "estado_fijo": "failed",
+                                           "steps": [{"workflow_step_label": "Descarga SRA", "job_id": jfq},
+                                                     {"workflow_step_label": "Aplanar pares", "job_id": None}]}
             return {"id": iid}
         for e in corridas:
             self.m["intentos"][e] = self.m["intentos"].get(e, 0) + 1
@@ -327,9 +384,11 @@ def armar(tmp, opc=None, preparadas=True, preferido=None, listas_mal=False):
     ref_star = json.loads(REF_STAR.read_text(encoding="utf-8"))
     mundos, inst = {}, {}
     intentos = {}                                    # compartido: cuenta intentos por corrida en los dos servidores
+    fallidas = [0]                                   # compartido: descargas fallidas simuladas en los dos servidores
     for s in ("org", "eu"):
         mundos[s] = {"jobs": {}, "datasets": {}, "historias": {}, "colecciones": {}, "invocaciones": {},
-                     "ref_star": ref_star, "intentos": intentos}
+                     "ref_star": ref_star, "intentos": intentos, "real": REAL,
+                     "descargas_fallidas": fallidas}
         g = Galaxy(s, mundos[s], opc)
         inst[s] = g
         if preparadas:
@@ -431,8 +490,9 @@ def main():
     # ---------------------------------------------------------------- tandas
     tmp, con, inst, m = escenario("TA: piloto --sin-lanzar")
     cod, txt = correr(tmp, con, PILOTO_T + ["--sin-lanzar"])
-    comprobar("dice que lanzaría las 4 corridas; no sube, no lanza, no registra",
-              cod == 0 and "lanzaría una invocación con las 4 corridas" in txt and all(not g.llamadas for g in inst.values())
+    comprobar("dice que lanzaría 2 invocaciones, una por par; no sube, no lanza, no registra",
+              cod == 0 and "lanzaría 2 invocación(es), una por par (I1–I3): ERR164561,ERR164481; ERR164622,ERR164537" in txt
+              and all(not g.llamadas for g in inst.values())
               and not (tmp / "registro.tsv").exists(), txt[-500:])
 
     tmp, con, inst, m = escenario("TB: piloto completo")
@@ -447,18 +507,22 @@ def main():
               sorted(p.name for p in carpeta.iterdir()) if carpeta.exists() else "sin carpeta")
     sub = [c[1] for c in inst["org"].llamadas if c[0] == "subida"]
     lista_sub = sorted((tmp / "tandas" / "piloto" / "listas_subidas").iterdir())
-    comprobar("lista subida con to_posix_lines, sin retorno de carro, igual al plan (y la copia bajada lo confirma)",
-              len(sub) == 1 and sub[0]["to_posix_lines"] is True and sub[0]["paste_content"] == "".join(e + "\n" for e in PILOTO)
-              and len(lista_sub) == 1 and lista_sub[0].read_bytes() == "".join(e + "\n" for e in PILOTO).encode(), sub)
+    pares = [PILOTO[:2], PILOTO[2:]]
+    comprobar("una lista por par, con to_posix_lines, sin retorno de carro, con su nombre (y la copia bajada lo confirma)",
+              len(sub) == 2 and all(s["to_posix_lines"] is True for s in sub)
+              and [s["paste_content"] for s in sub] == ["".join(e + "\n" for e in p) for p in pares]
+              and [s["name"] for s in sub] == [f"lista_piloto_{p[0]}_intento1__org.txt" for p in pares]
+              and len(lista_sub) == 2 and sorted(x.read_bytes() for x in lista_sub) == sorted("".join(e + "\n" for e in p).encode()
+                                                                                         for p in pares), sub)
     inv = invocaciones(inst)
-    comprobar("una invocación en .org: intermedios al temporal, salidas al permanente, lista en 0 y GTF en 1",
-              len(inv) == 1 and inv[0][1]["preferred_intermediate_object_store_id"] == "corral4-scratch"
-              and inv[0][1]["preferred_outputs_object_store_id"] == "corral4" and inv[0][1]["require_exact_tool_versions"] is True,
-              inv)
+    comprobar("dos invocaciones en .org (una por par): intermedios al temporal, salidas al permanente",
+              len(inv) == 2 and all(i[0] == "org" and i[1]["preferred_intermediate_object_store_id"] == "corral4-scratch"
+                                    and i[1]["preferred_outputs_object_store_id"] == "corral4"
+                                    and i[1]["require_exact_tool_versions"] is True for i in inv), inv)
     reg = leer(tmp / "registro.tsv")
-    comprobar("registro: 1 fila modo tanda, intento 1, las 4 corridas, workflow principal",
-              len(reg) == 1 and reg[0]["modo"] == "tanda" and reg[0]["intento"] == "1" and reg[0]["corridas"] == ",".join(PILOTO)
-              and reg[0]["workflow"] == "LUAD_Seo_produccion_v1", reg)
+    comprobar("registro: 2 filas modo tanda, intento 1, una por par, workflow principal",
+              len(reg) == 2 and all(f["modo"] == "tanda" and f["intento"] == "1" and f["workflow"] == "LUAD_Seo_produccion_v1"
+                                    for f in reg) and [f["corridas"] for f in reg] == [",".join(p) for p in pares], reg)
     trab = json.loads((carpeta / "trabajos.json").read_text(encoding="utf-8"))
     comprobar("trabajos.json: los 7 pasos con herramienta, versión (del tool_id) y parámetros; el aplanado es el "
               "trabajo __FLATTEN__ (no fasterq-dump); verificada; control de descarga",
@@ -499,7 +563,7 @@ def main():
               and len(leer(tmp / "purgas.tsv")) == 24 and "24 de 24 datasets purgados" in txt, txt[-600:])
     comprobar("las salidas marcadas, la lista y el GTF siguen sin purgar",
               not any(ds[d]["purged"] for d in marcados) and not any(d["purged"] for d in ds.values()
-                                                                     if d["name"] in (pt.GTF_NOMBRE, "lista_piloto__org.txt")), "")
+                                                                     if d["name"] == pt.GTF_NOMBRE or d["name"].startswith("lista_piloto")), "")
 
     def star_remoto(siempre):
         def cambio(e, o):
@@ -513,9 +577,9 @@ def main():
     cod, txt = correr(tmp, con, PILOTO_T, ["--purgar"])
     reg = leer(tmp / "registro.tsv")
     v = ver(tmp)
-    comprobar("relanzada sola en .eu (intento 2), con el motivo; queda ok", cod == 0 and len(reg) == 2
-              and (reg[1]["servidor"], reg[1]["corridas"], reg[1]["intento"]) == ("eu", "ERR164481", "2")
-              and "falla de servidor en org" in reg[1]["motivo"] and v["ERR164481"]["resultado"] == "ok"
+    comprobar("relanzada sola en .eu (intento 2), con el motivo; queda ok", cod == 0 and len(reg) == 3
+              and (reg[2]["servidor"], reg[2]["corridas"], reg[2]["intento"]) == ("eu", "ERR164481", "2")
+              and "falla de servidor en org" in reg[2]["motivo"] and v["ERR164481"]["resultado"] == "ok"
               and v["ERR164481"]["servidor"] == "eu", (reg, txt[-800:]))
     sub_eu = [c[1]["name"] for c in inst["eu"].llamadas if c[0] == "subida"]
     trab = json.loads((tmp / "datos_seo" / "muestras" / "ERR164481" / "trabajos.json").read_text(encoding="utf-8"))
@@ -545,13 +609,189 @@ def main():
     cod, txt = correr(tmp, con, PILOTO_T, ["--purgar"])
     f = ver(tmp)["ERR164622"]
     comprobar("FALLA por R-a y R-c, sin relanzar ni purgar", cod == 1 and f["resultado"] == "FALLA" and "R-a" in f["detalle"]
-              and "R-c" in f["detalle"] and len(invocaciones(inst)) == 1 and "no se purga nada" in txt, f)
+              and "R-c" in f["detalle"] and len(invocaciones(inst)) == 2 and "no se purga nada" in txt, f)
 
-    tmp, con, inst, m = escenario("TG: falla el fasterq-dump de la tanda", opc={"falla_descarga": True})
+    # ---------------------------------------------------------------- límite de tiempo del clúster (30/11, T1)
+    print("\nEscenario TV1: respuestas reales del límite de tiempo (tanda_02, .org, 28/11)")
+    LT = "límite de tiempo del clúster"
+    js, dsr = REAL["trabajo_star_limite_tiempo"], REAL["dataset_star_limite_tiempo"]
+    jq, dq = REAL["trabajo_fastqc_limite_tiempo"], REAL["dataset_fastqc_limite_tiempo"]
+    comprobar("dato real: el STAR cortado por tiempo es falla de servidor «límite de tiempo del clúster»",
+              pt.es_falla_servidor(js, [dsr]) == LT, pt.es_falla_servidor(js, [dsr]))
+    comprobar("dato real: el FastQC cortado por tiempo (con la traza de Java en el stderr) también",
+              pt.es_falla_servidor(jq, [dq]) == LT, pt.es_falla_servidor(jq, [dq]))
+    solo_stderr = pt.es_falla_servidor(js, [dict(dsr, misc_info="tool error")])
+    solo_misc = pt.es_falla_servidor(dict(js, stderr="", job_stderr="", tool_stderr=""), [dsr])
+    comprobar("alcanza con el mensaje en un solo lugar (solo el stderr de SLURM, o solo el misc_info de las salidas)",
+              solo_stderr == LT and solo_misc == LT, (solo_stderr, solo_misc))
+    comprobar("control negativo: el error real de la descarga (código 122) y un error común de la herramienta no son falla de servidor",
+              pt.es_falla_servidor(REAL["trabajo_descarga_fallida"], [REAL["dataset_log_descarga_fallida"]]) == ""
+              and pt.es_falla_servidor({"state": "error", "exit_code": 1, "stderr": "Error: input malformed"},
+                                       [{"state": "error", "file_size": 0, "misc_info": "tool error"}]) == "", "")
+    comprobar("las fallas de F siguen igual (dato real del 24/11: error del servidor remoto)",
+              pt.es_falla_servidor(REAL["trabajo_star_falla_servidor"], [REAL["dataset_star_falla_servidor"]])
+              == "error del servidor remoto", "")
+
+    def por_tiempo(objetivos):
+        """objetivos: {corrida: "STAR" o "FastQC R1"}; corta ese paso en el intento 1 con la forma real."""
+        def cambio(e, o):
+            if e not in objetivos or o["intento"] != 1:
+                return
+            g = o["g"]
+            if objetivos[e] == "STAR":
+                jid, real_j, real_d = o["star"], js, dsr
+            else:
+                jid, real_j, real_d = g.m["datasets"][o["fastqc_forward"]]["creating_job"], jq, dq
+            g.m["jobs"][jid].update(state="error", exit_code=None, stderr=real_j["stderr"], job_stderr=real_j["job_stderr"],
+                                    tool_stderr=real_j["tool_stderr"])
+            for x in g.m["jobs"][jid]["outputs"].values():
+                g.m["datasets"][x["id"]].update(state="error", file_size=0, contenido="", misc_info=real_d["misc_info"])
+        return cambio
+    tmp, con, inst, m = escenario("TV2: STAR y FastQC R1 cortados por tiempo",
+                                  opc={"cambio": por_tiempo({"ERR164481": "STAR", "ERR164622": "FastQC R1"})})
+    cod, txt = correr(tmp, con, PILOTO_T)
+    reg = leer(tmp / "registro.tsv")
+    v = ver(tmp)
+    rel = {f["corridas"]: f for f in reg if f["intento"] == "2"}
+    comprobar("cada una relanzada sola en .eu (intento 2) con el motivo «límite de tiempo del clúster»; todo ok, código 0",
+              cod == 0 and len(reg) == 4 and set(rel) == {"ERR164481", "ERR164622"}
+              and all(f["servidor"] == "eu" and LT in f["motivo"] for f in rel.values())
+              and all(x["resultado"] == "ok" for x in v.values()) and v["ERR164622"]["servidor"] == "eu", (reg, txt[-800:]))
+    comprobar("el motivo nombra el paso: STAR en una, FastQC R1 en la otra",
+              "STAR: " + LT in rel.get("ERR164481", {}).get("motivo", "") and "FastQC R1: " + LT in rel.get("ERR164622", {}).get("motivo", ""),
+              [f["motivo"] for f in rel.values()])
+
+    def obe_en(corrida):                     # FALLA común (R-a/R-c) en el featureCounts de otra corrida
+        def cambio(e, o):
+            if e == corrida:
+                j = o["g"].m["jobs"][o["fc"]]
+                p = json.loads(j["params"]["pe_parameters"])
+                p["only_both_ends"] = True
+                j["params"]["pe_parameters"] = json.dumps(p)
+        return cambio
+    tmp, con, inst, m = escenario("TV3: corte por tiempo junto a una FALLA común",
+                                  opc={"cambio": lambda e, o: (por_tiempo({"ERR164622": "FastQC R1"})(e, o),
+                                                               obe_en("ERR164561")(e, o))})
     cod, txt = correr(tmp, con, PILOTO_T)
     v = ver(tmp)
-    comprobar("las 4 FALLA 'no está decidido', sin relanzar", cod == 1 and all("no está decidido" in x["detalle"] for x in v.values())
-              and len(invocaciones(inst)) == 1, txt[-600:])
+    comprobar("no relanza nada (regla de siempre): FALLA en una, «FALLA DE SERVIDOR (sin relanzar…)» con el motivo en la otra; código 1",
+              cod == 1 and v["ERR164561"]["resultado"] == "FALLA" and v["ERR164622"]["resultado"].startswith("FALLA DE SERVIDOR (sin relanzar")
+              and LT in v["ERR164622"]["detalle"] and len(invocaciones(inst)) == 2 and "no se purga nada" in txt, (v, txt[-600:]))
+
+    # ---------------------------------------------------------------- purga en segundo plano (30/11, T3 y T4)
+    tmp, con, inst, m = escenario("TW1: Galaxy marca la purga con atraso", opc={"purga_lenta": 2})
+    cod, txt = correr(tmp, con, PILOTO_T, ["--purgar"])
+    purg = [c[1] for g in inst.values() for c in g.llamadas if c[0] == "purgar"]
+    comprobar("vuelve a consultar (solo lectura) y termina bien: 24 de 24, código 0, sin purgar dos veces",
+              cod == 0 and "nueva consulta en 30 s (1 de 4)" in txt and "24 de 24 datasets purgados" in txt
+              and len(purg) == 24 == len(set(purg)) and "quedaron verificadas y descargadas" in txt
+              and "INCOMPLETA" not in txt, txt[-700:])
+
+    tmp, con, inst, m = escenario("TW2: Galaxy no marca nunca la purga", opc={"purga_lenta": 10 ** 6})
+    cod, txt = correr(tmp, con, PILOTO_T, ["--purgar"])
+    purg = [c[1] for g in inst.values() for c in g.llamadas if c[0] == "purgar"]
+    inf = (tmp / "tandas" / "piloto" / "informe.txt").read_text(encoding="utf-8")
+    comprobar("PURGA INCOMPLETA con las corridas verificadas, código 4 (no 1), sin «HAY CORRIDAS CON FALLAS»",
+              cod == 4 and "PURGA INCOMPLETA" in inf and "quedaron verificadas y descargadas" in inf
+              and "HAY CORRIDAS CON FALLAS" not in inf and "(4 de 4)" in txt, inf[-700:])
+    comprobar("los GB son solo los de lo purgado (0 de 24 → 0.0 GB) y nunca vuelve a purgar (P3)",
+              "0 de 24 datasets purgados (0.0 GB)" in inf and len(purg) == 24 == len(set(purg)), (inf[-500:], len(purg)))
+
+    print("\nEscenario TW3: Galaxy terminó la purga; volver a correr con --purgar")
+    for s in m:
+        for did in list(m[s].get("purga_en_curso", {})):
+            m[s]["datasets"][did]["purged"] = True
+        m[s]["purga_en_curso"] = {}
+    n_purg = len(purg)
+    cod, txt = correr(tmp, con, PILOTO_T, ["--purgar"])
+    purg = [c[1] for g in inst.values() for c in g.llamadas if c[0] == "purgar"]
+    comprobar("«no queda nada por purgar», código 0, verificadas; sin purgar ni registrar de nuevo",
+              cod == 0 and "no queda nada por purgar" in txt and "quedaron verificadas y descargadas" in txt
+              and len(purg) == n_purg and len(leer(tmp / "purgas.tsv")) == 24, txt[-600:])
+
+    # ---------------------------------------------------------------- descarga fallida (26/11, punto i = c, I1–I6)
+    tmp, con, inst, m = escenario("TG1: falla la descarga, sin --relanzar-descarga", opc={"falla_descarga": True})
+    cod, txt = correr(tmp, con, PILOTO_T)
+    v = ver(tmp)
+    comprobar("las 4 DESCARGA FALLIDA con el motivo y la indicación de la opción; no relanza (2 invocaciones, las del par)",
+              cod == 1 and all(x["resultado"].startswith("DESCARGA FALLIDA") and "--relanzar-descarga" in x["resultado"]
+                               and "Disk quota exceeded (código de salida 122)" in x["detalle"] for x in v.values())
+              and len(invocaciones(inst)) == 2 and "no se purga nada" in txt, (v, txt[-600:]))
+
+    print("\nEscenario TG2: --sin-lanzar después de la descarga fallida")
+    n_inv = len(invocaciones(inst))
+    cod, txt = correr(tmp, con, PILOTO_T + ["--sin-lanzar"])
+    comprobar("dice que la descarga falló y que se relanza solo con la opción; no lanza",
+              cod == 0 and txt.count("DESCARGA FALLIDA: se relanza por par solo con --relanzar-descarga") == 2
+              and len(invocaciones(inst)) == n_inv and "lanzaría" not in txt, txt[-700:])
+
+    tmp, con, inst, m = escenario("TG3: invocación vieja de 4 corridas (como la tanda_02) + --relanzar-descarga",
+                                  opc={"falla_descarga": 1})
+    g = inst["org"]
+    hist = next(iter(m["org"]["historias"]))
+    lista = g.ds("lista_piloto__org.txt", "".join(e + "\n" for e in PILOTO), hist)
+    gtf = next(d for d, x in m["org"]["datasets"].items() if x["name"] == pt.GTF_NOMBRE)
+    vieja = g.invocacion("https://org.simulado/api/workflows/wf-org/invocations",
+                         {"history_id": hist, "inputs": {"0": {"src": "hda", "id": lista}, "1": {"src": "hda", "id": gtf}}})["id"]
+    g.llamadas.clear()
+    tsv(tmp / "registro.tsv", [{"fecha": "2026-11-26 12:38", "modo": "tanda", "tanda": "piloto", "servidor": "org",
+                                "historia": hist, "workflow": "LUAD_Seo_produccion_v1", "workflow_id": "wf-org", "sha256_ga": "x",
+                                "invocacion": vieja, "corridas": ",".join(PILOTO), "intento": "1", "motivo": ""}], pt.CAMPOS_REGISTRO)
+    cod, txt = correr(tmp, con, PILOTO_T, ["--relanzar-descarga"])
+    reg = leer(tmp / "registro.tsv")
+    nuevas = reg[1:]
+    comprobar("dos invocaciones de un par en el MISMO servidor (org), intento 2, con el motivo de la descarga",
+              len(nuevas) == 2 and all(f["servidor"] == "org" and f["intento"] == "2" and f"invocación {vieja}" in f["motivo"]
+                                       and "Disk quota exceeded" in f["motivo"] for f in nuevas)
+              and [f["corridas"] for f in nuevas] == ["ERR164561,ERR164481", "ERR164622,ERR164537"]
+              and not invocaciones({"eu": inst["eu"]}), (reg, txt[-800:]))
+    v = ver(tmp)
+    comprobar("las 4 corridas ok (intento 2) y la tanda completa", cod == 0 and all(x["resultado"] == "ok" and x["intento"] == "2"
+                                                                                  for x in v.values()), (v, txt[-600:]))
+    pend = leer(tmp / "tandas" / "piloto" / "purga_pendiente.tsv")
+    fq_viejos = [o["id"] for k, o in m["org"]["jobs"][m["org"]["invocaciones"][vieja]["jobs"][0]]["outputs"].items()
+                 if k.startswith("__new_primary_file")]
+    comprobar("la purga pendiente incluye los FASTQ que dejó la invocación fallida (no su log, ya purgado ni marcado)",
+              len(fq_viejos) == 2 and set(fq_viejos) <= {f["dataset"] for f in pend} and f"invocacion" in pend[0]
+              and any(f["invocacion"] == vieja for f in pend), (fq_viejos, [f["dataset"] for f in pend][:6]))
+
+    tmp, con, inst, m = escenario("TG4: falla la descarga de una invocación que ya era de un par", opc={"falla_descarga": 1})
+    cod, txt = correr(tmp, con, PILOTO_T, ["--relanzar-descarga"])
+    reg = leer(tmp / "registro.tsv")
+    comprobar("el par va al OTRO servidor (eu, intento 2, I5); el otro par queda en org; todo ok",
+              cod == 0 and len(reg) == 3 and (reg[2]["servidor"], reg[2]["corridas"], reg[2]["intento"]) == ("eu", "ERR164561,ERR164481", "2")
+              and "falla de la descarga en org" in reg[2]["motivo"]
+              and all(x["resultado"] == "ok" for x in ver(tmp).values()), (reg, txt[-600:]))
+
+    print("\nEscenario TG5: respuestas reales de la descarga fallida (tanda_02, 26/11)")
+    comprobar("dato real: invocación 'failed', sin colecciones de salida, log purgado, fasterq-dump en error",
+              REAL["invocacion_descarga_fallida"]["state"] in pt.INV_FALLIDA
+              and REAL["invocacion_descarga_fallida"]["output_collections"] == {}
+              and REAL["dataset_log_descarga_fallida"]["purged"] is True
+              and pt.descarga_fallida(REAL["trabajos_invocacion_descarga_fallida"]), "")
+    comprobar("el motivo del trabajo real es 'Disk quota exceeded (código de salida 122)'",
+              pt.motivo_descarga(REAL["trabajo_descarga_fallida"]) == "Disk quota exceeded (código de salida 122)",
+              pt.motivo_descarga(REAL["trabajo_descarga_fallida"]))
+
+    # ---------------------------------------------------------------- una invocación por par (26/11, I1–I3)
+    tmp, con, inst, m = escenario("TU1: el lanzamiento se corta en el segundo par", opc={"vence_invocacion_n": 2})
+    cod, txt = correr(tmp, con, PILOTO_T)
+    reg = leer(tmp / "registro.tsv") if (tmp / "registro.tsv").exists() else []
+    comprobar("código 3 en el segundo lanzamiento; el registro tiene solo el primer par",
+              cod == 3 and [f["corridas"] for f in reg] == ["ERR164561,ERR164481"], (reg, txt[-400:]))
+    for g in inst.values():
+        g.opc.pop("vence_invocacion_n", None)
+    cod, txt = correr(tmp, con, PILOTO_T)
+    reg = leer(tmp / "registro.tsv")
+    comprobar("al volver a correr lanza solo el par sin registro y la tanda termina bien",
+              cod == 0 and [f["corridas"] for f in reg] == ["ERR164561,ERR164481", "ERR164622,ERR164537"]
+              and all(x["resultado"] == "ok" for x in ver(tmp).values()), (reg, txt[-500:]))
+
+    print("\nEscenario TU2: agrupación por paciente")
+    plan_u = {"A": {"paciente": "P1"}, "B": {"paciente": "P2"}, "C": {"paciente": "P1"}, "D": {"paciente": "P3"}}
+    comprobar("pares por paciente en el orden de la lista; una corrida sin par va sola (I3)",
+              pt.grupos_por_paciente(["A", "B", "C", "D"], plan_u) == [["A", "C"], ["B"], ["D"]],
+              pt.grupos_por_paciente(["A", "B", "C", "D"], plan_u))
 
     def fastqc_mal(e, o):
         if e == "ERR164537":
@@ -617,8 +857,8 @@ def main():
     tmp, con, inst, m = escenario("TP: FASTQ vacío", opc={"cambio": fastq_vacio})
     cod, txt = correr(tmp, con, PILOTO_T)
     reg = leer(tmp / "registro.tsv")
-    comprobar("falla de servidor ('ok con salidas vacías'), relanzada en .eu y ok", cod == 0 and len(reg) == 2
-              and "FASTQ vacío" in reg[1]["motivo"] and ver(tmp)["ERR164622"]["resultado"] == "ok", (reg, txt[-500:]))
+    comprobar("falla de servidor ('ok con salidas vacías'), relanzada en .eu y ok", cod == 0 and len(reg) == 3
+              and "FASTQ vacío" in reg[2]["motivo"] and ver(tmp)["ERR164622"]["resultado"] == "ok", (reg, txt[-500:]))
 
     tmp, con, inst, m = escenario("TQ: carpetas sin registro")
     (tmp / "datos_seo" / "muestras" / "ERR164561").mkdir(parents=True)
@@ -658,7 +898,7 @@ def main():
     tmp, con, inst, m = escenario("TT2: vence el plazo al subir la lista", opc={"vence": "subida"})
     cod, txt = correr(tmp, con, PILOTO_T)
     comprobar("código 3, «subiendo la lista», volver a correr es seguro; sin lanzar ni registrar",
-              cod == 3 and "subiendo la lista lista_piloto__org.txt" in txt and "es seguro (sube otra)" in txt
+              cod == 3 and "subiendo la lista lista_piloto_ERR164561_intento1__org.txt" in txt and "es seguro (sube otra)" in txt
               and not posts(inst, "invocacion") and not (tmp / "registro.tsv").exists(), txt[-600:])
 
     tmp, con, inst, m = escenario("TT3: no responde la consulta del almacenamiento (24/11)", opc={"vence": "almacenamiento"})
@@ -685,7 +925,7 @@ def main():
     cod, txt = correr(tmp, con, PILOTO_T)
     marcas = ["[org] conectando", "[org] buscando la historia de producción", "[org] comprobando el almacenamiento preferido",
               "[org] buscando el GTF", "[org] subiendo la lista", "[org] verificando la lista subida",
-              "[org] lanzando la invocación (intento 1; 4 corrida(s))", "[org] esperando la invocación",
+              "[org] lanzando la invocación (intento 1; 2 corrida(s))", "[org] esperando la invocación",
               "[org] verificando y descargando ERR164561", "piloto: armando la lista de purga"]
     pos = [txt.find(x) for x in marcas]
     comprobar("las 10 etapas aparecen en orden, cada una con la hora, y el piloto termina bien",

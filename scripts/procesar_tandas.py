@@ -35,27 +35,40 @@ Modo de tandas (--tanda T [T ...]):
      tiene que decir exactamente esas corridas. Si no, se detiene antes de subir nada.
   2. Antes de lanzar: historia de producción (una, preferido permanente), GTF del tamaño correcto
      (D2) y workflow principal importado sin cambios desde la importación.
-  3. Sube la lista con fines de línea de Linux (las del disco tienen los de Windows), la vuelve a
-     bajar y comprueba que dice exactamente las corridas, sin retorno de carro; lanza (intermedios
-     al temporal, salidas marcadas al permanente) y anota en el registro, con bloqueo (N1).
+  3. (26/11, I1–I3) Lanza UNA INVOCACIÓN POR PAR (las corridas se agrupan por el paciente del plan,
+     en el orden de la lista; una corrida sin par va sola). Para cada una: sube su lista con fines de
+     línea de Linux (las del disco tienen los de Windows), la vuelve a bajar y comprueba que dice
+     exactamente esas corridas, sin retorno de carro; lanza (intermedios al temporal, salidas
+     marcadas al permanente) y anota en el registro, con bloqueo (N1).
   4. Espera y verifica cada corrida: trabajos ok y salidas no vacías; D3 (herramienta y versión;
      R-a, R-b, R-c) en los 7 pasos (descarga y aplanado, una vez por invocación); descarga completa
      (FastQC R1 y R2 y entrada de STAR iguales a los pares de referencia, D8); formato de cada archivo.
      Descarga a <datos>/muestras/<ERR>/ (D6): los 9 archivos de D6 más trabajos.json y origen.tsv;
-     el log de fasterq-dump es uno por invocación (se baja una vez y se copia a cada carpeta).
+     el log de fasterq-dump es uno por invocación (se baja una vez y se copia a cada carpeta del par).
   5. Falla de servidor (decisión F: error con el mensaje del servidor remoto, o "ok" con salida
-     vacía, incluido un FASTQ vacío): invocación nueva con una lista de esa sola corrida en el otro
+     vacía, incluido un FASTQ vacío; 30/11, T1: error por el límite de tiempo del clúster, "ran longer
+     than the maximum allowed job run time" / "DUE TO TIME LIMIT"): invocación nueva con una lista de esa sola corrida en el otro
      servidor (D1), hasta 5 relanzamientos alternando servidores. Cualquier otra falla detiene y
-     avisa, sin relanzar. Si falla el trabajo de fasterq-dump (uno para toda la tanda), se detiene:
-     cómo relanzarlo no está decidido.
+     avisa, sin relanzar.
+  5b (26/11, punto i = opción c, I1–I6) Falla de la DESCARGA (el trabajo de fasterq-dump, uno por
+     invocación, en error; la invocación puede quedar "failed", como la tanda_02 el 26/11 con
+     "Disk quota exceeded" en .org): sus corridas quedan "DESCARGA FALLIDA" y el script no relanza
+     nada solo (I4). Con --relanzar-descarga, las relanza en invocaciones de un par cada una (I2;
+     una corrida sin par va sola, I3): en el mismo servidor si la invocación fallida era más grande
+     que el par (el caso de la tanda entera), en el otro servidor si ya era de ese par (I5); hasta
+     6 intentos por corrida.
   6. Purga (D5), solo si todas las corridas pasaron: todo lo que produjo cada invocación de la tanda
      y no es salida marcada (por la procedencia, sin nombres escritos a mano; nunca la lista ni el
      GTF; las salidas de un intento fallido sí). Sin --purgar, lo lista en purga_pendiente.tsv; con
-     --purgar, lo anota en registro_purgas.tsv y después lo purga.
+     --purgar, lo anota en registro_purgas.tsv y después lo purga. (30/11, T3) Galaxy purga en
+     segundo plano: si alguno todavía no figura purgado, vuelve a consultar (solo lectura) hasta 4
+     veces cada 30 s. (T4) Si las corridas están ok pero la purga queda incompleta, el resultado lo
+     dice aparte ("PURGA INCOMPLETA") y el código de salida es 4 (no 1).
   7. Métricas por corrida en metricas.tsv, sin umbrales (D4). Salidas en
      resultados/produccion_seo/tandas/<tanda>/ (informe.txt, verificacion.tsv, metricas.tsv).
   Varias tandas en un comando solo con --purgar (N2); se detiene en la primera incompleta.
-  Volver a correr el mismo comando retoma lo registrado (no lanza de nuevo).
+  Volver a correr el mismo comando retoma lo registrado (no lanza de nuevo lo registrado; si un
+  lanzamiento quedó a medias, lanza solo los pares que no figuran en el registro).
 
 Modo --reusadas (D7): completa las 6 corridas reusadas de la comparación de recortes con las
 dos salidas de la producción que les faltan (featureCounts con Singleton y flagstat), corriendo
@@ -108,6 +121,8 @@ Uso (desde la carpeta TFM_LUAD; una sola línea):
   python scripts/procesar_tandas.py --tanda piloto --sin-lanzar
   python scripts/procesar_tandas.py --tanda piloto --datos ../datos_seo
   python scripts/procesar_tandas.py --tanda piloto --datos ../datos_seo --purgar
+  python scripts/procesar_tandas.py --tanda tanda_02 --datos ../datos_seo --relanzar-descarga
+      (26/11) relanza por par las corridas cuya descarga falló.
 Pruebas: python scripts/pruebas/probar_procesar_tandas.py (etapa 1)
          python scripts/pruebas/probar_procesar_tandas_etapa2.py (etapa 2)
 """
@@ -152,6 +167,10 @@ TERMINALES = {"ok", "error", "deleted", "deleting", "failed", "paused", "skipped
 INV_TERMINADA = {"scheduled", "completed"}
 INV_FALLIDA = {"failed", "cancelled", "cancelling"}
 MENSAJE_SERVIDOR = "Remote job server indicated a problem"   # falla de servidor (decisión F)
+# (30/11, T1, amplía F) límite de tiempo del clúster: el mensaje de Galaxy en el misc_info de las salidas y el de
+# SLURM en el stderr (forma real: STAR de ERR164573 y FastQC de ERR164574, tanda_02 en .org, 28/11)
+MENSAJES_TIEMPO = ("ran longer than the maximum allowed job run time", "DUE TO TIME LIMIT")
+ESPERAS_PURGA, PAUSA_PURGA = 4, 30     # (30/11, T3) consultas extra, solo lectura, si Galaxy todavía no marca la purga
 # claves internas o de entradas: las mismas que ignora verificar_galaxy_recortes.py, más las del .ga
 IGNORAR_GA = {"__page__", "__rerun_remap_job_id__"} | set(vgr.CLAVES_IGNORADAS)
 LINEAS_FC = 60661                            # encabezado + 60 660 genes de GENCODE v36
@@ -397,13 +416,16 @@ def version_de(tool_id):
 
 
 def es_falla_servidor(job, salidas):
-    """Las dos fallas de servidor de la decisión F. 'salidas': los datasets de salida del trabajo.
-    El mensaje del servidor remoto está en el misc_info del dataset de salida, no en el trabajo
-    (comprobado el 24/11 en dos STAR de .org que fallaron así el 9 y el 11/11)."""
+    """Las fallas de servidor de la decisión F (dos) y de T1 (30/11, límite de tiempo del clúster).
+    'salidas': los datasets de salida del trabajo. El mensaje del servidor remoto está en el misc_info
+    del dataset de salida, no en el trabajo (comprobado el 24/11 en dos STAR de .org que fallaron así el
+    9 y el 11/11); el del límite de tiempo, en el misc_info de las salidas y en el stderr (SLURM)."""
     texto = " ".join(str(job.get(k) or "") for k in ("stderr", "job_stderr", "tool_stderr", "info", "job_messages"))
     texto += " " + " ".join(str(d.get("misc_info") or "") for d in salidas)
     if job.get("state") == "error" and MENSAJE_SERVIDOR in texto:
         return "error del servidor remoto"
+    if job.get("state") == "error" and any(m in texto for m in MENSAJES_TIEMPO):
+        return "límite de tiempo del clúster"
     tam = [d.get("file_size") or 0 for d in salidas]
     if job.get("state") == "ok" and tam and min(tam) == 0:
         return "ok con salidas vacías"
@@ -433,6 +455,8 @@ def esperar(gi, inv_id, esperados, intervalo, dormir=time.sleep, avisar=print, a
         jobs = gi.jobs.get_jobs(invocation_id=inv_id)
         estados = [j["state"] for j in jobs]
         if inv.get("state") in INV_FALLIDA:
+            if descarga_fallida(jobs):      # 26/11: la descarga falló y los pasos siguientes no se programaron
+                return inv
             raise Detener(f"invocación {inv_id} en estado {inv['state']}")
         terminados = bool(estados) and all(s in TERMINALES for s in estados)
         # "completed" (Galaxy 26) ya dice que todo terminó; con "scheduled" (versiones anteriores) los trabajos
@@ -923,6 +947,32 @@ def corridas_tanda(plan, tanda, listas):
     return servidor, lineas, {f["run"]: f for f in filas}
 
 
+def grupos_por_paciente(corridas, plan):
+    """I1–I3 (26/11): una invocación por par. Agrupa las corridas por el paciente del plan, en el orden
+    de la lista; una corrida sin par queda sola."""
+    grupos = {}
+    for e in corridas:
+        grupos.setdefault(plan[e]["paciente"], []).append(e)
+    return list(grupos.values())
+
+
+def motivo_descarga(job):
+    """Texto corto del motivo de una descarga fallida: la línea del error de espacio si la hay; si no,
+    la última línea no vacía de la salida de error."""
+    texto = "\n".join(str(job.get(k) or "") for k in ("stderr", "job_stderr", "tool_stderr", "stdout"))
+    for clave in ("Disk quota exceeded", "No space left on device", "exhausted your space"):
+        if clave in texto:
+            return clave + (f" (código de salida {job.get('exit_code')})" if job.get("exit_code") is not None else "")
+    lineas = [x.strip() for x in texto.splitlines() if x.strip()]
+    return (lineas[-1][:200] if lineas else "sin mensaje") + (f" (código de salida {job.get('exit_code')})"
+                                                             if job.get("exit_code") is not None else "")
+
+
+def descarga_fallida(jobs):
+    """¿El trabajo de fasterq-dump de la invocación terminó en error?"""
+    return any(herramienta_de(j.get("tool_id")) == "fasterq_dump" and j.get("state") in ("error", "failed") for j in jobs)
+
+
 def contexto(gi, servidor, a):
     """Historia de producción (D2), su GTF (tamaño, antes de cada tanda) y el workflow importado."""
     nombre = NOMBRE_HISTORIA.format(servidor)
@@ -945,8 +995,7 @@ def contexto(gi, servidor, a):
 
 def lanzar_intento(c, a, tanda, corridas, intento, motivo, dormir):
     """Sube la lista (fines de línea de Linux), la vuelve a bajar y la compara, lanza y registra."""
-    nombre = (f"lista_{tanda}__{c['servidor']}.txt" if intento == 1
-              else f"lista_{tanda}_{corridas[0]}_intento{intento}__{c['servidor']}.txt")
+    nombre = f"lista_{tanda}_{corridas[0]}_intento{intento}__{c['servidor']}.txt"   # una por invocación (I1)
     etapa(f"[{c['servidor']}] subiendo la lista {nombre}", "subida")
     d = subir(c["gi"], c["historia"], {"src": "pasted", "paste_content": "".join(e + "\n" for e in corridas),
                                        "ext": "txt", "name": nombre, "to_posix_lines": True}, dormir)
@@ -991,7 +1040,8 @@ def salidas_invocacion(gi, inv):
 
 def evaluar_corrida(gi, err, por, log_id, aplanado_id, pasos, refs, carpeta_ref, cache):
     """Una corrida de una invocación del workflow principal.
-    estado: 'ok'; 'servidor' (falla de servidor de la decisión F: se relanza, D1); 'falla' (se detiene)."""
+    estado: 'ok'; 'servidor' (falla de servidor de la decisión F: se relanza, D1); 'descarga' (falló el
+    fasterq-dump de la invocación: se relanza por par solo con --relanzar-descarga, I4); 'falla' (se detiene)."""
     r = {"estado": "ok", "problemas": [], "avisos": [], "trabajos": {}, "ids": {}, "motivo": ""}
 
     def job(jid):
@@ -1021,9 +1071,8 @@ def evaluar_corrida(gi, err, por, log_id, aplanado_id, pasos, refs, carpeta_ref,
         r["trabajos"]["aplanado"] = job(aplanado_id)
     if fq.get("state") != "ok":
         tipo = es_falla_servidor(fq, [ds(log_id)])
-        return termina("falla", f"descarga: el trabajo de fasterq-dump de la tanda ({fq['id']}) está en estado "
-                                f"{fq.get('state')}" + (f" ({tipo})" if tipo else "") + "; afecta a todas las corridas "
-                                "de la invocación: cómo relanzarlo no está decidido")
+        return termina("descarga", f"descarga: el trabajo de fasterq-dump ({fq['id']}) está en estado {fq.get('state')}: "
+                                   f"{motivo_descarga(fq)}" + (f" ({tipo})" if tipo else ""))
     # 2. salidas de la corrida, en el orden del workflow
     r["ids"] = {"fastqc_forward": por["fastqc_crudas_datos"].get(f"{err}_forward"),
                 "fastqc_reverse": por["fastqc_crudas_datos"].get(f"{err}_reverse"),
@@ -1171,8 +1220,11 @@ def lista_purga(gi, inv_id, fallidas):
     return filas, trabajos
 
 
-def purgar_tanda(a, tanda, filas_reg, final, contextos, informe):
-    """D5 (2)(3): solo con todas las corridas verificadas; sin --purgar, lista lo que purgaría."""
+def purgar_tanda(a, tanda, filas_reg, final, contextos, informe, dormir=time.sleep):
+    """D5 (2)(3): solo con todas las corridas verificadas; sin --purgar, lista lo que purgaría.
+    (30/11, T3) Galaxy purga en segundo plano: si después de purgar alguno todavía no figura purgado,
+    vuelve a consultar (solo lectura; nunca vuelve a purgar, P3) hasta ESPERAS_PURGA veces, con
+    PAUSA_PURGA s entre consultas. (T4) Los GB informados son los de lo purgado."""
     todas, avisos = [], []
     for row in filas_reg:
         corr = row["corridas"].split(",")
@@ -1200,11 +1252,28 @@ def purgar_tanda(a, tanda, filas_reg, final, contextos, informe):
     if pendientes:
         anotar_seguro(a.registro_purgas, pendientes, CAMPOS_PURGA)      # la lista queda registrada antes de purgar
         etapa(f"purgando {len(pendientes)} datasets de {tanda}", "purga")
+    if not pendientes:
+        informe.append("PURGA (--purgar): no queda nada por purgar (todo lo de la lista ya figura purgado en Galaxy)")
+        return True
     for f in pendientes:
         contextos(f["servidor"])["gi"].histories.delete_dataset(f["historia"], f["dataset"], purge=True)
-    quedan = [f["dataset"] for f in pendientes if not contextos(f["servidor"])["gi"].datasets.show_dataset(f["dataset"]).get("purged")]
-    informe.append(f"PURGA (--purgar): {len(pendientes) - len(quedan)} de {len(pendientes)} datasets purgados ({gb:.1f} GB), "
-                   f"registrados en {Path(a.registro_purgas).name}" + (f"; Galaxy todavía no marca como purgados {quedan}" if quedan else ""))
+
+    def sin_purgar(filas):
+        return [f for f in filas if not contextos(f["servidor"])["gi"].datasets.show_dataset(f["dataset"]).get("purged")]
+    quedan = sin_purgar(pendientes)
+    for i in range(ESPERAS_PURGA):           # T3: solo lectura, nunca se vuelve a purgar (P3)
+        if not quedan:
+            break
+        etapa(f"{tanda}: Galaxy todavía no marca como purgados {len(quedan)} dataset(s); nueva consulta en {PAUSA_PURGA} s "
+              f"({i + 1} de {ESPERAS_PURGA})")
+        dormir(PAUSA_PURGA)
+        quedan = sin_purgar(quedan)
+    ids_quedan = {f["dataset"] for f in quedan}
+    gb_ok = sum(int(f["bytes"]) for f in pendientes if f["dataset"] not in ids_quedan) / 1e9
+    informe.append(f"PURGA (--purgar): {len(pendientes) - len(quedan)} de {len(pendientes)} datasets purgados ({gb_ok:.1f} GB), "
+                   f"registrados en {Path(a.registro_purgas).name}"
+                   + (f"; PURGA INCOMPLETA: Galaxy no marca como purgados {sorted(ids_quedan)} "
+                      f"después de {ESPERAS_PURGA} consultas extra; volver a correr con --purgar para comprobar" if quedan else ""))
     return not quedan
 
 
@@ -1235,9 +1304,19 @@ def correr_tanda(a, tanda, conectar, dormir):
         ya = [e for e in corridas if (Path(a.datos) / "muestras" / e / "trabajos.json").exists()]
         if ya:
             raise Detener(f"{tanda}: {ya} ya tienen carpeta en {a.datos} pero la tanda no figura en el registro")
+    registradas = {e for f in previas for e in f["corridas"].split(",")}
+    sin_registro = grupos_por_paciente([e for e in corridas if e not in registradas], plan)   # I1: una invocación por par
     if a.sin_lanzar:
-        informe.append(f"  ya registrada: {[(f['servidor'], f['invocacion'], f['intento']) for f in previas]}" if previas
-                       else f"  lanzaría una invocación con las {len(corridas)} corridas: {', '.join(corridas)}")
+        if previas:
+            informe.append(f"  ya registrada: {[(f['servidor'], f['invocacion'], f['intento']) for f in previas]}")
+            for inv_id, srv in dict.fromkeys((f["invocacion"], f["servidor"]) for f in previas):
+                jobs = contextos(srv)["gi"].jobs.get_jobs(invocation_id=inv_id)
+                est = contextos(srv)["gi"].invocations.show_invocation(inv_id).get("state")
+                informe.append(f"    {srv} {inv_id}: estado {est}" + ("; DESCARGA FALLIDA: se relanza por par solo con "
+                                                                       "--relanzar-descarga" if descarga_fallida(jobs) else ""))
+        if sin_registro:
+            informe.append(f"  lanzaría {len(sin_registro)} invocación(es), una por par (I1–I3): "
+                           + "; ".join(",".join(g) for g in sin_registro))
         sal.mkdir(parents=True, exist_ok=True)
         with open(sal / "revision_sin_lanzar.txt", "w", encoding="utf-8", newline="\n") as f:
             f.write("\n".join(informe) + "\n")
@@ -1245,8 +1324,8 @@ def correr_tanda(a, tanda, conectar, dormir):
         return True
     if previas:
         informe.append(f"  retoma lo registrado: {[(f['servidor'], f['invocacion'], f['intento']) for f in previas]}")
-    else:
-        lanzar_intento(c, a, tanda, corridas, 1, "", dormir)
+    for g in sin_registro:            # tanda nueva, o lanzamiento que quedó a medias: solo los pares sin registro
+        lanzar_intento(c, a, tanda, g, 1, "", dormir)
     final = {}
     while True:
         reg = registro_tanda()
@@ -1273,8 +1352,22 @@ def correr_tanda(a, tanda, conectar, dormir):
                 final[e] = {"res": r, "invocacion": inv_id, "servidor": row["servidor"], "intento": int(row["intento"])}
         fallas = [e for e in corridas if final[e]["res"]["estado"] == "falla"]
         relanzar = [e for e in corridas if final[e]["res"]["estado"] == "servidor"]
-        if fallas or not relanzar:
+        descargas = [e for e in corridas if final[e]["res"]["estado"] == "descarga"] if a.relanzar_descarga else []
+        if fallas or not (relanzar or descargas):
             break
+        for g in grupos_por_paciente(descargas, plan):     # 5b: I2–I5, solo con --relanzar-descarga (I4)
+            st = final[g[0]]
+            intento = max(final[e]["intento"] for e in g)
+            if intento >= MAX_INTENTOS:
+                for e in g:
+                    final[e]["res"]["estado"] = "falla"
+                    final[e]["res"]["problemas"].append(f"descarga fallida en los {MAX_INTENTOS} intentos")
+                continue
+            fila = [f for f in registro_tanda() if f["invocacion"] == st["invocacion"]][-1]
+            mas_grande = set(fila["corridas"].split(",")) - set(g)       # la invocación fallida tenía otras corridas
+            srv = st["servidor"] if mas_grande else OTRO[st["servidor"]]   # I5: si ya era del par, al otro servidor
+            lanzar_intento(contextos(srv), a, tanda, g, intento + 1,
+                           f"falla de la descarga en {st['servidor']} (invocación {st['invocacion']}): {st['res']['motivo']}", dormir)
         for e in relanzar:              # D1: invocación nueva, una sola corrida, en el otro servidor
             st = final[e]
             if st["intento"] >= MAX_INTENTOS:
@@ -1283,12 +1376,15 @@ def correr_tanda(a, tanda, conectar, dormir):
                 continue
             lanzar_intento(contextos(OTRO[st["servidor"]]), a, tanda, [e], st["intento"] + 1,
                            f"falla de servidor en {st['servidor']} (invocación {st['invocacion']}): {st['res']['motivo']}", dormir)
-        if not any(final[e]["res"]["estado"] == "servidor" and final[e]["intento"] < MAX_INTENTOS for e in relanzar):
+        if not any(final[e]["res"]["estado"] == "servidor" and final[e]["intento"] < MAX_INTENTOS for e in relanzar) \
+                and not any(final[e]["res"]["estado"] == "descarga" for e in descargas):
             break
     filas_ver, filas_met, avisos = [], [], []
     for e in corridas:
         st, r = final[e], final[e]["res"]
-        resultado = {"ok": "ok", "falla": "FALLA", "servidor": "FALLA DE SERVIDOR (sin relanzar: la tanda tiene otras fallas)"}[r["estado"]]
+        resultado = {"ok": "ok", "falla": "FALLA", "servidor": "FALLA DE SERVIDOR (sin relanzar: la tanda tiene otras fallas)",
+                     "descarga": ("DESCARGA FALLIDA (sin relanzar: la tanda tiene otras fallas)" if a.relanzar_descarga else
+                                  "DESCARGA FALLIDA: para relanzarla por par, volver a correr con --relanzar-descarga")}[r["estado"]]
         filas_ver.append({"corrida": e, "servidor": st["servidor"], "invocacion": st["invocacion"], "intento": st["intento"],
                           "resultado": resultado, "detalle": "; ".join(r["problemas"] + ([r["motivo"]] if r["motivo"] else []))})
         if r.get("metricas"):
@@ -1300,19 +1396,29 @@ def correr_tanda(a, tanda, conectar, dormir):
                        + (f" - {filas_ver[-1]['detalle']}" if filas_ver[-1]["detalle"] else ""))
     reg = registro_tanda()
     relanzadas = [f for f in reg if int(f["intento"]) > 1]
-    informe += ["", f"Invocaciones de la tanda: {len(reg)} ({len(relanzadas)} relanzamiento(s), D1)"]
+    informe += ["", f"Invocaciones de la tanda: {len(reg)} ({len(relanzadas)} relanzamiento(s): D1 o descarga por par)"]
     informe += [f"  {f['servidor']} {f['invocacion']} intento {f['intento']}: {f['corridas']}" + (f" ({f['motivo']})" if f["motivo"] else "")
                 for f in reg]
     informe += ["", "Parámetros (D3), valores completados por el servidor:"] + [f"  {x}" for x in sorted(set(avisos))]
-    todo_ok = all(final[e]["res"]["estado"] == "ok" for e in corridas)
+    corridas_ok = all(final[e]["res"]["estado"] == "ok" for e in corridas)
+    purga_ok = True
     informe.append("")
-    if todo_ok:
+    if corridas_ok:
         etapa(f"{tanda}: armando la lista de purga")
-        todo_ok = purgar_tanda(a, tanda, reg, final, contextos, informe)
+        purga_ok = purgar_tanda(a, tanda, reg, final, contextos, informe, dormir)
     else:
         informe.append("PURGA: no se purga nada: hay corridas sin verificar (D5-2)")
-    informe.append(f"RESULTADO: " + (f"las {len(corridas)} corridas de {tanda} quedaron verificadas y descargadas" if todo_ok
-                                       else "HAY CORRIDAS CON FALLAS: revisar antes de seguir"))
+    # (30/11, T4) una purga incompleta no es una falla de las corridas: mensaje y código propios (4)
+    if corridas_ok and purga_ok:
+        todo_ok = True
+        informe.append(f"RESULTADO: las {len(corridas)} corridas de {tanda} quedaron verificadas y descargadas")
+    elif corridas_ok:
+        todo_ok = "purga_incompleta"
+        informe.append(f"RESULTADO: las {len(corridas)} corridas de {tanda} quedaron verificadas y descargadas; "
+                       f"PURGA INCOMPLETA (ver la línea PURGA): volver a correr con --purgar antes de seguir")
+    else:
+        todo_ok = False
+        informe.append("RESULTADO: HAY CORRIDAS CON FALLAS: revisar antes de seguir")
     escribir_tsv(sal / "verificacion.tsv", filas_ver, ["corrida", "servidor", "invocacion", "intento", "resultado", "detalle"])
     escribir_tsv(sal / "metricas.tsv", filas_met, ["corrida", "paciente", "condicion", "serie", "servidor", "intento",
                                                     "pares_referencia", "fastqc_r1", "fastqc_r2", "star_entrada", "star_unicas_pct",
@@ -1324,10 +1430,12 @@ def correr_tanda(a, tanda, conectar, dormir):
 
 
 def correr_tandas(a, conectar, dormir):
-    """N2: varias tandas seguidas solo con --purgar; se detiene en la primera que no queda completa."""
+    """N2: varias tandas seguidas solo con --purgar; se detiene en la primera que no queda completa
+    (corridas con fallas: False; purga incompleta: "purga_incompleta", T4)."""
     for tanda in a.tanda:
-        if not correr_tanda(a, tanda, conectar, dormir):
-            return False
+        r = correr_tanda(a, tanda, conectar, dormir)
+        if r is not True:
+            return r
     return True
 
 
@@ -1341,6 +1449,8 @@ def main(argv=None, conectar=iw.conectar, dormir=time.sleep):
     ap.add_argument("--datos", help="carpeta de datos fuera del repositorio (D6), p. ej. ../datos_seo")
     ap.add_argument("--sin-lanzar", action="store_true", help="solo lee Galaxy y muestra qué haría")
     ap.add_argument("--purgar", action="store_true", help="D5: purga lo no marcado de las tandas verificadas")
+    ap.add_argument("--relanzar-descarga", action="store_true",
+                    help="(26/11, I4) relanza por par las corridas cuya descarga (fasterq-dump) falló")
     ap.add_argument("--servidores", nargs="+", choices=["org", "eu"], default=["org", "eu"],
                     help="--preparar-historias: servidores (por defecto los dos)")
     ap.add_argument("--intervalo", type=int, default=600, help="segundos entre consultas (por defecto 600)")
@@ -1370,6 +1480,8 @@ def main(argv=None, conectar=iw.conectar, dormir=time.sleep):
         ap.error("varias tandas en un mismo comando solo con --purgar (N2: sin purga, el temporal de .org se llena)")
     if a.purgar and not a.tanda:
         ap.error("--purgar es solo para el modo de tandas")
+    if a.relanzar_descarga and not a.tanda:
+        ap.error("--relanzar-descarga es solo para el modo de tandas")
     ETAPA.update(texto="inicio", tipo="consulta")
     try:
         if a.reusadas:
@@ -1388,7 +1500,7 @@ def main(argv=None, conectar=iw.conectar, dormir=time.sleep):
               f"({type(e).__name__}: {str(e)[:300]})")
         print(f"Qué hacer: {QUE_HACER[ETAPA['tipo']]}")
         sys.exit(3)
-    sys.exit(0 if ok else 1)
+    sys.exit(0 if ok is True else 4 if ok == "purga_incompleta" else 1)   # T4 (30/11): 4 = purga incompleta
 
 
 if __name__ == "__main__":
