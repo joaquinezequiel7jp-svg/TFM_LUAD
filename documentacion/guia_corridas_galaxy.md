@@ -35,6 +35,8 @@ Pendiente aparte: en Windows hay además una `GALAXY_API_KEY` a nivel de máquin
 
 ## 1. Dónde estamos (26/11, 11:30)
 
+**[02/12] Tabla histórica:** el estado actual de las tandas está en `estado_produccion_seo.md`.
+
 | Tanda | Corridas | Pares | Servidor del plan | Estado |
 |---|---|---|---|---|
 | reusadas | 6 | 3 | .org y .eu | **hecha** (24/11, 13:35) |

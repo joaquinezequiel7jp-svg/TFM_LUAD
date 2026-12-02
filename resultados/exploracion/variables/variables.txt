@@ -1,5 +1,5 @@
 EXPLORACIÓN v0.2 · SCRIPT 4 · VARIABLES (parte 2: pregunta 5)
-Fecha: 2026-12-02 12:57
+Fecha: 2026-12-02 19:14
 
 Solo los archivos que entran (tumor primario y normal sólido). Este informe describe; no excluye archivos.
 Tablas en tablas/ (valores completos).
@@ -392,4 +392,383 @@ PREGUNTA 7. ¿Algún grupo entero está corrido? (V10, V11, E6, E11)
     figuras/7d_CPTAC-3_G136_pct_sin_gen.png
     figuras/7d_CPTAC-3_G136_pct_gen_top.png
     figuras/7d_CPTAC-3_G136_pct_multimapeo.png
+
+PREGUNTA 10. ¿Las variables técnicas tienen otra proporción de tumores y normales? (V3, V4, V8, E7)
+    Solo familias técnicas; sin idénticas, identificadores ni anidadas en la condición.
+10a. Todos los archivos (descriptiva). Proporción de la cohorte [tablas/10a_proporcion_cohorte.tsv]:
+ cohorte   archivos tumores normales prop_tumores
+ TCGA-LUAD 550      496      54      0.9018182   
+ CPTAC-3   443      228     215      0.5146727   
+    Fisher de dos colas por grupo (continuas: A tumor contra normal); q: BH por cohorte [tablas/10a_grupos_condicion.tsv]:
+ cohorte   filas q_menor_005 una_condicion
+ TCGA-LUAD 179   41          76           
+ CPTAC-3   124   33          34           
+
+10b. Pares (vía iii; V4: solo pacientes con un archivo por condición) [tablas/10b_pares_usados.tsv]:
+ cohorte   pares_totales pares_usados pares_excluidos
+ TCGA-LUAD  53            48          5              
+ CPTAC-3   215           215          0              
+    Pacientes excluidos, por archivo (alícuota, placa, extremo V1 en métricas de destino, atípico del script 3)
+    [tablas/10b_pares_excluidos.tsv]:
+ cohorte   paciente     archivo                              condicion archivos_tumor archivos_normal alicuota                     placa extremo_destino_2.5 atipico_2.5 extremo_destino_3.5 atipico_3.5 extremo_destino_5 atipico_5
+ TCGA-LUAD TCGA-44-2662 a4377fa6-f7e2-4289-ac2d-3cc87b6cc289 normal    3              1               TCGA-44-2662-11A-01R-1758-07 1758  FALSE               FALSE       FALSE               FALSE       FALSE             FALSE    
+ TCGA-LUAD TCGA-44-2662 1ab1279d-7ccd-4450-8de8-9987bf6627dd tumor     3              1               TCGA-44-2662-01B-02R-A277-07 A277   TRUE               TRUE         TRUE               TRUE         TRUE             TRUE     
+ TCGA-LUAD TCGA-44-2662 2bf191f1-b880-427e-996c-0e75df13d738 tumor     3              1               TCGA-44-2662-01A-01R-0946-07 0946  FALSE               FALSE       FALSE               FALSE       FALSE             FALSE    
+ TCGA-LUAD TCGA-44-2662 946692ad-ed52-4bd8-85ac-efe5178b15b4 tumor     3              1               TCGA-44-2662-01A-01R-A278-07 A278   TRUE               FALSE        TRUE               FALSE        TRUE             FALSE    
+ TCGA-LUAD TCGA-44-2665 56e9a740-ee72-4c10-a90d-921034141b42 normal    3              1               TCGA-44-2665-11A-01R-1758-07 1758  FALSE               FALSE       FALSE               FALSE       FALSE             FALSE    
+ TCGA-LUAD TCGA-44-2665 ba8aebd8-07de-46c0-a28f-b2408c36f07f tumor     3              1               TCGA-44-2665-01A-01R-0946-07 0946  FALSE               FALSE       FALSE               FALSE       FALSE             FALSE    
+ TCGA-LUAD TCGA-44-2665 e8da0b02-8b75-4a85-b91a-6f8d1582a95c tumor     3              1               TCGA-44-2665-01A-01R-A278-07 A278   TRUE               TRUE         TRUE               FALSE        TRUE             FALSE    
+ TCGA-LUAD TCGA-44-2665 fc732523-d387-4a1d-ab81-34e44e869bac tumor     3              1               TCGA-44-2665-01B-06R-A277-07 A277   TRUE               TRUE         TRUE               TRUE         TRUE             TRUE     
+ TCGA-LUAD TCGA-44-2668 55831884-c907-457d-bb2c-7c7b3f7c4cd1 normal    3              1               TCGA-44-2668-11A-01R-1758-07 1758  FALSE               FALSE       FALSE               FALSE       FALSE             FALSE    
+ TCGA-LUAD TCGA-44-2668 3e6105ba-3a23-4ac6-bf0d-1193fb2e679e tumor     3              1               TCGA-44-2668-01B-02R-A277-07 A277   TRUE               TRUE         TRUE               TRUE         TRUE             FALSE    
+ TCGA-LUAD TCGA-44-2668 5f2d965a-25df-4736-a675-efeb59341a04 tumor     3              1               TCGA-44-2668-01A-01R-A278-07 A278   TRUE               FALSE        TRUE               FALSE        TRUE             FALSE    
+ TCGA-LUAD TCGA-44-2668 f47927c5-e1e9-4152-9817-79aa6e64111a tumor     3              1               TCGA-44-2668-01A-01R-0946-07 0946  FALSE               FALSE       FALSE               FALSE       FALSE             FALSE    
+ TCGA-LUAD TCGA-44-5645 df86c451-62c7-43bc-9b11-463181a5a98a normal    3              1               TCGA-44-5645-11A-01R-1628-07 1628  FALSE               FALSE       FALSE               FALSE       FALSE             FALSE    
+ TCGA-LUAD TCGA-44-5645 091d2c9e-a8cb-4212-a434-7c7d4fd75f7b tumor     3              1               TCGA-44-5645-01B-04R-A277-07 A277   TRUE               TRUE         TRUE               TRUE         TRUE             TRUE     
+ TCGA-LUAD TCGA-44-5645 1c9ada61-d900-4498-9ef1-14a91212faf6 tumor     3              1               TCGA-44-5645-01A-01R-A278-07 A278   TRUE               FALSE        TRUE               FALSE        TRUE             FALSE    
+ TCGA-LUAD TCGA-44-5645 5601dc73-ba9b-4f53-95ef-5fc3de23640c tumor     3              1               TCGA-44-5645-01A-01R-1628-07 1628  FALSE               FALSE       FALSE               FALSE       FALSE             FALSE    
+ TCGA-LUAD TCGA-44-6147 bdae198f-aedf-46cc-8156-c1ec37eac88f normal    3              1               TCGA-44-6147-11A-01R-1858-07 1858  FALSE               FALSE       FALSE               FALSE       FALSE             FALSE    
+ TCGA-LUAD TCGA-44-6147 3c9960fd-92f3-4bab-9771-933c95edc37f tumor     3              1               TCGA-44-6147-01A-11R-A278-07 A278   TRUE               FALSE        TRUE               FALSE        TRUE             FALSE    
+ TCGA-LUAD TCGA-44-6147 9a64a124-9787-4378-ba01-b79aa183f25f tumor     3              1               TCGA-44-6147-01A-11R-1755-07 1755  FALSE               FALSE       FALSE               FALSE       FALSE             FALSE    
+ TCGA-LUAD TCGA-44-6147 9a6d8661-241e-4a3e-a6fa-e2eb1962b758 tumor     3              1               TCGA-44-6147-01B-06R-A277-07 A277   TRUE               TRUE         TRUE               TRUE         TRUE             TRUE     
+
+    Por familia (concordantes / discordantes; continuas: Delta = 0 / distinto de 0) [tablas/10b_familias.tsv]; por grupo
+    (binomial contra 50 %; continuas: Wilcoxon de rangos con signo) [tablas/10b_grupos.tsv]. q: BH por cohorte.
+10c. Variables de nivel muestra alineadas dentro de los pares (q < 0,05) [tablas/10c_resumen.tsv]:
+ cohorte   familias_evaluadas alineadas
+ TCGA-LUAD 46                  8       
+ CPTAC-3   20                 15       
+  TCGA-LUAD: familias alineadas
+ representante                                                       tipo     pares_evaluables concordantes discordantes prop_discordantes q_min       
+ cases.0.samples.0.portions.0.portion_number                         continua 48               10           38            NA               4.029657e-07
+ derivada.porcion                                                    continua 48               10           38            NA               4.029657e-07
+ cases.0.samples.0.specimen_type                                     grupos   48               24           24           0.5               2.771616e-06
+ bam.average_insert_size                                             continua 48                0           48            NA               2.011856e-04
+ cases.0.samples.0.portions.0.analytes.0.rna_integrity_number        continua 48                1           47            NA               4.279061e-03
+ cases.0.samples.0.portions.0.analytes.0.ribosomal_rna_28s_18s_ratio continua 48                1           47            NA               1.096818e-02
+ cases.0.samples.0.intermediate_dimension                            continua 48               13           35            NA               2.052990e-02
+ bam.proportion_reads_mapped                                         continua 48                0           48            NA               4.285959e-02
+
+  CPTAC-3: familias alineadas
+ representante                                                     tipo     pares_evaluables concordantes discordantes prop_discordantes q_min       
+ bam.analysis.metadata.read_groups.0.sequencing_date               continua 215               35          180                 NA         6.248911e-23
+ cases.0.samples.0.sample_ordinal                                  grupos   215               88          127          0.5906977         3.986200e-20
+ cases.0.samples.0.time_between_clamping_and_freezing              continua 134               35           99                 NA         4.202808e-16
+ cases.0.samples.0.time_between_excision_and_freezing              continua 214               92          122                 NA         2.364938e-14
+ cases.0.samples.0.portions.1.analytes.0.aliquots.0.aliquot_volume continua 110               25           85                 NA         3.573123e-14
+ bam.proportion_reads_mapped                                       continua 215                0          215                 NA         1.408984e-09
+ bam.analysis.metadata.read_groups.0.flow_cell_barcode             grupos   215               24          191          0.8883721         1.556639e-08
+ bam.file_size                                                     continua 215                0          215                 NA         7.183700e-08
+ bam.average_insert_size                                           continua 215                2          213                 NA         2.934913e-07
+ bam.analysis.metadata.read_groups.0.size_selection_range          continua 153                5          148                 NA         2.934913e-07
+ derivada.muestras_alicuota                                        grupos   215              162           53          0.2465116         1.859665e-06
+ bam.proportion_base_mismatch                                      continua 215                0          215                 NA         9.895969e-06
+ bam.pairs_on_diff_chr                                             continua 215                0          215                 NA         1.820680e-04
+ bam.total_reads                                                   continua 215                0          215                 NA         8.161272e-03
+ cases.0.samples.0.initial_weight                                  continua 215               37          178                 NA         3.059422e-02
+
+10d. Representatividad de los pares: pacientes con tumor, con par contra sin par (V2 punto 2). q: BH por cohorte x bloque
+    [tablas/10d_representatividad.tsv]
+    Por grupo (Fisher grupo contra el resto): [tablas/10d_grupos.tsv]
+ cohorte   bloque  familias evaluables q_menor_005
+ TCGA-LUAD técnico 57       51         20         
+ TCGA-LUAD clínico  4        4          1         
+ CPTAC-3   técnico 26       26          0         
+ CPTAC-3   clínico  4        4          0         
+    Pacientes con más de un archivo de tumor, fuera de las familias de nivel muestra [tablas/10d_pacientes_varios_tumores.tsv]:
+ cohorte   paciente     archivos_tumor tiene_par
+ TCGA-LUAD TCGA-44-2656 3              FALSE    
+ TCGA-LUAD TCGA-44-2662 3               TRUE    
+ TCGA-LUAD TCGA-44-2665 3               TRUE    
+ TCGA-LUAD TCGA-44-2666 3              FALSE    
+ TCGA-LUAD TCGA-44-2668 3               TRUE    
+ TCGA-LUAD TCGA-44-3917 2              FALSE    
+ TCGA-LUAD TCGA-44-3918 3              FALSE    
+ TCGA-LUAD TCGA-44-4112 3              FALSE    
+ TCGA-LUAD TCGA-44-5645 3               TRUE    
+ TCGA-LUAD TCGA-44-6147 3               TRUE    
+ TCGA-LUAD TCGA-44-6775 3              FALSE    
+
+  TCGA-LUAD: q < 0,05
+ bloque  representante                                                                  nivel    pacientes con_par sin_par prueba                              efecto    q           
+ clínico tabaquismo                                                                     paciente 473       53      420     V de Cramér (permutación)           0.2019484 1.598402e-02
+ técnico cases.0.samples.0.portions.0.creation_datetime                                 muestra  464       48      416     A (con par > sin par), Mann-Whitney 0.2335988 7.488368e-08
+ técnico cases.0.samples.0.portions.0.analytes.0.aliquots.0.source_center               muestra  464       48      416     Fisher                                    Inf 1.947952e-04
+ técnico bam.file_size                                                                  muestra  464       48      416     A (con par > sin par), Mann-Whitney 0.3301282 1.223366e-03
+ técnico bam.total_reads                                                                muestra  464       48      416     A (con par > sin par), Mann-Whitney 0.3335337 1.223366e-03
+ técnico cases.0.samples.0.portions.0.analytes.0.a260_a280_ratio                        muestra  304       48      256     A (con par > sin par), Mann-Whitney 0.3339437 1.223366e-03
+ técnico cases.0.samples.0.portions.0.analytes.0.aliquots.0.source_center               muestra  464       48      416     A (con par > sin par), Mann-Whitney 0.3810096 1.223366e-03
+ técnico bam.analysis.metadata.read_groups.0.read_group_qcs.0.total_sequences           muestra  463       48      415     A (con par > sin par), Mann-Whitney 0.3341867 1.223366e-03
+ técnico cases.0.samples.0.preservation_method                                          muestra  464       48      416     Fisher                              0.0000000 2.808665e-03
+ técnico cases.0.tissue_source_site.code                                                paciente 475       53      422     V de Cramér (permutación)           0.4296620 4.631732e-03
+ técnico bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_base_sequence_quality muestra  463       48      415     V de Cramér (permutación)           0.2418949 4.631732e-03
+ técnico derivada.placa                                                                 muestra  464       48      416     V de Cramér (permutación)           0.5500453 4.631732e-03
+ técnico cases.0.samples.0.shortest_dimension                                           muestra  463       48      415     V de Cramér (permutación)           0.2547619 8.491508e-03
+ técnico cases.0.samples.0.specimen_type                                                muestra  464       48      416     Fisher                              0.3783846 9.064036e-03
+ técnico cases.0.samples.0.portions.0.analytes.0.concentration                          muestra  464       48      416     A (con par > sin par), Mann-Whitney 0.3726713 1.009511e-02
+ técnico cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_volume              muestra  464       48      416     V de Cramér (permutación)           0.1801631 1.358641e-02
+ técnico bam.proportion_base_mismatch                                                   muestra  464       48      416     A (con par > sin par), Mann-Whitney 0.6241486 1.542041e-02
+ técnico cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_volume              muestra  464       48      416     A (con par > sin par), Mann-Whitney 0.6026893 2.238600e-02
+ técnico cases.0.samples.0.intermediate_dimension                                       muestra  363       48      315     A (con par > sin par), Mann-Whitney 0.3856481 2.863986e-02
+ técnico bam.average_insert_size                                                        muestra  464       48      416     A (con par > sin par), Mann-Whitney 0.6113031 3.096100e-02
+ técnico bam.average_base_quality                                                       muestra  464       48      416     A (con par > sin par), Mann-Whitney 0.6008363 4.223470e-02
+
+  CPTAC-3: q < 0,05
+(sin filas)
+
+PREGUNTA 13. ¿Qué métricas y variables se asocian con los ejes de la PCA? (V8, V11, V12, E8, E9, E11)
+    Familias con grupos: eta2_H (PCA de todos: Kruskal-Wallis estratificado por la condición, p por permutación);
+    numéricas: rho (todos: Spearman estratificado), fracción = rho2. R2 sin estratificar al lado. q: BH por cohorte x PCA
+    x bloque sobre ítems x 10 ejes. El '%' es la parte de la variación de los 10 primeros ejes, sobre rangos.
+13a. Tabla completa [tablas/13a_ejes_por_item.tsv]
+    Por ítem: % ponderado (fracción x % del eje, ejes con q < 0,05) y categoría [tablas/13a_resumen_por_item.tsv]
+    Ítem técnico más asociado a cada eje [tablas/13a_item_por_eje.tsv]
+    Vía (ii): técnicas con q < 0,05 en algún eje, por % ponderado [tablas/13a_via_ii.tsv]:
+ cohorte   pca      via_ii familias metricas
+ CPTAC-3   normales 29     19       10      
+ CPTAC-3   todos    32     21       11      
+ CPTAC-3   tumores  25     16        9      
+ TCGA-LUAD normales 15      9        6      
+ TCGA-LUAD todos    54     44       10      
+ TCGA-LUAD tumores  59     48       11      
+
+  TCGA-LUAD, PCA todos (10 primeras):
+ representante                                                     clase   ponderado fraccion_max categoria ejes_q005
+ derivada.placa                                                    familia 5.863954  0.2797653    grande    9        
+ pct_sin_gen                                                       métrica 5.594031  0.3606692    grande    7        
+ cases.0.tissue_source_site.code                                   familia 5.054820  0.2280700    grande    9        
+ pct_ambiguas                                                      métrica 4.871102  0.2902469    grande    6        
+ cases.0.samples.0.portions.0.creation_datetime                    familia 2.639397  0.1772126    grande    8        
+ cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_volume familia 2.533552  0.1014000    mediano   9        
+ cases.0.samples.0.preservation_method                             familia 2.303341  0.1006066    mediano   9        
+ genes_detectados                                                  métrica 2.232236  0.1823326    grande    7        
+ pct_multimapeo                                                    métrica 2.152573  0.1619334    grande    8        
+ pct_asignadas                                                     métrica 1.931434  0.1703863    grande    7        
+
+  TCGA-LUAD, PCA tumores (10 primeras):
+ representante                                                     clase   ponderado fraccion_max categoria ejes_q005
+ derivada.placa                                                    familia 6.130371  0.3936340    grande    9        
+ pct_sin_gen                                                       métrica 4.403954  0.2677098    grande    4        
+ cases.0.tissue_source_site.code                                   familia 3.525489  0.1963049    grande    6        
+ pct_ambiguas                                                      métrica 3.022534  0.2438730    grande    6        
+ cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_volume familia 2.865306  0.1654922    grande    9        
+ cases.0.samples.0.preservation_method                             familia 2.780288  0.1552579    grande    8        
+ cases.0.samples.0.portions.0.creation_datetime                    familia 2.345066  0.2768219    grande    6        
+ cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_volume familia 2.112367  0.1702866    grande    5        
+ pct_asignadas                                                     métrica 1.960181  0.1910274    grande    9        
+ bam.average_insert_size                                           familia 1.861711  0.0740927    mediano   8        
+
+  TCGA-LUAD, PCA normales (10 primeras):
+ representante                                                           clase   ponderado fraccion_max categoria ejes_q005
+ pct_sin_gen                                                             métrica 9.348538  0.3371388    grande    2        
+ pct_ambiguas                                                            métrica 8.594945  0.6070747    grande    1        
+ cases.0.samples.0.portions.0.weight                                     familia 6.174368  0.4361055    grande    1        
+ genes_detectados                                                        métrica 6.048038  0.3476477    grande    1        
+ pct_multimapeo                                                          métrica 4.251825  0.3003132    grande    1        
+ cases.0.samples.0.portions.0.creation_datetime                          familia 3.848670  0.2212257    grande    1        
+ cases.0.tissue_source_site.code                                         familia 3.026531  0.3493136    grande    1        
+ bam.analysis.metadata.read_groups.0.read_group_qcs.0.percent_gc_content familia 2.641739  0.2436187    grande    3        
+ bam.analysis.metadata.read_groups.0.read_group_qcs.1.percent_gc_content familia 2.036818  0.2077748    grande    2        
+ pct_asignadas                                                           métrica 2.007094  0.2316532    grande    1        
+
+  CPTAC-3, PCA todos (10 primeras):
+ representante                                          clase   ponderado fraccion_max categoria ejes_q005
+ bam.analysis.metadata.read_groups.0.flow_cell_barcode  familia 5.296913  0.30857763   grande    9        
+ pct_asignadas                                          métrica 3.643983  0.18439887   grande    9        
+ bam.analysis.metadata.read_groups.0.adapter_sequence   familia 3.561855  0.10879722   mediano   4        
+ pct_sin_gen                                            métrica 3.535273  0.12975831   mediano   7        
+ bam.average_insert_size                                familia 2.955789  0.17267369   grande    8        
+ pct_ambiguas                                           métrica 2.278288  0.20847483   grande    8        
+ frac_hebra2                                            métrica 2.213155  0.14713126   grande    7        
+ bam.analysis.metadata.read_groups.0.target_capture_kit familia 1.917023  0.13473239   mediano   6        
+ pct_gen_top                                            métrica 1.807263  0.06779905   mediano   5        
+ cases.0.samples.0.time_between_excision_and_freezing   familia 1.647139  0.10194381   mediano   5        
+
+  CPTAC-3, PCA tumores (10 primeras):
+ representante                                         clase   ponderado fraccion_max categoria ejes_q005
+ bam.average_insert_size                               familia 3.2150573 0.29420358   grande    5        
+ pct_asignadas                                         métrica 3.2123290 0.26436362   grande    6        
+ pct_sin_gen                                           métrica 2.7209377 0.32657359   grande    5        
+ pct_ambiguas                                          métrica 2.4421689 0.23586149   grande    7        
+ frac_hebra2                                           métrica 2.1580284 0.17544422   grande    4        
+ cases.0.samples.0.time_between_excision_and_freezing  familia 1.5548240 0.11189889   mediano   3        
+ bam.analysis.metadata.read_groups.0.flow_cell_barcode familia 1.2678197 0.16026868   grande    3        
+ genes_detectados                                      métrica 0.9948339 0.17172213   grande    3        
+ bam.proportion_base_mismatch                          familia 0.9258135 0.10310906   mediano   3        
+ pct_gen_top                                           métrica 0.8423677 0.09624012   mediano   2        
+
+  CPTAC-3, PCA normales (10 primeras):
+ representante                                                     clase   ponderado fraccion_max categoria ejes_q005
+ bam.analysis.metadata.read_groups.0.flow_cell_barcode             familia 4.506089  0.5452619    grande    4        
+ cases.0.samples.0.portions.1.analytes.0.aliquots.0.aliquot_volume familia 3.539460  0.1178802    mediano   4        
+ frac_hebra2                                                       métrica 3.296546  0.3494232    grande    5        
+ genes_detectados                                                  métrica 3.151957  0.1267233    mediano   4        
+ pct_ambiguas                                                      métrica 3.044868  0.3592354    grande    3        
+ pct_asignadas                                                     métrica 2.919158  0.2926701    grande    4        
+ bam.average_insert_size                                           familia 2.876738  0.2247820    grande    4        
+ pct_sin_gen                                                       métrica 2.583992  0.1422666    grande    5        
+ bam.analysis.metadata.read_groups.0.multiplex_barcode             familia 2.542626  0.2929789    grande    2        
+ bam.analysis.metadata.read_groups.0.target_capture_kit            familia 2.063090  0.2235670    grande    5        
+
+13b. Figuras: figuras/13b_<cohorte>_<pca>.png y .pdf
+
+13c. Variables elegidas por el voraz (80 % de lo que alcanza cuando ninguna suma más; tope 5) y curva de cobertura
+    [tablas/13c_cobertura_voraz.tsv]:
+ cohorte   pca      paso representante                                                                  cobertura ganancia    fraccion_de_referencia k
+ TCGA-LUAD todos     1   derivada.placa                                                                  5.601392  5.60139202 0.2964237              5
+ TCGA-LUAD todos     2   pct_ambiguas                                                                    8.738281  3.13688901 0.4624268              5
+ TCGA-LUAD todos     3   pct_sin_gen                                                                    10.900415  2.16213384 0.5768462              5
+ TCGA-LUAD todos     4   pct_gen_top                                                                    12.460667  1.56025243 0.6594142              5
+ TCGA-LUAD todos     5   pct_multimapeo                                                                 13.819671  1.35900376 0.7313322              5
+ TCGA-LUAD todos     6   bam.average_insert_size                                                        15.139775  1.32010364 0.8011917              5
+ TCGA-LUAD todos     7   bam.analysis.metadata.read_groups.0.read_group_qcs.1.percent_gc_content        16.287413  1.14763793 0.8619243              5
+ TCGA-LUAD todos     8   cases.0.tissue_source_site.code                                                17.014900  0.72748786 0.9004227              5
+ TCGA-LUAD todos     9   cases.0.samples.0.portions.0.analytes.0.rna_integrity_number                   17.409210  0.39430915 0.9212894              5
+ TCGA-LUAD todos    10   bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_sequence_gc_content   17.663403  0.25419288 0.9347412              5
+ TCGA-LUAD todos    11   pct_ribosomal                                                                  17.863818  0.20041578 0.9453471              5
+ TCGA-LUAD todos    12   genes_detectados                                                               18.042042  0.17822416 0.9547787              5
+ TCGA-LUAD todos    13   cases.0.samples.0.portions.0.creation_datetime                                 18.168344  0.12630161 0.9614625              5
+ TCGA-LUAD todos    14   bam.pairs_on_diff_chr                                                          18.288029  0.11968493 0.9677962              5
+ TCGA-LUAD todos    15   cases.0.samples.0.intermediate_dimension                                       18.404889  0.11685984 0.9739804              5
+ TCGA-LUAD todos    16   pct_mito                                                                       18.514295  0.10940656 0.9797701              5
+ TCGA-LUAD todos    17   bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_base_sequence_quality 18.623436  0.10914075 0.9855458              5
+ TCGA-LUAD todos    18   cases.0.samples.0.portions.0.weight                                            18.722396  0.09896000 0.9907828              5
+ TCGA-LUAD todos    19   cases.0.samples.0.shortest_dimension                                           18.808861  0.08646445 0.9953584              5
+ TCGA-LUAD todos    20   pct_asignadas                                                                  18.896570  0.08770970 1.0000000              5
+ TCGA-LUAD tumores   1   derivada.placa                                                                  6.222379  6.22237850 0.3476188              5
+ TCGA-LUAD tumores   2   pct_sin_gen                                                                     8.326760  2.10438162 0.4651819              5
+ TCGA-LUAD tumores   3   pct_gen_top                                                                    10.074861  1.74810135 0.5628412              5
+ TCGA-LUAD tumores   4   pct_ambiguas                                                                   11.509044  1.43418203 0.6429631              5
+ TCGA-LUAD tumores   5   bam.average_insert_size                                                        12.837738  1.32869419 0.7171918              5
+ TCGA-LUAD tumores   6   pct_multimapeo                                                                 13.908355  1.07061751 0.7770028              5
+ TCGA-LUAD tumores   7   bam.analysis.metadata.read_groups.0.read_group_qcs.1.percent_gc_content        14.969350  1.06099435 0.8362762              5
+ TCGA-LUAD tumores   8   cases.0.tissue_source_site.code                                                15.432731  0.46338155 0.8621634              5
+ TCGA-LUAD tumores   9   cases.0.samples.0.pathology_report_uuid                                        15.839708  0.40697701 0.8848995              5
+ TCGA-LUAD tumores  10   bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_sequence_gc_content   16.187655  0.34794641 0.9043379              5
+ TCGA-LUAD tumores  11   pct_ribosomal                                                                  16.423316  0.23566099 0.9175033              5
+ TCGA-LUAD tumores  12   cases.0.samples.0.portions.0.analytes.0.rna_integrity_number                   16.600305  0.17698964 0.9273910              5
+ TCGA-LUAD tumores  13   genes_detectados                                                               16.725984  0.12567859 0.9344121              5
+ TCGA-LUAD tumores  14   bam.file_size                                                                  17.333043  0.60705928 0.9683260              5
+ TCGA-LUAD tumores  15   bam.analysis.metadata.read_groups.0.read_length                                17.439713  0.10667024 0.9742853              5
+ TCGA-LUAD tumores  16   pct_asignadas                                                                  17.545346  0.10563285 0.9801865              5
+ TCGA-LUAD tumores  17   cases.0.samples.0.portions.0.analytes.0.ribosomal_rna_28s_18s_ratio            17.650465  0.10511849 0.9860591              5
+ TCGA-LUAD tumores  18   bam.pairs_on_diff_chr                                                          17.739548  0.08908377 0.9910358              5
+ TCGA-LUAD tumores  19   bam.proportion_base_mismatch                                                   17.840128  0.10057940 0.9966548              5
+ TCGA-LUAD tumores  20   bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_sequence_gc_content   17.900007  0.05987944 1.0000000              5
+ TCGA-LUAD normales  1   cases.0.tissue_source_site.code                                                12.656839 12.65683919 0.4040350              5
+ TCGA-LUAD normales  2   pct_multimapeo                                                                 17.240321  4.58348194 0.5503501              5
+ TCGA-LUAD normales  3   genes_detectados                                                               21.098531  3.85820983 0.6735129              5
+ TCGA-LUAD normales  4   pct_ambiguas                                                                   24.936018  3.83748738 0.7960142              5
+ TCGA-LUAD normales  5   bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_base_n_content        26.472688  1.53666928 0.8450682              5
+ TCGA-LUAD normales  6   bam.analysis.metadata.read_groups.0.read_group_qcs.0.percent_gc_content        27.680781  1.20809336 0.8836333              5
+ TCGA-LUAD normales  7   pct_asignadas                                                                  28.768187  1.08740613 0.9183457              5
+ TCGA-LUAD normales  8   pct_gen_top                                                                    29.565568  0.79738113 0.9438000              5
+ TCGA-LUAD normales  9   bam.file_size                                                                  30.126037  0.56046831 0.9616914              5
+ TCGA-LUAD normales 10   bam.analysis.metadata.read_groups.0.read_group_qcs.1.percent_gc_content        30.542657  0.41662090 0.9749909              5
+ TCGA-LUAD normales 11   pct_sin_gen                                                                    30.671473  0.12881580 0.9791030              5
+ TCGA-LUAD normales 12   derivada.placa                                                                 30.789270  0.11779702 0.9828633              5
+ TCGA-LUAD normales 13   cases.0.samples.0.portions.0.weight                                            31.326096  0.53682576 1.0000000              5
+ CPTAC-3   todos     1   bam.analysis.metadata.read_groups.0.flow_cell_barcode                           5.014046  5.01404580 0.2894474              5
+ CPTAC-3   todos     2   pct_sin_gen                                                                     8.856744  3.84269866 0.5112760              5
+ CPTAC-3   todos     3   bam.analysis.metadata.read_groups.0.adapter_sequence                            9.933711  1.07696646 0.5734464              5
+ CPTAC-3   todos     4   pct_asignadas                                                                  10.729884  0.79617336 0.6194073              5
+ CPTAC-3   todos     5   pct_mito                                                                       11.904626  1.17474208 0.6872220              5
+ CPTAC-3   todos     6   pct_ribosomal                                                                  12.656800  0.75217370 0.7306430              5
+ CPTAC-3   todos     7   bam.proportion_base_mismatch                                                   13.412256  0.75545577 0.7742534              5
+ CPTAC-3   todos     8   genes_detectados                                                               14.040019  0.62776319 0.8104925              5
+ CPTAC-3   todos     9   pct_gen_top                                                                    14.600944  0.56092500 0.8428732              5
+ CPTAC-3   todos    10   frac_hebra2                                                                    15.155495  0.55455118 0.8748860              5
+ CPTAC-3   todos    11   cases.0.samples.0.time_between_excision_and_freezing                           15.599488  0.44399245 0.9005164              5
+ CPTAC-3   todos    12   bam.pairs_on_diff_chr                                                          15.984905  0.38541733 0.9227655              5
+ CPTAC-3   todos    13   bam.average_insert_size                                                        16.307332  0.32242691 0.9413784              5
+ CPTAC-3   todos    14   cases.0.samples.0.portions.1.analytes.0.aliquots.0.aliquot_volume              16.520039  0.21270681 0.9536574              5
+ CPTAC-3   todos    15   cases.0.samples.0.days_to_sample_procurement                                   16.736555  0.21651623 0.9661563              5
+ CPTAC-3   todos    16   bam.total_reads                                                                16.923334  0.18677954 0.9769386              5
+ CPTAC-3   todos    17   pct_sin_mapear                                                                 17.048423  0.12508846 0.9841596              5
+ CPTAC-3   todos    18   pct_multimapeo                                                                 17.169972  0.12154916 0.9911763              5
+ CPTAC-3   todos    19   pct_ambiguas                                                                   17.289010  0.11903838 0.9980480              5
+ CPTAC-3   todos    20   derivada.muestras_alicuota                                                     17.322824  0.03381337 1.0000000              5
+ CPTAC-3   tumores   1   bam.average_insert_size                                                         3.149903  3.14990341 0.2316026              5
+ CPTAC-3   tumores   2   bam.analysis.metadata.read_groups.0.flow_cell_barcode                           4.707792  1.55788841 0.3461493              5
+ CPTAC-3   tumores   3   cases.0.samples.0.time_between_excision_and_freezing                            5.848703  1.14091166 0.4300370              5
+ CPTAC-3   tumores   4   genes_detectados                                                                7.008214  1.15951023 0.5152922              5
+ CPTAC-3   tumores   5   pct_gen_top                                                                     8.027549  1.01933500 0.5902407              5
+ CPTAC-3   tumores   6   frac_hebra2                                                                     8.875338  0.84778907 0.6525760              5
+ CPTAC-3   tumores   7   pct_asignadas                                                                  10.182132  1.30679414 0.7486605              5
+ CPTAC-3   tumores   8   bam.proportion_base_mismatch                                                   10.679889  0.49775683 0.7852591              5
+ CPTAC-3   tumores   9   pct_ambiguas                                                                   10.972095  0.29220619 0.8067441              5
+ CPTAC-3   tumores  10   pct_sin_gen                                                                    11.233471  0.26137604 0.8259622              5
+ CPTAC-3   tumores  11   pct_mito                                                                       11.534168  0.30069705 0.8480716              5
+ CPTAC-3   tumores  12   pct_ribosomal                                                                  12.147602  0.61343383 0.8931755              5
+ CPTAC-3   tumores  13   bam.file_size                                                                  12.453870  0.30626814 0.9156944              5
+ CPTAC-3   tumores  14   bam.analysis.metadata.read_groups.0.adapter_sequence                           12.773348  0.31947782 0.9391846              5
+ CPTAC-3   tumores  15   cases.0.samples.0.days_to_sample_procurement                                   13.058816  0.28546867 0.9601742              5
+ CPTAC-3   tumores  16   bam.average_base_quality                                                       13.273031  0.21421467 0.9759248              5
+ CPTAC-3   tumores  17   pct_multimapeo                                                                 13.374604  0.10157328 0.9833931              5
+ CPTAC-3   tumores  18   cases.0.samples.0.time_between_clamping_and_freezing                           13.483921  0.10931639 0.9914308              5
+ CPTAC-3   tumores  19   cases.0.samples.0.initial_weight                                               13.530026  0.04610565 0.9948208              5
+ CPTAC-3   tumores  20   derivada.muestras_alicuota                                                     13.600465  0.07043898 1.0000000              5
+ CPTAC-3   normales  1   bam.analysis.metadata.read_groups.0.flow_cell_barcode                           6.768749  6.76874856 0.3289154              5
+ CPTAC-3   normales  2   genes_detectados                                                                9.674769  2.90602084 0.4701283              5
+ CPTAC-3   normales  3   pct_sin_gen                                                                    11.638317  1.96354731 0.5655434              5
+ CPTAC-3   normales  4   pct_gen_top                                                                    12.683115  1.04479877 0.6163135              5
+ CPTAC-3   normales  5   cases.0.samples.0.time_between_excision_and_freezing                           13.664564  0.98144842 0.6640053              5
+ CPTAC-3   normales  6   frac_hebra2                                                                    14.528576  0.86401240 0.7059904              5
+ CPTAC-3   normales  7   pct_asignadas                                                                  15.741942  1.21336522 0.7649518              5
+ CPTAC-3   normales  8   pct_ambiguas                                                                   16.780208  1.03826630 0.8154045              5
+ CPTAC-3   normales  9   cases.0.samples.0.portions.1.analytes.0.aliquots.0.aliquot_volume              17.575727  0.79551941 0.8540613              5
+ CPTAC-3   normales 10   bam.analysis.metadata.read_groups.0.size_selection_range                       18.017688  0.44196076 0.8755376              5
+ CPTAC-3   normales 11   bam.file_size                                                                  18.464644  0.44695613 0.8972567              5
+ CPTAC-3   normales 12   cases.0.samples.0.time_between_clamping_and_freezing                           18.952145  0.48750051 0.9209459              5
+ CPTAC-3   normales 13   pct_mito                                                                       19.274159  0.32201427 0.9365936              5
+ CPTAC-3   normales 14   cases.0.samples.0.biospecimen_laterality                                       19.557195  0.28303649 0.9503473              5
+ CPTAC-3   normales 15   cases.0.samples.0.initial_weight                                               19.813597  0.25640207 0.9628067              5
+ CPTAC-3   normales 16   bam.analysis.metadata.read_groups.0.multiplex_barcode                          20.191370  0.37777279 0.9811639              5
+ CPTAC-3   normales 17   pct_multimapeo                                                                 20.445319  0.25394877 0.9935041              5
+ CPTAC-3   normales 18   pct_sin_mapear                                                                 20.500273  0.05495441 0.9961745              5
+ CPTAC-3   normales 19   bam.proportion_base_mismatch                                                   20.562914  0.06264034 0.9992184              5
+ CPTAC-3   normales 20   bam.analysis.metadata.read_groups.0.sequencing_date                            20.578999  0.01608473 1.0000000              5
+    No dibujada no significa sin efecto: la vía (ii) y la 13a muestran todas las variables.
+
+13d. 50 genes de más peso en cada eje dibujado en la 13c [tablas/13d_genes_por_eje.tsv]
+
+Figuras de la 13 (13b y 13c):
+    figuras/13c_TCGA-LUAD_todos_G528.png
+    figuras/13c_TCGA-LUAD_todos_pct_ambiguas.png
+    figuras/13c_TCGA-LUAD_todos_pct_sin_gen.png
+    figuras/13c_TCGA-LUAD_todos_pct_gen_top.png
+    figuras/13c_TCGA-LUAD_todos_pct_multimapeo.png
+    figuras/13c_TCGA-LUAD_todos_condicion.png
+    figuras/13c_TCGA-LUAD_tumores_G528.png
+    figuras/13c_TCGA-LUAD_tumores_pct_sin_gen.png
+    figuras/13c_TCGA-LUAD_tumores_pct_gen_top.png
+    figuras/13c_TCGA-LUAD_tumores_pct_ambiguas.png
+    figuras/13c_TCGA-LUAD_tumores_C2.png
+    figuras/13c_TCGA-LUAD_normales_G513.png
+    figuras/13c_TCGA-LUAD_normales_pct_multimapeo.png
+    figuras/13c_TCGA-LUAD_normales_genes_detectados.png
+    figuras/13c_TCGA-LUAD_normales_pct_ambiguas.png
+    figuras/13c_TCGA-LUAD_normales_G515.png
+    figuras/13c_CPTAC-3_todos_G136.png
+    figuras/13c_CPTAC-3_todos_pct_sin_gen.png
+    figuras/13c_CPTAC-3_todos_G133.png
+    figuras/13c_CPTAC-3_todos_pct_asignadas.png
+    figuras/13c_CPTAC-3_todos_pct_mito.png
+    figuras/13c_CPTAC-3_todos_condicion.png
+    figuras/13c_CPTAC-3_tumores_C2.png
+    figuras/13c_CPTAC-3_tumores_G136.png
+    figuras/13c_CPTAC-3_tumores_C91.png
+    figuras/13c_CPTAC-3_tumores_genes_detectados.png
+    figuras/13c_CPTAC-3_tumores_pct_gen_top.png
+    figuras/13c_CPTAC-3_normales_G136.png
+    figuras/13c_CPTAC-3_normales_genes_detectados.png
+    figuras/13c_CPTAC-3_normales_pct_sin_gen.png
+    figuras/13c_CPTAC-3_normales_pct_gen_top.png
+    figuras/13c_CPTAC-3_normales_C91.png
+    figuras/13b_TCGA-LUAD_todos.png
+    figuras/13b_TCGA-LUAD_tumores.png
+    figuras/13b_TCGA-LUAD_normales.png
+    figuras/13b_CPTAC-3_todos.png
+    figuras/13b_CPTAC-3_tumores.png
+    figuras/13b_CPTAC-3_normales.png
 

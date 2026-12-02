@@ -1,0 +1,304 @@
+cohorte	familia	representante	tipo	nivel	grupo	n	tumores	normales	prop_tumores_grupo	prop_tumores_resto	razon_odds	A	p	una_condicion	q
+TCGA-LUAD	G1	bam.average_base_quality	grupos	muestra	33	5	5	0	1	0.900735294117647	Inf		1	TRUE	1
+TCGA-LUAD	G1	bam.average_base_quality	grupos	muestra	34	27	27	0	1	0.896551724137931	Inf		0.0965723731897337	TRUE	0.238962181838629
+TCGA-LUAD	G1	bam.average_base_quality	grupos	muestra	35	21	19	2	0.904761904761905	0.901515151515152	1.0377483434742		1	FALSE	1
+TCGA-LUAD	G1	bam.average_base_quality	grupos	muestra	36	87	84	3	0.96551724137931	0.88961038961039	3.46908652068021		0.0295866400169557	FALSE	0.108081807408879
+TCGA-LUAD	G1	bam.average_base_quality	grupos	muestra	37	219	193	26	0.881278538812785	0.915151515151515	0.688732272565238		0.241407964283557	FALSE	0.485528377604008
+TCGA-LUAD	G1	bam.average_base_quality	grupos	muestra	38	170	149	21	0.876470588235294	0.912928759894459	0.677214538708259		0.214731482451515	FALSE	0.447193791838384
+TCGA-LUAD	G1	bam.average_base_quality	grupos	muestra	39	20	18	2	0.9	0.901701323251418	0.981164252167955		1	FALSE	1
+TCGA-LUAD	G2	bam.average_read_length	grupos	muestra	48	539	485	54	0.899814471243043	1	0		0.609019831707356	FALSE	0.878652809616975
+TCGA-LUAD	G2	bam.average_read_length	grupos	muestra	50	10	10	0	1	0.899814471243043	Inf		0.609019831707356	TRUE	0.878652809616975
+TCGA-LUAD	G3	bam.updated_datetime	grupos	muestra	(otros)	3	3	0	1	0.90127970749543	Inf		1	TRUE	1
+TCGA-LUAD	G3	bam.updated_datetime	grupos	muestra	2023-07-12T10:43:15.718276-05:00	547	493	54	0.90127970749543	1	0		1	FALSE	1
+TCGA-LUAD	G497	cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_volume	grupos	muestra	(otros)	6	3	3	0.5	0.90625	0.104332706796074		0.0144841613463146	FALSE	0.0602945321160538
+TCGA-LUAD	G497	cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_volume	grupos	muestra	13.0	118	118	0	1	0.875	Inf		1.8367628067634e-06	TRUE	1.82655856894805e-05
+TCGA-LUAD	G497	cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_volume	grupos	muestra	13.3	334	285	49	0.853293413173653	0.976851851851852	0.13819349270244		5.36118534908759e-07	FALSE	7.3819398268206e-06
+TCGA-LUAD	G497	cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_volume	grupos	muestra	26.7	92	90	2	0.978260869565217	0.88646288209607	5.75262713113901		0.00374261483856954	FALSE	0.01914080160297
+TCGA-LUAD	G498	cases.0.samples.0.portions.0.analytes.0.concentration	grupos	muestra	0.12	3	2	1	0.666666666666667	0.903107861060329	0.215617828238389		0.267009692473376	FALSE	0.514558596577753
+TCGA-LUAD	G498	cases.0.samples.0.portions.0.analytes.0.concentration	grupos	muestra	0.13	49	44	5	0.897959183673469	0.902195608782435	0.954056759646295		0.805730477499571	FALSE	1
+TCGA-LUAD	G498	cases.0.samples.0.portions.0.analytes.0.concentration	grupos	muestra	0.14	146	131	15	0.897260273972603	0.903465346534654	0.933271801534928		0.871269108740236	FALSE	1
+TCGA-LUAD	G498	cases.0.samples.0.portions.0.analytes.0.concentration	grupos	muestra	0.15	202	176	26	0.871287128712871	0.919540229885057	0.592869192136889		0.0749926530384183	FALSE	0.194546157882274
+TCGA-LUAD	G498	cases.0.samples.0.portions.0.analytes.0.concentration	grupos	muestra	0.16	69	64	5	0.927536231884058	0.898128898128898	1.45096556828188		0.52370997775655	FALSE	0.852218963803841
+TCGA-LUAD	G498	cases.0.samples.0.portions.0.analytes.0.concentration	grupos	muestra	0.17	43	41	2	0.953488372093023	0.897435897435897	2.34016797700068		0.296581006284474	FALSE	0.553000001301259
+TCGA-LUAD	G498	cases.0.samples.0.portions.0.analytes.0.concentration	grupos	muestra	0.18	38	38	0	1	0.89453125	Inf		0.0411654827852965	TRUE	0.136455952195705
+TCGA-LUAD	G499	cases.0.samples.0.portions.0.analytes.0.aliquots.0.source_center	grupos	muestra	22	429	375	54	0.874125874125874	1	0		1.00032899052259e-06	FALSE	1.0532875841385e-05
+TCGA-LUAD	G499	cases.0.samples.0.portions.0.analytes.0.aliquots.0.source_center	grupos	muestra	23	121	121	0	1	0.874125874125874	Inf		1.00032899052259e-06	TRUE	1.0532875841385e-05
+TCGA-LUAD	G500	cases.0.samples.0.portions.0.analytes.0.experimental_protocol_type	grupos	muestra	Allprep RNA Extraction	534	485	49	0.908239700374532	0.6875	4.47851295462489		0.0143003112309863	FALSE	0.0602945321160538
+TCGA-LUAD	G500	cases.0.samples.0.portions.0.analytes.0.experimental_protocol_type	grupos	muestra	HighPure miRNA (Allprep DNA) FFPE RNA	11	11	0	1	0.899814471243043	Inf		0.612147673053697	TRUE	0.878652809616975
+TCGA-LUAD	G500	cases.0.samples.0.portions.0.analytes.0.experimental_protocol_type	grupos	muestra	mirVana (Allprep DNA) RNA	5	0	5	0	0.910091743119266	0		7.67922852748566e-06	TRUE	6.87290953209966e-05
+TCGA-LUAD	G501	cases.0.samples.0.portions.0.is_ffpe	grupos	muestra	False	539	485	54	0.899814471243043	1	0		0.612147673053697	FALSE	0.878652809616975
+TCGA-LUAD	G501	cases.0.samples.0.portions.0.is_ffpe	grupos	muestra	True	11	11	0	1	0.899814471243043	Inf		0.612147673053697	TRUE	0.878652809616975
+TCGA-LUAD	G507	cases.0.samples.0.preservation_method	grupos	muestra	FFPE	11	11	0	1	0.899814471243043	Inf		0.612147673053697	TRUE	0.878652809616975
+TCGA-LUAD	G507	cases.0.samples.0.preservation_method	grupos	muestra	OCT	72	72	0	1	0.887029288702929	Inf		0.000489990255174345	TRUE	0.00324845391393362
+TCGA-LUAD	G507	cases.0.samples.0.preservation_method	grupos	muestra	Unknown	467	413	54	0.884368308351178	1	0		0.000173651020846152	FALSE	0.00124334130925845
+TCGA-LUAD	G509	cases.0.samples.0.shortest_dimension	grupos	muestra	(sin dato)	112	112	0	1	0.876712328767123	Inf		3.3652993085502e-06	TRUE	3.17046619068677e-05
+TCGA-LUAD	G509	cases.0.samples.0.shortest_dimension	grupos	muestra	0.1	22	19	3	0.863636363636364	0.903409090909091	0.677705781428148		0.467153595848073	FALSE	0.774263830155602
+TCGA-LUAD	G509	cases.0.samples.0.shortest_dimension	grupos	muestra	0.2	67	62	5	0.925373134328358	0.898550724637681	1.39922215806205		0.661341787112335	FALSE	0.910616768408523
+TCGA-LUAD	G509	cases.0.samples.0.shortest_dimension	grupos	muestra	0.3	105	96	9	0.914285714285714	0.898876404494382	1.19961519921054		0.718371797971913	FALSE	0.966831216819342
+TCGA-LUAD	G509	cases.0.samples.0.shortest_dimension	grupos	muestra	0.4	121	104	17	0.859504132231405	0.913752913752914	0.57808705229896		0.0844521479937885	FALSE	0.215956207012688
+TCGA-LUAD	G509	cases.0.samples.0.shortest_dimension	grupos	muestra	0.5	63	55	8	0.873015873015873	0.905544147843943	0.717601145837338		0.374826993616695	FALSE	0.664982210076441
+TCGA-LUAD	G509	cases.0.samples.0.shortest_dimension	grupos	muestra	0.6	26	23	3	0.884615384615385	0.902671755725191	0.826946419976589		0.733437539666668	FALSE	0.974184146768774
+TCGA-LUAD	G509	cases.0.samples.0.shortest_dimension	grupos	muestra	0.7	17	17	0	1	0.898686679174484	Inf		0.395795994576391	TRUE	0.668372481407301
+TCGA-LUAD	G509	cases.0.samples.0.shortest_dimension	grupos	muestra	0.8	10	7	3	0.7	0.905555555555556	0.244370499258523		0.065364992804517	FALSE	0.180005134030901
+TCGA-LUAD	G509	cases.0.samples.0.shortest_dimension	grupos	muestra	0.9	4	0	4	0	0.908424908424908	0		8.38571755201436e-05	TRUE	0.000682292473550259
+TCGA-LUAD	G509	cases.0.samples.0.shortest_dimension	grupos	muestra	1.0	3	1	2	0.333333333333333	0.904936014625229	0.0531568823870403		0.0266363527581668	FALSE	0.0993313988273303
+TCGA-LUAD	G510	cases.0.samples.0.specimen_type	grupos	muestra	Solid Tissue	404	350	54	0.866336633663366	1	0		3.74683584899467e-08	FALSE	9.58119452814352e-07
+TCGA-LUAD	G510	cases.0.samples.0.specimen_type	grupos	muestra	Unknown	146	146	0	1	0.866336633663366	Inf		3.74683584899467e-08	TRUE	9.58119452814352e-07
+TCGA-LUAD	G512	cases.0.tissue_source_site.bcr_id	grupos	paciente	IGC	521	467	54	0.896353166986564	1	0		0.100123819206129	FALSE	0.238962181838629
+TCGA-LUAD	G512	cases.0.tissue_source_site.bcr_id	grupos	paciente	NCH	29	29	0	1	0.896353166986564	Inf		0.100123819206129	TRUE	0.238962181838629
+TCGA-LUAD	G513	cases.0.tissue_source_site.code	grupos	paciente	(otros)	8	8	0	1	0.900369003690037	Inf		1	TRUE	1
+TCGA-LUAD	G513	cases.0.tissue_source_site.code	grupos	paciente	05	35	35	0	1	0.895145631067961	Inf		0.0384838490181758	TRUE	0.133421758772435
+TCGA-LUAD	G513	cases.0.tissue_source_site.code	grupos	paciente	35	4	4	0	1	0.901098901098901	Inf		1	TRUE	1
+TCGA-LUAD	G513	cases.0.tissue_source_site.code	grupos	paciente	38	14	10	4	0.714285714285714	0.906716417910448	0.258259221973301		0.0395047665639055	FALSE	0.133421758772435
+TCGA-LUAD	G513	cases.0.tissue_source_site.code	grupos	paciente	44	80	65	15	0.8125	0.917021276595745	0.392986673656485		0.00719052602141048	FALSE	0.0321776039458119
+TCGA-LUAD	G513	cases.0.tissue_source_site.code	grupos	paciente	49	33	27	6	0.818181818181818	0.90715667311412	0.461401276852423		0.122307889687387	FALSE	0.280680926333876
+TCGA-LUAD	G513	cases.0.tissue_source_site.code	grupos	paciente	50	35	28	7	0.8	0.90873786407767	0.402615061346407		0.0688094528146514	FALSE	0.183834209758546
+TCGA-LUAD	G513	cases.0.tissue_source_site.code	grupos	paciente	53	3	3	0	1	0.90127970749543	Inf		1	TRUE	1
+TCGA-LUAD	G513	cases.0.tissue_source_site.code	grupos	paciente	55	99	85	14	0.858585858585859	0.911308203991131	0.59153712666116		0.133827142094838	FALSE	0.2994382304372
+TCGA-LUAD	G513	cases.0.tissue_source_site.code	grupos	paciente	62	15	15	0	1	0.899065420560748	Inf		0.382643394624991	TRUE	0.664982210076441
+TCGA-LUAD	G513	cases.0.tissue_source_site.code	grupos	paciente	64	11	11	0	1	0.899814471243043	Inf		0.612147673053697	TRUE	0.878652809616975
+TCGA-LUAD	G513	cases.0.tissue_source_site.code	grupos	paciente	67	9	9	0	1	0.900184842883549	Inf		1	TRUE	1
+TCGA-LUAD	G513	cases.0.tissue_source_site.code	grupos	paciente	69	10	10	0	1	0.9	Inf		0.609034428689559	TRUE	0.878652809616975
+TCGA-LUAD	G513	cases.0.tissue_source_site.code	grupos	paciente	73	11	10	1	0.909090909090909	0.901669758812616	1.0903780595861		1	FALSE	1
+TCGA-LUAD	G513	cases.0.tissue_source_site.code	grupos	paciente	75	15	15	0	1	0.899065420560748	Inf		0.382643394624991	TRUE	0.664982210076441
+TCGA-LUAD	G513	cases.0.tissue_source_site.code	grupos	paciente	78	33	33	0	1	0.895551257253385	Inf		0.0631183815223788	TRUE	0.176534223320403
+TCGA-LUAD	G513	cases.0.tissue_source_site.code	grupos	paciente	80	3	3	0	1	0.90127970749543	Inf		1	TRUE	1
+TCGA-LUAD	G513	cases.0.tissue_source_site.code	grupos	paciente	86	32	32	0	1	0.895752895752896	Inf		0.0616195024201723	TRUE	0.175216965374565
+TCGA-LUAD	G513	cases.0.tissue_source_site.code	grupos	paciente	91	23	16	7	0.695652173913044	0.910815939278937	0.224817255658161		0.00422772114262026	FALSE	0.0210211690146952
+TCGA-LUAD	G513	cases.0.tissue_source_site.code	grupos	paciente	93	5	5	0	1	0.900917431192661	Inf		1	TRUE	1
+TCGA-LUAD	G513	cases.0.tissue_source_site.code	grupos	paciente	95	10	10	0	1	0.9	Inf		0.609034428689559	TRUE	0.878652809616975
+TCGA-LUAD	G513	cases.0.tissue_source_site.code	grupos	paciente	97	18	18	0	1	0.898496240601504	Inf		0.240699230134955	TRUE	0.485528377604008
+TCGA-LUAD	G513	cases.0.tissue_source_site.code	grupos	paciente	99	6	6	0	1	0.900735294117647	Inf		1	TRUE	1
+TCGA-LUAD	G513	cases.0.tissue_source_site.code	grupos	paciente	J2	5	5	0	1	0.900917431192661	Inf		1	TRUE	1
+TCGA-LUAD	G513	cases.0.tissue_source_site.code	grupos	paciente	L9	7	7	0	1	0.900552486187845	Inf		1	TRUE	1
+TCGA-LUAD	G513	cases.0.tissue_source_site.code	grupos	paciente	MN	3	3	0	1	0.90127970749543	Inf		1	TRUE	1
+TCGA-LUAD	G513	cases.0.tissue_source_site.code	grupos	paciente	MP	17	17	0	1	0.898686679174484	Inf		0.395795994576391	TRUE	0.668372481407301
+TCGA-LUAD	G513	cases.0.tissue_source_site.code	grupos	paciente	NJ	6	6	0	1	0.900735294117647	Inf		1	TRUE	1
+TCGA-LUAD	G514	bam.analysis.metadata.read_groups.0.read_group_qcs.0.overrepresented_sequences	grupos	muestra	(sin dato)	3	3	0	1	0.90127970749543	Inf		1	TRUE	1
+TCGA-LUAD	G514	bam.analysis.metadata.read_groups.0.read_group_qcs.0.overrepresented_sequences	grupos	muestra	FAIL	18	17	1	0.944444444444444	0.900375939849624	1.8792981385584		1	FALSE	1
+TCGA-LUAD	G514	bam.analysis.metadata.read_groups.0.read_group_qcs.0.overrepresented_sequences	grupos	muestra	PASS	324	280	44	0.864197530864198	0.955752212389381	0.295201303559642		0.000384718292847744	FALSE	0.00264863747768254
+TCGA-LUAD	G514	bam.analysis.metadata.read_groups.0.read_group_qcs.0.overrepresented_sequences	grupos	muestra	WARN	205	196	9	0.95609756097561	0.869565217391304	3.26065269071039		0.000947593283322135	FALSE	0.00584893785222973
+TCGA-LUAD	G515	bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_base_n_content	grupos	muestra	(sin dato)	3	3	0	1	0.90127970749543	Inf		1	TRUE	1
+TCGA-LUAD	G515	bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_base_n_content	grupos	muestra	FAIL	7	5	2	0.714285714285714	0.904235727440147	0.265821684946913		0.144271295353509	FALSE	0.318821751460224
+TCGA-LUAD	G515	bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_base_n_content	grupos	muestra	PASS	459	423	36	0.92156862745098	0.802197802197802	2.89000386857521		0.00150903999037978	FALSE	0.00871348897670905
+TCGA-LUAD	G515	bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_base_n_content	grupos	muestra	WARN	81	65	16	0.802469135802469	0.918976545842217	0.3590537585308		0.00361729522472338	FALSE	0.0190439954478084
+TCGA-LUAD	G516	bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_base_sequence_quality	grupos	muestra	(sin dato)	3	3	0	1	0.90127970749543	Inf		1	TRUE	1
+TCGA-LUAD	G516	bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_base_sequence_quality	grupos	muestra	FAIL	60	50	10	0.833333333333333	0.910204081632653	0.494056202141479		0.0668543165976161	FALSE	0.181317010166262
+TCGA-LUAD	G516	bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_base_sequence_quality	grupos	muestra	PASS	478	437	41	0.914225941422594	0.819444444444445	2.34386568404247		0.0182182967572838	FALSE	0.0741153436262226
+TCGA-LUAD	G516	bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_base_sequence_quality	grupos	muestra	WARN	9	6	3	0.666666666666667	0.905730129390018	0.209196641928169		0.0491098216107388	FALSE	0.154222071374074
+TCGA-LUAD	G517	bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_sequence_gc_content	grupos	muestra	(sin dato)	3	3	0	1	0.90127970749543	Inf		1	TRUE	1
+TCGA-LUAD	G517	bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_sequence_gc_content	grupos	muestra	FAIL	13	13	0	1	0.899441340782123	Inf		0.62741614188007	TRUE	0.884310940130177
+TCGA-LUAD	G517	bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_sequence_gc_content	grupos	muestra	PASS	268	247	21	0.921641791044776	0.882978723404255	1.55755188907716		0.15180463313545	FALSE	0.327385895557175
+TCGA-LUAD	G517	bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_sequence_gc_content	grupos	muestra	WARN	266	233	33	0.87593984962406	0.926056338028169	0.564367048406606		0.0616685408860202	FALSE	0.175216965374565
+TCGA-LUAD	G518	bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_tile_sequence_quality	grupos	muestra	(sin dato)	3	3	0	1	0.90127970749543	Inf		1	TRUE	1
+TCGA-LUAD	G518	bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_tile_sequence_quality	grupos	muestra	FAIL	171	149	22	0.871345029239766	0.9155672823219	0.625140439397643		0.121724590764411	FALSE	0.280680926333876
+TCGA-LUAD	G518	bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_tile_sequence_quality	grupos	muestra	PASS	248	227	21	0.915322580645161	0.890728476821192	1.32540151409825		0.388393662194327	FALSE	0.668372481407301
+TCGA-LUAD	G518	bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_tile_sequence_quality	grupos	muestra	WARN	128	117	11	0.9140625	0.898104265402844	1.20635756126652		0.734719887227846	FALSE	0.974184146768774
+TCGA-LUAD	G519	bam.analysis.metadata.read_groups.0.read_group_qcs.0.sequence_duplication_levels	grupos	muestra	(sin dato)	3	3	0	1	0.90127970749543	Inf		1	TRUE	1
+TCGA-LUAD	G519	bam.analysis.metadata.read_groups.0.read_group_qcs.0.sequence_duplication_levels	grupos	muestra	FAIL	456	419	37	0.918859649122807	0.819148936170213	2.49497167650346		0.00661199800826001	FALSE	0.0303473754738088
+TCGA-LUAD	G519	bam.analysis.metadata.read_groups.0.read_group_qcs.0.sequence_duplication_levels	grupos	muestra	PASS	15	14	1	0.933333333333333	0.900934579439252	1.53839444568166		1	FALSE	1
+TCGA-LUAD	G519	bam.analysis.metadata.read_groups.0.read_group_qcs.0.sequence_duplication_levels	grupos	muestra	WARN	76	60	16	0.789473684210526	0.919831223628692	0.327730772181337		0.00129952725901694	FALSE	0.00775384597880109
+TCGA-LUAD	G520	bam.analysis.metadata.read_groups.0.read_group_qcs.1.overrepresented_sequences	grupos	muestra	(sin dato)	3	3	0	1	0.90127970749543	Inf		1	TRUE	1
+TCGA-LUAD	G520	bam.analysis.metadata.read_groups.0.read_group_qcs.1.overrepresented_sequences	grupos	muestra	FAIL	21	20	1	0.952380952380952	0.899810964083176	2.22448954055156		0.710451209248721	FALSE	0.963414897390311
+TCGA-LUAD	G520	bam.analysis.metadata.read_groups.0.read_group_qcs.1.overrepresented_sequences	grupos	muestra	PASS	346	302	44	0.872832369942197	0.950980392156863	0.354385489428669		0.00277507692820413	FALSE	0.0150526900045012
+TCGA-LUAD	G520	bam.analysis.metadata.read_groups.0.read_group_qcs.1.overrepresented_sequences	grupos	muestra	WARN	180	171	9	0.95	0.878378378378378	2.62684156378137		0.0088529592668653	FALSE	0.0386507246041192
+TCGA-LUAD	G521	bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_base_n_content	grupos	muestra	(sin dato)	3	3	0	1	0.90127970749543	Inf		1	TRUE	1
+TCGA-LUAD	G521	bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_base_n_content	grupos	muestra	FAIL	6	6	0	1	0.900735294117647	Inf		1	TRUE	1
+TCGA-LUAD	G521	bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_base_n_content	grupos	muestra	PASS	481	434	47	0.902286902286902	0.898550724637681	1.04247919528943		0.831633555966227	FALSE	1
+TCGA-LUAD	G521	bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_base_n_content	grupos	muestra	WARN	60	53	7	0.883333333333333	0.904081632653061	0.803632184540774		0.644314720543467	FALSE	0.901033867010005
+TCGA-LUAD	G522	bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_base_sequence_quality	grupos	muestra	(sin dato)	3	3	0	1	0.900917431192661	Inf		1	TRUE	1
+TCGA-LUAD	G522	bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_base_sequence_quality	grupos	muestra	FAIL	50	49	1	0.98	0.893574297188755	5.82554749105075		0.0474961846985045	FALSE	0.154222071374074
+TCGA-LUAD	G522	bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_base_sequence_quality	grupos	muestra	PASS	495	442	53	0.892929292929293	0.981132075471698	0.160669971256802		0.0482970898544646	FALSE	0.154222071374074
+TCGA-LUAD	G523	bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_sequence_gc_content	grupos	muestra	(sin dato)	3	3	0	1	0.90127970749543	Inf		1	TRUE	1
+TCGA-LUAD	G523	bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_sequence_gc_content	grupos	muestra	FAIL	8	8	0	1	0.900369003690037	Inf		1	TRUE	1
+TCGA-LUAD	G523	bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_sequence_gc_content	grupos	muestra	PASS	271	254	17	0.937269372693727	0.867383512544803	2.28108468253071		0.0063566355741622	FALSE	0.0299430991519746
+TCGA-LUAD	G523	bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_sequence_gc_content	grupos	muestra	WARN	268	231	37	0.861940298507463	0.939716312056738	0.401159659703758		0.00246244655161495	FALSE	0.0137743103980961
+TCGA-LUAD	G524	bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_tile_sequence_quality	grupos	muestra	(sin dato)	3	3	0	1	0.90127970749543	Inf		1	TRUE	1
+TCGA-LUAD	G524	bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_tile_sequence_quality	grupos	muestra	FAIL	163	146	17	0.895705521472393	0.904392764857881	0.90806511002514		0.755138608893487	FALSE	0.99389566905834
+TCGA-LUAD	G524	bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_tile_sequence_quality	grupos	muestra	PASS	257	237	20	0.922178988326848	0.883959044368601	1.55436379158413		0.151719209278459	FALSE	0.327385895557175
+TCGA-LUAD	G524	bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_tile_sequence_quality	grupos	muestra	WARN	127	110	17	0.866141732283465	0.912529550827423	0.620831754013912		0.128118690775961	FALSE	0.290294248720216
+TCGA-LUAD	G525	bam.analysis.metadata.read_groups.0.read_group_qcs.1.sequence_duplication_levels	grupos	muestra	(sin dato)	3	3	0	1	0.90127970749543	Inf		1	TRUE	1
+TCGA-LUAD	G525	bam.analysis.metadata.read_groups.0.read_group_qcs.1.sequence_duplication_levels	grupos	muestra	FAIL	470	425	45	0.904255319148936	0.8875	1.19677089593196		0.683701733776798	FALSE	0.934218399588143
+TCGA-LUAD	G525	bam.analysis.metadata.read_groups.0.read_group_qcs.1.sequence_duplication_levels	grupos	muestra	PASS	12	12	0	1	0.899628252788104	Inf		0.618493039171726	TRUE	0.878652809616975
+TCGA-LUAD	G525	bam.analysis.metadata.read_groups.0.read_group_qcs.1.sequence_duplication_levels	grupos	muestra	WARN	65	56	9	0.861538461538462	0.907216494845361	0.636964445342576		0.265056844973524	FALSE	0.514558596577753
+TCGA-LUAD	G526	bam.analysis.metadata.read_groups.0.read_length	grupos	muestra	(otros)	3	3	0	1	0.90127970749543	Inf		1	TRUE	1
+TCGA-LUAD	G526	bam.analysis.metadata.read_groups.0.read_length	grupos	muestra	48	523	470	53	0.898661567877629	0.962962962962963	0.341524908572889		0.502606657985652	FALSE	0.825381575958089
+TCGA-LUAD	G526	bam.analysis.metadata.read_groups.0.read_length	grupos	muestra	49	14	13	1	0.928571428571429	0.901119402985075	1.42569666771871		1	FALSE	1
+TCGA-LUAD	G526	bam.analysis.metadata.read_groups.0.read_length	grupos	muestra	50	10	10	0	1	0.9	Inf		0.609034428689559	TRUE	0.878652809616975
+TCGA-LUAD	G527	derivada.vial	grupos	muestra	A	535	482	53	0.900934579439252	0.928571428571429	0.699962016108905		1	FALSE	1
+TCGA-LUAD	G527	derivada.vial	grupos	muestra	B	14	13	1	0.928571428571429	0.900934579439252	1.42864895092307		1	FALSE	1
+TCGA-LUAD	G528	derivada.placa	grupos	muestra	(otros)	3	3	0	1	0.90127970749543	Inf		1	TRUE	1
+TCGA-LUAD	G528	derivada.placa	grupos	muestra	0946	21	21	0	1	0.897920604914934	Inf		0.250363430583545	TRUE	0.497945045271717
+TCGA-LUAD	G528	derivada.placa	grupos	muestra	1107	11	11	0	1	0.899814471243043	Inf		0.612147673053697	TRUE	0.878652809616975
+TCGA-LUAD	G528	derivada.placa	grupos	muestra	1206	34	34	0	1	0.895348837209302	Inf		0.0388284525705764	TRUE	0.133421758772435
+TCGA-LUAD	G528	derivada.placa	grupos	muestra	1628	26	24	2	0.923076923076923	0.900763358778626	1.32142770151757		1	FALSE	1
+TCGA-LUAD	G528	derivada.placa	grupos	muestra	1755	43	37	6	0.86046511627907	0.905325443786982	0.645478814594781		0.418439356280324	FALSE	0.700006025926896
+TCGA-LUAD	G528	derivada.placa	grupos	muestra	1758	11	0	11	0	0.920222634508349	0		3.03312456431964e-12	TRUE	1.80976432337738e-10
+TCGA-LUAD	G528	derivada.placa	grupos	muestra	1858	54	36	18	0.666666666666667	0.92741935483871	0.157422159416324		3.22436510232302e-07	FALSE	5.24692139378018e-06
+TCGA-LUAD	G528	derivada.placa	grupos	muestra	1949	49	32	17	0.653061224489796	0.926147704590818	0.151008224307651		3.9218110461605e-07	FALSE	5.85003481052275e-06
+TCGA-LUAD	G528	derivada.placa	grupos	muestra	2039	32	32	0	1	0.895752895752896	Inf		0.0616195024201723	TRUE	0.175216965374565
+TCGA-LUAD	G528	derivada.placa	grupos	muestra	2066	28	28	0	1	0.896551724137931	Inf		0.0976847029184651	TRUE	0.238962181838629
+TCGA-LUAD	G528	derivada.placa	grupos	muestra	2170	19	19	0	1	0.898305084745763	Inf		0.241267378220395	TRUE	0.485528377604008
+TCGA-LUAD	G528	derivada.placa	grupos	muestra	2187	14	14	0	1	0.899253731343284	Inf		0.380948263811335	TRUE	0.664982210076441
+TCGA-LUAD	G528	derivada.placa	grupos	muestra	2241	32	32	0	1	0.895752895752896	Inf		0.0616195024201723	TRUE	0.175216965374565
+TCGA-LUAD	G528	derivada.placa	grupos	muestra	2287	14	14	0	1	0.899253731343284	Inf		0.380948263811335	TRUE	0.664982210076441
+TCGA-LUAD	G528	derivada.placa	grupos	muestra	2326	12	12	0	1	0.899628252788104	Inf		0.618493039171726	TRUE	0.878652809616975
+TCGA-LUAD	G528	derivada.placa	grupos	muestra	2403	29	29	0	1	0.896353166986564	Inf		0.100123819206129	TRUE	0.238962181838629
+TCGA-LUAD	G528	derivada.placa	grupos	muestra	A24H	30	30	0	1	0.896153846153846	Inf		0.0613973892843794	TRUE	0.175216965374565
+TCGA-LUAD	G528	derivada.placa	grupos	muestra	A24X	31	31	0	1	0.895953757225434	Inf		0.0610398460753044	TRUE	0.175216965374565
+TCGA-LUAD	G528	derivada.placa	grupos	muestra	A262	15	15	0	1	0.899065420560748	Inf		0.382643394624991	TRUE	0.664982210076441
+TCGA-LUAD	G528	derivada.placa	grupos	muestra	A277	11	11	0	1	0.899814471243043	Inf		0.612147673053697	TRUE	0.878652809616975
+TCGA-LUAD	G528	derivada.placa	grupos	muestra	A278	11	11	0	1	0.899814471243043	Inf		0.612147673053697	TRUE	0.878652809616975
+TCGA-LUAD	G528	derivada.placa	grupos	muestra	A39D	12	12	0	1	0.899628252788104	Inf		0.618493039171726	TRUE	0.878652809616975
+TCGA-LUAD	G528	derivada.placa	grupos	muestra	A41B	8	8	0	1	0.900369003690037	Inf		1	TRUE	1
+TCGA-LUAD	C1	bam.average_base_quality	continua	muestra	(continua)	550	496	54				0.407874103942652	0.0192426716927159		0.0765430718443589
+TCGA-LUAD	C2	bam.average_insert_size	continua	muestra	(continua)	550	496	54				0.643499850657109	0.000529472416603722		0.00338484152043094
+TCGA-LUAD	C3	bam.average_read_length	continua	muestra	(continua)	550	496	54				0.511088709677419	0.270215128929099		0.514558596577753
+TCGA-LUAD	C4	bam.file_size	continua	muestra	(continua)	550	496	54				0.722819593787336	7.40398486536796e-08		1.65664161362608e-06
+TCGA-LUAD	C5	bam.pairs_on_diff_chr	continua	muestra	(continua)	550	496	54				0.454861111111111	0.275826731249431		0.519715630459455
+TCGA-LUAD	C6	bam.proportion_base_mismatch	continua	muestra	(continua)	550	496	54				0.448626045400239	0.214852883229615		0.447193791838384
+TCGA-LUAD	C7	bam.proportion_reads_mapped	continua	muestra	(continua)	550	496	54				0.27116935483871	3.27129660782693e-08		9.58119452814352e-07
+TCGA-LUAD	C8	bam.total_reads	continua	muestra	(continua)	550	496	54				0.705719832735962	6.76162272587817e-07		8.64521762808709e-06
+TCGA-LUAD	C184	cases.0.samples.0.initial_weight	continua	muestra	(continua)	114	112	2				0.0178571428571429	0.0201819428740734		0.0785340820534594
+TCGA-LUAD	C185	cases.0.samples.0.intermediate_dimension	continua	muestra	(continua)	438	384	54				0.447554976851852	0.208393264047839		0.444076122197181
+TCGA-LUAD	C186	cases.0.samples.0.longest_dimension	continua	muestra	(continua)	438	384	54				0.411723572530864	0.0350129395212925		0.125346323486227
+TCGA-LUAD	C187	cases.0.samples.0.portions.0.analytes.0.a260_a280_ratio	continua	muestra	(continua)	390	336	54				0.733052248677249	5.86746020113428e-09		2.62568844000759e-07
+TCGA-LUAD	C188	cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_quantity	continua	muestra	(continua)	550	496	54				0.654233870967742	0.000159496387307037		0.00118957722199832
+TCGA-LUAD	C189	cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_volume	continua	muestra	(continua)	550	496	54				0.483926971326165	0.656799595984561		0.910616768408523
+TCGA-LUAD	C190	cases.0.samples.0.portions.0.analytes.0.concentration	continua	muestra	(continua)	550	496	54				0.571255227001195	0.0741408188715595		0.194546157882274
+TCGA-LUAD	C191	cases.0.samples.0.portions.0.analytes.0.aliquots.0.source_center	continua	muestra	(continua)	550	496	54				0.621975806451613	4.03875029828338e-05		0.000344255382567964
+TCGA-LUAD	C192	cases.0.samples.0.portions.0.analytes.0.ribosomal_rna_28s_18s_ratio	continua	muestra	(continua)	550	496	54				0.617756869772999	0.00445270115672221		0.021541446136575
+TCGA-LUAD	C193	cases.0.samples.0.portions.0.analytes.0.rna_integrity_number	continua	muestra	(continua)	550	496	54				0.659610215053764	0.000114518159419132		0.00089125002330542
+TCGA-LUAD	C194	cases.0.samples.0.portions.0.creation_datetime	continua	muestra	(continua)	550	496	54				0.714381720430108	2.24153684534672e-07		4.01235095317063e-06
+TCGA-LUAD	C195	cases.0.samples.0.portions.0.portion_number	continua	muestra	(continua)	550	496	54				0.895011947431302	5.23216020193438e-26		4.68278338073127e-24
+TCGA-LUAD	C212	cases.0.samples.0.portions.0.weight	continua	muestra	(continua)	545	496	49				0.274296412113232	1.62591338556795e-07		3.23376106685182e-06
+TCGA-LUAD	C213	cases.0.samples.0.shortest_dimension	continua	muestra	(continua)	438	384	54				0.407769097222222	0.0249200334013446		0.0949082123157593
+TCGA-LUAD	C215	bam.analysis.metadata.read_groups.0.read_group_qcs.0.percent_gc_content	continua	muestra	(continua)	547	493	54				0.536454811809781	0.352920014904691		0.651264769772575
+TCGA-LUAD	C216	bam.analysis.metadata.read_groups.0.read_group_qcs.0.total_sequences	continua	muestra	(continua)	547	493	54				0.704041769964691	8.39038010451934e-07		1.00125202580597e-05
+TCGA-LUAD	C217	bam.analysis.metadata.read_groups.0.read_group_qcs.1.percent_gc_content	continua	muestra	(continua)	547	493	54				0.561828562842762	0.11569961921759		0.27250305052564
+TCGA-LUAD	C218	bam.analysis.metadata.read_groups.0.read_length	continua	muestra	(continua)	550	496	54				0.517193100358423	0.267844868398662		0.514558596577753
+TCGA-LUAD	C220	derivada.porcion	continua	muestra	(continua)	550	496	54				0.895011947431302	5.23208255014894e-26		4.68278338073127e-24
+CPTAC-3	G2	bam.average_base_quality	grupos	muestra	38	16	4	12	0.25	0.524590163934426	0.302841563352529		0.0403219566817906	FALSE	0.11627727043121
+CPTAC-3	G2	bam.average_base_quality	grupos	muestra	39	268	147	121	0.548507462686567	0.462857142857143	1.40873116887829		0.0810225378380041	FALSE	0.209308222748177
+CPTAC-3	G2	bam.average_base_quality	grupos	muestra	40	159	77	82	0.484276729559749	0.53169014084507	0.827447176668463		0.372772269500058	FALSE	0.66990958576822
+CPTAC-3	G4	analysis.workflow_link	grupos	muestra	https://github.com/NCI-GDC/gdc-rnaseq-cwl/blob/5d8c131bbff59fb0c969217fc1d44e6d1503cd1f/rnaseq-star-align/star2pass.rnaseq_harmonization.cwl	83	42	41	0.506024096385542	0.516666666666667	0.958374469561795		0.903323070825132	FALSE	1
+CPTAC-3	G4	analysis.workflow_link	grupos	muestra	quay.io/ncigdc	360	186	174	0.516666666666667	0.506024096385542	1.04343347173807		0.903323070825132	FALSE	1
+CPTAC-3	G121	cases.0.samples.0.biospecimen_laterality	grupos	paciente	(sin dato)	30	15	15	0.5	0.515738498789346	0.939130030337332		1	FALSE	1
+CPTAC-3	G121	cases.0.samples.0.biospecimen_laterality	grupos	paciente	Left	171	89	82	0.52046783625731	0.511029411764706	1.03844493299719		0.922240150852451	FALSE	1
+CPTAC-3	G121	cases.0.samples.0.biospecimen_laterality	grupos	paciente	Right	242	124	118	0.512396694214876	0.517412935323383	0.980156257631951		0.924233223499496	FALSE	1
+CPTAC-3	G130	cases.0.samples.0.sample_ordinal	grupos	muestra	1	276	95	181	0.344202898550725	0.796407185628743	0.134855546291391		5.2243551428362e-21	FALSE	2.15940012570563e-19
+CPTAC-3	G130	cases.0.samples.0.sample_ordinal	grupos	muestra	2	92	65	27	0.706521739130435	0.464387464387464	2.77033421360225		3.6330823507569e-05	FALSE	0.000225251105746928
+CPTAC-3	G130	cases.0.samples.0.sample_ordinal	grupos	muestra	3	51	44	7	0.862745098039216	0.469387755102041	7.07771275737142		5.89819679541399e-08	FALSE	8.1264044736815e-07
+CPTAC-3	G130	cases.0.samples.0.sample_ordinal	grupos	muestra	4	18	18	0	1	0.494117647058824	Inf		6.09833132210535e-06	TRUE	4.20107268856147e-05
+CPTAC-3	G130	cases.0.samples.0.sample_ordinal	grupos	muestra	5	6	6	0	1	0.508009153318078	Inf		0.0305961152912175	TRUE	0.0948479574027743
+CPTAC-3	G133	bam.analysis.metadata.read_groups.0.adapter_sequence	grupos	muestra	(sin dato)	212	108	104	0.509433962264151	0.51948051948052	0.960641260360874		0.849506586489965	FALSE	1
+CPTAC-3	G133	bam.analysis.metadata.read_groups.0.adapter_sequence	grupos	muestra	ACAGTG	18	9	9	0.5	0.515294117647059	0.940740399196502		1	FALSE	1
+CPTAC-3	G133	bam.analysis.metadata.read_groups.0.adapter_sequence	grupos	muestra	ACTGAT	12	6	6	0.5	0.51508120649652	0.941542180224088		1	FALSE	1
+CPTAC-3	G133	bam.analysis.metadata.read_groups.0.adapter_sequence	grupos	muestra	ACTTGA	13	8	5	0.615384615384615	0.511627906976744	1.52583209186203		0.577509618791219	FALSE	0.889306400495947
+CPTAC-3	G133	bam.analysis.metadata.read_groups.0.adapter_sequence	grupos	muestra	AGTCAA	8	4	4	0.5	0.514942528735632	0.942064755188606		1	FALSE	1
+CPTAC-3	G133	bam.analysis.metadata.read_groups.0.adapter_sequence	grupos	muestra	AGTTCC	11	7	4	0.636363636363636	0.511574074074074	1.66891950831858		0.545651599704555	FALSE	0.878711667056686
+CPTAC-3	G133	bam.analysis.metadata.read_groups.0.adapter_sequence	grupos	muestra	ATCACG	10	4	6	0.4	0.517321016166282	0.622689707946983		0.533906272682699	FALSE	0.878711667056686
+CPTAC-3	G133	bam.analysis.metadata.read_groups.0.adapter_sequence	grupos	muestra	ATGTCA	9	5	4	0.555555555555556	0.513824884792627	1.18228828254444		1	FALSE	1
+CPTAC-3	G133	bam.analysis.metadata.read_groups.0.adapter_sequence	grupos	muestra	ATTCCT	10	4	6	0.4	0.517321016166282	0.622689707946983		0.533906272682699	FALSE	0.878711667056686
+CPTAC-3	G133	bam.analysis.metadata.read_groups.0.adapter_sequence	grupos	muestra	CAGATC	12	7	5	0.583333333333333	0.512761020881671	1.3294643229976		0.772505179349118	FALSE	1
+CPTAC-3	G133	bam.analysis.metadata.read_groups.0.adapter_sequence	grupos	muestra	CCGTCC	6	3	3	0.5	0.51487414187643	0.942322554621932		1	FALSE	1
+CPTAC-3	G133	bam.analysis.metadata.read_groups.0.adapter_sequence	grupos	muestra	CGATGT	10	4	6	0.4	0.517321016166282	0.622689707946983		0.533906272682699	FALSE	0.878711667056686
+CPTAC-3	G133	bam.analysis.metadata.read_groups.0.adapter_sequence	grupos	muestra	CGTACG	6	3	3	0.5	0.51487414187643	0.942322554621932		1	FALSE	1
+CPTAC-3	G133	bam.analysis.metadata.read_groups.0.adapter_sequence	grupos	muestra	CTTGTA	11	7	4	0.636363636363636	0.511574074074074	1.66891950831858		0.545651599704555	FALSE	0.878711667056686
+CPTAC-3	G133	bam.analysis.metadata.read_groups.0.adapter_sequence	grupos	muestra	GAGTGG	10	4	6	0.4	0.517321016166282	0.622689707946983		0.533906272682699	FALSE	0.878711667056686
+CPTAC-3	G133	bam.analysis.metadata.read_groups.0.adapter_sequence	grupos	muestra	GATCAG	4	3	1	0.75	0.5125284738041	2.84745456233052		0.623948845509253	FALSE	0.889306400495947
+CPTAC-3	G133	bam.analysis.metadata.read_groups.0.adapter_sequence	grupos	muestra	GCCAAT	7	3	4	0.428571428571429	0.51605504587156	0.703894144757846		0.717242447867864	FALSE	0.987945834738906
+CPTAC-3	G133	bam.analysis.metadata.read_groups.0.adapter_sequence	grupos	muestra	GGCTAC	8	4	4	0.5	0.514942528735632	0.942064755188606		1	FALSE	1
+CPTAC-3	G133	bam.analysis.metadata.read_groups.0.adapter_sequence	grupos	muestra	GTCCGC	10	6	4	0.6	0.51270207852194	1.42454510975647		0.752173599838848	FALSE	0.992229004042736
+CPTAC-3	G133	bam.analysis.metadata.read_groups.0.adapter_sequence	grupos	muestra	GTGAAA	8	4	4	0.5	0.514942528735632	0.942064755188606		1	FALSE	1
+CPTAC-3	G133	bam.analysis.metadata.read_groups.0.adapter_sequence	grupos	muestra	GTGGCC	8	4	4	0.5	0.514942528735632	0.942064755188606		1	FALSE	1
+CPTAC-3	G133	bam.analysis.metadata.read_groups.0.adapter_sequence	grupos	muestra	GTTTCG	8	5	3	0.625	0.51264367816092	1.58283728339263		0.725024765816455	FALSE	0.987945834738906
+CPTAC-3	G133	bam.analysis.metadata.read_groups.0.adapter_sequence	grupos	muestra	TAGCTT	9	4	5	0.444444444444444	0.516129032258065	0.750489652240483		0.745126403625735	FALSE	0.992229004042736
+CPTAC-3	G133	bam.analysis.metadata.read_groups.0.adapter_sequence	grupos	muestra	TGACCA	14	8	6	0.571428571428571	0.512820512820513	1.26599304215259		0.788456173233421	FALSE	1
+CPTAC-3	G133	bam.analysis.metadata.read_groups.0.adapter_sequence	grupos	muestra	TTAGGC	9	4	5	0.444444444444444	0.516129032258065	0.750489652240483		0.745126403625735	FALSE	0.992229004042736
+CPTAC-3	G134	bam.analysis.metadata.read_groups.0.target_capture_kit	grupos	muestra	v2.18.0.12	196	102	94	0.520408163265306	0.510121457489879	1.04197307049392		0.848631516505208	FALSE	1
+CPTAC-3	G134	bam.analysis.metadata.read_groups.0.target_capture_kit	grupos	muestra	v2.20.0.422	247	126	121	0.510121457489879	0.520408163265306	0.959717701270318		0.848631516505208	FALSE	1
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	(otros)	20	15	5	0.75	0.50354609929078	2.95117448476118		0.0386152317770457	FALSE	0.11627727043121
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	AH3L7FBBXY	5	0	5	0	0.520547945205479	0		0.0262826027638337	TRUE	0.0880822362896047
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	AH3M32BBXY	3	0	3	0	0.518181818181818	0		0.113492523246493	TRUE	0.267786091582271
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	AH3V53BBXY	3	0	3	0	0.518181818181818	0		0.113492523246493	TRUE	0.267786091582271
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	AH773TBBXY	20	3	17	0.15	0.531914893617021	0.155855899451271		0.000906394901838932	FALSE	0.0044957187131211
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	AH7CLLBBXY	6	0	6	0	0.521739130434783	0		0.0126012479004682	TRUE	0.0473501436260016
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	AH7F5VBBXY	22	22	0	1	0.489311163895487	Inf		3.37943776742606e-07	TRUE	3.49208569300693e-06
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	AH7FK2BBXY	10	0	10	0	0.526558891454965	0		0.000649402310682162	TRUE	0.00350112550106905
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	AHK3GVBBXX	6	6	0	1	0.508009153318078	Inf		0.0305961152912175	TRUE	0.0948479574027743
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	AHL2FHBBXX	3	3	0	1	0.511363636363636	Inf		0.248950491813325	TRUE	0.482341577888318
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	AHLCF7BBXX	5	5	0	1	0.509132420091324	Inf		0.0616267817644983	TRUE	0.162589807208463
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	AHLCW5BBXX	3	3	0	1	0.511363636363636	Inf		0.248950491813325	TRUE	0.482341577888318
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	AHLF33BBXX	10	10	0	1	0.503464203233256	Inf		0.00183193670634405	TRUE	0.00783310867540214
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	AHLHNWBBXX	11	11	0	1	0.502314814814815	Inf		0.000902817487168903	TRUE	0.0044957187131211
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	AHM25VBBXX	7	7	0	1	0.506880733944954	Inf		0.0151682411257304	TRUE	0.0553194676350169
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	AHN3THBBXX	25	0	25	0	0.545454545454545	0		6.60893089134777e-09	TRUE	1.36584571754521e-07
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	AHNFGGBBXX	4	0	4	0	0.519362186788155	0		0.0546827612005828	TRUE	0.150681386419384
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	AHNHY2BBXX	23	0	23	0	0.542857142857143	0		3.17146503670208e-08	TRUE	5.61802377930082e-07
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	BH2LYCBBXY	3	1	2	0.333333333333333	0.515909090909091	0.469941402429565		0.613405355196428	FALSE	0.889306400495947
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	BH32KTBBXY	3	3	0	1	0.511363636363636	Inf		0.248950491813325	TRUE	0.482341577888318
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	BH3L7LBBXY	9	0	9	0	0.525345622119816	0		0.00136815826619446	TRUE	0.00605898660743259
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	BH3LFKBBXY	23	11	12	0.478260869565217	0.516666666666667	0.857825847672267		0.831245001276899	FALSE	1
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	BH3LFYBBXY	30	24	6	0.8	0.493946731234867	4.08677963258834		0.00113204858603847	FALSE	0.00519903795069522
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	BH75W2BBXY	32	24	8	0.75	0.496350364963504	3.03702895776291		0.00580993850392409	FALSE	0.0240144124828862
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	BH7777BBXY	12	4	8	0.333333333333333	0.519721577726218	0.462832518792941		0.248670987747712	FALSE	0.482341577888318
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	BH77CWBBXY	8	8	0	1	0.505747126436782	Inf		0.00750879449464708	TRUE	0.0290965786667574
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	BH7CLJBBXY	3	3	0	1	0.511363636363636	Inf		0.248950491813325	TRUE	0.482341577888318
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	BH7G72BBXY	3	1	2	0.333333333333333	0.515909090909091	0.469941402429565		0.613405355196428	FALSE	0.889306400495947
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	BH7H7CBBXY	4	0	4	0	0.519362186788155	0		0.0546827612005828	TRUE	0.150681386419384
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	BH7HG5BBXY	5	0	5	0	0.520547945205479	0		0.0262826027638337	TRUE	0.0880822362896047
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	BHLJ52BBXX	3	3	0	1	0.511363636363636	Inf		0.248950491813325	TRUE	0.482341577888318
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	BHLJ7FBBXX	6	6	0	1	0.508009153318078	Inf		0.0305961152912175	TRUE	0.0948479574027743
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	BHMFGTBBXX	23	23	0	1	0.488095238095238	Inf		1.63223442756253e-07	TRUE	1.83997335470685e-06
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	BHMFKJBBXX	14	14	0	1	0.498834498834499	Inf		0.000107062347777447	TRUE	0.000603442323836522
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	BHN2HGBBXX	7	0	7	0	0.522935779816514	0		0.00602668377848478	TRUE	0.0241067351139391
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	BHN3NFBBXX	31	0	31	0	0.553398058252427	0		5.57990220228467e-11	TRUE	1.3838157461666e-09
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	BHT2MGBBXX	3	0	3	0	0.518181818181818	0		0.113492523246493	TRUE	0.267786091582271
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	BHTVLMBBXX	19	14	5	0.736842105263158	0.504716981132076	2.74194613843209		0.0601030121536551	FALSE	0.162016815370723
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	muestra	BHTY7KBBXX	16	4	12	0.25	0.524590163934426	0.302841563352529		0.0403219566817906	FALSE	0.11627727043121
+CPTAC-3	G137	bam.analysis.metadata.read_groups.0.multiplex_barcode	grupos	muestra	(otros)	124	67	57	0.540322580645161	0.504702194357367	1.15316239762367		0.526347306485235	FALSE	0.878711667056686
+CPTAC-3	G137	bam.analysis.metadata.read_groups.0.multiplex_barcode	grupos	muestra	(sin dato)	231	120	111	0.51948051948052	0.509433962264151	1.04097131912108		0.849506586489965	FALSE	1
+CPTAC-3	G137	bam.analysis.metadata.read_groups.0.multiplex_barcode	grupos	muestra	ACAGTG	4	1	3	0.25	0.517084282460137	0.312054569733199		0.359190088764989	FALSE	0.654993691277332
+CPTAC-3	G137	bam.analysis.metadata.read_groups.0.multiplex_barcode	grupos	muestra	ACTGAT	3	3	0	1	0.511363636363636	Inf		0.248950491813325	TRUE	0.482341577888318
+CPTAC-3	G137	bam.analysis.metadata.read_groups.0.multiplex_barcode	grupos	muestra	ACTTGA	3	1	2	0.333333333333333	0.515909090909091	0.469941402429565		0.613405355196428	FALSE	0.889306400495947
+CPTAC-3	G137	bam.analysis.metadata.read_groups.0.multiplex_barcode	grupos	muestra	AGTCAA	6	2	4	0.333333333333333	0.517162471395881	0.467594804065733		0.437562167731657	FALSE	0.775110125696079
+CPTAC-3	G137	bam.analysis.metadata.read_groups.0.multiplex_barcode	grupos	muestra	AGTTCC	6	1	5	0.166666666666667	0.519450800915332	0.185627092413323		0.11268424447141	FALSE	0.267786091582271
+CPTAC-3	G137	bam.analysis.metadata.read_groups.0.multiplex_barcode	grupos	muestra	ATGTCA	4	1	3	0.25	0.517084282460137	0.312054569733199		0.359190088764989	FALSE	0.654993691277332
+CPTAC-3	G137	bam.analysis.metadata.read_groups.0.multiplex_barcode	grupos	muestra	ATTCCT	3	3	0	1	0.511363636363636	Inf		0.248950491813325	TRUE	0.482341577888318
+CPTAC-3	G137	bam.analysis.metadata.read_groups.0.multiplex_barcode	grupos	muestra	CAGATC	4	2	2	0.5	0.514806378132119	0.942578069889765		1	FALSE	1
+CPTAC-3	G137	bam.analysis.metadata.read_groups.0.multiplex_barcode	grupos	muestra	CCGTCC	4	1	3	0.25	0.517084282460137	0.312054569733199		0.359190088764989	FALSE	0.654993691277332
+CPTAC-3	G137	bam.analysis.metadata.read_groups.0.multiplex_barcode	grupos	muestra	CGATGT	3	2	1	0.666666666666667	0.513636363636364	1.89117794955		1	FALSE	1
+CPTAC-3	G137	bam.analysis.metadata.read_groups.0.multiplex_barcode	grupos	muestra	CGTACG	4	3	1	0.75	0.5125284738041	2.84745456233052		0.623948845509253	FALSE	0.889306400495947
+CPTAC-3	G137	bam.analysis.metadata.read_groups.0.multiplex_barcode	grupos	muestra	CTTGTA	5	1	4	0.2	0.518264840182648	0.233074477805984		0.203627573948244	FALSE	0.459087621265132
+CPTAC-3	G137	bam.analysis.metadata.read_groups.0.multiplex_barcode	grupos	muestra	GAGTGG	3	3	0	1	0.511363636363636	Inf		0.248950491813325	TRUE	0.482341577888318
+CPTAC-3	G137	bam.analysis.metadata.read_groups.0.multiplex_barcode	grupos	muestra	GATCAG	4	2	2	0.5	0.514806378132119	0.942578069889765		1	FALSE	1
+CPTAC-3	G137	bam.analysis.metadata.read_groups.0.multiplex_barcode	grupos	muestra	GCACGGAC+GTCTCGCA	3	2	1	0.666666666666667	0.513636363636364	1.89117794955		1	FALSE	1
+CPTAC-3	G137	bam.analysis.metadata.read_groups.0.multiplex_barcode	grupos	muestra	GCCAAT	3	1	2	0.333333333333333	0.515909090909091	0.469941402429565		0.613405355196428	FALSE	0.889306400495947
+CPTAC-3	G137	bam.analysis.metadata.read_groups.0.multiplex_barcode	grupos	muestra	GGCTAC	3	1	2	0.333333333333333	0.515909090909091	0.469941402429565		0.613405355196428	FALSE	0.889306400495947
+CPTAC-3	G137	bam.analysis.metadata.read_groups.0.multiplex_barcode	grupos	muestra	GGCTTAAG+TCGTGACC	3	1	2	0.333333333333333	0.515909090909091	0.469941402429565		0.613405355196428	FALSE	0.889306400495947
+CPTAC-3	G137	bam.analysis.metadata.read_groups.0.multiplex_barcode	grupos	muestra	GTCCGC	3	2	1	0.666666666666667	0.513636363636364	1.89117794955		1	FALSE	1
+CPTAC-3	G137	bam.analysis.metadata.read_groups.0.multiplex_barcode	grupos	muestra	GTGAAA	3	2	1	0.666666666666667	0.513636363636364	1.89117794955		1	FALSE	1
+CPTAC-3	G137	bam.analysis.metadata.read_groups.0.multiplex_barcode	grupos	muestra	TAGCTT	4	2	2	0.5	0.514806378132119	0.942578069889765		1	FALSE	1
+CPTAC-3	G137	bam.analysis.metadata.read_groups.0.multiplex_barcode	grupos	muestra	TGACCA	4	1	3	0.25	0.517084282460137	0.312054569733199		0.359190088764989	FALSE	0.654993691277332
+CPTAC-3	G137	bam.analysis.metadata.read_groups.0.multiplex_barcode	grupos	muestra	TTAGGC	3	2	1	0.666666666666667	0.513636363636364	1.89117794955		1	FALSE	1
+CPTAC-3	G137	bam.analysis.metadata.read_groups.0.multiplex_barcode	grupos	muestra	TTGGACTC+GGAAGCAG	3	1	2	0.333333333333333	0.515909090909091	0.469941402429565		0.613405355196428	FALSE	0.889306400495947
+CPTAC-3	G139	derivada.muestras_alicuota	grupos	muestra	1	380	178	202	0.468421052631579	0.793650793650794	0.229820004787202		1.21240073820899e-06	FALSE	1.07384065384225e-05
+CPTAC-3	G139	derivada.muestras_alicuota	grupos	muestra	2	56	47	9	0.839285714285714	0.467700258397933	5.92283718209822		1.06559241598764e-07	FALSE	1.32133459582468e-06
+CPTAC-3	G139	derivada.muestras_alicuota	grupos	muestra	3	7	3	4	0.428571428571429	0.51605504587156	0.703894144757846		0.717242447867864	FALSE	0.987945834738906
+CPTAC-3	C1	bam.average_base_quality	continua	muestra	(continua)	443	228	215				0.491217870257038	0.709069277926773		0.987945834738906
+CPTAC-3	C2	bam.average_insert_size	continua	muestra	(continua)	443	228	215				0.616472868217054	2.24315153938533e-05		0.000146395153096727
+CPTAC-3	C3	bam.file_size	continua	muestra	(continua)	443	228	215				0.6374949000408	5.6076033726855e-07		5.34879090933079e-06
+CPTAC-3	C4	bam.pairs_on_diff_chr	continua	muestra	(continua)	443	228	215				0.369073847409221	1.88694869572281e-06		1.55987758846419e-05
+CPTAC-3	C5	bam.proportion_base_mismatch	continua	muestra	(continua)	443	228	215				0.610873113015096	5.45406678971688e-05		0.000322049658059473
+CPTAC-3	C6	bam.proportion_reads_mapped	continua	muestra	(continua)	443	228	215				0.317686658506732	3.23193685694979e-11		1.00190042565444e-09
+CPTAC-3	C7	bam.total_reads	continua	muestra	(continua)	443	228	215				0.590412076703386	0.00100005884768033		0.00476951142739848
+CPTAC-3	C84	cases.0.samples.0.days_to_sample_procurement	continua	paciente	(continua)	437	225	212				0.503039832285115	0.909881749164573		1
+CPTAC-3	C85	cases.0.samples.0.initial_weight	continua	muestra	(continua)	443	228	215				0.535118319053448	0.200422578830417		0.459087621265132
+CPTAC-3	C87	cases.0.samples.0.portions.1.analytes.0.aliquots.0.aliquot_volume	continua	muestra	(continua)	226	114	112				0.896107456140351	1.1183621446502e-25		1.38676905936625e-23
+CPTAC-3	C89	cases.0.samples.0.sample_ordinal	continua	muestra	(continua)	443	228	215				0.728396572827418	6.96060354219897e-22		4.31557419616336e-20
+CPTAC-3	C90	cases.0.samples.0.time_between_clamping_and_freezing	continua	muestra	(continua)	272	138	134				0.41858641574735	0.0201428810493053		0.0713633500032531
+CPTAC-3	C91	cases.0.samples.0.time_between_excision_and_freezing	continua	muestra	(continua)	438	224	214				0.456431491989319	0.114456958498874		0.267786091582271
+CPTAC-3	C93	bam.analysis.metadata.read_groups.0.sequencing_date	continua	muestra	(continua)	443	228	215				0.370563035495716	2.32172115664653e-06		1.79933389640106e-05
+CPTAC-3	C94	bam.analysis.metadata.read_groups.0.size_selection_range	continua	muestra	(continua)	316	163	153				0.323348971490437	5.61722566516606e-08		8.1264044736815e-07
+CPTAC-3	C96	derivada.muestras_alicuota	continua	muestra	(continua)	443	228	215				0.577774377804978	2.96141014655763e-06		2.16008740101851e-05

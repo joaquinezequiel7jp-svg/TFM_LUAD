@@ -1,0 +1,67 @@
+cohorte	familia	representante	tipo	pares_evaluables	concordantes	discordantes	prop_discordantes	q_min	alineada
+TCGA-LUAD	G1	bam.average_base_quality	grupos	48	25	23	0.479166666666667	0.845454545454546	FALSE
+TCGA-LUAD	G2	bam.average_read_length	grupos	48	46	2	0.0416666666666667	0.845454545454546	FALSE
+TCGA-LUAD	G3	bam.updated_datetime	grupos	48	48	0	0		FALSE
+TCGA-LUAD	G497	cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_volume	grupos	48	40	8	0.166666666666667	0.060546875	FALSE
+TCGA-LUAD	G498	cases.0.samples.0.portions.0.analytes.0.concentration	grupos	48	16	32	0.666666666666667	1	FALSE
+TCGA-LUAD	G499	cases.0.samples.0.portions.0.analytes.0.aliquots.0.source_center	grupos	48	48	0	0		FALSE
+TCGA-LUAD	G500	cases.0.samples.0.portions.0.analytes.0.experimental_protocol_type	grupos	48	44	4	0.0833333333333333	0.3875	FALSE
+TCGA-LUAD	G501	cases.0.samples.0.portions.0.is_ffpe	grupos	48	48	0	0		FALSE
+TCGA-LUAD	G507	cases.0.samples.0.preservation_method	grupos	48	48	0	0		FALSE
+TCGA-LUAD	G509	cases.0.samples.0.shortest_dimension	grupos	48	12	36	0.75	0.611842105263158	FALSE
+TCGA-LUAD	G510	cases.0.samples.0.specimen_type	grupos	48	24	24	0.5	2.77161598205567e-06	TRUE
+TCGA-LUAD	G514	bam.analysis.metadata.read_groups.0.read_group_qcs.0.overrepresented_sequences	grupos	48	23	25	0.520833333333333	0.385421131665891	FALSE
+TCGA-LUAD	G515	bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_base_n_content	grupos	48	29	19	0.395833333333333	0.611842105263158	FALSE
+TCGA-LUAD	G516	bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_base_sequence_quality	grupos	48	33	15	0.3125	0.522216796875	FALSE
+TCGA-LUAD	G517	bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_sequence_gc_content	grupos	48	18	30	0.625	0.830357142857143	FALSE
+TCGA-LUAD	G518	bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_tile_sequence_quality	grupos	48	17	31	0.645833333333333	0.845454545454546	FALSE
+TCGA-LUAD	G519	bam.analysis.metadata.read_groups.0.read_group_qcs.0.sequence_duplication_levels	grupos	48	28	20	0.416666666666667	0.268719759854403	FALSE
+TCGA-LUAD	G520	bam.analysis.metadata.read_groups.0.read_group_qcs.1.overrepresented_sequences	grupos	48	30	18	0.375	0.845454545454546	FALSE
+TCGA-LUAD	G521	bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_base_n_content	grupos	48	39	9	0.1875	0.845454545454546	FALSE
+TCGA-LUAD	G522	bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_base_sequence_quality	grupos	47	42	5	0.106382978723404	0.830357142857143	FALSE
+TCGA-LUAD	G523	bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_sequence_gc_content	grupos	48	19	29	0.604166666666667	0.268719759854403	FALSE
+TCGA-LUAD	G524	bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_tile_sequence_quality	grupos	48	16	32	0.666666666666667	1	FALSE
+TCGA-LUAD	G525	bam.analysis.metadata.read_groups.0.read_group_qcs.1.sequence_duplication_levels	grupos	48	32	16	0.333333333333333	0.990757992393093	FALSE
+TCGA-LUAD	G526	bam.analysis.metadata.read_groups.0.read_length	grupos	48	44	4	0.0833333333333333	0.3875	FALSE
+TCGA-LUAD	G527	derivada.vial	grupos	48	47	1	0.0208333333333333	1	FALSE
+TCGA-LUAD	G528	derivada.placa	grupos	48	37	11	0.229166666666667	0.060546875	FALSE
+TCGA-LUAD	C2	bam.average_insert_size	continua	48	0	48		0.00020118563665927	TRUE
+TCGA-LUAD	C4	bam.file_size	continua	48	0	48		0.0895134247874909	FALSE
+TCGA-LUAD	C5	bam.pairs_on_diff_chr	continua	48	0	48		1	FALSE
+TCGA-LUAD	C6	bam.proportion_base_mismatch	continua	48	0	48		1	FALSE
+TCGA-LUAD	C7	bam.proportion_reads_mapped	continua	48	0	48		0.0428595947486327	TRUE
+TCGA-LUAD	C8	bam.total_reads	continua	48	0	48		0.189734741837906	FALSE
+TCGA-LUAD	C184	cases.0.samples.0.initial_weight	continua	0	0	0			FALSE
+TCGA-LUAD	C185	cases.0.samples.0.intermediate_dimension	continua	48	13	35		0.0205299025636299	TRUE
+TCGA-LUAD	C186	cases.0.samples.0.longest_dimension	continua	48	4	44		0.28410099614937	FALSE
+TCGA-LUAD	C187	cases.0.samples.0.portions.0.analytes.0.a260_a280_ratio	continua	48	23	25		0.0873706555044407	FALSE
+TCGA-LUAD	C188	cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_quantity	continua	48	13	35		0.189734741837906	FALSE
+TCGA-LUAD	C192	cases.0.samples.0.portions.0.analytes.0.ribosomal_rna_28s_18s_ratio	continua	48	1	47		0.0109681771888178	TRUE
+TCGA-LUAD	C193	cases.0.samples.0.portions.0.analytes.0.rna_integrity_number	continua	48	1	47		0.00427906066604763	TRUE
+TCGA-LUAD	C194	cases.0.samples.0.portions.0.creation_datetime	continua	48	24	24		0.0534219783289346	FALSE
+TCGA-LUAD	C195	cases.0.samples.0.portions.0.portion_number	continua	48	10	38		4.02965728085981e-07	TRUE
+TCGA-LUAD	C212	cases.0.samples.0.portions.0.weight	continua	43	0	43		0.0685643000622098	FALSE
+TCGA-LUAD	C215	bam.analysis.metadata.read_groups.0.read_group_qcs.0.percent_gc_content	continua	48	16	32		0.602657942636343	FALSE
+TCGA-LUAD	C216	bam.analysis.metadata.read_groups.0.read_group_qcs.0.total_sequences	continua	48	0	48		0.189734741837906	FALSE
+TCGA-LUAD	C217	bam.analysis.metadata.read_groups.0.read_group_qcs.1.percent_gc_content	continua	48	14	34		0.321938359735238	FALSE
+TCGA-LUAD	C220	derivada.porcion	continua	48	10	38		4.02965728085981e-07	TRUE
+CPTAC-3	G2	bam.average_base_quality	grupos	215	108	107	0.497674418604651	0.163723084984756	FALSE
+CPTAC-3	G4	analysis.workflow_link	grupos	215	155	60	0.27906976744186	1	FALSE
+CPTAC-3	G130	cases.0.samples.0.sample_ordinal	grupos	215	88	127	0.590697674418605	3.98620014737082e-20	TRUE
+CPTAC-3	G133	bam.analysis.metadata.read_groups.0.adapter_sequence	grupos	215	108	107	0.497674418604651	1	FALSE
+CPTAC-3	G134	bam.analysis.metadata.read_groups.0.target_capture_kit	grupos	215	213	2	0.00930232558139535	1	FALSE
+CPTAC-3	G136	bam.analysis.metadata.read_groups.0.flow_cell_barcode	grupos	215	24	191	0.888372093023256	1.55663916042873e-08	TRUE
+CPTAC-3	G137	bam.analysis.metadata.read_groups.0.multiplex_barcode	grupos	215	164	51	0.237209302325581	0.234725288722826	FALSE
+CPTAC-3	G139	derivada.muestras_alicuota	grupos	215	162	53	0.246511627906977	1.85966491699219e-06	TRUE
+CPTAC-3	C2	bam.average_insert_size	continua	215	2	213		2.9349134658704e-07	TRUE
+CPTAC-3	C3	bam.file_size	continua	215	0	215		7.18370006042496e-08	TRUE
+CPTAC-3	C4	bam.pairs_on_diff_chr	continua	215	0	215		0.000182067966234512	TRUE
+CPTAC-3	C5	bam.proportion_base_mismatch	continua	215	0	215		9.89596865380634e-06	TRUE
+CPTAC-3	C6	bam.proportion_reads_mapped	continua	215	0	215		1.40898444959592e-09	TRUE
+CPTAC-3	C7	bam.total_reads	continua	215	0	215		0.00816127232142857	TRUE
+CPTAC-3	C85	cases.0.samples.0.initial_weight	continua	215	37	178		0.0305942207114729	TRUE
+CPTAC-3	C87	cases.0.samples.0.portions.1.analytes.0.aliquots.0.aliquot_volume	continua	110	25	85		3.57312260751063e-14	TRUE
+CPTAC-3	C90	cases.0.samples.0.time_between_clamping_and_freezing	continua	134	35	99		4.20280820016991e-16	TRUE
+CPTAC-3	C91	cases.0.samples.0.time_between_excision_and_freezing	continua	214	92	122		2.36493767932279e-14	TRUE
+CPTAC-3	C93	bam.analysis.metadata.read_groups.0.sequencing_date	continua	215	35	180		6.24891096684312e-23	TRUE
+CPTAC-3	C94	bam.analysis.metadata.read_groups.0.size_selection_range	continua	153	5	148		2.9349134658704e-07	TRUE

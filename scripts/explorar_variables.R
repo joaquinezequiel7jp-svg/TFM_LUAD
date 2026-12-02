@@ -8,8 +8,9 @@
 # Se escribe en partes, cada una con su prueba:
 #   parte 1  funciones nuevas en funciones_comunes.R (E10, E11)            [hecha]
 #   parte 2  PREGUNTA 5
-#   parte 3  PREGUNTAS 6 y 7 (hasta "FIN DE LA PARTE 3")                  [esta]
-#             parte 4  pregunta 10 (10a, 10b, 10d);  parte 5  pregunta 13
+#   parte 3  PREGUNTAS 6 y 7                                               [hecha]
+#   parte 4  PREGUNTA 10 (10a, 10b, 10c, 10d)                              [hecha]
+#   parte 5  PREGUNTA 13 (13a–13d; hasta "FIN DE LA PARTE 5")               [esta]
 #
 # PREGUNTA 5. ¿Qué variables están registradas en cada cohorte y cuáles forman grupos?
 #   Solo con los archivos que entran (columna "entra" de la 1b; 18/11).
@@ -58,8 +59,10 @@
 #   Rscript scripts/explorar_variables.R --metadatos resultados/metadatos_gdc \
 #           --inventario resultados/exploracion/inventario/tablas/1b_inventario_por_archivo.tsv \
 #           --diseno ../datos_gdc --metricas resultados/exploracion/metricas/tablas \
-#           --salida resultados/exploracion/variables
+#           --expresion resultados/exploracion/expresion/tablas --salida resultados/exploracion/variables
 #   (en la PC del autor: "C:/PROGRA~1/R/R-45~1.3/bin/x64/Rscript.exe")
+# --expresion <tablas del script 3>: 4atipico_por_archivo.tsv (pares excluidos de la 10b) y
+#   13base_pca_puntajes.tsv, 13base_pca_varianza.tsv, 13base_pca_pesos_<p>_<conjunto>.tsv (pregunta 13).
 # Opciones: --proyectos TCGA-LUAD CPTAC-3 (por defecto); --tipos (por defecto
 #   scripts/reglas/tipos_variables.yaml). Seo entra cuando exista la unión de sus salidas (D9).
 # Entradas por cohorte: <metadatos>/crudo_archivos_<p>.tsv, crudo_bam_<p>.tsv, campos_<p>.tsv
@@ -84,11 +87,11 @@ leer_opcion <- function(nombre, defecto = NULL, multiple = FALSE) {
   if (multiple) v else v[1]
 }
 opc <- list(metadatos = leer_opcion("metadatos"), inventario = leer_opcion("inventario"),
-            metricas = leer_opcion("metricas"),
+            metricas = leer_opcion("metricas"), expresion = leer_opcion("expresion"),
             diseno = leer_opcion("diseno"), salida = leer_opcion("salida"),
             tipos = leer_opcion("tipos", file.path("scripts", "reglas", "tipos_variables.yaml")),
             proyectos = leer_opcion("proyectos", c("TCGA-LUAD", "CPTAC-3"), multiple = TRUE))
-for (o in c("metadatos", "inventario", "diseno", "salida", "metricas"))
+for (o in c("metadatos", "inventario", "diseno", "salida", "metricas", "expresion"))
   if (is.null(opc[[o]])) stop("Falta la opción --", o, call. = FALSE)
 preparar_salida(opc$salida)
 
@@ -734,8 +737,413 @@ for (p in opc$proyectos) {
                                                           max_dist_A, grupo_mas_corrido, n_mezclas)] else t), "")
 }
 add("7d. Figuras de cajas (figuras/7d_*.png y .pdf):", if (length(figs7)) paste("   ", figs7) else "    (ninguna: sin familias técnicas señaladas)", "")
+# ============================================ PARTE 4: PREGUNTA 10 ============
+# Solo familias técnicas (V2: la clínica no entra en la 10a ni en la 10b); idénticas a la condición,
+# identificadores (V3, E12) y anidadas en la condición (V3) no entran en 10a ni 10b.
+# 10a (todos los archivos, descriptiva): por familia de grupos y grupo, tabla 2x2 condición x
+#   (grupo / resto), Fisher de dos colas y razón de odds; grupos de una sola condición marcados.
+#   Familias continuas: A tumor contra normal (Mann-Whitney) [detalle de implementación]. q: BH por
+#   cohorte sobre todas las filas. Proporción de tumores de la cohorte en 10a_proporcion_cohorte.tsv (20/11).
+# 10b (pares, vía iii; V4): solo pacientes con un archivo de tumor y uno de normal; familias técnicas
+#   de nivel muestra. Grupos: pares concordantes y discordantes; por grupo, entre los discordantes
+#   que lo tocan, cuántos lo tienen en el tumor y cuántos en el normal; binomial contra 50 %.
+#   Continuas (solo campos con más de 10 valores, V9): Wilcoxon de rangos con signo sobre
+#   Delta = tumor - normal (E7). q: BH por cohorte sobre todos los grupos y continuas (V8).
+#   10b_pares_usados.tsv y 10b_pares_excluidos.tsv: pares perdidos por V4, con alícuota, placa,
+#   extremo (V1, métricas de destino) y atípico (script 3), por archivo.
+# 10c: familias alineadas (q < 0,05 en algún grupo o continua) y su N por cohorte.
+# 10d (V2 punto 2): pacientes con tumor, con par / sin par. Técnicas (anidadas incluidas) y las 4
+#   clínicas. Nivel paciente: un valor por paciente; nivel muestra: valor del tumor, solo pacientes
+#   con un archivo de tumor. Grupos < 3 pacientes -> "(otros)". 2 grupos: Fisher; más: V de Cramér
+#   con permutación adaptativa (E11); continuas: A (con par > sin par) y Mann-Whitney. Por grupo:
+#   Fisher grupo contra el resto. q: BH por cohorte x bloque (técnico / clínico), aparte familias y grupos.
+# ------------------------------------------------------------------------------
+cat(format(Sys.time(), "%H:%M:%S"), "parte 4: pregunta 10\n")
+METRICAS_DESTINO <- c("pct_asignadas", "pct_sin_gen", "pct_sin_mapear", "pct_multimapeo", "pct_ambiguas")
+reagrupar <- function(x) {   # grupos < MIN_GRUPO -> "(otros)"; "(otros)" < MIN_GRUPO -> NA (unidades ya sin NA = "(sin dato)")
+  n <- table(x[!is.na(x)]); chicos <- names(n)[n < MIN_GRUPO]
+  x[x %in% chicos] <- "(otros)"
+  if (sum(x %in% "(otros)") < MIN_GRUPO) x[x %in% "(otros)"] <- NA
+  x
+}
+solo_continuo <- C5b[!is.na(familia_continua), .(solo_continuo = all(tratamiento == "continuo")), by = .(cohorte, familia = familia_continua)]
+ATI <- NULL
+if (!is.null(opc$expresion)) {
+  col_at <- paste0("atipico_spearman_", UMBRALES_EXTREMO)
+  ATI <- leer_tabla_validada(file.path(opc$expresion, "4atipico_por_archivo.tsv"), c("cohorte", "archivo", col_at))
+  for (cn in col_at) set(ATI, j = cn, value = a_logico(ATI[[cn]]))
+}
+R10a <- list(); R10p <- list(); R10b <- list(); R10f <- list(); R10u <- list(); R10x <- list()
+R10d <- list(); R10dg <- list(); R10dx <- list()
+for (p in opc$proyectos) {
+  ip <- inv[cohorte == p & entra == "si"]; vp <- VAR[cohorte == p]
+  fp <- F5c[cohorte == p & rol == "tecnica"]
+  R10p[[p]] <- data.table(cohorte = p, archivos = nrow(ip), tumores = sum(ip$condicion == "tumor"),
+                          normales = sum(ip$condicion == "normal"), prop_tumores = mean(ip$condicion == "tumor"))
+  # ---------------------------------------------------------------- 10a
+  for (f in fp[motivo_exclusion == "ninguno"]$familia) {
+    vf <- vp[familia == f]; cond <- vf$condicion; fi <- fp[familia == f]
+    base <- data.table(cohorte = p, familia = f, representante = fi$representante, tipo = fi$tipo, nivel = fi$nivel)
+    if (fi$tipo == "grupos") {
+      for (g in sort(unique(na.omit(vf$valor)))) {
+        en <- vf$valor %in% g; fuera <- is.na(vf$valor)
+        a <- sum(en & cond == "tumor"); b <- sum(en & cond == "normal")
+        c_ <- sum(!en & !fuera & cond == "tumor"); d <- sum(!en & !fuera & cond == "normal")
+        fx <- fisher_2x2(a, b, c_, d, "dos")
+        R10a[[length(R10a) + 1]] <- cbind(base, data.table(grupo = g, n = a + b, tumores = a, normales = b,
+          prop_tumores_grupo = a / (a + b), prop_tumores_resto = c_ / (c_ + d), razon_odds = fx$razon_odds, A = NA_real_, p = fx$p,
+          una_condicion = a == 0 || b == 0))
+      }
+    } else {
+      x <- suppressWarnings(as.numeric(vf$valor)); pa <- prob_A(x[cond == "tumor"], x[cond == "normal"])
+      R10a[[length(R10a) + 1]] <- cbind(base, data.table(grupo = "(continua)", n = sum(!is.na(x)),
+        tumores = sum(!is.na(x) & cond == "tumor"), normales = sum(!is.na(x) & cond == "normal"),
+        prop_tumores_grupo = NA_real_, prop_tumores_resto = NA_real_, razon_odds = NA_real_, A = pa$A, p = pa$p, una_condicion = NA))
+    }
+  }
+  # ---------------------------------------------------------------- 10b (V4)
+  nT <- ip[condicion == "tumor", .N, by = paciente]; nN <- ip[condicion == "normal", .N, by = paciente]
+  cuenta <- merge(nT, nN, by = "paciente", all = TRUE, suffixes = c("_t", "_n"))
+  cuenta[is.na(N_t), N_t := 0L]; cuenta[is.na(N_n), N_n := 0L]
+  con_par <- cuenta[N_t >= 1 & N_n >= 1]; usados <- con_par[N_t == 1 & N_n == 1]$paciente
+  excl <- con_par[!(paciente %in% usados)]
+  R10u[[p]] <- data.table(cohorte = p, pares_totales = nrow(con_par), pares_usados = length(usados), pares_excluidos = nrow(excl))
+  if (nrow(excl)) {
+    ax <- ip[paciente %in% excl$paciente, .(paciente, archivo, condicion)]
+    ax <- merge(ax, excl[, .(paciente, archivos_tumor = N_t, archivos_normal = N_n)], by = "paciente")
+    dis <- fread(file.path(opc$diseno, paste0("diseno_", p, ".tsv")), colClasses = "character")
+    ax[, alicuota := if ("alicuota" %in% names(dis)) dis$alicuota[match(archivo, dis$file_id)] else NA_character_]
+    fpl <- fp[representante == "derivada.placa"]$familia
+    ax[, placa := if (length(fpl)) vp[familia == fpl[1]]$valor[match(archivo, vp[familia == fpl[1]]$archivo)] else NA_character_]
+    ex <- EXT[cohorte == p & metrica %in% METRICAS_DESTINO]
+    for (u in UMBRALES_EXTREMO) {
+      v1 <- ifelse(ex$usa_mad_doble %in% TRUE, ex[[paste0("extremo_doble_", u)]], ex[[paste0("extremo_", u)]])
+      e_arch <- tapply(v1 %in% TRUE, ex$archivo, any)
+      set(ax, j = paste0("extremo_destino_", u), value = unname(e_arch[ax$archivo]) %in% TRUE)
+      set(ax, j = paste0("atipico_", u), value = if (is.null(ATI)) "no leído" else
+        as.character(ATI[cohorte == p][[paste0("atipico_spearman_", u)]][match(ax$archivo, ATI[cohorte == p]$archivo)]))
+    }
+    setorder(ax, paciente, condicion, archivo); R10x[[p]] <- cbind(data.table(cohorte = p), ax)
+  }
+  pares <- data.table(paciente = usados,
+                      at = ip[condicion == "tumor"]$archivo[match(usados, ip[condicion == "tumor"]$paciente)],
+                      an = ip[condicion == "normal"]$archivo[match(usados, ip[condicion == "normal"]$paciente)])
+  sc <- solo_continuo[cohorte == p]
+  for (f in fp[motivo_exclusion == "ninguno" & nivel == "muestra"]$familia) {
+    vf <- vp[familia == f]; fi <- fp[familia == f]
+    if (fi$tipo == "continua" && !isTRUE(sc[familia == f]$solo_continuo)) next   # <= 10 valores: va como grupos (V9, E7)
+    vt <- vf$valor[match(pares$at, vf$archivo)]; vn <- vf$valor[match(pares$an, vf$archivo)]
+    base <- data.table(cohorte = p, familia = f, representante = fi$representante, tipo = fi$tipo)
+    if (fi$tipo == "grupos") {
+      ev <- !is.na(vt) & !is.na(vn); disc <- ev & vt != vn
+      R10f[[length(R10f) + 1]] <- cbind(base, data.table(pares_evaluables = sum(ev), concordantes = sum(ev & !disc),
+                                                         discordantes = sum(disc), prop_discordantes = if (sum(ev)) sum(disc) / sum(ev) else NA_real_))
+      for (g in sort(unique(na.omit(c(vt[ev], vn[ev]))))) {
+        kt <- sum(disc & vt == g); kn <- sum(disc & vn == g)
+        R10b[[length(R10b) + 1]] <- cbind(base, data.table(grupo = g, disc_tumor_en_grupo = kt, disc_normal_en_grupo = kn,
+          prop_tumor = if (kt + kn) kt / (kt + kn) else NA_real_, p = binomial_50(kt, kt + kn),
+          n_mayor = NA_integer_, n_menor = NA_integer_, n_igual = NA_integer_, mediana_delta = NA_real_))
+      }
+    } else {
+      w <- wilcoxon_delta(suppressWarnings(as.numeric(vt) - as.numeric(vn)))
+      R10f[[length(R10f) + 1]] <- cbind(base, data.table(pares_evaluables = w$n_pares, concordantes = w$n_igual,
+                                                         discordantes = w$n_pares - w$n_igual, prop_discordantes = NA_real_))
+      R10b[[length(R10b) + 1]] <- cbind(base, data.table(grupo = "(continua)", disc_tumor_en_grupo = NA_integer_,
+        disc_normal_en_grupo = NA_integer_, prop_tumor = w$prop_mayor, p = w$p,
+        n_mayor = w$n_mayor, n_menor = w$n_menor, n_igual = w$n_igual, mediana_delta = w$mediana))
+    }
+  }
+  # ---------------------------------------------------------------- 10d (V2, punto 2)
+  pt <- cuenta[N_t >= 1]; par <- setNames(pt$N_n >= 1, pt$paciente); un_tumor <- pt[N_t == 1]$paciente
+  R10dx[[p]] <- if (nrow(pt[N_t > 1])) data.table(cohorte = p, paciente = pt[N_t > 1]$paciente, archivos_tumor = pt[N_t > 1]$N_t,
+                                                   tiene_par = pt[N_t > 1]$N_n >= 1) else NULL
+  tum <- ip[condicion == "tumor"]
+  items <- rbind(fp[motivo_exclusion %in% c("ninguno", "anidada en la condición"), .(familia, representante, tipo, nivel, bloque = "técnico")],
+                 unique(vp[startsWith(familia, "clin."), .(familia, representante, tipo, nivel, bloque = "clínico")]))
+  for (bl in c("técnico", "clínico")) {
+    it <- items[bloque == bl]; m_perm <- 0L; prep <- list()
+    for (k in seq_len(nrow(it))) {
+      f <- it$familia[k]; vf <- vp[familia == f & condicion == "tumor"]
+      pac_u <- if (it$nivel[k] == "muestra") un_tumor else pt$paciente
+      arch <- tum$archivo[match(pac_u, tum$paciente)]
+      val <- vf$valor[match(arch, vf$archivo)]
+      if (it$tipo[k] == "grupos") { val <- reagrupar(val); kgr <- uniqueN(na.omit(val)); if (kgr > 2) m_perm <- m_perm + 1L }
+      prep[[k]] <- list(pac = pac_u, val = val)
+    }
+    maxm <- max_mezclas_tabla(m_perm); orden <- 0L
+    for (k in seq_len(nrow(it))) {
+      f <- it$familia[k]; pac_u <- prep[[k]]$pac; val <- prep[[k]]$val; tp <- par[pac_u]
+      base <- data.table(cohorte = p, bloque = bl, familia = f, representante = it$representante[k], tipo = it$tipo[k],
+                         nivel = it$nivel[k], pacientes = sum(!is.na(val)), con_par = sum(!is.na(val) & tp), sin_par = sum(!is.na(val) & !tp))
+      ok <- !is.na(val)
+      if (it$tipo[k] == "grupos") {
+        gs <- sort(unique(val[ok]))
+        if (length(gs) < 2 || length(unique(tp[ok])) < 2) {
+          R10d[[length(R10d) + 1]] <- cbind(base, data.table(n_grupos = length(gs), prueba = "no evaluable", efecto = NA_real_, V_nulo = NA_real_, p = NA_real_, n_mezclas = 0L)); next }
+        if (length(gs) == 2) {
+          a1 <- val[ok] == gs[1]; t1 <- tp[ok]
+          fx <- fisher_2x2(sum(a1 & t1), sum(a1 & !t1), sum(!a1 & t1), sum(!a1 & !t1), "dos")
+          R10d[[length(R10d) + 1]] <- cbind(base, data.table(n_grupos = 2L, prueba = "Fisher", efecto = fx$razon_odds, V_nulo = NA_real_, p = fx$p, n_mezclas = 0L))
+        } else {
+          orden <- orden + 1L; vc <- v_cramer_perm(val[ok], tp[ok], maxm, semilla_prueba(orden))
+          R10d[[length(R10d) + 1]] <- cbind(base, data.table(n_grupos = length(gs), prueba = "V de Cramér (permutación)", efecto = vc$V, V_nulo = vc$V_nulo, p = vc$p, n_mezclas = vc$n_mezclas))
+        }
+        for (g in gs) {
+          en <- val[ok] == g; t1 <- tp[ok]
+          fx <- fisher_2x2(sum(en & t1), sum(en & !t1), sum(!en & t1), sum(!en & !t1), "dos")
+          R10dg[[length(R10dg) + 1]] <- cbind(base[, .(cohorte, bloque, familia, representante)],
+            data.table(grupo = g, n = sum(en), con_par = sum(en & t1), sin_par = sum(en & !t1), razon_odds = fx$razon_odds, p = fx$p))
+        }
+      } else {
+        x <- suppressWarnings(as.numeric(val)); ok <- !is.na(x)
+        pa <- if (any(tp[ok]) && any(!tp[ok])) prob_A(x[ok & tp], x[ok & !tp]) else list(A = NA_real_, p = NA_real_)
+        R10d[[length(R10d) + 1]] <- cbind(base, data.table(n_grupos = NA_integer_, prueba = if (is.na(pa$p)) "no evaluable" else "A (con par > sin par), Mann-Whitney",
+                                                           efecto = pa$A, V_nulo = NA_real_, p = pa$p, n_mezclas = 0L))
+      }
+    }
+  }
+}
+T10a <- rbindlist(R10a, fill = TRUE); if (nrow(T10a)) T10a[, q := ajustar_bh(p), by = cohorte]
+T10p <- rbindlist(R10p)
+T10b <- rbindlist(R10b, fill = TRUE); if (nrow(T10b)) T10b[, q := ajustar_bh(p), by = cohorte]
+T10f <- rbindlist(R10f, fill = TRUE)
+if (nrow(T10f)) {
+  qmin <- if (nrow(T10b)) T10b[, .(q_min = suppressWarnings(min(q, na.rm = TRUE))), by = .(cohorte, familia)] else data.table(cohorte = character(0), familia = character(0), q_min = numeric(0))
+  T10f <- merge(T10f, qmin, by = c("cohorte", "familia"), all.x = TRUE, sort = FALSE)
+  T10f[!is.finite(q_min), q_min := NA_real_]; T10f[, alineada := !is.na(q_min) & q_min < 0.05]
+}
+T10u <- rbindlist(R10u); T10x <- rbindlist(R10x, fill = TRUE)
+if (!nrow(T10x)) T10x <- data.table(cohorte = character(0), paciente = character(0), archivo = character(0))
+T10c <- data.table(cohorte = opc$proyectos)
+T10c[, `:=`(familias_evaluadas = vapply(cohorte, function(x) if (nrow(T10f)) sum(T10f$cohorte == x) else 0L, 1L),
+            alineadas = vapply(cohorte, function(x) if (nrow(T10f)) sum(T10f$cohorte == x & T10f$alineada) else 0L, 1L))]
+T10d <- rbindlist(R10d, fill = TRUE); if (nrow(T10d)) T10d[, q := ajustar_bh(p), by = .(cohorte, bloque)]
+T10dg <- rbindlist(R10dg, fill = TRUE); if (nrow(T10dg)) T10dg[, q := ajustar_bh(p), by = .(cohorte, bloque)]
+T10dx <- rbindlist(R10dx); if (!nrow(T10dx)) T10dx <- data.table(cohorte = character(0), paciente = character(0), archivos_tumor = integer(0), tiene_par = logical(0))
+
+guardar_tabla(T10p, opc$salida, "10a_proporcion_cohorte.tsv")
+guardar_tabla(T10a, opc$salida, "10a_grupos_condicion.tsv")
+guardar_tabla(T10u, opc$salida, "10b_pares_usados.tsv")
+guardar_tabla(T10x, opc$salida, "10b_pares_excluidos.tsv")
+guardar_tabla(T10f, opc$salida, "10b_familias.tsv")
+guardar_tabla(T10b, opc$salida, "10b_grupos.tsv")
+guardar_tabla(T10c, opc$salida, "10c_resumen.tsv")
+guardar_tabla(T10d, opc$salida, "10d_representatividad.tsv")
+guardar_tabla(T10dg, opc$salida, "10d_grupos.tsv")
+guardar_tabla(T10dx, opc$salida, "10d_pacientes_varios_tumores.tsv")
+res10a <- if (nrow(T10a)) T10a[, .(filas = .N, q_menor_005 = sum(q < 0.05, na.rm = TRUE), una_condicion = sum(una_condicion %in% TRUE)), by = cohorte] else data.table()
+add("PREGUNTA 10. ¿Las variables técnicas tienen otra proporción de tumores y normales? (V3, V4, V8, E7)",
+    "    Solo familias técnicas; sin idénticas, identificadores ni anidadas en la condición.",
+    "10a. Todos los archivos (descriptiva). Proporción de la cohorte [tablas/10a_proporcion_cohorte.tsv]:", tabla_txt(T10p),
+    "    Fisher de dos colas por grupo (continuas: A tumor contra normal); q: BH por cohorte [tablas/10a_grupos_condicion.tsv]:",
+    tabla_txt(res10a), "",
+    "10b. Pares (vía iii; V4: solo pacientes con un archivo por condición) [tablas/10b_pares_usados.tsv]:", tabla_txt(T10u),
+    "    Pacientes excluidos, por archivo (alícuota, placa, extremo V1 en métricas de destino, atípico del script 3)",
+    "    [tablas/10b_pares_excluidos.tsv]:", tabla_txt(T10x), "",
+    "    Por familia (concordantes / discordantes; continuas: Delta = 0 / distinto de 0) [tablas/10b_familias.tsv]; por grupo",
+    "    (binomial contra 50 %; continuas: Wilcoxon de rangos con signo) [tablas/10b_grupos.tsv]. q: BH por cohorte.",
+    "10c. Variables de nivel muestra alineadas dentro de los pares (q < 0,05) [tablas/10c_resumen.tsv]:", tabla_txt(T10c))
+for (p in opc$proyectos) {
+  t <- if (nrow(T10f)) T10f[cohorte == p & alineada == TRUE][order(q_min)] else T10f
+  add(paste0("  ", p, ": familias alineadas"), tabla_txt(if (nrow(t)) t[, .(representante, tipo, pares_evaluables, concordantes, discordantes, prop_discordantes, q_min)] else t), "")
+}
+res10d <- if (nrow(T10d)) T10d[, .(familias = .N, evaluables = sum(prueba != "no evaluable"), q_menor_005 = sum(q < 0.05, na.rm = TRUE)), by = .(cohorte, bloque)] else data.table()
+add("10d. Representatividad de los pares: pacientes con tumor, con par contra sin par (V2 punto 2). q: BH por cohorte x bloque",
+    "    [tablas/10d_representatividad.tsv]", "    Por grupo (Fisher grupo contra el resto): [tablas/10d_grupos.tsv]", tabla_txt(res10d),
+    "    Pacientes con más de un archivo de tumor, fuera de las familias de nivel muestra [tablas/10d_pacientes_varios_tumores.tsv]:",
+    tabla_txt(T10dx), "")
+for (p in opc$proyectos) {
+  coh <- p   # T10d tiene una columna "p": sin esto, "cohorte == p" compara con el p-valor
+  t <- if (nrow(T10d)) T10d[cohorte == coh & !is.na(q) & q < 0.05][order(bloque, q)] else T10d
+  add(paste0("  ", p, ": q < 0,05"), tabla_txt(if (nrow(t)) t[, .(bloque, representante, nivel, pacientes, con_par, sin_par, prueba, efecto, q)] else t), "")
+}
+# ============================================ PARTE 5: PREGUNTA 13 ============
+# Tres PCA por cohorte (todos, tumores, normales; script 3), 10 ejes. Ítems: las 11 métricas, las
+# familias de la 14base y las 4 clínicas. En la PCA de todos no entran las anidadas (V3).
+# Por ítem x eje: familias con grupos -> eta2_H (todos: Kruskal-Wallis estratificado por la
+#   condición, p por permutación adaptativa, V12, E11; tumores / normales: Kruskal-Wallis, p
+#   asintótico) y color = 2 x |A - 0,5| del grupo más corrido (A de van Elteren); métricas y
+#   familias continuas -> rho (todos: Spearman estratificado; si no, Spearman), fracción = rho2,
+#   color = |rho| (V11). Al lado: R2 sin estratificar (decisión 4).
+# q: BH por cohorte x PCA x bloque sobre ítems x 10 ejes (V8; métricas dentro del bloque técnico).
+# 13a: tabla completa; por ítem, % ponderado = suma de fracción x % del eje en los ejes con
+#   q < 0,05, y categoría (Cohen) de la mayor fracción con q < 0,05 (E9). Vía (ii): técnicas
+#   (familias y métricas) con q < 0,05 en algún eje, por % ponderado. Por eje: ítem técnico más asociado.
+# 13b: figura por cohorte y PCA: 11 métricas, 4 clínicas y 15 familias técnicas (q < 0,05;
+#   orden por la mayor fracción; empate: menor q; E8). Asterisco: q < 0,05.
+# 13c: voraz con k adaptativo sobre la vía (ii) de esa PCA (E9, punto 1); cada elegida en sus 2
+#   ejes de mayor fracción; familias: 5 grupos más corridos en color; métricas: degradé por
+#   percentil. En la PCA de todos, además ejes 1 y 2 por tumor / normal.
+# 13d: 50 genes de más peso (valor absoluto) en cada eje dibujado en la 13c (V7, E9).
+# ------------------------------------------------------------------------------
+cat(format(Sys.time(), "%H:%M:%S"), "parte 5: pregunta 13\n")
+PUN <- leer_tabla_validada(file.path(opc$expresion, "13base_pca_puntajes.tsv"),
+                           c("cohorte", "archivo", "condicion", "conjunto", paste0("PC", 1:10)), numericas = paste0("PC", 1:10))
+VARZ <- leer_tabla_validada(file.path(opc$expresion, "13base_pca_varianza.tsv"),
+                            c("cohorte", "conjunto", "eje", "pct_variacion"), numericas = "pct_variacion")
+EJES <- paste0("PC", 1:10); CONJ <- c("todos", "tumores", "normales"); N_GENES_13D <- 50L; N_FAM_13B <- 15L
+R13 <- list(); R13c <- list(); R13d <- list(); figs13 <- character(0)
+for (p in opc$proyectos) for (cj in CONJ) {
+  pu <- PUN[cohorte == p & conjunto == cj]
+  if (!nrow(pu)) next
+  pct <- VARZ[cohorte == p & conjunto == cj]$pct_variacion[match(EJES, VARZ[cohorte == p & conjunto == cj]$eje)]
+  cond <- pu$condicion; todos <- cj == "todos"
+  cat(format(Sys.time(), "%H:%M:%S"), "  pregunta 13:", p, cj, "\n")
+  # ítems: lista de (nombre, bloque, tipo, valores alineados con pu$archivo)
+  items <- list()
+  for (m in METRICAS_7) items[[m]] <- list(familia = m, representante = m, bloque = "técnico", clase = "métrica",
+                                         tipo = "continua", x = MET[cohorte == p][[m]][match(pu$archivo, MET[cohorte == p]$archivo)])
+  vp <- VAR[cohorte == p]
+  for (f in unique(vp$familia)) {
+    vf <- vp[familia == f]
+    if (todos && vf$anidada[1]) next
+    x <- vf$valor[match(pu$archivo, vf$archivo)]
+    if (vf$tipo[1] == "grupos") { x <- reagrupar(x); if (uniqueN(na.omit(x)) < 2) next } else {
+      x <- suppressWarnings(as.numeric(x)); if (sum(!is.na(x)) < 3 || uniqueN(na.omit(x)) < 2) next }
+    bl <- sub(" \\(.*", "", vf$bloque[1])
+    items[[f]] <- list(familia = f, representante = vf$representante[1], bloque = bl, clase = "familia", tipo = vf$tipo[1], x = x)
+  }
+  n_perm <- if (todos) 10L * sum(vapply(items, function(it) it$tipo == "grupos" && it$bloque == "técnico", logical(1))) else 0L
+  orden <- 0L; filas <- list()
+  for (it in items) {
+    maxm <- max_mezclas_tabla(if (todos) 10L * sum(vapply(items, function(z) z$tipo == "grupos" && z$bloque == it$bloque, logical(1))) else 0L)
+    for (e in seq_along(EJES)) {
+      y <- pu[[EJES[e]]]
+      if (it$tipo == "grupos") {
+        g <- it$x
+        if (todos) { orden <- orden + 1L; ks <- kw_estratificado(y, g, cond, maxm, semilla_prueba(orden)); fr <- ks$eta2_H; pv <- ks$p; nm <- ks$n_mezclas } else {
+          ks <- eta2_h(y, g); fr <- ks$eta2_H; pv <- ks$p; nm <- 0L }
+        dA <- suppressWarnings(max(vapply(sort(unique(na.omit(g))), function(gg) abs(a_van_elteren(y, g == gg, cond)$A - 0.5), numeric(1)), na.rm = TRUE))
+        ok <- !is.na(g); r2 <- if (sum(ok) > 2) summary(lm(y[ok] ~ factor(g[ok])))$r.squared else NA_real_
+        filas[[length(filas) + 1]] <- data.table(efecto = fr, color = if (is.finite(dA)) 2 * dA else NA_real_, fraccion = fr, p = pv, n_mezclas = nm, R2 = r2)
+      } else {
+        x <- it$x
+        s <- if (todos) spearman_estratificado(x, y, cond) else { z <- spearman(x, y); list(rho = z$rho, rho2 = z$rho^2, p = z$p) }
+        ok <- !is.na(x); r2 <- if (sum(ok) > 2 && uniqueN(x[ok]) > 1) cor(x[ok], y[ok])^2 else NA_real_
+        filas[[length(filas) + 1]] <- data.table(efecto = s$rho, color = abs(s$rho), fraccion = s$rho2, p = s$p, n_mezclas = 0L, R2 = r2)
+      }
+      filas[[length(filas)]] <- cbind(data.table(cohorte = p, pca = cj, bloque = it$bloque, familia = it$familia,
+                                                 representante = it$representante, clase = it$clase, tipo = it$tipo,
+                                                 eje = EJES[e], pct_eje = pct[e]), filas[[length(filas)]])
+    }
+  }
+  t13 <- rbindlist(filas); t13[, q := ajustar_bh(p), by = bloque]; R13[[length(R13) + 1]] <- t13
+  # ---------------------------------------------------------------- 13c (voraz) y 13d
+  pond <- t13[!is.na(q) & q < 0.05, .(ponderado = sum(fraccion * pct_eje, na.rm = TRUE)), by = .(familia)]
+  via <- t13[bloque == "técnico" & familia %in% pond$familia, unique(familia)]
+  if (!length(via)) next
+  cand <- lapply(items[via], `[[`, "x"); names(cand) <- via
+  vz <- cobertura_voraz(as.matrix(pu[, EJES, with = FALSE]), pct, cand, estratos = if (todos) cond else NULL)
+  if (nrow(vz$curva)) R13c[[length(R13c) + 1]] <- cbind(data.table(cohorte = p, pca = cj, k = vz$k, referencia = vz$referencia,
+                                                                   representante = vapply(vz$curva$variable, function(v) items[[v]]$representante, "")), vz$curva)
+  ejes_dib <- character(0)
+  pal <- c("firebrick", "steelblue", "darkgreen", "darkorange", "purple")
+  dibujar_par <- function(nombre, ex, ey, col, leyenda, titulo) {
+    figs13 <<- c(figs13, guardar_figura(function() {
+      par(mar = c(5, 5, 4, 10), xpd = TRUE)
+      plot(pu[[ex]], pu[[ey]], col = col, pch = ifelse(cond == "tumor", 16, 1), cex = 0.7,
+           xlab = sprintf("%s (%.1f %%)", ex, pct[match(ex, EJES)]), ylab = sprintf("%s (%.1f %%)", ey, pct[match(ey, EJES)]),
+           main = titulo, cex.main = 0.75)
+      if (!is.null(leyenda)) legend("topright", inset = c(-0.32, 0), legend = names(leyenda), col = leyenda, pch = 16, cex = 0.65, bty = "n")
+    }, opc$salida, nombre)[1])
+  }
+  for (v in vz$elegidas) {
+    tv <- t13[familia == v][order(-fraccion)]; ej2 <- tv$eje[1:2]; ejes_dib <- union(ejes_dib, ej2)
+    it <- items[[v]]
+    titulo <- sprintf("%s · %s · %s\n%s: fracción %.3f (q %.2g); %s: fracción %.3f (q %.2g)", p, cj, it$representante,
+                      ej2[1], tv$fraccion[1], tv$q[1], ej2[2], tv$fraccion[2], tv$q[2])
+    if (it$tipo == "grupos") {
+      gs <- sort(unique(na.omit(it$x)))
+      dA <- vapply(gs, function(gg) max(abs(c(a_van_elteren(pu[[ej2[1]]], it$x == gg, cond)$A, a_van_elteren(pu[[ej2[2]]], it$x == gg, cond)$A) - 0.5), na.rm = TRUE), numeric(1))
+      top <- head(gs[order(-dA)], 5); colg <- setNames(pal[seq_along(top)], top)
+      col <- ifelse(it$x %in% top, colg[it$x], "grey80"); col[is.na(col)] <- "grey80"
+      dibujar_par(sprintf("13c_%s_%s_%s", p, cj, v), ej2[1], ej2[2], col, colg, titulo)
+    } else {
+      pc <- percentil_en_estrato(it$x, rep("x", length(it$x)))
+      col <- ifelse(is.na(pc), "grey80", grDevices::hcl.colors(100, "viridis")[pmax(1, ceiling(pc * 100))])
+      dibujar_par(sprintf("13c_%s_%s_%s", p, cj, v), ej2[1], ej2[2], col, NULL, paste0(titulo, "\n(color: percentil, de oscuro a claro)"))
+    }
+  }
+  if (todos) dibujar_par(sprintf("13c_%s_todos_condicion", p), "PC1", "PC2", ifelse(cond == "tumor", "firebrick", "steelblue"),
+                         c(tumor = "firebrick", normal = "steelblue"), sprintf("%s · todos · tumor / normal", p))
+  ruta_pesos <- file.path(opc$expresion, sprintf("13base_pca_pesos_%s_%s.tsv", p, cj))
+  if (length(ejes_dib)) {
+    if (!file.exists(ruta_pesos)) stop("No existe ", ruta_pesos, call. = FALSE)
+    pw <- fread(ruta_pesos)
+    for (ej in ejes_dib) {
+      o <- head(order(-abs(pw[[ej]])), N_GENES_13D)
+      asoc <- t13[eje == ej & familia %in% vz$elegidas & !is.na(q) & q < 0.05, paste(unique(representante), collapse = " ; ")]
+      R13d[[length(R13d) + 1]] <- data.table(cohorte = p, pca = cj, eje = ej, puesto = seq_along(o), gene_id = pw$gene_id[o],
+                                             gene_name = pw$gene_name[o], peso = pw[[ej]][o], variables_dibujadas_asociadas = asoc)
+    }
+  }
+}
+T13 <- rbindlist(R13, fill = TRUE)
+T13v <- T13[, .(ponderado = sum(fraccion[!is.na(q) & q < 0.05] * pct_eje[!is.na(q) & q < 0.05]),
+                fraccion_max = suppressWarnings(max(fraccion[!is.na(q) & q < 0.05])),
+                ejes_q005 = sum(!is.na(q) & q < 0.05), q_min = suppressWarnings(min(q, na.rm = TRUE))),
+            by = .(cohorte, pca, bloque, familia, representante, clase, tipo)]
+T13v[!is.finite(fraccion_max), fraccion_max := NA_real_]; T13v[!is.finite(q_min), q_min := NA_real_]
+T13v[, categoria := categoria_eta2(fraccion_max)]
+setorder(T13v, cohorte, pca, bloque, -ponderado)
+T13ii <- T13v[bloque == "técnico" & ejes_q005 > 0]
+T13e <- T13[bloque == "técnico" & !is.na(q) & q < 0.05][order(-fraccion)][, .SD[1], by = .(cohorte, pca, eje)][
+  , .(cohorte, pca, eje, pct_eje, item_tecnico_mas_asociado = representante, fraccion, q)]
+setorder(T13e, cohorte, pca, eje)
+T13c <- rbindlist(R13c, fill = TRUE); if (!nrow(T13c)) T13c <- data.table(cohorte = character(0), pca = character(0))
+T13d <- rbindlist(R13d, fill = TRUE); if (!nrow(T13d)) T13d <- data.table(cohorte = character(0), pca = character(0), eje = character(0))
+# 13b: figura por cohorte y PCA
+for (p in opc$proyectos) for (cj in CONJ) {
+  coh <- p   # T13 tiene una columna "p"
+  t <- T13[cohorte == coh & pca == cj]
+  if (!nrow(t)) next
+  fam15 <- T13v[cohorte == coh & pca == cj & bloque == "técnico" & clase == "familia" & ejes_q005 > 0][order(-fraccion_max, q_min)]
+  filas_b <- c(METRICAS_7, unique(t[bloque == "clínico"]$familia), head(fam15$familia, N_FAM_13B))
+  filas_b <- filas_b[filas_b %in% t$familia]
+  M <- dcast(t[familia %in% filas_b], familia ~ eje, value.var = "color")
+  Q <- dcast(t[familia %in% filas_b], familia ~ eje, value.var = "q")
+  M <- M[match(filas_b, familia)]; Q <- Q[match(filas_b, familia)]
+  etiq <- t$representante[match(filas_b, t$familia)]
+  mm <- as.matrix(M[, EJES, with = FALSE]); qq <- as.matrix(Q[, EJES, with = FALSE])
+  pc <- t[match(EJES, eje)]$pct_eje
+  figs13 <- c(figs13, guardar_figura(function() {
+    par(mar = c(6, 22, 4, 2))
+    image(seq_along(EJES), seq_along(filas_b), t(mm)[, rev(seq_along(filas_b)), drop = FALSE], zlim = c(0, 1),
+          col = grDevices::hcl.colors(50, "YlOrRd", rev = TRUE), axes = FALSE, xlab = "", ylab = "",
+          main = sprintf("13b · %s · PCA %s\ncolor: 2 x |A - 0,5| (grupos) o |rho| (numéricas); * q < 0,05", p, cj), cex.main = 0.8)
+    axis(1, at = seq_along(EJES), labels = sprintf("%s\n%.1f %%", EJES, pc), las = 1, cex.axis = 0.6, padj = 0.5)
+    axis(2, at = rev(seq_along(filas_b)), labels = substr(etiq, 1, 55), las = 1, cex.axis = 0.55)
+    marca <- which(!is.na(qq) & qq < 0.05, arr.ind = TRUE)
+    if (nrow(marca)) text(marca[, 2], length(filas_b) + 1 - marca[, 1], "*", cex = 0.9)
+  }, opc$salida, sprintf("13b_%s_%s", p, cj), ancho = 1600, alto = 1800)[1])
+}
+guardar_tabla(T13, opc$salida, "13a_ejes_por_item.tsv")
+guardar_tabla(T13v, opc$salida, "13a_resumen_por_item.tsv")
+guardar_tabla(T13ii, opc$salida, "13a_via_ii.tsv")
+guardar_tabla(T13e, opc$salida, "13a_item_por_eje.tsv")
+guardar_tabla(T13c, opc$salida, "13c_cobertura_voraz.tsv")
+guardar_tabla(T13d, opc$salida, "13d_genes_por_eje.tsv")
+res13 <- if (nrow(T13ii)) T13ii[, .(via_ii = .N, familias = sum(clase == "familia"), metricas = sum(clase == "métrica")), by = .(cohorte, pca)] else data.table()
+add("PREGUNTA 13. ¿Qué métricas y variables se asocian con los ejes de la PCA? (V8, V11, V12, E8, E9, E11)",
+    "    Familias con grupos: eta2_H (PCA de todos: Kruskal-Wallis estratificado por la condición, p por permutación);",
+    "    numéricas: rho (todos: Spearman estratificado), fracción = rho2. R2 sin estratificar al lado. q: BH por cohorte x PCA",
+    "    x bloque sobre ítems x 10 ejes. El '%' es la parte de la variación de los 10 primeros ejes, sobre rangos.",
+    "13a. Tabla completa [tablas/13a_ejes_por_item.tsv]",
+    "    Por ítem: % ponderado (fracción x % del eje, ejes con q < 0,05) y categoría [tablas/13a_resumen_por_item.tsv]",
+    "    Ítem técnico más asociado a cada eje [tablas/13a_item_por_eje.tsv]",
+    "    Vía (ii): técnicas con q < 0,05 en algún eje, por % ponderado [tablas/13a_via_ii.tsv]:", tabla_txt(res13), "")
+for (p in opc$proyectos) for (cj in CONJ) {
+  t <- head(T13ii[cohorte == p & pca == cj], 10)
+  add(sprintf("  %s, PCA %s (10 primeras):", p, cj), tabla_txt(if (nrow(t)) t[, .(representante, clase, ponderado, fraccion_max, categoria, ejes_q005)] else t), "")
+}
+add("13b. Figuras: figuras/13b_<cohorte>_<pca>.png y .pdf", "",
+    "13c. Variables elegidas por el voraz (80 % de lo que alcanza cuando ninguna suma más; tope 5) y curva de cobertura",
+    "    [tablas/13c_cobertura_voraz.tsv]:", tabla_txt(if (nrow(T13c)) T13c[, .(cohorte, pca, paso, representante, cobertura, ganancia, fraccion_de_referencia, k)] else T13c),
+    "    No dibujada no significa sin efecto: la vía (ii) y la 13a muestran todas las variables.", "",
+    "13d. 50 genes de más peso en cada eje dibujado en la 13c [tablas/13d_genes_por_eje.tsv]", "",
+    "Figuras de la 13 (13b y 13c):", if (length(figs13)) paste("   ", figs13) else "    (ninguna)", "")
 writeLines(L, file.path(opc$salida, "variables.txt"), useBytes = TRUE)
 writeLines(capture.output(sessionInfo()), file.path(opc$salida, "sessionInfo_variables.txt"))
 
-# ======================================================== FIN DE LA PARTE 3 ====
-cat(format(Sys.time(), "%H:%M:%S"), "Listo (partes 2 y 3: preguntas 5, 6 y 7). Informe en", file.path(opc$salida, "variables.txt"), "\n")
+# ======================================================== FIN DE LA PARTE 5 ====
+cat(format(Sys.time(), "%H:%M:%S"), "Listo (preguntas 5, 6, 7, 10 y 13). Informe en", file.path(opc$salida, "variables.txt"), "\n")

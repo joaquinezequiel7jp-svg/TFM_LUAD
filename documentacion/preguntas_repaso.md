@@ -680,3 +680,17 @@ Ordenados por cuántas veces volvieron a aparecer:
 
 **2026-11-20 · ¿Por qué elegiste esas filas de A y no otras (p. ej., A = 0,66)?**
 → Las elegí **yo, a ojo**, entre las más alejadas de 0,5, **sin un criterio declarado**, y de forma inconsistente: dejé afuera dos que estaban tan lejos como las elegidas (CPTAC % mitocondrial 0,75; TCGA % gen más expresado 0,29). Eso va contra la regla de que todo patrón salga de un script. Ordenadas por |A − 0,5| (comando sobre `metricas.txt`), las 22 filas van de 0,88 (CPTAC % gen más expresado) a 0,48 (TCGA % ribosomal). Criterio propuesto (sin decidir): los cortes de Vargha y Delaney (2000) para A: |A − 0,5| ≥ 0,06 pequeño, ≥ 0,14 mediano, ≥ 0,21 grande (**por verificar** en el original). Con esos cortes: 7 grandes, 5 medianos (entre ellos TCGA genes detectados, A = 0,66), 7 pequeños, 3 despreciables. El p no sirve para elegir: con 228 tumores y 215 normales (CPTAC), diferencias chicas dan p muy chicos; A es el tamaño del efecto. Además, A (todos los tumores contra todos los normales) y Δ (cada tumor contra su normal, solo pares) pueden no coincidir: en TCGA % sin gen, A = 0,56 (tumores algo más altos) pero Δ = −0,34 (dentro de los 48 pares, el tumor tiene menos): A incluye 448 tumores sin par.
+
+## 2026-12-02 (tarde)
+
+**¿Qué eran las familias anidadas en la condición? (V3)** Una familia con un grupo que tiene todos los archivos de una condición y ninguno de la otra (p. ej., `percent_necrosis`: "(sin dato)" = todos los normales). Comparada con tumor/normal siempre daría "alineada", así que sale de las versiones con todos los archivos; queda dentro de cada condición. Las idénticas (`sample_type`) son la etiqueta con otro nombre; los identificadores (E12) separan igual que el paciente.
+
+**¿Las pruebas de las preguntas 6 y 7 se hicieron para cada umbral?** La 6, sí: 2,5, 3,5 y 5, con un BH por umbral (si un umbral no tiene extremos, se saltea). La 7 no usa umbral: compara la distribución entera de la métrica entre grupos (camino de grupos), para ver corrimientos moderados sin extremos.
+
+**¿Qué falta de la exploración?** Corrida real de la 13; script 5 (4a–4c, 8b, 9b–9c, lista de covariables, pregunta 14); Seo (producción, unión D9, scripts 1–5); y, con las salidas, el umbral de extremo, las reglas de exclusión (extremo, hebra) y las decisiones d, e y f.
+
+**¿La selección por ML lleva tantas decisiones como la exploración?** Unas 10–12, casi todas con propuesta escrita desde el 28/10 (§3, §8–10): métodos de S, K, m, filtro de expresión diferencial, validación cruzada, n por un error estándar, clasificadores, métricas, centrado, intersección chica. Propuesta de Claude (sin decidir): revisarlas en un paquete, adoptar lo estándar y recortar WGCNA.
+
+**¿Hay que esperar la salida de la parte 4 para escribir la 5?** No: la 13 usa las familias de la parte 2, las PCA del script 3 y las métricas del 2; solo convenía que la prueba de la 4 pasara primero.
+
+**¿Por qué no se copia un script mientras Rscript lo está corriendo?** Rscript lee el archivo de a una instrucción: si se reemplaza a mitad de la corrida, puede ejecutar una mezcla de las dos versiones.

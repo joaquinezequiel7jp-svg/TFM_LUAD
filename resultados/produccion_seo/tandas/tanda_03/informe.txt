@@ -1,0 +1,36 @@
+Producción de Seo, tanda_03 (2026-12-02 15:31)
+
+[eu] historia 11ac94870d0bb33a9eb19f0c1fe52a84; workflow 2a2dd5e1a4f4323a; GTF 40160950115d555e6974fc7baa91500b (hid 1, 1383072363 bytes); 12 corridas; lista igual al plan
+  retoma lo registrado: [('eu', 'd07610811b819ecd', '1'), ('eu', '45619938e13b762f', '1'), ('eu', 'f6ef56afe1a0e778', '1'), ('eu', 'fb980b2493f1e92b', '1'), ('eu', 'a9bcf81526d63cb3', '1'), ('eu', '80235f57150b385d', '1')]
+  ERR164579: ok (servidor eu, intento 1, invocación d07610811b819ecd)
+  ERR164494: ok (servidor eu, intento 1, invocación d07610811b819ecd)
+  ERR164580: ok (servidor eu, intento 1, invocación 45619938e13b762f)
+  ERR164495: ok (servidor eu, intento 1, invocación 45619938e13b762f)
+  ERR164582: ok (servidor eu, intento 1, invocación f6ef56afe1a0e778)
+  ERR164496: ok (servidor eu, intento 1, invocación f6ef56afe1a0e778)
+  ERR164583: ok (servidor eu, intento 1, invocación fb980b2493f1e92b)
+  ERR164497: ok (servidor eu, intento 1, invocación fb980b2493f1e92b)
+  ERR164584: ok (servidor eu, intento 1, invocación a9bcf81526d63cb3)
+  ERR164498: ok (servidor eu, intento 1, invocación a9bcf81526d63cb3)
+  ERR164585: ok (servidor eu, intento 1, invocación 80235f57150b385d)
+  ERR164499: ok (servidor eu, intento 1, invocación 80235f57150b385d)
+
+Invocaciones de la tanda: 6 (0 relanzamiento(s): D1 o descarga por par)
+  eu d07610811b819ecd intento 1: ERR164579,ERR164494
+  eu 45619938e13b762f intento 1: ERR164580,ERR164495
+  eu f6ef56afe1a0e778 intento 1: ERR164582,ERR164496
+  eu fb980b2493f1e92b intento 1: ERR164583,ERR164497
+  eu a9bcf81526d63cb3 intento 1: ERR164584,ERR164498
+  eu 80235f57150b385d intento 1: ERR164585,ERR164499
+
+Parámetros (D3), valores completados por el servidor:
+  FastQC R1: R-b igual a referencia_produccion_fastqc.json
+  FastQC R2: R-b igual a referencia_produccion_fastqc.json
+  STAR: R-b igual a referencia_produccion_rna_star.json
+  aplanado: R-b igual a referencia_produccion_flatten.json
+  descarga: R-b igual a referencia_produccion_fasterq_dump.json
+  featureCounts: R-b igual a referencia_produccion_featurecounts.json
+  flagstat: R-b igual a referencia_produccion_samtools_flagstat.json
+
+PURGA (--purgar): 96 de 96 datasets purgados (252.7 GB), registrados en registro_purgas.tsv
+RESULTADO: las 12 corridas de tanda_03 quedaron verificadas y descargadas

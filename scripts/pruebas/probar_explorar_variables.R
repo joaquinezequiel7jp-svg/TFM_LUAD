@@ -37,6 +37,20 @@
 #   administrativa/ninguno 3. Pregunta 6, 7 y 13: técnicas 10 (+1 solo dentro de cada
 #   condición); 10a: 10; 10b (nivel muestra): 9. Tabla archivo x familia: 15 familias x 14.
 #   5d con el YAML vacío: "(sin tipo)" técnica 11, administrativa 3, patología 1, clínica 1.
+# Parte 4 (pregunta 10), corrida 1: proporción 9 tumores / 5 normales; 10a placa 1758 (0 tumores,
+#   3 normales): Fisher de dos colas p = 0,027473 (scipy, fuera de R), una sola condición; 10b: 5 pares,
+#   3 usados (P3–P5), 2 excluidos (P1, P2: 8 archivos); T1a extremo (3,5) y T1b atípico (3,5) en la tabla
+#   de excluidos; placa: 0 concordantes, 3 discordantes, A277 1 en el tumor y 2 en el normal, binomial
+#   p = 1; RIN (12 valores, continua): Delta -0,7, -1,4, -1,5 -> 3 menores, mediana -1,4, Wilcoxon
+#   p = 0,18145 (aproximación normal con corrección de continuidad, calculada fuera de R); aliquot_volume
+#   (3 valores) no entra como continua; 10c: 0 alineadas.
+#   Corrida 3 (N5 no entra; P5 tumor sin par): 10d edad A (con par > sin par) = 0 (4 con par: 60, 65,
+#   70, 55; sin par: 75); P1 y P2 en la tabla de pacientes con varios tumores.
+# Parte 5 (pregunta 13), corrida 1. PCA inventadas (pct de variación: PC1 50 %, los demás 5 %):
+#   todos: PC1 = pct_sin_gen + 100 x tumor -> Spearman estratificado = 1, R2 sin estratificar 0,161;
+#   tumores: PC1 = pct_sin_gen (rho = 1, fracción 1); PC3 = placa (A277 30–32, A278 20–22, 0946 10–12):
+#   eta2_H = (7,2 - 2) / 6 = 0,8667 y color = 1 (A de A277 = 1); en la vía (ii) pct_sin_gen con
+#   ponderado >= 50 y primera del voraz; 13d: 50 genes en PC1 de tumores, el primero G1 (peso 0,9).
 # Corridas con error (C5 y controles): tipo de otro rol; campo del YAML inexistente; tipo no
 #   declarado; archivo del inventario que no está en el crudo; etapa distinta de campos_<p>.tsv.
 #
@@ -134,9 +148,29 @@ ext_de <- function(metrica, extremo) data.table(cohorte = "TCGA-LUAD", archivo =
   `extremo_doble_2.5` = NA, `extremo_doble_3.5` = NA, `extremo_doble_5` = NA)
 ext4 <- rbind(ext_de("pct_sin_gen", a277), ext_de("pct_asignadas", FALSE))
 
+# PCA inventadas (pregunta 13)
+set.seed(7)
+entra_i <- condicion != "otro"
+placa_val <- c(T1a = 30, T1b = 20, T1c = 10, T2a = 31, T2b = 21, T2c = 11, T3 = 32, T4 = 22, T5 = 12)
+pca_de <- function(sel, conj, pc1, pc3 = NULL) {
+  d <- data.table(cohorte = "TCGA-LUAD", archivo = ids[sel], paciente = paciente[sel], condicion = condicion[sel], conjunto = conj)
+  for (k in 1:10) set(d, j = paste0("PC", k), value = rnorm(sum(sel)))
+  d[, PC1 := pc1]; if (!is.null(pc3)) d[, PC3 := pc3]; d
+}
+pca_pun <- rbind(pca_de(entra_i, "todos", sin_gen[entra_i] + 100 * (condicion[entra_i] == "tumor")),
+                 pca_de(condicion == "tumor", "tumores", sin_gen[condicion == "tumor"], unname(placa_val[ids[condicion == "tumor"]])),
+                 pca_de(condicion == "normal", "normales", sin_gen[condicion == "normal"]))
+pca_var <- rbindlist(lapply(c("todos", "tumores", "normales"), function(cj)
+  data.table(cohorte = "TCGA-LUAD", conjunto = cj, eje = paste0("PC", 1:10), pct_variacion = c(50, rep(5, 9)))))
+pca_var[, pct_acumulado := cumsum(pct_variacion), by = conjunto]
+pca_pesos <- data.table(gene_id = sprintf("ENSG%011d", 1:60), gene_name = paste0("G", 1:60))
+for (k in 1:10) set(pca_pesos, j = paste0("PC", k), value = round(runif(60, -0.5, 0.5), 4))
+pca_pesos[1, PC1 := 0.9]
+
 base <- file.path(tempdir(), "prueba_variables"); unlink(base, recursive = TRUE)
 dT <- file.path(base, "metricas_tablas"); dM <- file.path(base, "metadatos"); dD <- file.path(base, "diseno"); dir.create(dM, recursive = TRUE); dir.create(dD)
-escribir_todo <- function(cr = crudo, bm = bam, ct = campos_tsv, inv_extra = NULL) {
+dE <- file.path(base, "expresion")
+escribir_todo <- function(cr = crudo, bm = bam, ct = campos_tsv, inv_extra = NULL, no_entra = NULL) {
   fwrite(cr, file.path(dM, "crudo_archivos_TCGA-LUAD.tsv"), sep = "\t")
   fwrite(bm, file.path(dM, "crudo_bam_TCGA-LUAD.tsv"), sep = "\t")
   fwrite(ct, file.path(dM, "campos_TCGA-LUAD.tsv"), sep = "\t")
@@ -147,6 +181,13 @@ escribir_todo <- function(cr = crudo, bm = bam, ct = campos_tsv, inv_extra = NUL
   inv <- data.table(cohorte = "TCGA-LUAD", archivo = ids, paciente = paciente, condicion = condicion,
                     entra = ifelse(condicion == "otro", "no", "si"))
   if (!is.null(inv_extra)) inv <- rbind(inv, inv_extra)
+  if (!is.null(no_entra)) inv[archivo %in% no_entra, entra := "no"]
+  dir.create(dE, showWarnings = FALSE)
+  fwrite(data.table(cohorte = "TCGA-LUAD", archivo = ids, `atipico_spearman_2.5` = ids == "T1b",
+                    `atipico_spearman_3.5` = ids == "T1b", `atipico_spearman_5` = FALSE), file.path(dE, "4atipico_por_archivo.tsv"), sep = "\t")
+  fwrite(pca_pun, file.path(dE, "13base_pca_puntajes.tsv"), sep = "\t")
+  fwrite(pca_var, file.path(dE, "13base_pca_varianza.tsv"), sep = "\t")
+  for (cj in c("todos", "tumores", "normales")) fwrite(pca_pesos, file.path(dE, sprintf("13base_pca_pesos_TCGA-LUAD_%s.tsv", cj)), sep = "\t")
   fwrite(inv, file.path(base, "inventario.tsv"), sep = "\t")
 }
 # Cada YAML va a un archivo propio (tipos_1.yaml, tipos_2.yaml, ...): si todos usaran el mismo
@@ -159,7 +200,7 @@ escribir_yaml <- function(texto) {
 }
 correr <- function(salida, tipos) {
   a <- c(comillas(SCRIPT), "--metadatos", comillas(dM), "--inventario", comillas(file.path(base, "inventario.tsv")),
-         "--diseno", comillas(dD), "--metricas", comillas(dT), "--salida", comillas(salida), "--tipos", comillas(tipos), "--proyectos", "TCGA-LUAD")
+         "--diseno", comillas(dD), "--metricas", comillas(dT), "--expresion", comillas(dE), "--salida", comillas(salida), "--tipos", comillas(tipos), "--proyectos", "TCGA-LUAD")
   out <- suppressWarnings(system2(RSCRIPT, a, stdout = TRUE, stderr = TRUE))
   list(texto = paste(out, collapse = "\n"), estado = if (is.null(attr(out, "status"))) 0L else attr(out, "status"))
 }
@@ -277,6 +318,51 @@ if (r1$estado == 0) {
   r7 <- T7[familia == fam_de("cases.0.samples.0.portions.0.analytes.0.rna_integrity_number", "familia_continua") & metrica == "pct_asignadas"]
   comprobar("7: Spearman estratificado RIN contra pct_asignadas (= 10 x RIN) = 1; 11 métricas por familia",
             nrow(r7) == 1 && abs(r7$efecto_senal - 1) < 1e-9 && uniqueN(T7$metrica) == 11, r7$efecto_senal)
+  # ---- parte 4: pregunta 10
+  Pp <- leer(s1, "10a_proporcion_cohorte.tsv"); A10 <- leer(s1, "10a_grupos_condicion.tsv")
+  a1758 <- A10[familia == fp_placa & grupo == "1758"]
+  comprobar("10a: 9 tumores y 5 normales; placa 1758: 0 tumores, 3 normales, una sola condición, Fisher p = 0,027473",
+            Pp$tumores == 9 && Pp$normales == 5 && nrow(a1758) == 1 && a1758$tumores == 0 && a1758$normales == 3 &&
+              isTRUE(a1758$una_condicion) && abs(a1758$p - 0.0274725275) < 1e-6, capture.output(print(a1758)))
+  U <- leer(s1, "10b_pares_usados.tsv"); X <- leer(s1, "10b_pares_excluidos.tsv")
+  comprobar("10b (V4): 5 pares, 3 usados, 2 excluidos; 8 archivos excluidos; T1a extremo 3,5, T1b atípico 3,5",
+            U$pares_totales == 5 && U$pares_usados == 3 && U$pares_excluidos == 2 && nrow(X) == 8 &&
+              setequal(unique(X$paciente), c("P1", "P2")) && isTRUE(X[archivo == "T1a"]$extremo_destino_3.5) &&
+              isTRUE(as.logical(X[archivo == "T1b"]$atipico_3.5)) && !isTRUE(as.logical(X[archivo == "T1a"]$atipico_3.5)),
+            capture.output(print(U)))
+  BF <- leer(s1, "10b_familias.tsv"); BG <- leer(s1, "10b_grupos.tsv")
+  bp <- BF[familia == fp_placa]; b277 <- BG[familia == fp_placa & grupo == "A277"]
+  comprobar("10b placa: 0 concordantes, 3 discordantes; A277: 1 en el tumor, 2 en el normal, binomial p = 1",
+            nrow(bp) == 1 && bp$concordantes == 0 && bp$discordantes == 3 && b277$disc_tumor_en_grupo == 1 &&
+              b277$disc_normal_en_grupo == 2 && abs(b277$p - 1) < 1e-12, capture.output(print(b277)))
+  frin <- fam_de("cases.0.samples.0.portions.0.analytes.0.rna_integrity_number", "familia_continua")
+  brin <- BG[familia == frin]
+  comprobar("10b RIN (E7): 3 Delta menores, mediana -1,4, Wilcoxon p = 0,18145; aliquot_volume continua fuera de la 10b",
+            nrow(brin) == 1 && brin$n_menor == 3 && brin$n_mayor == 0 && abs(brin$mediana_delta + 1.4) < 1e-9 &&
+              abs(brin$p - 0.1814492) < 1e-5 &&
+              !fam_de("cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_volume", "familia_continua") %in% BF$familia,
+            capture.output(print(brin)))
+  comprobar("10c: 0 familias alineadas", leer(s1, "10c_resumen.tsv")$alineadas == 0)
+  comprobar("informe: la lista de la 10d por cohorte no confunde la cohorte con la columna p",
+            any(grepl("TCGA-LUAD: q < 0,05", readLines(file.path(s1, "variables.txt"), encoding = "UTF-8"))))
+  # ---- parte 5: pregunta 13
+  E13 <- leer(s1, "13a_ejes_por_item.tsv")
+  e1 <- E13[pca == "tumores" & familia == "pct_sin_gen" & eje == "PC1"]
+  e3 <- E13[pca == "tumores" & familia == fp_placa & eje == "PC3"]
+  e0 <- E13[pca == "todos" & familia == "pct_sin_gen" & eje == "PC1"]
+  comprobar("13a: tumores PC1 contra pct_sin_gen rho = 1; PC3 contra placa eta2_H = 0,8667 y color 1",
+            nrow(e1) == 1 && abs(e1$efecto - 1) < 1e-9 && abs(e1$fraccion - 1) < 1e-9 &&
+              nrow(e3) == 1 && abs(e3$fraccion - 5.2 / 6) < 1e-6 && abs(e3$color - 1) < 1e-9,
+            capture.output(print(rbind(e1, e3, fill = TRUE))))
+  comprobar("13a todos (V12): PC1 contra pct_sin_gen, Spearman estratificado = 1 y R2 sin estratificar 0,161",
+            nrow(e0) == 1 && abs(e0$efecto - 1) < 1e-9 && abs(e0$R2 - 0.1609081) < 1e-5, capture.output(print(e0)))
+  V2 <- leer(s1, "13a_via_ii.tsv"); C13 <- leer(s1, "13c_cobertura_voraz.tsv"); G13 <- leer(s1, "13d_genes_por_eje.tsv")
+  comprobar("13a vía (ii) y 13c: pct_sin_gen en tumores con ponderado >= 50 y primera del voraz",
+            nrow(V2[pca == "tumores" & familia == "pct_sin_gen" & ponderado >= 50]) == 1 &&
+              C13[pca == "tumores" & paso == 1]$variable == "pct_sin_gen", capture.output(print(C13[pca == "tumores"])))
+  g1 <- G13[pca == "tumores" & eje == "PC1"]
+  comprobar("13d: 50 genes en PC1 de tumores, el primero G1; figura 13b de tumores",
+            nrow(g1) == 50 && g1[puesto == 1]$gene_name == "G1" && file.exists(file.path(s1, "figuras", "13b_TCGA-LUAD_tumores.png")))
   inf <- readLines(file.path(s1, "variables.txt"), encoding = "UTF-8")
   citadas <- unique(regmatches(inf, regexpr("tablas/[A-Za-z0-9_.-]+[.]tsv", inf)))
   archivos <- file.path("tablas", list.files(file.path(s1, "tablas")))
@@ -296,6 +382,20 @@ if (r2$estado == 0) {
             D2[tipo == "lote_procesamiento"][["TCGA-LUAD"]] == "derivada.placa" &&
               D2[tipo == "(sin tipo)" & rol == "tecnica"][["TCGA-LUAD"]] == 10, capture.output(print(D2)))
 }
+
+# ------------------------------------- corrida 3: N5 no entra (P5 tumor sin par) ----
+cat("Corrida 3: N5 no entra (10d)\n")
+escribir_todo(no_entra = "N5")
+s3 <- file.path(base, "salida3"); r3 <- correr(s3, y_vacio)
+comprobar("termina sin error", r3$estado == 0, r3$texto)
+if (r3$estado == 0) {
+  D10 <- leer(s3, "10d_representatividad.tsv"); V10 <- leer(s3, "10d_pacientes_varios_tumores.tsv")
+  ed <- D10[familia == "clin.edad_diagnostico"]
+  comprobar("10d: edad, 4 con par y 1 sin par, A (con par > sin par) = 0; P1 y P2 con varios tumores",
+            nrow(ed) == 1 && ed$con_par == 4 && ed$sin_par == 1 && abs(ed$efecto) < 1e-12 &&
+              setequal(V10$paciente, c("P1", "P2")) && all(V10$tiene_par), capture.output(print(ed)))
+}
+escribir_todo()
 
 # ------------------------------------------------- corridas que deben detenerse ----
 cat("Corridas que deben detenerse\n")
