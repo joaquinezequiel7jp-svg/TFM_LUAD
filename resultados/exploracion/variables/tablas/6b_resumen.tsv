@@ -1,0 +1,9 @@
+cohorte	bloque	grupos_senalados	familias
+CPTAC-3	administrativo	158	23
+CPTAC-3	clínico (las 4 de diseño, V2/E2)	7	3
+CPTAC-3	patología	7	1
+CPTAC-3	técnico	129	16
+TCGA-LUAD	administrativo	616	32
+TCGA-LUAD	clínico (las 4 de diseño, V2/E2)	3	3
+TCGA-LUAD	patología	24	3
+TCGA-LUAD	técnico	689	47

@@ -1,0 +1,9 @@
+cohorte	rol	constante	unico_por_archivo	vacio	varia
+CPTAC-3	administrativa	61	29	10	383
+CPTAC-3	clinica	16	0	120	404
+CPTAC-3	patologia	2	4	0	30
+CPTAC-3	tecnica	43	27	192	176
+TCGA-LUAD	administrativa	60	35	18	701
+TCGA-LUAD	clinica	8	0	84	2206
+TCGA-LUAD	patologia	2	0	16	46
+TCGA-LUAD	tecnica	34	16	20	189

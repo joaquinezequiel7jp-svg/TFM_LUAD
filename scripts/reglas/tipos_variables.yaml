@@ -1,0 +1,97 @@
+# tipos_variables.yaml (pregunta 5, tabla 5d; decisiones V5 y C5 del 30/11 y 01/12)
+# Primera corrida del script 4 con este archivo VACÍO: la 5d mostró todas las familias "sin tipo".
+# Con la lista de familias técnicas de la 5c (corrida del 02/12, 12:45) Claude propuso los tipos
+# (02/12) y el usuario los aprueba. Solo se tipan las familias técnicas: la 5d sirve para declarar
+# qué variables técnicas se pudieron evaluar en cada cohorte (V5). El tipo no lo usa ninguna prueba.
+# Formato:
+#   tipos:
+#     <tipo>: {rol: tecnica | patologia | clinica | administrativa, descripcion: "..."}
+#   familias:
+#     <campo de la familia>: <tipo>      (el tipo pasa a todas las familias de ese campo, en las dos cohortes)
+# Control C5: el script se detiene si el tipo no es del rol de su familia, si el campo no existe
+# o no forma familia, si el tipo no está declarado o si una familia recibe dos tipos.
+tipos:
+  hospital_origen:          {rol: tecnica, descripcion: "etapa 1: centro que tomó la muestra (tissue source site)"}
+  centro_biobanco:          {rol: tecnica, descripcion: "etapa 1: centro que recibió y procesó la muestra (BCR)"}
+  lado_anatomico:           {rol: tecnica, descripcion: "etapa 2: lado del pulmón del que se tomó la muestra"}
+  conservacion:             {rol: tecnica, descripcion: "etapa 2: método de conservación (congelado, OCT, FFPE)"}
+  tipo_y_tamano_muestra:    {rol: tecnica, descripcion: "etapa 2: tipo de muestra y medidas o peso del trozo"}
+  tiempo_hasta_obtencion:   {rol: tecnica, descripcion: "etapa 2: días entre el diagnóstico (o índice) y la obtención"}
+  isquemia:                 {rol: tecnica, descripcion: "etapa 2: minutos entre la extirpación o el pinzamiento y el congelamiento"}
+  registro_muestra:         {rol: tecnica, descripcion: "etapa 2: informe de patología asociado a la muestra"}
+  vial_porcion:             {rol: tecnica, descripcion: "etapas 2-3: vial, porción u orden de la muestra"}
+  fecha_porcion:            {rol: tecnica, descripcion: "etapa 3: fecha de creación de la porción"}
+  calidad_arn:              {rol: tecnica, descripcion: "etapa 4: calidad y concentración del ARN (RIN, A260/280, 28S/18S)"}
+  protocolo_extraccion:     {rol: tecnica, descripcion: "etapa 4: protocolo o kit de extracción del ARN"}
+  alicuota:                 {rol: tecnica, descripcion: "etapa 4: volumen, cantidad y composición de la alícuota"}
+  lote_procesamiento:       {rol: tecnica, descripcion: "etapa 4: placa de las alícuotas o centro que preparó la alícuota"}
+  protocolo_biblioteca:     {rol: tecnica, descripcion: "etapa 5: protocolo de la biblioteca (largo de lectura, adaptador, kit, selección de tamaño)"}
+  lote_secuenciacion:       {rol: tecnica, descripcion: "etapa 5: celda de flujo, fecha de secuenciación, código de multiplexado"}
+  calidad_secuenciacion:    {rol: tecnica, descripcion: "etapas 5-6: métricas del BAM y de FastQC calculadas por el GDC"}
+  version_procesamiento:    {rol: tecnica, descripcion: "etapa 6: versión del workflow del GDC"}
+familias:
+  cases.0.tissue_source_site.code: hospital_origen
+  cases.0.tissue_source_site.bcr_id: centro_biobanco
+  cases.0.samples.0.biospecimen_laterality: lado_anatomico
+  cases.0.samples.0.preservation_method: conservacion
+  cases.0.samples.0.portions.0.is_ffpe: conservacion
+  cases.0.samples.0.specimen_type: tipo_y_tamano_muestra
+  cases.0.samples.0.shortest_dimension: tipo_y_tamano_muestra
+  cases.0.samples.0.intermediate_dimension: tipo_y_tamano_muestra
+  cases.0.samples.0.longest_dimension: tipo_y_tamano_muestra
+  cases.0.samples.0.initial_weight: tipo_y_tamano_muestra
+  cases.0.samples.0.current_weight: tipo_y_tamano_muestra
+  cases.0.samples.0.portions.0.weight: tipo_y_tamano_muestra
+  cases.0.samples.0.days_to_collection: tiempo_hasta_obtencion
+  cases.0.samples.0.days_to_sample_procurement: tiempo_hasta_obtencion
+  cases.0.samples.0.time_between_clamping_and_freezing: isquemia
+  cases.0.samples.0.time_between_excision_and_freezing: isquemia
+  cases.0.samples.0.pathology_report_uuid: registro_muestra
+  derivada.vial: vial_porcion
+  derivada.porcion: vial_porcion
+  cases.0.samples.0.portions.0.portion_number: vial_porcion
+  cases.0.samples.0.sample_ordinal: vial_porcion
+  cases.0.samples.0.portions.0.creation_datetime: fecha_porcion
+  cases.0.samples.0.portions.0.analytes.0.rna_integrity_number: calidad_arn
+  cases.0.samples.0.portions.0.analytes.0.a260_a280_ratio: calidad_arn
+  cases.0.samples.0.portions.0.analytes.0.ribosomal_rna_28s_18s_ratio: calidad_arn
+  cases.0.samples.0.portions.0.analytes.0.concentration: calidad_arn
+  cases.0.samples.0.portions.0.analytes.0.experimental_protocol_type: protocolo_extraccion
+  cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_volume: alicuota
+  cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_quantity: alicuota
+  cases.0.samples.0.portions.1.analytes.0.aliquots.0.aliquot_volume: alicuota
+  derivada.muestras_alicuota: alicuota
+  derivada.placa: lote_procesamiento
+  cases.0.samples.0.portions.0.analytes.0.aliquots.0.source_center: lote_procesamiento
+  bam.analysis.metadata.read_groups.0.read_length: protocolo_biblioteca
+  analysis.input_files.0.average_read_length: protocolo_biblioteca
+  bam.analysis.metadata.read_groups.0.adapter_sequence: protocolo_biblioteca
+  bam.analysis.metadata.read_groups.0.base_caller_version: protocolo_biblioteca   # CPTAC: misma familia que target_capture_kit; en TCGA el kit está en la familia de la versión del workflow
+  bam.analysis.metadata.read_groups.0.size_selection_range: protocolo_biblioteca
+  bam.analysis.metadata.read_groups.0.flow_cell_barcode: lote_secuenciacion
+  bam.analysis.metadata.read_groups.0.sequencing_date: lote_secuenciacion
+  bam.analysis.metadata.read_groups.0.multiplex_barcode: lote_secuenciacion
+  analysis.input_files.0.average_base_quality: calidad_secuenciacion
+  analysis.input_files.0.average_insert_size: calidad_secuenciacion
+  analysis.input_files.0.file_size: calidad_secuenciacion
+  analysis.input_files.0.pairs_on_diff_chr: calidad_secuenciacion
+  analysis.input_files.0.proportion_base_mismatch: calidad_secuenciacion
+  analysis.input_files.0.proportion_reads_mapped: calidad_secuenciacion
+  analysis.input_files.0.total_reads: calidad_secuenciacion
+  bam.analysis.metadata.read_groups.0.read_group_qcs.0.overrepresented_sequences: calidad_secuenciacion
+  bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_base_n_content: calidad_secuenciacion
+  bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_base_sequence_quality: calidad_secuenciacion
+  bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_sequence_gc_content: calidad_secuenciacion
+  bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_tile_sequence_quality: calidad_secuenciacion
+  bam.analysis.metadata.read_groups.0.read_group_qcs.0.sequence_duplication_levels: calidad_secuenciacion
+  bam.analysis.metadata.read_groups.0.read_group_qcs.1.overrepresented_sequences: calidad_secuenciacion
+  bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_base_n_content: calidad_secuenciacion
+  bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_base_sequence_quality: calidad_secuenciacion
+  bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_sequence_gc_content: calidad_secuenciacion
+  bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_tile_sequence_quality: calidad_secuenciacion
+  bam.analysis.metadata.read_groups.0.read_group_qcs.1.sequence_duplication_levels: calidad_secuenciacion
+  bam.analysis.metadata.read_groups.0.read_group_qcs.0.percent_gc_content: calidad_secuenciacion
+  bam.analysis.metadata.read_groups.0.read_group_qcs.1.percent_gc_content: calidad_secuenciacion
+  bam.analysis.metadata.read_groups.0.read_group_qcs.0.total_sequences: calidad_secuenciacion
+  analysis.workflow_version: version_procesamiento
+  analysis.workflow_link: version_procesamiento

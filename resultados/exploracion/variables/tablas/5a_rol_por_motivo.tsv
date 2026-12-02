@@ -1,0 +1,52 @@
+cohorte	rol_familia	motivo_exclusion	campos	familias
+CPTAC-3	administrativa	análisis posterior del GDC (solo en la 5)	219	0
+CPTAC-3	administrativa	constante	61	0
+CPTAC-3	administrativa	menos de 2 grupos (o menos de 3 valores)	34	0
+CPTAC-3	administrativa	ninguno	63	33
+CPTAC-3	administrativa	otra muestra de la alícuota (solo en la 5)	24	0
+CPTAC-3	administrativa	un valor distinto por archivo	29	0
+CPTAC-3	administrativa	vacio	10	0
+CPTAC-3	clinica	constante	16	0
+CPTAC-3	clinica	menos de 2 grupos (o menos de 3 valores)	28	0
+CPTAC-3	clinica	ninguno	412	170
+CPTAC-3	clinica	vacio	120	0
+CPTAC-3	patologia	anidada en la condición	4	4
+CPTAC-3	patologia	constante	2	0
+CPTAC-3	patologia	ninguno	2	1
+CPTAC-3	patologia	otra muestra de la alícuota (solo en la 5)	24	0
+CPTAC-3	patologia	un valor distinto por archivo	4	0
+CPTAC-3	tecnica	anidada en la condición	2	1
+CPTAC-3	tecnica	análisis posterior del GDC (solo en la 5)	21	0
+CPTAC-3	tecnica	constante	43	0
+CPTAC-3	tecnica	idéntica a la condición	8	1
+CPTAC-3	tecnica	menos de 2 grupos (o menos de 3 valores)	8	0
+CPTAC-3	tecnica	ninguno	40	25
+CPTAC-3	tecnica	otra muestra de la alícuota (solo en la 5)	104	0
+CPTAC-3	tecnica	un valor distinto por archivo	27	0
+CPTAC-3	tecnica	vacio	192	0
+TCGA-LUAD	administrativa	anidada en la condición	2	1
+TCGA-LUAD	administrativa	análisis posterior del GDC (solo en la 5)	186	0
+TCGA-LUAD	administrativa	constante	60	0
+TCGA-LUAD	administrativa	menos de 2 grupos (o menos de 3 valores)	138	0
+TCGA-LUAD	administrativa	ninguno	178	45
+TCGA-LUAD	administrativa	un valor distinto por archivo	35	0
+TCGA-LUAD	administrativa	vacio	18	0
+TCGA-LUAD	clinica	anidada en la condición	6	42
+TCGA-LUAD	clinica	constante	8	0
+TCGA-LUAD	clinica	identificador de paciente	32	1
+TCGA-LUAD	clinica	menos de 2 grupos (o menos de 3 valores)	708	0
+TCGA-LUAD	clinica	ninguno	1640	582
+TCGA-LUAD	clinica	vacio	84	0
+TCGA-LUAD	patologia	anidada en la condición	32	16
+TCGA-LUAD	patologia	constante	2	0
+TCGA-LUAD	patologia	menos de 2 grupos (o menos de 3 valores)	4	0
+TCGA-LUAD	patologia	ninguno	10	3
+TCGA-LUAD	patologia	vacio	16	0
+TCGA-LUAD	tecnica	anidada en la condición	4	2
+TCGA-LUAD	tecnica	análisis posterior del GDC (solo en la 5)	18	0
+TCGA-LUAD	tecnica	constante	34	0
+TCGA-LUAD	tecnica	idéntica a la condición	6	1
+TCGA-LUAD	tecnica	menos de 2 grupos (o menos de 3 valores)	57	0
+TCGA-LUAD	tecnica	ninguno	121	55
+TCGA-LUAD	tecnica	un valor distinto por archivo	16	0
+TCGA-LUAD	tecnica	vacio	20	0

@@ -1,0 +1,741 @@
+# =============================================================================
+# explorar_variables.R  (exploración v0.2, script 4)
+# Variables registradas de cada cohorte: qué hay, qué rol tiene cada una y, en las partes
+# siguientes, cómo se asocian con las métricas, con la condición y con la expresión
+# (documentacion/diseno_analisis.md §1: tabla única de las 13 preguntas; V1–V12, E1–E12,
+# C1–C7, paquete de la pregunta 13; comparación punto por punto cerrada el 2026-12-01).
+#
+# Se escribe en partes, cada una con su prueba:
+#   parte 1  funciones nuevas en funciones_comunes.R (E10, E11)            [hecha]
+#   parte 2  PREGUNTA 5
+#   parte 3  PREGUNTAS 6 y 7 (hasta "FIN DE LA PARTE 3")                  [esta]
+#             parte 4  pregunta 10 (10a, 10b, 10d);  parte 5  pregunta 13
+#
+# PREGUNTA 5. ¿Qué variables están registradas en cada cohorte y cuáles forman grupos?
+#   Solo con los archivos que entran (columna "entra" de la 1b; 18/11).
+#   Campos: todos los de crudo_archivos_<p>.tsv y crudo_bam_<p>.tsv (explorar_metadatos_gdc.R),
+#   más las derivadas del código de la alícuota de TCGA: placa, vial y porción (17/11).
+#   CAPA 1 (automática, por los datos; C3, C7):
+#     campo vacío / constante (sin faltantes) / un valor distinto por archivo (solo texto sin faltantes: un
+#     numérico es continuo, 17/11) / menos de 2 grupos después de juntar los grupos de menos
+#     de 3 archivos en "(otros)" (si "(otros)" queda con menos de 3, esos archivos quedan fuera);
+#     "(sin dato)" es un grupo más.
+#     Excepción declarada (02/12, opción d): los campos de la lista de análisis que el GDC
+#     corrió después sobre el BAM (ruta sin "bam." con "downstream_analyses.") no forman
+#     familias: motivo "análisis posterior del GDC (solo en la 5)". El orden de esa lista es
+#     arbitrario y no describe cómo se hicieron nuestros conteos.
+#     Igual (02/12, opción c) los campos de samples.1, samples.2… (otras muestras de una
+#     alícuota hecha con varias): motivo "otra muestra de la alícuota (solo en la 5)"; los
+#     resume la derivada "derivada.muestras_alicuota" (cuántas muestras lista el archivo).
+#     Familias: los campos con la misma partición (grupos) forman una familia; los campos
+#     numéricos con los mismos valores en todos los archivos forman una familia continua
+#     (punto 2.2). Un numérico con hasta 10 valores distintos va a las dos (V9).
+#     Motivo de exclusión de una familia: "identificador de <entidad>" (misma partición que el
+#     id de paciente, muestra, porción, analito, alícuota o lámina; E12 generalizada, C3);
+#     "idéntica a la condición" o "anidada en la condición" (V3; en una familia continua,
+#     anidada = solo tiene valores en una condición); si no, "ninguno".
+#   CAPA 2 (rol por regla escrita, E1, E3, E4, C2b):
+#     ruta sin el prefijo "bam."; fecha de sistema (created_datetime / updated_datetime) ->
+#     administrativa; derivada -> técnica; bajo "slides" -> patología; etapa clínica ->
+#     clínica; "otros_archivo" -> administrativa; el resto (etapas 1–6) -> técnica.
+#     Rol de la familia: técnica > patología > clínica > administrativa (punto 2.1).
+#   5a  5a_campos_por_estado.tsv, 5a_rol_por_motivo.tsv (campos y familias; C7),
+#       5a_familias_por_pregunta.tsv (cuántas familias entran en 6, 7, 10a, 10b, 10d, 13, 14
+#       por bloque; C7).
+#   5b  5b_campos.tsv: una fila por campo (etapa, estado, tratamiento, familia, familia
+#       continua, motivo de exclusión, rol del campo y de la familia, motivo del rol).
+#   5c  5c_familias.tsv: una fila por familia (representante, campos, rol, motivo, NIVEL
+#       paciente/muestra: paciente si en cada paciente con 2 o más archivos todos comparten
+#       el grupo o el valor; grupos, grupo más chico, tipo del YAML).
+#   5d  5d_disponibilidad.tsv: tipo de variable (reglas/tipos_variables.yaml) x cohorte. La
+#       primera corrida va con el YAML vacío (V5): todo "sin tipo". Control C5: el script se
+#       detiene si un tipo no es del rol de su familia, si un campo del YAML no existe o no
+#       forma familia, si un tipo no está declarado o si una familia recibe dos tipos.
+#   14base_archivo_por_familia.tsv: grupo (o valor) de cada archivo en cada familia que pasa
+#       la capa 1 (técnica, patología y administrativa), para la pregunta 14 del script 5.
+#
+# Uso (desde la carpeta TFM_LUAD):
+#   Rscript scripts/explorar_variables.R --metadatos resultados/metadatos_gdc \
+#           --inventario resultados/exploracion/inventario/tablas/1b_inventario_por_archivo.tsv \
+#           --diseno ../datos_gdc --metricas resultados/exploracion/metricas/tablas \
+#           --salida resultados/exploracion/variables
+#   (en la PC del autor: "C:/PROGRA~1/R/R-45~1.3/bin/x64/Rscript.exe")
+# Opciones: --proyectos TCGA-LUAD CPTAC-3 (por defecto); --tipos (por defecto
+#   scripts/reglas/tipos_variables.yaml). Seo entra cuando exista la unión de sus salidas (D9).
+# Entradas por cohorte: <metadatos>/crudo_archivos_<p>.tsv, crudo_bam_<p>.tsv, campos_<p>.tsv
+#   (scripts/explorar_metadatos_gdc.R); <diseno>/diseno_<p>.tsv (scripts/descargar_gdc.R:
+#   código de la alícuota); tablas/1b_inventario_por_archivo.tsv (scripts/explorar_inventario.R).
+# Prueba: scripts/pruebas/probar_explorar_variables.R
+# =============================================================================
+
+source(file.path("scripts", "funciones_comunes.R"))
+if (!requireNamespace("yaml", quietly = TRUE))
+  stop("Falta el paquete 'yaml' (lo instala el paquete validate; si no: install.packages('yaml'))", call. = FALSE)
+
+# ------------------------------------------------------------ argumentos ----
+args <- commandArgs(trailingOnly = TRUE)
+leer_opcion <- function(nombre, defecto = NULL, multiple = FALSE) {
+  i <- which(args == paste0("--", nombre))
+  if (!length(i)) return(defecto)
+  fin <- i + 1
+  while (fin <= length(args) && !startsWith(args[fin], "--")) fin <- fin + 1
+  if (fin - 1 < i + 1) stop("Falta el valor de --", nombre, call. = FALSE)
+  v <- args[(i + 1):(fin - 1)]
+  if (multiple) v else v[1]
+}
+opc <- list(metadatos = leer_opcion("metadatos"), inventario = leer_opcion("inventario"),
+            metricas = leer_opcion("metricas"),
+            diseno = leer_opcion("diseno"), salida = leer_opcion("salida"),
+            tipos = leer_opcion("tipos", file.path("scripts", "reglas", "tipos_variables.yaml")),
+            proyectos = leer_opcion("proyectos", c("TCGA-LUAD", "CPTAC-3"), multiple = TRUE))
+for (o in c("metadatos", "inventario", "diseno", "salida", "metricas"))
+  if (is.null(opc[[o]])) stop("Falta la opción --", o, call. = FALSE)
+preparar_salida(opc$salida)
+
+# ------------------------------------------------------------- constantes ----
+# Etapas por la ruta: COPIA de ETAPAS de explorar_metadatos_gdc.R (mismo orden). El script
+# comprueba que, para cada campo, la etapa calculada acá sea igual a la de campos_<p>.tsv.
+ETAPAS <- c(
+  "read_groups"                                   = "5_libreria_secuenciacion",
+  "^bam[.]"                                       = "5_libreria_secuenciacion",
+  "tissue_source_site"                            = "1_origen_hospital",
+  "samples[.][0-9]+[.]portions[.][0-9]+[.]analytes" = "4_extraccion",
+  "samples[.][0-9]+[.]portions"                   = "3_porcion",
+  "samples"                                       = "2_muestra",
+  "demographic|diagnoses|exposures|follow_ups|family_histories|treatments" = "clinica",
+  "^analysis|workflow"                            = "6_procesamiento")
+ENTIDADES <- c(paciente = "case_id", muestra = "sample_id", porcion = "portion_id",
+               analito = "analyte_id", alicuota = "aliquot_id", lamina = "slide_id")   # E12 / C3
+FECHAS_SISTEMA <- c("created_datetime", "updated_datetime")                          # C2b
+RE_ANALISIS_POSTERIOR <- "(^|[.])downstream_analyses[.]"                             # 02/12, (d)
+MOTIVO_POSTERIOR <- "análisis posterior del GDC (solo en la 5)"
+PRIORIDAD_ROL <- c("tecnica", "patologia", "clinica", "administrativa")              # punto 2.1
+MAX_VALORES_GRUPOS <- 10                                                             # V9
+CLINICAS_DISENO <- c("sexo", "edad_diagnostico", "tabaquismo", "estadio")            # V2, E2
+RE_NUMERO <- "^-?[0-9]+([.][0-9]+)?([eE][-+]?[0-9]+)?$"
+RE_BARCODE_TCGA <- "^TCGA-[A-Z0-9]{2}-[A-Z0-9]{4}-[0-9]{2}[A-Z]-[0-9]{2}[A-Z]-[A-Z0-9]{4}-[0-9]{2}$"
+ETAPA_DERIVADA <- c(derivada.vial = "2_muestra", derivada.porcion = "3_porcion",
+                    derivada.placa = "4_extraccion",   # placa de las alícuotas (procesamiento del analito)
+                    derivada.muestras_alicuota = "4_extraccion")   # 02/12, opción c (cualquier cohorte del GDC)
+RE_OTRA_MUESTRA <- "(^|[.])samples[.][1-9][0-9]*[.]"                                 # 02/12, (c)
+MOTIVO_OTRA_MUESTRA <- "otra muestra de la alícuota (solo en la 5)"
+
+etapa_de <- function(campo) {
+  e <- rep("otros_archivo", length(campo)); hecho <- rep(FALSE, length(campo))
+  for (patron in names(ETAPAS)) {
+    m <- grepl(patron, campo) & !hecho
+    e[m] <- ETAPAS[[patron]]; hecho <- hecho | m
+  }
+  e
+}
+sin_bam <- function(campo) sub("^bam[.]", "", campo)
+
+# Rol de cada campo (capa 2). Devuelve rol y motivo.
+rol_de_campo <- function(campo, derivada) {
+  r <- sin_bam(campo); ultimo <- sub(".*[.]", "", r); e <- etapa_de(r)
+  rol <- ifelse(derivada, "tecnica",
+         ifelse(ultimo %in% FECHAS_SISTEMA, "administrativa",
+         ifelse(grepl("(^|[.])slides[.]", r), "patologia",
+         ifelse(e == "clinica", "clinica",
+         ifelse(e == "otros_archivo", "administrativa", "tecnica")))))
+  motivo <- ifelse(derivada, "derivada",
+            ifelse(ultimo %in% FECHAS_SISTEMA, "fecha de sistema (C2b)",
+            ifelse(grepl("(^|[.])slides[.]", r), "slides (E3)",
+                   paste0("ruta sin bam. (etapa ", e, ")"))))
+  data.table(rol = rol, motivo_rol = motivo)
+}
+
+# Grupos de un campo: vacío -> "(sin dato)"; grupos de menos de MIN_GRUPO -> "(otros)";
+# si "(otros)" queda con menos de MIN_GRUPO, esos archivos quedan fuera (NA).
+agrupar <- function(x) {
+  x <- as.character(x); x[is.na(x) | trimws(x) == ""] <- "(sin dato)"
+  n <- table(x); chicos <- names(n)[n < MIN_GRUPO]
+  x[x %in% chicos] <- "(otros)"
+  if (sum(x == "(otros)") < MIN_GRUPO) x[x == "(otros)"] <- NA
+  x
+}
+# Firma de la partición: dos campos con la misma firma separan a los archivos igual.
+firma <- function(g) { u <- unique(g[!is.na(g)]); paste(ifelse(is.na(g), "_", match(g, u)), collapse = ",") }
+# Clave de una familia continua: los valores numéricos (NA = "_").
+clave_numerica <- function(x) { v <- suppressWarnings(as.numeric(x)); paste(ifelse(is.na(v), "_", format(v, digits = 15)), collapse = ",") }
+
+# ----------------------------------------------------------------- lectura ----
+inv <- leer_tabla_validada(opc$inventario, c("cohorte", "archivo", "paciente", "condicion", "entra"))
+leer_yaml_tipos <- function(ruta) {
+  if (!file.exists(ruta)) stop("No existe el archivo de tipos: ", ruta, call. = FALSE)
+  y <- yaml::read_yaml(ruta)
+  tipos <- if (is.null(y$tipos)) list() else y$tipos
+  fams <- if (is.null(y$familias)) list() else y$familias
+  for (t in names(tipos)) {
+    r <- tipos[[t]]$rol
+    if (is.null(r) || !r %in% PRIORIDAD_ROL)
+      stop("tipos_variables.yaml: el tipo '", t, "' no tiene un rol válido (", paste(PRIORIDAD_ROL, collapse = ", "), ")", call. = FALSE)
+  }
+  for (cn in names(fams)) if (!fams[[cn]] %in% names(tipos))
+    stop("tipos_variables.yaml: el campo '", cn, "' tiene el tipo '", fams[[cn]], "', que no está declarado en 'tipos'", call. = FALSE)
+  list(tipos = tipos, familias = unlist(fams))
+}
+TIPOS <- leer_yaml_tipos(opc$tipos)
+
+# -------------------------------------------------------- pregunta 5 (capas) ----
+analizar_cohorte <- function(p) {
+  rutas <- file.path(opc$metadatos, paste0(c("crudo_archivos_", "crudo_bam_", "campos_"), p, ".tsv"))
+  for (r in rutas) if (!file.exists(r)) stop("No existe el archivo: ", r, call. = FALSE)
+  cr <- fread(rutas[1], colClasses = "character", na.strings = c("", "NA"))
+  bam <- fread(rutas[2], colClasses = "character", na.strings = c("", "NA"))
+  campos_info <- fread(rutas[3], na.strings = c("", "NA"))
+  if (!"file_id" %in% names(cr) || !"file_id" %in% names(bam)) stop(p, ": falta file_id en los crudos", call. = FALSE)
+  inv_p <- inv[cohorte == p & entra == "si"]
+  if (!nrow(inv_p)) stop(p, ": no hay archivos que entren en el inventario", call. = FALSE)
+  faltan <- setdiff(inv_p$archivo, cr$file_id)
+  if (length(faltan)) stop(p, ": ", length(faltan), " archivo(s) del inventario no están en crudo_archivos (p. ej., ",
+                           faltan[1], ")", call. = FALSE)
+  bam <- bam[!duplicated(file_id)]
+  tabla <- merge(cr, bam[, setdiff(names(bam), "bam_id"), with = FALSE], by = "file_id", all.x = TRUE, sort = FALSE)
+  tabla <- tabla[match(inv_p$archivo, file_id)]
+  campos <- setdiff(names(tabla), "file_id")
+
+  # Variables derivadas del código de la alícuota (TCGA; 17/11)
+  ruta_dis <- file.path(opc$diseno, paste0("diseno_", p, ".tsv"))
+  n_barcode <- 0L
+  if (file.exists(ruta_dis)) {
+    dis <- fread(ruta_dis, colClasses = "character")
+    if (all(c("file_id", "alicuota") %in% names(dis))) {
+      ali <- dis$alicuota[match(inv_p$archivo, dis$file_id)]
+      ok <- !is.na(ali) & grepl(RE_BARCODE_TCGA, ali)
+      n_barcode <- sum(ok)
+      if (n_barcode > 0) {
+        partes <- strsplit(ifelse(ok, ali, NA_character_), "-", fixed = TRUE)
+        pick <- function(i, desde, hasta) vapply(partes, function(z) if (length(z) == 7) substr(z[i], desde, hasta) else NA_character_, "")
+        tabla[, `derivada.vial` := pick(4, 3, 3)]
+        tabla[, `derivada.porcion` := pick(5, 1, 2)]
+        tabla[, `derivada.placa` := pick(6, 1, 4)]
+        campos <- c(campos, "derivada.vial", "derivada.porcion", "derivada.placa")
+      }
+    }
+  } else stop("No existe ", ruta_dis, call. = FALSE)
+  # Muestras en la alícuota (02/12, opción c): cuántas muestras lista el GDC para el archivo
+  # (cases.0.samples.N.sample_id con dato). En CPTAC hay alícuotas hechas con 2 o 3 trozos.
+  col_s <- grep("^cases[.]0[.]samples[.][0-9]+[.]sample_id$", names(tabla), value = TRUE)
+  if (length(col_s)) {
+    # con dato = ni NA ni texto vacío (un "" entre comillas en el TSV se lee como texto vacío, no como NA)
+    con_dato <- tabla[, lapply(.SD, function(z) !is.na(z) & trimws(z) != ""), .SDcols = col_s]
+    tabla[, `derivada.muestras_alicuota` := as.character(rowSums(as.matrix(con_dato)))]
+    campos <- c(campos, "derivada.muestras_alicuota")
+  }
+  es_derivada <- campos %in% names(ETAPA_DERIVADA)
+
+  # Control: la etapa calculada acá es la misma que la de explorar_metadatos_gdc.R
+  etapa <- ifelse(es_derivada, ETAPA_DERIVADA[campos], etapa_de(campos))
+  ci <- campos_info[match(campos, campos_info$campo)]
+  distinta <- !es_derivada & !is.na(ci$etapa) & ci$etapa != etapa
+  if (any(distinta)) stop(p, ": la etapa de ", sum(distinta), " campo(s) no coincide con campos_", p,
+                          ".tsv (p. ej., ", campos[distinta][1], ": ", ci$etapa[distinta][1], " contra ",
+                          etapa[distinta][1], "). Revisar ETAPAS.", call. = FALSE)
+  sin_info <- sum(!es_derivada & is.na(ci$etapa))
+  cond <- inv_p$condicion; pac <- inv_p$paciente
+
+  # Estado y tratamiento de cada campo
+  filas <- vector("list", length(campos)); grupos <- list(); valores <- list()
+  for (j in seq_along(campos)) {
+    cn <- campos[j]; x <- tabla[[cn]]; x[!is.na(x) & trimws(x) == ""] <- NA
+    v <- x[!is.na(x)]; nc <- length(v); nv <- uniqueN(v)
+    num <- nc > 0 && all(grepl(RE_NUMERO, v))
+    n <- length(x)   # "(sin dato)" es un grupo más (14/11): un solo valor con faltantes forma 2 grupos
+    estado <- if (nc == 0) "vacio" else if (nv == 1 && nc == n) "constante" else
+      if (!num && nv == nc && nc == n) "unico_por_archivo" else "varia"
+    trat <- if (estado != "varia") "" else if (!num || nv == 1) "grupos" else
+      if (nv <= MAX_VALORES_GRUPOS) "grupos y continuo" else "continuo"
+    clave_g <- NA_character_; clave_c <- NA_character_; k <- NA_integer_
+    if (grepl("grupos", trat)) {
+      g <- agrupar(x); k <- uniqueN(g[!is.na(g)])
+      if (k >= 2) { clave_g <- firma(g); grupos[[cn]] <- g }
+    }
+    if (grepl("continuo", trat) && nc >= 3) { clave_c <- clave_numerica(x); valores[[cn]] <- suppressWarnings(as.numeric(x)) }
+    filas[[j]] <- data.table(campo = cn, derivada = es_derivada[j], etapa = etapa[j], estado = estado,
+                             completos = nc, n_valores = nv, numerico = num, tratamiento = trat,
+                             grupos = k, clave_g = clave_g, clave_c = clave_c)
+  }
+  C <- rbindlist(filas)
+  C <- cbind(C, rol_de_campo(C$campo, C$derivada))
+  C[, motivo_campo := fifelse(estado == "vacio", "vacio",
+                       fifelse(estado == "constante", "constante",
+                       fifelse(estado == "unico_por_archivo", "un valor distinto por archivo",
+                       fifelse(is.na(clave_g) & is.na(clave_c), "menos de 2 grupos (o menos de 3 valores)", ""))))]
+  # Excepción declarada (02/12, opción d): downstream_analyses no forma familias (solo pregunta 5).
+  # Se aplica antes de armar las familias: así un campo de esa lista no se suma a la familia de
+  # un campo técnico con la misma partición.
+  posterior <- grepl(RE_ANALISIS_POSTERIOR, sin_bam(C$campo)) & C$motivo_campo == ""
+  C[posterior, `:=`(motivo_campo = MOTIVO_POSTERIOR, clave_g = NA_character_, clave_c = NA_character_)]
+  # Excepción declarada (02/12, opción c): los datos de la 2.ª y 3.ª muestra de una alícuota
+  # (samples.1, samples.2; orden arbitrario) solo en la 5; los resume derivada.muestras_alicuota.
+  otra <- grepl(RE_OTRA_MUESTRA, sin_bam(C$campo)) & C$motivo_campo == ""
+  C[otra, `:=`(motivo_campo = MOTIVO_OTRA_MUESTRA, clave_g = NA_character_, clave_c = NA_character_)]
+
+  # Familias (capa 1): por partición (grupos) y por valores (continuas)
+  armar_familias <- function(col_clave, prefijo, tipo) {
+    d <- data.table(campo = C$campo, clave = C[[col_clave]], rol = C$rol)[!is.na(clave)]
+    if (!nrow(d)) return(list(map = data.table(campo = character(0), familia = character(0)), fam = data.table()))
+    d[, familia := paste0(prefijo, .GRP), by = "clave"]
+    fam <- d[, .(tipo = tipo, n_campos = .N, representante = campo[which.min(nchar(campo))],
+                 campos = paste(campo, collapse = " ; "),
+                 roles = paste(PRIORIDAD_ROL[PRIORIDAD_ROL %in% rol], collapse = "+"),
+                 rol = PRIORIDAD_ROL[min(match(rol, PRIORIDAD_ROL))]), by = familia]
+    list(map = d[, .(campo, familia)], fam = fam)
+  }
+  FG <- armar_familias("clave_g", "G", "grupos"); FC <- armar_familias("clave_c", "C", "continua")
+  C <- merge(C, setnames(copy(FG$map), "familia", "familia_grupos"), by = "campo", all.x = TRUE, sort = FALSE)
+  C <- merge(C, setnames(copy(FC$map), "familia", "familia_continua"), by = "campo", all.x = TRUE, sort = FALSE)
+  C <- C[match(campos, campo)]
+  fam <- rbindlist(list(FG$fam, FC$fam), use.names = TRUE, fill = TRUE)
+  fam[, motivo_rol := ""]
+  for (i in seq_len(nrow(fam))) {
+    f <- fam$familia[i]
+    if (grepl("[+]", fam$roles[i])) { set(fam, i, "motivo_rol", paste0("prioridad (", fam$roles[i], "; punto 2.1)")); next }
+    cs <- C[(familia_grupos %in% f) | (familia_continua %in% f)]
+    set(fam, i, "motivo_rol", paste(unique(cs$motivo_rol[cs$rol == fam$rol[i]]), collapse = " / "))
+  }
+
+  # Particiones de referencia: identificadores de entidad (E12 / C3) y condición (V3)
+  ref_id <- c()
+  for (ent in names(ENTIDADES)) {
+    cand <- campos[!startsWith(campos, "bam.") & grepl(paste0("(^|[.])", ENTIDADES[[ent]], "$"), campos)]
+    if (length(cand)) {
+      cn <- cand[which.min(nchar(cand))]; g <- agrupar(tabla[[cn]])
+      if (uniqueN(g[!is.na(g)]) >= 2) ref_id[ent] <- firma(g)
+    }
+  }
+  motivo_familia <- function(f) {
+    fila <- fam[familia == f]
+    cs <- C[familia_grupos %in% f | familia_continua %in% f]$campo
+    if (fila$tipo == "grupos") {
+      g <- grupos[[cs[1]]]; fg <- firma(g)
+      if (length(ref_id) && fg %in% ref_id) return(paste0("identificador de ", names(ref_id)[match(fg, ref_id)]))
+      ok <- !is.na(g); tb <- table(g[ok], cond[ok])
+      if (ncol(tb) == 2) {
+        if (all(rowSums(tb > 0) == 1) && all(colSums(tb > 0) == 1)) return("idéntica a la condición")
+        tot <- colSums(tb)
+        for (cc in colnames(tb)) {
+          otra <- setdiff(colnames(tb), cc)
+          if (any(tb[, cc] == tot[cc] & tb[, otra] == 0)) return("anidada en la condición")
+        }
+      }
+    } else {
+      v <- valores[[cs[1]]]; conds <- unique(cond[!is.na(v)])
+      if (length(conds) == 1 && uniqueN(cond) == 2) return("anidada en la condición")
+    }
+    "ninguno"
+  }
+  motivos <- vapply(fam$familia, motivo_familia, ""); fam[, motivo_exclusion := unname(motivos)]
+
+  # Nivel (5c): paciente si en cada paciente con 2 o más archivos todos comparten el grupo o el valor
+  multi <- names(which(table(pac) >= 2))
+  nivel_familia <- function(f) {
+    fila <- fam[familia == f]; cs <- C[familia_grupos %in% f | familia_continua %in% f]$campo
+    if (!length(multi)) return("sin determinar")
+    x <- if (fila$tipo == "grupos") grupos[[cs[1]]] else as.character(valores[[cs[1]]])
+    x[is.na(x)] <- "(fuera)"
+    iguales <- vapply(multi, function(pp) uniqueN(x[pac == pp]) == 1, logical(1))
+    if (all(iguales)) "paciente" else "muestra"
+  }
+  niveles <- vapply(fam$familia, nivel_familia, ""); fam[, nivel := unname(niveles)]
+  fam[, `:=`(n_grupos = NA_integer_, grupo_mas_chico = NA_integer_, completos = NA_integer_)]
+  for (f in fam$familia) {
+    cs <- C[familia_grupos %in% f | familia_continua %in% f]$campo
+    if (fam[familia == f]$tipo == "grupos") {
+      tg <- table(grupos[[cs[1]]])
+      fam[familia == f, `:=`(n_grupos = length(tg), grupo_mas_chico = as.integer(min(tg)),
+                             completos = as.integer(sum(tg)))]
+    } else fam[familia == f, completos := sum(!is.na(valores[[cs[1]]]))]
+  }
+  fam[, bloque := c(tecnica = "técnico", patologia = "patología", administrativa = "administrativo",
+                    clinica = "solo pregunta 5 (clínica: las 4 de diseño van en bloque aparte, V2)")[rol]]
+  C[, rol_familia := fam$rol[match(fifelse(!is.na(familia_grupos), familia_grupos, familia_continua), fam$familia)]]
+  C[, motivo_exclusion := fifelse(motivo_campo != "", motivo_campo,
+                                  fam$motivo_exclusion[match(fifelse(!is.na(familia_grupos), familia_grupos, familia_continua), fam$familia)])]
+
+  # Tabla archivo x familia (entrada de la pregunta 14; solo familias que pasan la capa 1, sin la clínica)
+  pasan <- fam[motivo_exclusion %in% c("ninguno", "anidada en la condición") & rol != "clinica"]
+  af <- rbindlist(lapply(pasan$familia, function(f) {
+    cs <- C[familia_grupos %in% f | familia_continua %in% f]$campo
+    x <- if (pasan[familia == f]$tipo == "grupos") grupos[[cs[1]]] else as.character(valores[[cs[1]]])
+    data.table(cohorte = p, archivo = inv_p$archivo, condicion = cond, familia = f,
+               representante = pasan[familia == f]$representante, tipo = pasan[familia == f]$tipo, valor = x)
+  }))
+  list(campos = data.table(cohorte = p, C[, .(campo, derivada, etapa, estado, completos, n_valores, numerico,
+                                                      tratamiento, grupos, familia_grupos, familia_continua,
+                                                      motivo_exclusion, rol, motivo_rol, rol_familia)]),
+       familias = data.table(cohorte = p, fam), archivo_familia = af,
+       info = data.table(cohorte = p, archivos = nrow(inv_p), campos = length(campos),
+                         derivadas = sum(es_derivada), archivos_con_codigo_TCGA = n_barcode,
+                         campos_sin_fila_en_campos_tsv = sin_info))
+}
+
+res <- lapply(opc$proyectos, analizar_cohorte)
+C5b <- rbindlist(lapply(res, `[[`, "campos"))
+F5c <- rbindlist(lapply(res, `[[`, "familias"), fill = TRUE)
+AF <- rbindlist(lapply(res, `[[`, "archivo_familia"))
+INFO <- rbindlist(lapply(res, `[[`, "info"))
+
+# -------------------------------------------- 5d y control del YAML (V5, C5) ----
+F5c[, tipo_variable := NA_character_]
+if (length(TIPOS$familias)) {
+  for (cn in names(TIPOS$familias)) {
+    t <- TIPOS$familias[[cn]]; rol_t <- TIPOS$tipos[[t]]$rol
+    filas <- C5b[campo == cn]
+    if (!nrow(filas)) stop("tipos_variables.yaml: el campo '", cn, "' no existe en ninguna cohorte", call. = FALSE)
+    fs <- unique(na.omit(c(filas$familia_grupos, filas$familia_continua)))
+    if (!length(fs)) stop("tipos_variables.yaml: el campo '", cn, "' no forma familia en ninguna cohorte (",
+                          paste(unique(filas$motivo_exclusion), collapse = ", "), ")", call. = FALSE)
+    for (i in seq_len(nrow(filas))) for (f in na.omit(c(filas$familia_grupos[i], filas$familia_continua[i]))) {
+      fila <- F5c[cohorte == filas$cohorte[i] & familia == f]
+      if (fila$rol != rol_t)
+        stop(sprintf("tipos_variables.yaml (C5): la familia %s de %s (representante %s; campo del YAML %s, ruta %s) tiene rol '%s' y el tipo '%s' es de rol '%s'. Corregir el tipo en el YAML o declarar una excepción a la regla de la ruta.",
+                     f, filas$cohorte[i], fila$representante, cn, sin_bam(cn), fila$rol, t, rol_t), call. = FALSE)
+      previo <- fila$tipo_variable
+      if (!is.na(previo) && previo != t)
+        stop(sprintf("tipos_variables.yaml (C5): la familia %s de %s recibe dos tipos ('%s' y '%s')", f, filas$cohorte[i], previo, t), call. = FALSE)
+      F5c[cohorte == filas$cohorte[i] & familia == f, tipo_variable := t]
+    }
+  }
+}
+evaluables <- F5c[motivo_exclusion %in% c("ninguno", "anidada en la condición")]
+disp <- if (length(TIPOS$tipos)) rbindlist(lapply(names(TIPOS$tipos), function(t) {
+  rbindlist(lapply(opc$proyectos, function(p) {
+    r <- evaluables[cohorte == p & tipo_variable %in% t]
+    data.table(tipo = t, rol = TIPOS$tipos[[t]]$rol, cohorte = p,
+               familias = if (nrow(r)) paste(r$representante, collapse = " ; ") else "no disponible")
+  }))
+})) else data.table(tipo = character(0), rol = character(0), cohorte = character(0), familias = character(0))
+sin_tipo <- evaluables[is.na(tipo_variable), .(familias = as.character(.N)), by = .(cohorte, rol)]
+sin_tipo[, tipo := "(sin tipo)"]
+D5 <- rbindlist(list(disp, sin_tipo[, .(tipo, rol, cohorte, familias)]), use.names = TRUE)
+D5 <- if (nrow(D5)) dcast(D5, tipo + rol ~ cohorte, value.var = "familias", fill = "no disponible") else
+  data.table(tipo = character(0), rol = character(0))
+
+# ---------------------------------------------------------- tablas de la 5a ----
+estado_tab <- dcast(C5b, cohorte + rol ~ estado, fun.aggregate = length, value.var = "campo")
+rol_motivo <- merge(C5b[, .(campos = .N), by = .(cohorte, rol_familia = fifelse(is.na(rol_familia), rol, rol_familia), motivo_exclusion)],
+                    F5c[, .(familias = .N), by = .(cohorte, rol_familia = rol, motivo_exclusion)],
+                    by = c("cohorte", "rol_familia", "motivo_exclusion"), all = TRUE)
+rol_motivo[is.na(familias), familias := 0L]
+setorder(rol_motivo, cohorte, rol_familia, motivo_exclusion)
+# Cuántas familias entran en cada pregunta y bloque (C7). "todas" = en todas las versiones;
+# "solo_dentro" = anidadas en la condición (solo en las versiones dentro de cada condición, V3).
+contar <- function(d, regla) d[, .(todas = sum(motivo_exclusion == "ninguno"),
+                                   solo_dentro = sum(motivo_exclusion == "anidada en la condición"),
+                                   regla = regla), by = .(cohorte, bloque)]
+pasa <- F5c[motivo_exclusion %in% c("ninguno", "anidada en la condición") & rol != "clinica"]
+tec <- pasa[rol == "tecnica"]
+clin <- data.table(cohorte = opc$proyectos, bloque = "clínico (las 4 de diseño, V2/E2)",
+                   todas = length(CLINICAS_DISENO), solo_dentro = 0L)
+con_pregunta <- function(d, pregunta) { d <- copy(d); d[, pregunta := pregunta]; d }
+clin_r <- function(regla) { d <- copy(clin); d[, regla := regla]; d }
+preg <- rbindlist(list(
+  con_pregunta(rbindlist(list(contar(pasa, "técnicas, patología y administrativas; anidadas solo dentro de cada condición"),
+                              clin_r("bloque clínico aparte (V2)")), use.names = TRUE), "6, 7 y 13"),
+  con_pregunta(contar(tec, "solo técnicas; las anidadas no entran (V3)")[, solo_dentro := 0L], "10a"),
+  con_pregunta(contar(tec[nivel == "muestra"], "técnicas de nivel muestra; las anidadas no entran (V3)")[, solo_dentro := 0L], "10b (vía iii)"),
+  con_pregunta(rbindlist(list(tec[, .(todas = .N, solo_dentro = 0L, regla = "técnicas (entre tumores; las anidadas entran)"), by = .(cohorte, bloque)],
+                              clin_r("4 clínicas (V2)")), use.names = TRUE), "10d"),
+  con_pregunta(rbindlist(list(contar(tec, "técnicas; técnica contra técnica solo entre las señaladas (script 5)"),
+                              clin_r("4 clínicas (V2)")), use.names = TRUE), "14 (candidatas)")
+), use.names = TRUE, fill = TRUE)
+setcolorder(preg, c("cohorte", "pregunta", "bloque", "todas", "solo_dentro", "regla"))
+setorder(preg, cohorte)
+
+# ----------------------------------------------------------------- guardar ----
+guardar_tabla(INFO, opc$salida, "0_archivos_y_campos.tsv")
+guardar_tabla(estado_tab, opc$salida, "5a_campos_por_estado.tsv")
+guardar_tabla(rol_motivo, opc$salida, "5a_rol_por_motivo.tsv")
+guardar_tabla(preg, opc$salida, "5a_familias_por_pregunta.tsv")
+guardar_tabla(C5b, opc$salida, "5b_campos.tsv")
+cols5c <- c("cohorte", "familia", "tipo", "representante", "n_campos", "rol", "roles", "motivo_rol", "motivo_exclusion",
+            "nivel", "n_grupos", "grupo_mas_chico", "completos", "bloque", "tipo_variable", "campos")
+guardar_tabla(F5c[, cols5c, with = FALSE], opc$salida, "5c_familias.tsv")
+guardar_tabla(D5, opc$salida, "5d_disponibilidad.tsv")
+guardar_tabla(AF, opc$salida, "14base_archivo_por_familia.tsv")
+
+# ----------------------------------------------------------------- informe ----
+L <- character(0); add <- function(...) L <<- c(L, ...)
+add("EXPLORACIÓN v0.2 · SCRIPT 4 · VARIABLES (parte 2: pregunta 5)",
+    paste("Fecha:", format(Sys.time(), "%Y-%m-%d %H:%M")), "",
+    "Solo los archivos que entran (tumor primario y normal sólido). Este informe describe; no excluye archivos.",
+    "Tablas en tablas/ (valores completos).", "",
+    "Archivos y campos por cohorte (derivadas = placa, vial y porción del código de la alícuota de TCGA)",
+    "    [tablas/0_archivos_y_campos.tsv]:", tabla_txt(INFO), "",
+    "PREGUNTA 5. ¿Qué variables están registradas en cada cohorte y cuáles forman grupos?", "",
+    "5a. Campos por rol (capa 2) y estado (capa 1). varia = puede formar grupos o es numérico; un numérico es continuo",
+    "    aunque tenga un valor distinto por archivo (17/11) [tablas/5a_campos_por_estado.tsv]:", tabla_txt(estado_tab), "",
+    "5a. Rol de la familia (técnica > patología > clínica > administrativa, punto 2.1) por motivo de exclusión (capa 1):",
+    "    campos (para los que no forman familia, el rol del campo) y familias [tablas/5a_rol_por_motivo.tsv]:",
+    tabla_txt(rol_motivo),
+    paste0("    '", MOTIVO_POSTERIOR, "': campos de la lista de análisis que el GDC corrió después sobre el BAM"),
+    "    (downstream_analyses); el orden de la lista es arbitrario. Excepción declarada del 02/12: no forman familias.",
+    paste0("    '", MOTIVO_OTRA_MUESTRA, "': datos de la 2.ª y 3.ª muestra de una alícuota hecha con varias (samples.1,"),
+    "    samples.2); los resume la variable derivada 'derivada.muestras_alicuota' (1, 2 o 3). Excepción del 02/12.", "",
+    "5a. Familias que entran en cada pregunta, por bloque (C7). todas = en todas las versiones; solo_dentro = anidadas",
+    "    en la condición, solo en las versiones dentro de cada condición (V3) [tablas/5a_familias_por_pregunta.tsv]:",
+    tabla_txt(preg), "",
+    "5b. Una fila por campo: tablas/5b_campos.tsv", "",
+    "5c. Una fila por familia (nivel paciente/muestra, grupos, rol y motivo): tablas/5c_familias.tsv.",
+    "    Familias técnicas que pasan la capa 1:")
+for (p in opc$proyectos) {
+  t <- F5c[cohorte == p & rol == "tecnica" & motivo_exclusion %in% c("ninguno", "anidada en la condición"),
+           .(familia, tipo, representante, n_campos, nivel, n_grupos, grupo_mas_chico, motivo_exclusion)]
+  add(paste0("  ", p, ":"), tabla_txt(t), "")
+}
+add(sprintf("5d. Disponibilidad por tipo de variable y cohorte (%s; %d tipo(s) declarados; las familias sin tipo se cuentan",
+            opc$tipos, length(TIPOS$tipos)),
+    "    por rol en la fila '(sin tipo)') [tablas/5d_disponibilidad.tsv]:", tabla_txt(D5), "",
+    "Tabla archivo x familia para la pregunta 14 (script 5): tablas/14base_archivo_por_familia.tsv", "")
+# ============================================ PARTE 3: PREGUNTAS 6 Y 7 ========
+# Entradas nuevas (--metricas, carpeta tablas/ del script 2): 4base_extremos_por_archivo.tsv
+# (extremo de cada archivo por métrica y umbral, MAD simple y doble) y 2b_metricas_por_archivo.tsv.
+# Ítems: las familias de la 14base (técnicas, patología y administrativas que pasan la capa 1) y
+# las 4 clínicas de diseno_<cohorte>.tsv (V2, E2; bloque aparte). Idénticas e identificadores ya
+# no están (V3, E12). Anidadas en la condición: solo las versiones dentro de cada condición (V3).
+#
+# PREGUNTA 6 (¿los extremos se concentran en un grupo?). Por familia x grupo x métrica x umbral:
+#   "extremo" para señalar (V1): MAD doble si la cohorte x condición x métrica es asimétrica
+#   (usa_mad_doble del script 2, |Bowley| > 0,2), simple si no. Si la métrica es asimétrica en
+#   alguna condición, la fila "simple" va al lado, para leer.
+#   Señala: CMH exacta de una cola, estratos tumor / normal (V10); al lado Fisher de una cola con
+#   todos, solo tumores y solo normales; Breslow-Day como aviso. Familias continuas: A de van
+#   Elteren del valor del campo, extremos contra no extremos (E6).
+#   q: BH por cohorte x bloque x versión x métrica x umbral, sobre todos los grupos y familias
+#   continuas (V8). 6a = tabla completa; 6b = señalados (q < 0,05, versión V1).
+#   6c: nivel y tipo de cada familia van como columnas de la 6a y la 6b.
+# PREGUNTA 7 (¿algún grupo entero está corrido?). Por familia x métrica (las 11 del script 2):
+#   Señala: Kruskal-Wallis estratificado por la condición, p por permutación adaptativa (V10,
+#   E11); A de van Elteren por grupo (grupo contra el resto). Familias continuas: Spearman
+#   estratificado (E6). Al lado: todos, solo tumores, solo normales (7a, 7c).
+#   q: BH por cohorte x bloque x métrica (V8). 7b: q < 0,05, ordenadas por la mayor |A - 0,5|
+#   con eta2_H al lado (V11). 7d: cajas de las técnicas, 5 primeras por eta2_H y 5 primeras por
+#   |A - 0,5| (hasta 10 por cohorte).
+# ------------------------------------------------------------------------------
+cat(format(Sys.time(), "%H:%M:%S"), "parte 3: leyendo las métricas\n")
+METRICAS_7 <- c("pct_asignadas", "pct_sin_gen", "pct_sin_mapear", "pct_multimapeo", "pct_ambiguas", "frac_hebra2",
+                "lecturas_totales_M", "genes_detectados", "pct_mito", "pct_ribosomal", "pct_gen_top")
+col_ext <- c(paste0("extremo_", UMBRALES_EXTREMO), paste0("extremo_doble_", UMBRALES_EXTREMO))
+EXT <- leer_tabla_validada(file.path(opc$metricas, "4base_extremos_por_archivo.tsv"),
+                           c("cohorte", "archivo", "condicion", "entra", "metrica", "usa_mad_doble", col_ext))
+MET <- leer_tabla_validada(file.path(opc$metricas, "2b_metricas_por_archivo.tsv"),
+                           c("cohorte", "archivo", "entra", METRICAS_7), numericas = METRICAS_7)
+a_logico <- function(x) { x <- toupper(trimws(as.character(x))); ifelse(x %in% c("TRUE", "T"), TRUE, ifelse(x %in% c("FALSE", "F"), FALSE, NA)) }
+for (cn in c("usa_mad_doble", col_ext)) set(EXT, j = cn, value = a_logico(EXT[[cn]]))
+EXT <- EXT[entra == "si" & cohorte %in% opc$proyectos]; MET <- MET[entra == "si" & cohorte %in% opc$proyectos]
+
+# Ítems: familias de la 14base + las 4 clínicas de diseño
+fam_info <- F5c[, .(cohorte, familia, nivel, motivo_exclusion, bloque, tipo_variable)]
+VAR <- merge(AF, fam_info, by = c("cohorte", "familia"), all.x = TRUE, sort = FALSE)
+clin <- rbindlist(lapply(opc$proyectos, function(p) {
+  dis <- fread(file.path(opc$diseno, paste0("diseno_", p, ".tsv")), colClasses = "character", na.strings = c("", "NA"))
+  falta <- setdiff(c("file_id", CLINICAS_DISENO), names(dis))
+  if (length(falta)) stop("diseno_", p, ".tsv: faltan columnas ", paste(falta, collapse = ", "), call. = FALSE)
+  arch <- inv[cohorte == p & entra == "si"]
+  d <- dis[match(arch$archivo, file_id)]
+  rbindlist(lapply(CLINICAS_DISENO, function(v) {
+    x <- d[[v]]; num <- v == "edad_diagnostico"
+    data.table(cohorte = p, archivo = arch$archivo, condicion = arch$condicion, familia = paste0("clin.", v),
+               representante = v, tipo = if (num) "continua" else "grupos",
+               valor = if (num) x else agrupar(x), nivel = "paciente", motivo_exclusion = "ninguno",
+               bloque = "clínico (las 4 de diseño, V2/E2)", tipo_variable = NA_character_)
+  }))
+}))
+VAR <- rbindlist(list(VAR, clin), use.names = TRUE, fill = TRUE)
+VAR[, anidada := motivo_exclusion == "anidada en la condición"]
+
+# ------------------------------------------------------------- pregunta 6 ----
+cat(format(Sys.time(), "%H:%M:%S"), "parte 3: pregunta 6\n")
+fila6 <- function(ev, en, cond, anid) {
+  # ev = extremo (lógico), en = en el grupo (lógico), cond = condición. Devuelve la fila de pruebas.
+  ok <- !is.na(ev) & !is.na(en)
+  ev <- ev[ok]; en <- en[ok]; cond <- cond[ok]
+  f1 <- function(i) { if (!any(i) || !any(en[i]) || all(en[i])) return(list(razon_odds = NA_real_, p = NA_real_))
+                      fisher_2x2(sum(en[i] & ev[i]), sum(en[i] & !ev[i]), sum(!en[i] & ev[i]), sum(!en[i] & !ev[i]), "mayor") }
+  ft <- f1(cond == "tumor"); fn <- f1(cond == "normal")
+  fa <- if (anid) list(razon_odds = NA_real_, p = NA_real_) else f1(rep(TRUE, length(ev)))
+  cm <- if (anid) list(razon_odds = NA_real_, p = NA_real_) else cmh_exacta(ev, en, cond)
+  bd <- if (anid) list(p = NA_real_, motivo = "anidada (V3)") else breslow_day(ev, en, cond)
+  data.table(n_grupo = sum(en), tumores = sum(en & cond == "tumor"), normales = sum(en & cond == "normal"),
+             ext_grupo = sum(en & ev), ext_resto = sum(!en & ev),
+             or_senal = cm$razon_odds, p_senal = cm$p, or_todos = fa$razon_odds, p_todos = fa$p,
+             or_tumores = ft$razon_odds, p_tumores = ft$p, or_normales = fn$razon_odds, p_normales = fn$p,
+             p_breslow_day = bd$p, aviso_bd = if (!is.na(bd$p) && bd$p < 0.05) "efecto distinto entre condiciones" else "")
+}
+fila6_continua <- function(ev, x, cond, anid) {
+  ok <- !is.na(ev) & !is.na(x); ev <- ev[ok]; x <- x[ok]; cond <- cond[ok]
+  pa <- function(i) if (sum(ev[i]) && sum(!ev[i])) prob_A(x[i & ev], x[i & !ev]) else list(A = NA_real_, p = NA_real_)
+  at <- pa(cond == "tumor"); an <- pa(cond == "normal")
+  ve <- if (anid) list(A = NA_real_, p = NA_real_) else a_van_elteren(x, ev, cond)
+  to <- if (anid) list(A = NA_real_, p = NA_real_) else pa(rep(TRUE, length(x)))
+  data.table(n_grupo = length(x), tumores = sum(cond == "tumor"), normales = sum(cond == "normal"),
+             ext_grupo = sum(ev), ext_resto = 0L, A_senal = ve$A, p_senal = ve$p, A_todos = to$A, p_todos = to$p,
+             A_tumores = at$A, p_tumores = at$p, A_normales = an$A, p_normales = an$p)
+}
+R6 <- list()
+for (p in opc$proyectos) {
+  vp <- VAR[cohorte == p]; ep <- EXT[cohorte == p]
+  cat(format(Sys.time(), "%H:%M:%S"), "  pregunta 6:", p, "\n")
+  for (m in unique(ep$metrica)) {
+    em <- ep[metrica == m]
+    asim <- any(em$usa_mad_doble %in% TRUE)
+    for (u in UMBRALES_EXTREMO) {
+      simple <- em[[paste0("extremo_", u)]]; doble <- em[[paste0("extremo_doble_", u)]]
+      senal <- ifelse(em$usa_mad_doble %in% TRUE, doble, simple)
+      versiones <- if (asim) list(V1 = senal, simple = simple) else list(V1 = senal)
+      for (vn in names(versiones)) {
+        evv <- versiones[[vn]]
+        if (!any(evv %in% TRUE)) next   # sin extremos con este umbral: nada que concentrar
+        for (f in unique(vp$familia)) {
+          vf <- vp[familia == f]; i <- match(vf$archivo, em$archivo)
+          ev <- evv[i]; cond <- vf$condicion; anid <- vf$anidada[1]
+          base <- data.table(cohorte = p, bloque = vf$bloque[1], familia = f, representante = vf$representante[1],
+                             tipo = vf$tipo[1], nivel = vf$nivel[1], tipo_variable = vf$tipo_variable[1],
+                             motivo_familia = vf$motivo_exclusion[1], metrica = m, umbral = u, version = vn)
+          if (vf$tipo[1] == "grupos") {
+            for (g in sort(unique(na.omit(vf$valor))))
+              R6[[length(R6) + 1]] <- cbind(base, grupo = g, fila6(ev, vf$valor == g, cond, anid))
+          } else {
+            R6[[length(R6) + 1]] <- cbind(base, grupo = "(continua)", fila6_continua(ev, suppressWarnings(as.numeric(vf$valor)), cond, anid))
+          }
+        }
+      }
+    }
+  }
+}
+T6 <- rbindlist(R6, fill = TRUE)
+if (nrow(T6)) {
+  T6[, `:=`(q_senal = ajustar_bh(p_senal), q_todos = ajustar_bh(p_todos), q_tumores = ajustar_bh(p_tumores),
+            q_normales = ajustar_bh(p_normales)), by = .(cohorte, bloque, version, metrica, umbral)]
+  setcolorder(T6, c("cohorte", "bloque", "familia", "representante", "tipo", "nivel", "tipo_variable", "motivo_familia",
+                    "grupo", "metrica", "umbral", "version"))
+}
+T6b <- if (nrow(T6)) T6[version == "V1" & !is.na(q_senal) & q_senal < 0.05 & n_grupo >= MIN_GRUPO] else T6
+if (nrow(T6b)) setorder(T6b, cohorte, bloque, metrica, umbral, q_senal)
+
+# ------------------------------------------------------------- pregunta 7 ----
+cat(format(Sys.time(), "%H:%M:%S"), "parte 3: pregunta 7 (permutaciones)\n")
+R7 <- list(); R7g <- list()
+for (p in opc$proyectos) {
+  vp <- VAR[cohorte == p]; mp <- MET[cohorte == p]
+  fams <- unique(vp[, .(familia, tipo, bloque, anidada)])
+  for (m in METRICAS_7) {
+    for (bl in unique(fams$bloque)) {
+      fb <- fams[bloque == bl]
+      n_perm <- sum(fb$tipo == "grupos" & !fb$anidada); maxm <- max_mezclas_tabla(n_perm); k_orden <- 0L
+      for (f in fb$familia) {
+        vf <- vp[familia == f]; y <- mp[[m]][match(vf$archivo, mp$archivo)]; cond <- vf$condicion; anid <- vf$anidada[1]
+        base <- data.table(cohorte = p, bloque = bl, familia = f, representante = vf$representante[1], tipo = vf$tipo[1],
+                           nivel = vf$nivel[1], tipo_variable = vf$tipo_variable[1], motivo_familia = vf$motivo_exclusion[1],
+                           metrica = m)
+        t_ <- cond == "tumor"; n_ <- cond == "normal"
+        if (vf$tipo[1] == "grupos") {
+          g <- vf$valor
+          if (!anid) { k_orden <- k_orden + 1L; ks <- kw_estratificado(y, g, cond, maxm, semilla_prueba(k_orden)) } else
+            ks <- list(H = NA_real_, gl = NA_integer_, eta2_H = NA_real_, p = NA_real_, n_mezclas = 0L)
+          et <- if (anid) list(eta2_H = NA_real_, p = NA_real_) else eta2_h(y, g)
+          eu <- eta2_h(y[t_], g[t_]); en <- eta2_h(y[n_], g[n_])
+          gr <- rbindlist(lapply(sort(unique(na.omit(g))), function(gg) {
+            en_g <- g == gg
+            ve <- if (anid) list(A = NA_real_, p = NA_real_) else a_van_elteren(y, en_g, cond)
+            a_t <- if (any(en_g & t_, na.rm = TRUE) && any(!en_g & t_, na.rm = TRUE)) prob_A(y[en_g & t_], y[!en_g & t_])$A else NA_real_
+            a_n <- if (any(en_g & n_, na.rm = TRUE) && any(!en_g & n_, na.rm = TRUE)) prob_A(y[en_g & n_], y[!en_g & n_])$A else NA_real_
+            data.table(grupo = gg, n = sum(en_g, na.rm = TRUE), tumores = sum(en_g & t_, na.rm = TRUE),
+                       normales = sum(en_g & n_, na.rm = TRUE), mediana = median(y[en_g %in% TRUE], na.rm = TRUE),
+                       A_senal = ve$A, p_A = ve$p, A_tumores = a_t, A_normales = a_n)
+          }))
+          R7g[[length(R7g) + 1]] <- cbind(base, gr)
+          dmax <- if (anid) suppressWarnings(max(abs(c(gr$A_tumores, gr$A_normales) - 0.5), na.rm = TRUE)) else
+            suppressWarnings(max(abs(gr$A_senal - 0.5), na.rm = TRUE))
+          imax <- if (is.finite(dmax)) which.max(abs((if (anid) pmax(gr$A_tumores, gr$A_normales, na.rm = TRUE) else gr$A_senal) - 0.5)) else NA
+          R7[[length(R7) + 1]] <- cbind(base, data.table(
+            n_grupos = nrow(gr), medida = "eta2_H", efecto_senal = ks$eta2_H, p_senal = ks$p, n_mezclas = ks$n_mezclas,
+            efecto_todos = et$eta2_H, p_todos = et$p, efecto_tumores = eu$eta2_H, p_tumores = eu$p,
+            efecto_normales = en$eta2_H, p_normales = en$p,
+            max_dist_A = if (is.finite(dmax)) dmax else NA_real_, grupo_mas_corrido = if (is.na(imax)) NA_character_ else gr$grupo[imax]))
+        } else {
+          x <- suppressWarnings(as.numeric(vf$valor))
+          se <- if (anid) list(rho = NA_real_, rho2 = NA_real_, p = NA_real_) else spearman_estratificado(x, y, cond)
+          so <- if (anid) list(rho = NA_real_, p = NA_real_) else spearman(x, y)
+          st <- spearman(x[t_], y[t_]); sn <- spearman(x[n_], y[n_])
+          R7[[length(R7) + 1]] <- cbind(base, data.table(
+            n_grupos = NA_integer_, medida = "rho (estratificado)", efecto_senal = se$rho, p_senal = se$p, n_mezclas = 0L,
+            efecto_todos = so$rho, p_todos = so$p, efecto_tumores = st$rho, p_tumores = st$p,
+            efecto_normales = sn$rho, p_normales = sn$p, max_dist_A = NA_real_, grupo_mas_corrido = NA_character_))
+        }
+      }
+    }
+  }
+}
+T7 <- rbindlist(R7, fill = TRUE); T7g <- rbindlist(R7g, fill = TRUE)
+if (nrow(T7)) {
+  T7[, `:=`(q_senal = ajustar_bh(p_senal), q_todos = ajustar_bh(p_todos), q_tumores = ajustar_bh(p_tumores),
+            q_normales = ajustar_bh(p_normales)), by = .(cohorte, bloque, metrica)]
+  T7[, categoria := ifelse(medida == "eta2_H", categoria_eta2(efecto_senal), categoria_eta2(efecto_senal^2))]
+}
+T7b <- if (nrow(T7)) T7[!is.na(q_senal) & q_senal < 0.05] else T7
+if (nrow(T7b)) { T7b[, orden := fifelse(is.na(max_dist_A), abs(efecto_senal) / 2, max_dist_A)]; setorder(T7b, cohorte, bloque, -orden); T7b[, orden := NULL] }
+
+# 7d: figuras de cajas (técnicas señaladas; 5 por eta2_H y 5 por |A - 0,5|, hasta 10 por cohorte)
+figs7 <- character(0)
+for (p in opc$proyectos) {
+  s <- T7b[cohorte == p & bloque == "técnico" & tipo == "grupos"]
+  if (!nrow(s)) next
+  elegidas <- unique(rbind(head(s[order(-efecto_senal)], 5), head(s[order(-max_dist_A)], 5))[, .(familia, representante, metrica)])
+  for (k in seq_len(nrow(elegidas))) {
+    f <- elegidas$familia[k]; m <- elegidas$metrica[k]
+    vf <- VAR[cohorte == p & familia == f]; y <- MET[cohorte == p][[m]][match(vf$archivo, MET[cohorte == p]$archivo)]
+    nombre <- sprintf("7d_%s_%s_%s", p, f, m)
+    figs7 <- c(figs7, guardar_figura(function() {
+      par(mar = c(9, 5, 4, 1))
+      g <- factor(vf$valor)
+      boxplot(y ~ g, las = 2, xlab = "", ylab = m, outline = FALSE, col = "grey90",
+              main = sprintf("%s · %s\n%s", p, elegidas$representante[k], m), cex.main = 0.8, cex.axis = 0.7)
+      stripchart(y ~ g, vertical = TRUE, method = "jitter", add = TRUE, pch = ifelse(vf$condicion == "tumor", 16, 1),
+                 col = ifelse(vf$condicion == "tumor", "firebrick", "steelblue"), cex = 0.6)
+      legend("topright", c("tumor", "normal"), pch = c(16, 1), col = c("firebrick", "steelblue"), cex = 0.7, bty = "n")
+    }, opc$salida, nombre)[1])
+  }
+}
+
+# ----------------------------------------------------- guardar e informar ----
+guardar_tabla(T6, opc$salida, "6a_concentracion_extremos.tsv")
+guardar_tabla(T6b, opc$salida, "6b_grupos_senalados.tsv")
+guardar_tabla(T7, opc$salida, "7a_familias_por_metrica.tsv")
+guardar_tabla(T7g, opc$salida, "7a_grupos_por_metrica.tsv")
+guardar_tabla(T7b, opc$salida, "7b_familias_senaladas.tsv")
+res6 <- if (nrow(T6b)) T6b[, .(grupos_senalados = .N, familias = uniqueN(familia)), by = .(cohorte, bloque)] else data.table()
+res7 <- if (nrow(T7b)) T7b[, .(pares_familia_metrica = .N, familias = uniqueN(familia)), by = .(cohorte, bloque)] else data.table()
+guardar_tabla(res6, opc$salida, "6b_resumen.tsv"); guardar_tabla(res7, opc$salida, "7b_resumen.tsv")
+add("PREGUNTA 6. ¿Los extremos se concentran en algún grupo? (V1, V8, V10, E6)",
+    "    Señala: CMH exacta de una cola (estratos tumor/normal); continuas: A de van Elteren. Extremo para señalar: MAD doble",
+    "    donde la métrica es asimétrica (|Bowley| > 0,2), simple en el resto (V1; filas 'simple' al lado). q: BH por cohorte x",
+    "    bloque x versión x métrica x umbral. Anidadas: solo Fisher dentro de cada condición (V3). Tabla completa:",
+    "    [tablas/6a_concentracion_extremos.tsv]. Columnas nivel y tipo_variable = salida 6c.",
+    "6b. Grupos señalados (versión V1, q < 0,05, >= 3 archivos), por cohorte y bloque [tablas/6b_resumen.tsv]:", tabla_txt(res6), "",
+    "    Detalle [tablas/6b_grupos_senalados.tsv]; primeras 25 filas técnicas por cohorte (por q):")
+for (p in opc$proyectos) {
+  t <- if (nrow(T6b)) head(T6b[cohorte == p & bloque == "técnico"][order(q_senal)], 25) else T6b
+  add(paste0("  ", p, ":"), tabla_txt(if (nrow(t)) t[, .(representante, grupo, metrica, umbral, n_grupo, tumores, normales,
+                                                          ext_grupo, ext_resto, or_senal, q_senal, aviso_bd)] else t), "")
+}
+add("PREGUNTA 7. ¿Algún grupo entero está corrido? (V10, V11, E6, E11)",
+    "    Señala: Kruskal-Wallis estratificado por la condición (p por permutación adaptativa) y, por grupo, A de van Elteren;",
+    "    continuas: Spearman estratificado. q: BH por cohorte x bloque x métrica. Versiones todos / tumores / normales al lado",
+    "    (7c). Tabla por familia: [tablas/7a_familias_por_metrica.tsv]",
+    "    Tabla por grupo (n, mediana, A de van Elteren, A dentro de cada condición): [tablas/7a_grupos_por_metrica.tsv]",
+    "7b. Familias señaladas (q < 0,05), ordenadas por la mayor |A - 0,5| (V11) [tablas/7b_resumen.tsv]:", tabla_txt(res7), "",
+    "    Detalle [tablas/7b_familias_senaladas.tsv]; primeras 25 técnicas por cohorte:")
+for (p in opc$proyectos) {
+  t <- if (nrow(T7b)) head(T7b[cohorte == p & bloque == "técnico"], 25) else T7b
+  add(paste0("  ", p, ":"), tabla_txt(if (nrow(t)) t[, .(representante, metrica, medida, efecto_senal, categoria, q_senal,
+                                                          max_dist_A, grupo_mas_corrido, n_mezclas)] else t), "")
+}
+add("7d. Figuras de cajas (figuras/7d_*.png y .pdf):", if (length(figs7)) paste("   ", figs7) else "    (ninguna: sin familias técnicas señaladas)", "")
+writeLines(L, file.path(opc$salida, "variables.txt"), useBytes = TRUE)
+writeLines(capture.output(sessionInfo()), file.path(opc$salida, "sessionInfo_variables.txt"))
+
+# ======================================================== FIN DE LA PARTE 3 ====
+cat(format(Sys.time(), "%H:%M:%S"), "Listo (partes 2 y 3: preguntas 5, 6 y 7). Informe en", file.path(opc$salida, "variables.txt"), "\n")

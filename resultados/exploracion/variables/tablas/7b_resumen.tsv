@@ -1,0 +1,9 @@
+cohorte	bloque	pares_familia_metrica	familias
+CPTAC-3	administrativo	179	30
+CPTAC-3	clínico (las 4 de diseño, V2/E2)	23	4
+CPTAC-3	patología	5	1
+CPTAC-3	técnico	133	22
+TCGA-LUAD	administrativo	131	34
+TCGA-LUAD	clínico (las 4 de diseño, V2/E2)	8	3
+TCGA-LUAD	patología	25	3
+TCGA-LUAD	técnico	413	54
