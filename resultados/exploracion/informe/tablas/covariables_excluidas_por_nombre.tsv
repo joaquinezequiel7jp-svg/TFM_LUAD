@@ -1,0 +1,5 @@
+cohorte	familia	representante	motivo
+TCGA-LUAD	G3	bam.updated_datetime	campo terminado en _id o _uuid (punto 8)
+TCGA-LUAD	G496	cases.0.samples.0.pathology_report_uuid	campo terminado en _id o _uuid (punto 8)
+TCGA-LUAD	G512	cases.0.tissue_source_site.bcr_id	campo terminado en _id o _uuid (punto 8)
+TCGA-LUAD	G513	cases.0.tissue_source_site.code	campo terminado en _id o _uuid (punto 8)

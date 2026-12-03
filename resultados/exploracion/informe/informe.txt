@@ -1,0 +1,372 @@
+EXPLORACIÓN v0.2 · SCRIPT 5 · INFORME (preguntas 4, 8, 9, 14 y covariables)
+Fecha: 2026-12-02 22:23
+
+Solo los archivos que entran. Describe; no excluye. Tablas en tablas/.
+
+PREGUNTA 4. Archivos extremos (versión V1) y atípicos en la expresión, con el mismo umbral (punto 1)
+4a. Por umbral y cohorte [tablas/4a_archivos_extremos.tsv]:
+ umbral cohorte   archivos atipicos en_destino
+ 2.5    CPTAC-3   121      12       81        
+ 2.5    TCGA-LUAD 126      26       81        
+ 3.5    CPTAC-3    56       4       37        
+ 3.5    TCGA-LUAD  59      13       42        
+ 5.0    CPTAC-3    30       1       16        
+ 5.0    TCGA-LUAD  35      10       27        
+
+4b. Peso de cada métrica: Fisher de una cola (extremo contra atípico); q por cohorte x condición x umbral
+    [tablas/4b_peso_metricas.tsv]; filas con q < 0,05:
+ umbral cohorte   condicion metrica          ext_ati ext_no_ati razon_odds q           
+ 2.5    TCGA-LUAD tumor     genes_detectados 11       2         102.007503 1.480609e-11
+ 2.5    TCGA-LUAD tumor     pct_sin_gen      15      12          27.510091 1.480609e-11
+ 2.5    TCGA-LUAD tumor     pct_ambiguas     16      19          19.289236 5.252475e-11
+ 2.5    TCGA-LUAD tumor     pct_asignadas    15      20          16.315687 7.027397e-10
+ 2.5    TCGA-LUAD tumor     pct_multimapeo    9      16           9.531237 2.796314e-05
+ 2.5    TCGA-LUAD tumor     pct_gen_top       7      21           5.206522 3.178864e-03
+ 2.5    TCGA-LUAD tumor     pct_sin_mapear    7      29           3.708913 1.262401e-02
+ 2.5    TCGA-LUAD tumor     pct_ribosomal     6      24           3.751376 1.707969e-02
+ 3.5    TCGA-LUAD tumor     pct_sin_gen      12       8         219.100613 1.352096e-15
+ 3.5    TCGA-LUAD tumor     pct_ambiguas     11       8         151.645846 4.845517e-14
+ 3.5    TCGA-LUAD tumor     pct_asignadas    12      16         111.205298 1.038543e-13
+ 3.5    TCGA-LUAD tumor     genes_detectados  4       0                Inf 1.369693e-06
+ 3.5    TCGA-LUAD tumor     pct_sin_mapear    5      18          12.676490 6.037608e-04
+ 3.5    TCGA-LUAD tumor     pct_gen_top       3       4          28.902523 1.219668e-03
+ 3.5    TCGA-LUAD tumor     pct_multimapeo    3      11          10.537914 8.359675e-03
+ 3.5    TCGA-LUAD tumor     pct_ribosomal     3      11          10.537914 8.359675e-03
+ 5.0    TCGA-LUAD tumor     pct_ambiguas     10       6                Inf 3.532857e-16
+ 5.0    TCGA-LUAD tumor     pct_sin_gen      10       7                Inf 4.289898e-16
+ 5.0    TCGA-LUAD tumor     pct_asignadas    10      14                Inf 2.884131e-14
+ 5.0    TCGA-LUAD tumor     pct_ribosomal     2       6          19.505054 2.404133e-02
+ 5.0    TCGA-LUAD tumor     pct_sin_mapear    2      10          11.709247 4.340704e-02
+
+4c. Cuántos saldrían: extremo en alguna métrica de destino, otra clase de hebra y la unión; pares perdidos (punto 3)
+    [tablas/4c_saldrian_por_umbral.tsv]:
+ umbral cohorte   archivos entran salen_extremo_destino salen_otra_hebra salen_union pares_totales pares_perdidos
+ 2.5    TCGA-LUAD todos    550    81                    23               81           53           12            
+ 2.5    TCGA-LUAD tumor    496    73                    23               73           53           12            
+ 2.5    TCGA-LUAD normal    54     8                     0                8           53           12            
+ 2.5    TCGA-LUAD pareados 116    23                    10               23           53           12            
+ 2.5    CPTAC-3   todos    443    81                     0               81          215           69            
+ 2.5    CPTAC-3   tumor    228    39                     0               39          215           69            
+ 2.5    CPTAC-3   normal   215    42                     0               42          215           69            
+ 2.5    CPTAC-3   pareados 430    81                     0               81          215           69            
+ 3.5    TCGA-LUAD todos    550    42                    23               42           53            5            
+ 3.5    TCGA-LUAD tumor    496    39                    23               39           53            5            
+ 3.5    TCGA-LUAD normal    54     3                     0                3           53            5            
+ 3.5    TCGA-LUAD pareados 116    15                    10               15           53            5            
+ 3.5    CPTAC-3   todos    443    37                     0               37          215           34            
+ 3.5    CPTAC-3   tumor    228    17                     0               17          215           34            
+ 3.5    CPTAC-3   normal   215    20                     0               20          215           34            
+ 3.5    CPTAC-3   pareados 430    37                     0               37          215           34            
+ 5.0    TCGA-LUAD todos    550    27                    23               27           53            2            
+ 5.0    TCGA-LUAD tumor    496    26                    23               26           53            2            
+ 5.0    TCGA-LUAD normal    54     1                     0                1           53            2            
+ 5.0    TCGA-LUAD pareados 116    12                    10               12           53            2            
+ 5.0    CPTAC-3   todos    443    16                     0               16          215           15            
+ 5.0    CPTAC-3   tumor    228     6                     0                6          215           15            
+ 5.0    CPTAC-3   normal   215    10                     0               10          215           15            
+ 5.0    CPTAC-3   pareados 430    16                     0               16          215           15            
+
+4d. Regla del archivo extremo (b): extremo en una métrica de destino con peso (4b, q < 0,05) en su cohorte y condición.
+    Umbral elegido el 02/12: 5 MAD. Por cohorte, condición y umbral; 'agrega' = sale con este umbral y no con el siguiente
+    más alto. Regla de la hebra (confirmada el 02/12): 'hebra_no_regla_b' = salen por otra clase de hebra y no por la
+    regla b; 'salen_union' y 'pares_perdidos_union' = las dos reglas juntas [tablas/4d_resumen.tsv]:
+ cohorte   condicion umbral salen agrega_frente_al_siguiente agregados_atipicos agregados_con_par pares_perdidos_cohorte salen_otra_hebra hebra_no_regla_b salen_union pares_perdidos_union
+ TCGA-LUAD tumor     2.5    73    34                          4                  3                5                      23               0                73          5                   
+ TCGA-LUAD normal    2.5     0     0                          0                  0                5                       0               0                 0          5                   
+ TCGA-LUAD tumor     3.5    39    13                          0                  1                2                      23               0                39          2                   
+ TCGA-LUAD normal    3.5     0     0                          0                  0                2                       0               0                 0          2                   
+ TCGA-LUAD tumor     5.0    26    26                         10                 11                1                      23               0                26          1                   
+ TCGA-LUAD normal    5.0     0     0                          0                  0                1                       0               0                 0          1                   
+ CPTAC-3   tumor     2.5     0     0                          0                  0                0                       0               0                 0          0                   
+ CPTAC-3   normal    2.5     0     0                          0                  0                0                       0               0                 0          0                   
+ CPTAC-3   tumor     3.5     0     0                          0                  0                0                       0               0                 0          0                   
+ CPTAC-3   normal    3.5     0     0                          0                  0                0                       0               0                 0          0                   
+ CPTAC-3   tumor     5.0     0     0                          0                  0                0                       0               0                 0          0                   
+ CPTAC-3   normal    5.0     0     0                          0                  0                0                       0               0                 0          0                   
+    Atípicos atrapados: umbral del extremo x umbral del atípico [tablas/4d_captura.tsv]:
+ cohorte   condicion umbral_extremo umbral_atipico salen salen_atipicos atipicos atrapados
+ TCGA-LUAD tumor     2.5            2.5            73    19             35       19       
+ TCGA-LUAD tumor     2.5            3.5            73    13             15       13       
+ TCGA-LUAD tumor     2.5            5.0            73    10             10       10       
+ TCGA-LUAD normal    2.5            2.5             0     0              7        0       
+ TCGA-LUAD normal    2.5            3.5             0     0              2        0       
+ TCGA-LUAD normal    2.5            5.0             0     0              1        0       
+ TCGA-LUAD tumor     3.5            2.5            39    15             35       15       
+ TCGA-LUAD tumor     3.5            3.5            39    12             15       12       
+ TCGA-LUAD tumor     3.5            5.0            39    10             10       10       
+ TCGA-LUAD normal    3.5            2.5             0     0              7        0       
+ TCGA-LUAD normal    3.5            3.5             0     0              2        0       
+ TCGA-LUAD normal    3.5            5.0             0     0              1        0       
+ TCGA-LUAD tumor     5.0            2.5            26    15             35       15       
+ TCGA-LUAD tumor     5.0            3.5            26    12             15       12       
+ TCGA-LUAD tumor     5.0            5.0            26    10             10       10       
+ TCGA-LUAD normal    5.0            2.5             0     0              7        0       
+ TCGA-LUAD normal    5.0            3.5             0     0              2        0       
+ TCGA-LUAD normal    5.0            5.0             0     0              1        0       
+ CPTAC-3   tumor     2.5            2.5             0     0             10        0       
+ CPTAC-3   tumor     2.5            3.5             0     0              4        0       
+ CPTAC-3   tumor     2.5            5.0             0     0              3        0       
+ CPTAC-3   normal    2.5            2.5             0     0             19        0       
+ CPTAC-3   normal    2.5            3.5             0     0             12        0       
+ CPTAC-3   normal    2.5            5.0             0     0              6        0       
+ CPTAC-3   tumor     3.5            2.5             0     0             10        0       
+ CPTAC-3   tumor     3.5            3.5             0     0              4        0       
+ CPTAC-3   tumor     3.5            5.0             0     0              3        0       
+ CPTAC-3   normal    3.5            2.5             0     0             19        0       
+ CPTAC-3   normal    3.5            3.5             0     0             12        0       
+ CPTAC-3   normal    3.5            5.0             0     0              6        0       
+ CPTAC-3   tumor     5.0            2.5             0     0             10        0       
+ CPTAC-3   tumor     5.0            3.5             0     0              4        0       
+ CPTAC-3   tumor     5.0            5.0             0     0              3        0       
+ CPTAC-3   normal    5.0            2.5             0     0             19        0       
+ CPTAC-3   normal    5.0            3.5             0     0             12        0       
+ CPTAC-3   normal    5.0            5.0             0     0              6        0       
+    Archivos que salen con algún umbral o por la hebra, con placa, par y atípico [tablas/4d_por_archivo.tsv]
+
+PREGUNTA 8b. Archivos de los pacientes repetidos, con los campos que difieren en todos ellos (punto 4)
+    32 archivos; campos elegidos por el script: 110 [tablas/8b_campos_elegidos.tsv]
+    Tabla [tablas/8b_archivos_repetidos.tsv]
+    Columna sale_por_exclusion_tecnica: TRUE si el archivo sale del conjunto de análisis por alguno de los dos criterios
+    técnicos de exclusión (decisión c): (1) regla del archivo extremo: extremo (más de 5 MAD de la mediana de su
+    cohorte y condición) en al menos una métrica de destino con peso en su cohorte y condición (4b); o (2) regla de la
+    hebra: su clase de hebra no es la mayoritaria de su cohorte.
+    Por paciente: archivos, cuántos salen por exclusión técnica y cuántos quedan; 'se_aplica_d' = le queda más de uno y
+    se elige con la decisión d (orden: fuera de grupos señalados por 6 o 7; más lecturas; primero por identificador)
+    [tablas/8b_quedan_por_paciente.tsv]:
+ cohorte   paciente     condicion pareado archivos salen_por_exclusion_tecnica quedan se_aplica_d
+ TCGA-LUAD TCGA-44-2656 tumor     no      3        2                           1      FALSE      
+ TCGA-LUAD TCGA-44-2662 tumor     si      3        2                           1      FALSE      
+ TCGA-LUAD TCGA-44-2665 tumor     si      3        2                           1      FALSE      
+ TCGA-LUAD TCGA-44-2666 tumor     no      3        2                           1      FALSE      
+ TCGA-LUAD TCGA-44-2668 tumor     si      3        2                           1      FALSE      
+ TCGA-LUAD TCGA-44-3917 tumor     no      2        2                           0      FALSE      
+ TCGA-LUAD TCGA-44-3918 tumor     no      3        2                           1      FALSE      
+ TCGA-LUAD TCGA-44-4112 tumor     no      3        2                           1      FALSE      
+ TCGA-LUAD TCGA-44-5645 tumor     si      3        2                           1      FALSE      
+ TCGA-LUAD TCGA-44-6147 tumor     si      3        2                           1      FALSE      
+ TCGA-LUAD TCGA-44-6775 tumor     no      3        2                           1      FALSE      
+
+PREGUNTA 9. Anotaciones con extremo y atípico [tablas/9b_anotaciones_cruzadas.tsv]
+9c. Fisher descriptivo de dos colas, categorías con >= 3 archivos; no decide [tablas/9c_fisher_anotaciones.tsv]:
+ cohorte   categoria                                                                   umbral contra          anotados anotados_con resto_con razon_odds p_valor      q          
+ TCGA-LUAD Synchronous malignancy                                                      3.5    extremo_destino 17       1            41         0.7503772 1.0000000000 1.000000000
+ TCGA-LUAD Synchronous malignancy                                                      3.5    atipico         17       0            17         0.0000000 1.0000000000 1.000000000
+ TCGA-LUAD Neoadjuvant therapy                                                         3.5    extremo_destino  5       0            42         0.0000000 1.0000000000 1.000000000
+ TCGA-LUAD Neoadjuvant therapy                                                         3.5    atipico          5       0            17         0.0000000 1.0000000000 1.000000000
+ TCGA-LUAD Prior malignancy                                                            3.5    extremo_destino 56       5            37         1.2104529 0.6031489233 1.000000000
+ TCGA-LUAD Prior malignancy                                                            3.5    atipico         56       1            16         0.5436619 1.0000000000 1.000000000
+ TCGA-LUAD History of acceptable prior treatment related to a prior/other malignancy   3.5    extremo_destino  7       0            42         0.0000000 1.0000000000 1.000000000
+ TCGA-LUAD History of acceptable prior treatment related to a prior/other malignancy   3.5    atipico          7       0            17         0.0000000 1.0000000000 1.000000000
+ TCGA-LUAD History of unacceptable prior treatment related to a prior/other malignancy 3.5    extremo_destino 10       4            38         8.7308282 0.0044236859 0.031850539
+ TCGA-LUAD History of unacceptable prior treatment related to a prior/other malignancy 3.5    atipico         10       1            16         3.6230078 0.2713844567 0.814153370
+ TCGA-LUAD Qualification metrics changed                                               3.5    extremo_destino  3       3            39               Inf 0.0004162723 0.004995268
+ TCGA-LUAD Qualification metrics changed                                               3.5    atipico          3       1            16        16.2807924 0.0900494958 0.324178185
+    (en la tabla, los tres umbrales)
+
+9d. Decisión e (02/12, opción iv): sale el archivo con una anotación de estas categorías (el tejido medido no representa
+    un adenocarcinoma primario de pulmón sin tratar): Neoadjuvant therapy; Item may not meet study protocol.
+    Los demás anotados quedan, vigilados (bloque administrativo, E4); 'en_sensibilidad' = anotado que no sale ni por
+    anotación ni por la exclusión técnica (c): se saca en el análisis de sensibilidad de la selección. Pares perdidos con c
+    sola y con c + e [tablas/9d_resumen.tsv]:
+ cohorte   anotados salen_por_anotacion salen_por_anotacion_y_no_por_c en_sensibilidad pares_totales pares_perdidos_c pares_perdidos_c_y_e
+ TCGA-LUAD 82       6                   6                              70               53           1                2                   
+ CPTAC-3    1       0                   0                               1              215           0                0                   
+    Anotados, con sus categorías y si salen [tablas/9d_por_archivo.tsv]
+
+COVARIABLES POR VÍA (solo familias técnicas): (i) 6b con cualquier umbral o 7b; (ii) 13a vía ii; (iii) 10b alineadas
+    Resumen [tablas/covariables_resumen.tsv]:
+ cohorte   covariables via_i via_ii via_iii las_tres
+ CPTAC-3   25          24    23     15      14      
+ TCGA-LUAD 55          54    50      8       8      
+    Lista [tablas/covariables_por_via.tsv]
+
+  TCGA-LUAD (25 primeras: alineadas en los pares primero, después por % ponderado):
+ representante                                                                nivel    vias     umbrales_6  pcas                     ponderado_max categoria
+ bam.average_insert_size                                                      muestra  i+ii+iii 2.5, 3.5, 5 todos, tumores           1.86171111    mediano  
+ cases.0.samples.0.portions.0.analytes.0.ribosomal_rna_28s_18s_ratio          muestra  i+ii+iii 2.5, 3.5, 5 normales, todos, tumores 1.59371884    grande   
+ cases.0.samples.0.portions.0.analytes.0.rna_integrity_number                 muestra  i+ii+iii 2.5, 3.5, 5 todos, tumores           1.07622456    pequeño  
+ derivada.porcion                                                             muestra  i+ii+iii 2.5, 3.5, 5 todos, tumores           1.01470586    mediano  
+ cases.0.samples.0.portions.0.portion_number                                  muestra  i+ii+iii 2.5, 3.5, 5 todos, tumores           1.01465286    mediano  
+ bam.proportion_reads_mapped                                                  muestra  i+ii+iii 2.5, 3.5, 5 todos, tumores           0.61683877    pequeño  
+ cases.0.samples.0.specimen_type                                              muestra  i+ii+iii <NA>        todos, tumores           0.09300208    pequeño  
+ cases.0.samples.0.intermediate_dimension                                     muestra  i+ii+iii <NA>        todos                    0.08092307    pequeño  
+ cases.0.samples.0.portions.0.weight                                          muestra  i+ii     2.5, 3.5, 5 normales, todos, tumores 6.17436831    grande   
+ derivada.placa                                                               muestra  i+ii     2.5, 3.5, 5 normales, todos, tumores 6.13037094    grande   
+ cases.0.tissue_source_site.code                                              paciente i+ii     2.5, 3.5, 5 normales, todos, tumores 5.05482007    grande   
+ cases.0.samples.0.portions.0.creation_datetime                               muestra  i+ii     2.5, 3.5, 5 normales, todos, tumores 3.84867018    grande   
+ cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_volume            muestra  i+ii     2.5, 3.5, 5 todos, tumores           2.86530582    grande   
+ cases.0.samples.0.preservation_method                                        muestra  i+ii     2.5, 3.5, 5 todos, tumores           2.78028793    grande   
+ bam.analysis.metadata.read_groups.0.read_group_qcs.0.percent_gc_content      muestra  i+ii     2.5, 3.5, 5 normales, todos, tumores 2.64173858    grande   
+ cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_volume            muestra  i+ii     2.5, 3.5, 5 todos, tumores           2.11236738    grande   
+ bam.analysis.metadata.read_groups.0.read_group_qcs.1.percent_gc_content      muestra  i+ii     2.5, 3.5, 5 normales, todos, tumores 2.03681814    grande   
+ cases.0.samples.0.portions.0.analytes.0.aliquots.0.source_center             muestra  i+ii     2.5, 3.5, 5 todos, tumores           1.78179089    mediano  
+ cases.0.samples.0.shortest_dimension                                         muestra  i+ii     2.5, 3.5, 5 todos, tumores           1.74806008    grande   
+ cases.0.samples.0.portions.0.analytes.0.aliquots.0.source_center             muestra  i+ii     2.5, 3.5, 5 todos, tumores           1.72411842    mediano  
+ cases.0.samples.0.portions.0.analytes.0.experimental_protocol_type           muestra  i+ii     2.5, 3.5, 5 todos, tumores           1.60460867    mediano  
+ cases.0.samples.0.portions.0.is_ffpe                                         muestra  i+ii     2.5, 3.5, 5 todos, tumores           1.60460867    mediano  
+ bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_sequence_gc_content muestra  i+ii     2.5, 3.5, 5 todos, tumores           1.54063080    mediano  
+ bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_sequence_gc_content muestra  i+ii     2.5, 3.5, 5 todos, tumores           1.29529409    pequeño  
+ cases.0.samples.0.portions.0.analytes.0.a260_a280_ratio                      muestra  i+ii     2.5         todos, tumores           1.20178943    mediano  
+
+  CPTAC-3 (25 primeras: alineadas en los pares primero, después por % ponderado):
+ representante                                                     nivel    vias     umbrales_6  pcas                     ponderado_max categoria
+ bam.analysis.metadata.read_groups.0.flow_cell_barcode             muestra  i+ii+iii 2.5, 3.5, 5 normales, todos, tumores 5.29691273    grande   
+ cases.0.samples.0.portions.1.analytes.0.aliquots.0.aliquot_volume muestra  i+ii+iii <NA>        normales, todos          3.53946020    mediano  
+ bam.average_insert_size                                           muestra  i+ii+iii 2.5, 3.5, 5 normales, todos, tumores 3.21505727    grande   
+ bam.analysis.metadata.read_groups.0.sequencing_date               muestra  i+ii+iii 2.5, 3.5, 5 normales, todos, tumores 1.82396676    grande   
+ cases.0.samples.0.time_between_excision_and_freezing              muestra  i+ii+iii <NA>        normales, todos, tumores 1.64713915    mediano  
+ bam.pairs_on_diff_chr                                             muestra  i+ii+iii 2.5, 3.5, 5 normales, todos, tumores 1.21402052    grande   
+ bam.proportion_base_mismatch                                      muestra  i+ii+iii 2.5, 3.5, 5 normales, todos, tumores 1.20849685    mediano  
+ cases.0.samples.0.sample_ordinal                                  muestra  i+ii+iii <NA>        todos                    0.79515178    pequeño  
+ cases.0.samples.0.time_between_clamping_and_freezing              muestra  i+ii+iii <NA>        normales, todos, tumores 0.73484081    mediano  
+ bam.file_size                                                     muestra  i+ii+iii 2.5, 3.5, 5 normales, todos, tumores 0.39662330    pequeño  
+ cases.0.samples.0.initial_weight                                  muestra  i+ii+iii <NA>        normales, todos, tumores 0.38526999    pequeño  
+ bam.proportion_reads_mapped                                       muestra  i+ii+iii 2.5, 3.5, 5 normales, todos          0.31419957    mediano  
+ derivada.muestras_alicuota                                        muestra  ii+iii   <NA>        todos, tumores           0.23450899    pequeño  
+ bam.analysis.metadata.read_groups.0.size_selection_range          muestra  i+ii+iii <NA>        normales                 0.11089545    pequeño  
+ bam.total_reads                                                   muestra  i+ii+iii <NA>        todos                    0.06076747    pequeño  
+ bam.analysis.metadata.read_groups.0.adapter_sequence              muestra  i+ii     2.5, 3.5, 5 normales, todos, tumores 3.56185475    mediano  
+ bam.analysis.metadata.read_groups.0.multiplex_barcode             muestra  i+ii     2.5, 3.5, 5 normales, todos, tumores 2.54262575    grande   
+ bam.analysis.metadata.read_groups.0.target_capture_kit            muestra  i+ii     2.5, 3.5, 5 normales, todos, tumores 2.06309035    grande   
+ cases.0.samples.0.days_to_sample_procurement                      paciente i+ii     2.5, 3.5, 5 normales, todos, tumores 0.76681510    mediano  
+ cases.0.samples.0.biospecimen_laterality                          paciente i+ii     2.5         normales, todos          0.66600571    pequeño  
+ bam.average_base_quality                                          muestra  i+ii     2.5, 3.5    normales, todos          0.55201664    mediano  
+ bam.average_base_quality                                          muestra  i+ii     2.5         normales, todos, tumores 0.19499916    pequeño  
+ analysis.workflow_link                                            muestra  i+ii     5           tumores                  0.06910574    pequeño  
+ cases.0.samples.0.sample_ordinal                                  muestra  i        <NA>        <NA>                             NA    <NA>     
+ derivada.muestras_alicuota                                        muestra  i        3.5         <NA>                             NA    <NA>     
+
+PREGUNTA 14. Confusión variable contra variable (V2 punto 3; puntos 6 y 7). q: BH por cohorte x versión
+    'todos' sin estratificar y sin las anidadas: los pacientes con par cuentan dos veces (límite declarado).
+14a [tablas/14a_confusion.tsv]:
+ cohorte   version  tipo_par          pares q_menor_005 anidados
+ TCGA-LUAD todos    clínica x técnica  220   29          0      
+ TCGA-LUAD todos    técnica x técnica 1431  841         18      
+ TCGA-LUAD tumores  clínica x técnica  224   27          0      
+ TCGA-LUAD tumores  técnica x técnica 1485  856         22      
+ TCGA-LUAD normales clínica x técnica  168    5          0      
+ TCGA-LUAD normales técnica x técnica  861   85          0      
+ CPTAC-3   todos    clínica x técnica  100   25          0      
+ CPTAC-3   todos    técnica x técnica  300  165          0      
+ CPTAC-3   tumores  clínica x técnica  104   19          0      
+ CPTAC-3   tumores  técnica x técnica  300  134          0      
+ CPTAC-3   normales clínica x técnica  100    9          0      
+ CPTAC-3   normales técnica x técnica  300  108          0      
+
+14b. Pares con q < 0,05 [tablas/14b_pares_senalados.tsv]; 15 primeros por cohorte y versión:
+  TCGA-LUAD, todos:
+ nombre_1                                                                       nombre_2                                                             medida      efecto q             anidamiento
+ bam.average_read_length                                                        bam.average_read_length                                              eta2_H      1      7.023633e-119            
+ cases.0.samples.0.portions.0.analytes.0.concentration                          cases.0.samples.0.portions.0.analytes.0.concentration                eta2_H      1      3.167972e-113            
+ derivada.placa                                                                 cases.0.samples.0.portions.0.analytes.0.aliquots.0.source_center     eta2_H      1       2.347982e-99            
+ derivada.placa                                                                 cases.0.samples.0.portions.0.analytes.0.aliquots.0.source_center     V de Cramér 1       3.352774e-04 1 en 2     
+ cases.0.samples.0.portions.0.analytes.0.aliquots.0.source_center               cases.0.samples.0.portions.0.analytes.0.aliquots.0.source_center     eta2_H      1      4.864207e-119            
+ cases.0.samples.0.shortest_dimension                                           cases.0.samples.0.shortest_dimension                                 eta2_H      1       1.411305e-86            
+ bam.analysis.metadata.read_groups.0.read_length                                bam.average_read_length                                              V de Cramér 1       3.352774e-04 1 en 2     
+ bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_base_sequence_quality bam.updated_datetime                                                 V de Cramér 1       3.352774e-04 1 en 2     
+ bam.total_reads                                                                bam.analysis.metadata.read_groups.0.read_group_qcs.0.total_sequences Spearman    1       0.000000e+00            
+ derivada.placa                                                                 cases.0.samples.0.portions.0.is_ffpe                                 V de Cramér 1       3.352774e-04 1 en 2     
+ cases.0.samples.0.preservation_method                                          cases.0.samples.0.portions.0.is_ffpe                                 V de Cramér 1       3.352774e-04 1 en 2     
+ cases.0.samples.0.portions.0.analytes.0.experimental_protocol_type             cases.0.samples.0.portions.0.is_ffpe                                 V de Cramér 1       3.352774e-04 1 en 2     
+ bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_sequence_gc_content   bam.updated_datetime                                                 V de Cramér 1       3.352774e-04 1 en 2     
+ bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_sequence_gc_content   bam.updated_datetime                                                 V de Cramér 1       3.352774e-04 1 en 2     
+ bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_base_n_content        bam.updated_datetime                                                 V de Cramér 1       3.352774e-04 1 en 2     
+
+  TCGA-LUAD, tumores:
+ nombre_1                                                                       nombre_2                                                             medida      efecto q             anidamiento
+ bam.average_read_length                                                        bam.average_read_length                                              eta2_H      1      4.038321e-107            
+ derivada.placa                                                                 cases.0.samples.0.portions.0.analytes.0.aliquots.0.source_center     eta2_H      1       7.967761e-89            
+ cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_volume              cases.0.samples.0.portions.0.analytes.0.aliquots.0.source_center     eta2_H      1      8.846521e-105            
+ cases.0.samples.0.portions.0.analytes.0.aliquots.0.source_center               cases.0.samples.0.portions.0.analytes.0.aliquots.0.source_center     eta2_H      1      2.796457e-107            
+ cases.0.samples.0.portions.0.analytes.0.concentration                          cases.0.samples.0.portions.0.analytes.0.concentration                eta2_H      1      3.628977e-102            
+ derivada.placa                                                                 cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_volume    V de Cramér 1       3.507031e-04 1 en 2     
+ derivada.placa                                                                 cases.0.samples.0.portions.0.analytes.0.aliquots.0.source_center     V de Cramér 1       3.507031e-04 1 en 2     
+ cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_volume              cases.0.samples.0.portions.0.analytes.0.aliquots.0.source_center     V de Cramér 1       3.507031e-04 1 en 2     
+ cases.0.samples.0.shortest_dimension                                           cases.0.samples.0.shortest_dimension                                 eta2_H      1       1.449603e-76            
+ bam.analysis.metadata.read_groups.0.read_length                                bam.average_read_length                                              V de Cramér 1       3.507031e-04 1 en 2     
+ bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_base_sequence_quality bam.updated_datetime                                                 V de Cramér 1       3.507031e-04 1 en 2     
+ bam.total_reads                                                                bam.analysis.metadata.read_groups.0.read_group_qcs.0.total_sequences Spearman    1       0.000000e+00            
+ derivada.placa                                                                 cases.0.samples.0.portions.0.analytes.0.experimental_protocol_type   V de Cramér 1       3.507031e-04 1 en 2     
+ derivada.placa                                                                 cases.0.samples.0.portions.0.is_ffpe                                 V de Cramér 1       3.507031e-04 1 en 2     
+ cases.0.samples.0.preservation_method                                          cases.0.samples.0.portions.0.analytes.0.experimental_protocol_type   V de Cramér 1       3.507031e-04 1 en 2     
+
+  TCGA-LUAD, normales:
+ nombre_1                                                                nombre_2                                                                       medida      efecto    q            anidamiento
+ cases.0.samples.0.shortest_dimension                                    cases.0.samples.0.shortest_dimension                                           eta2_H      1.0000000 9.435652e-07            
+ derivada.porcion                                                        cases.0.samples.0.portions.0.portion_number                                    Spearman    1.0000000 0.000000e+00            
+ bam.total_reads                                                         bam.analysis.metadata.read_groups.0.read_group_qcs.0.total_sequences           Spearman    1.0000000 0.000000e+00            
+ bam.file_size                                                           bam.total_reads                                                                Spearman    0.9709548 1.462817e-31            
+ bam.file_size                                                           bam.analysis.metadata.read_groups.0.read_group_qcs.0.total_sequences           Spearman    0.9709548 1.462817e-31            
+ bam.analysis.metadata.read_groups.0.read_group_qcs.0.percent_gc_content bam.analysis.metadata.read_groups.0.read_group_qcs.1.percent_gc_content        Spearman    0.9685907 8.696358e-31            
+ bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_base_n_content bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_tile_sequence_quality V de Cramér 0.8432740 4.509231e-03            
+ cases.0.tissue_source_site.code                                         cases.0.samples.0.portions.0.creation_datetime                                 eta2_H      0.8292444 2.006082e-06            
+ cases.0.samples.0.portions.0.analytes.0.concentration                   cases.0.samples.0.portions.0.analytes.0.concentration                          eta2_H      0.8249593 6.727457e-07            
+ tabaquismo                                                              cases.0.samples.0.portions.0.analytes.0.experimental_protocol_type             V de Cramér 0.7942395 4.509231e-03            
+ derivada.placa                                                          cases.0.samples.0.portions.0.creation_datetime                                 eta2_H      0.7781363 9.435652e-07            
+ bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_base_n_content bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_base_sequence_quality V de Cramér 0.7769547 4.509231e-03            
+ cases.0.samples.0.portions.0.analytes.0.concentration                   cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_quantity            Spearman    0.7438132 1.990696e-08            
+ bam.average_base_quality                                                bam.average_base_quality                                                       eta2_H      0.7366072 1.080666e-06            
+ cases.0.samples.0.portions.0.analytes.0.ribosomal_rna_28s_18s_ratio     cases.0.samples.0.portions.0.analytes.0.rna_integrity_number                   Spearman    0.7128184 2.169871e-07            
+
+  CPTAC-3, todos:
+ nombre_1                                              nombre_2                                                          medida      efecto    q            anidamiento
+ cases.0.samples.0.sample_ordinal                      cases.0.samples.0.sample_ordinal                                  eta2_H      1.0000000 3.106070e-92            
+ bam.average_base_quality                              bam.average_base_quality                                          eta2_H      1.0000000 2.098696e-94            
+ derivada.muestras_alicuota                            derivada.muestras_alicuota                                        eta2_H      1.0000000 2.098696e-94            
+ bam.analysis.metadata.read_groups.0.flow_cell_barcode bam.analysis.metadata.read_groups.0.target_capture_kit            V de Cramér 0.9777919 2.440066e-03            
+ bam.analysis.metadata.read_groups.0.flow_cell_barcode bam.analysis.metadata.read_groups.0.sequencing_date               eta2_H      0.9413230 1.181042e-63            
+ bam.analysis.metadata.read_groups.0.adapter_sequence  bam.analysis.metadata.read_groups.0.target_capture_kit            V de Cramér 0.8566672 2.440066e-03            
+ bam.analysis.metadata.read_groups.0.multiplex_barcode bam.analysis.metadata.read_groups.0.target_capture_kit            V de Cramér 0.8533781 2.440066e-03            
+ bam.analysis.metadata.read_groups.0.sequencing_date   bam.analysis.metadata.read_groups.0.multiplex_barcode             eta2_H      0.8163339 2.387007e-60            
+ bam.analysis.metadata.read_groups.0.flow_cell_barcode cases.0.samples.0.portions.1.analytes.0.aliquots.0.aliquot_volume eta2_H      0.7871104 3.347112e-27            
+ bam.analysis.metadata.read_groups.0.sequencing_date   bam.analysis.metadata.read_groups.0.adapter_sequence              eta2_H      0.7454358 6.091791e-55            
+ bam.analysis.metadata.read_groups.0.sequencing_date   bam.analysis.metadata.read_groups.0.target_capture_kit            eta2_H      0.7433292 1.747292e-71            
+ cases.0.samples.0.time_between_excision_and_freezing  cases.0.samples.0.time_between_clamping_and_freezing              Spearman    0.7062025 1.141264e-40            
+ bam.analysis.metadata.read_groups.0.flow_cell_barcode bam.average_base_quality                                          V de Cramér 0.6775569 2.440066e-03            
+ bam.analysis.metadata.read_groups.0.flow_cell_barcode bam.proportion_base_mismatch                                      eta2_H      0.6530177 3.374070e-41            
+ bam.analysis.metadata.read_groups.0.flow_cell_barcode bam.pairs_on_diff_chr                                             eta2_H      0.6128009 3.530339e-38            
+
+  CPTAC-3, tumores:
+ nombre_1                                              nombre_2                                                          medida      efecto     q            anidamiento
+ bam.average_base_quality                              bam.average_base_quality                                          eta2_H       1.0000000 1.030215e-47            
+ cases.0.samples.0.sample_ordinal                      cases.0.samples.0.sample_ordinal                                  eta2_H       1.0000000 7.863971e-46            
+ derivada.muestras_alicuota                            derivada.muestras_alicuota                                        eta2_H       1.0000000 1.030215e-47            
+ bam.analysis.metadata.read_groups.0.flow_cell_barcode bam.analysis.metadata.read_groups.0.target_capture_kit            V de Cramér  0.9649484 3.172086e-03            
+ bam.analysis.metadata.read_groups.0.flow_cell_barcode bam.analysis.metadata.read_groups.0.sequencing_date               eta2_H       0.9289220 2.086787e-31            
+ bam.analysis.metadata.read_groups.0.adapter_sequence  bam.analysis.metadata.read_groups.0.target_capture_kit            V de Cramér  0.8670211 3.172086e-03            
+ bam.analysis.metadata.read_groups.0.multiplex_barcode bam.analysis.metadata.read_groups.0.target_capture_kit            V de Cramér  0.8535640 3.172086e-03            
+ bam.analysis.metadata.read_groups.0.flow_cell_barcode cases.0.samples.0.portions.1.analytes.0.aliquots.0.aliquot_volume eta2_H       0.8044625 4.932993e-13            
+ bam.analysis.metadata.read_groups.0.sequencing_date   bam.analysis.metadata.read_groups.0.multiplex_barcode             eta2_H       0.7623197 6.131467e-34            
+ bam.analysis.metadata.read_groups.0.sequencing_date   bam.analysis.metadata.read_groups.0.adapter_sequence              eta2_H       0.7509699 1.280443e-23            
+ bam.analysis.metadata.read_groups.0.sequencing_date   bam.analysis.metadata.read_groups.0.target_capture_kit            eta2_H       0.7464572 6.954184e-37            
+ cases.0.samples.0.time_between_excision_and_freezing  cases.0.samples.0.time_between_clamping_and_freezing              Spearman     0.7426737 7.639211e-24            
+ bam.analysis.metadata.read_groups.0.sequencing_date   bam.proportion_base_mismatch                                      Spearman     0.7374168 2.216875e-38            
+ cases.0.samples.0.initial_weight                      derivada.muestras_alicuota                                        Spearman    -0.6949511 1.863079e-32            
+ bam.analysis.metadata.read_groups.0.flow_cell_barcode bam.average_base_quality                                          V de Cramér  0.6755592 3.172086e-03            
+
+  CPTAC-3, normales:
+ nombre_1                                              nombre_2                                               medida      efecto    q            anidamiento
+ cases.0.samples.0.sample_ordinal                      cases.0.samples.0.sample_ordinal                       eta2_H      1.0000000 4.523027e-45            
+ bam.average_base_quality                              bam.average_base_quality                               eta2_H      1.0000000 4.523027e-45            
+ derivada.muestras_alicuota                            derivada.muestras_alicuota                             eta2_H      1.0000000 4.523027e-45            
+ bam.analysis.metadata.read_groups.0.flow_cell_barcode bam.analysis.metadata.read_groups.0.target_capture_kit V de Cramér 0.9915632 3.731865e-03            
+ bam.analysis.metadata.read_groups.0.flow_cell_barcode bam.analysis.metadata.read_groups.0.sequencing_date    eta2_H      0.9501645 3.311003e-30            
+ bam.analysis.metadata.read_groups.0.adapter_sequence  bam.analysis.metadata.read_groups.0.target_capture_kit V de Cramér 0.8848647 3.731865e-03            
+ bam.analysis.metadata.read_groups.0.multiplex_barcode bam.analysis.metadata.read_groups.0.target_capture_kit V de Cramér 0.8531520 3.731865e-03            
+ bam.analysis.metadata.read_groups.0.sequencing_date   bam.analysis.metadata.read_groups.0.multiplex_barcode  eta2_H      0.8034787 1.889384e-31            
+ bam.analysis.metadata.read_groups.0.sequencing_date   bam.analysis.metadata.read_groups.0.adapter_sequence   eta2_H      0.7543317 6.050863e-22            
+ bam.analysis.metadata.read_groups.0.sequencing_date   bam.analysis.metadata.read_groups.0.target_capture_kit eta2_H      0.7532511 5.476362e-35            
+ bam.analysis.metadata.read_groups.0.flow_cell_barcode bam.average_base_quality                               V de Cramér 0.6891736 3.731865e-03            
+ cases.0.samples.0.time_between_excision_and_freezing  cases.0.samples.0.time_between_clamping_and_freezing   Spearman    0.6664855 5.789482e-17            
+ bam.analysis.metadata.read_groups.0.flow_cell_barcode bam.pairs_on_diff_chr                                  eta2_H      0.6599579 1.789385e-19            
+ bam.analysis.metadata.read_groups.0.flow_cell_barcode bam.proportion_base_mismatch                           eta2_H      0.6155297 5.426891e-18            
+ bam.analysis.metadata.read_groups.0.flow_cell_barcode bam.average_base_quality                               eta2_H      0.5969350 2.166372e-17            
+
+14c. Figuras:
+    figuras/14c_TCGA-LUAD_todos.png
+    figuras/14c_TCGA-LUAD_tumores.png
+    figuras/14c_TCGA-LUAD_normales.png
+    figuras/14c_CPTAC-3_todos.png
+    figuras/14c_CPTAC-3_tumores.png
+    figuras/14c_CPTAC-3_normales.png
+

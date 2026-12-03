@@ -694,3 +694,17 @@ Ordenados por cuántas veces volvieron a aparecer:
 **¿Hay que esperar la salida de la parte 4 para escribir la 5?** No: la 13 usa las familias de la parte 2, las PCA del script 3 y las métricas del 2; solo convenía que la prueba de la 4 pasara primero.
 
 **¿Por qué no se copia un script mientras Rscript lo está corriendo?** Rscript lee el archivo de a una instrucción: si se reemplaza a mitad de la corrida, puede ejecutar una mezcla de las dos versiones.
+
+**¿Qué es la fracción de hebra y por qué una librería sin hebra da ~0,5?** Es la fracción de lecturas que caen en la hebra 2 del gen. Sin hebra, el protocolo pierde la información de qué hebra se transcribió, así que cada lectura cae al azar en una de las dos (~0,5); con hebra, casi todas caen en una (cerca de 0 o de 1).
+
+**¿Para qué mantener la regla de la hebra si en TCGA los 23 archivos ya salen por la regla b?** Porque es una razón de protocolo (otro tipo de librería), más clara en la Metodología, y no depende del umbral: en otra cohorte atraparía una librería distinta aunque sus métricas no fueran extremas.
+
+**¿Qué es la decisión d y por qué va después de la exclusión técnica?** Es la regla que elige un solo archivo cuando un paciente tiene varios de la misma condición (p. ej., dos muestras del mismo tumor y una réplica de alícuota). Va después porque, si se eligiera primero, podría quedar un archivo que después sale por la regla b o la de la hebra, y el paciente se quedaría sin tumor aunque tenía uno bueno.
+
+**¿Qué es una réplica de alícuota?** La misma muestra (el mismo trozo de tejido y el mismo ARN extraído) secuenciada más de una vez; difiere de dos muestras distintas del mismo tumor (01A y 01B), que son trozos de tejido distintos.
+
+**¿Por qué no usar las anotaciones del GDC como covariables?** (1) No son técnicas: describen al paciente o al tejido. (2) En un diseño pareado, lo que afecta igual al tumor y al normal del paciente se cancela en la diferencia; lo que afecta solo al tumor (neoadyuvancia) cambia la diferencia y habría que estimarlo, con muy pocos casos. (3) Una covariable corrige un corrimiento, no un tejido equivocado (p. ej., un primario dudoso).
+
+**¿Qué es un análisis de sensibilidad?** Repetir el análisis con y sin un grupo dudoso y mirar si el resultado cambia. Si no cambia, el resultado es robusto a ese grupo; no hace falta estimar su efecto.
+
+**¿Qué es la neoadyuvancia?** Quimioterapia o radioterapia dada antes de la cirugía; el tumor operado ya está tratado y su expresión cambia (muerte celular, respuesta al estrés).

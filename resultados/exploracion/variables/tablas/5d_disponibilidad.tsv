@@ -15,7 +15,7 @@ lote_procesamiento	tecnica	no disponible	cases.0.samples.0.portions.0.analytes.0
 lote_secuenciacion	tecnica	bam.analysis.metadata.read_groups.0.flow_cell_barcode ; bam.analysis.metadata.read_groups.0.multiplex_barcode ; bam.analysis.metadata.read_groups.0.sequencing_date	no disponible
 protocolo_biblioteca	tecnica	bam.analysis.metadata.read_groups.0.adapter_sequence ; bam.analysis.metadata.read_groups.0.target_capture_kit ; bam.analysis.metadata.read_groups.0.size_selection_range	bam.average_read_length ; bam.analysis.metadata.read_groups.0.read_length ; bam.average_read_length ; bam.analysis.metadata.read_groups.0.read_length
 protocolo_extraccion	tecnica	no disponible	cases.0.samples.0.portions.0.analytes.0.experimental_protocol_type
-registro_muestra	tecnica	no disponible	cases.0.samples.0.pathology_report_uuid
+registro_muestra	tecnica	no disponible	no disponible
 tiempo_hasta_obtencion	tecnica	cases.0.samples.0.days_to_sample_procurement	cases.0.samples.0.days_to_collection
 tipo_y_tamano_muestra	tecnica	cases.0.samples.0.current_weight ; cases.0.samples.0.initial_weight	cases.0.samples.0.shortest_dimension ; cases.0.samples.0.specimen_type ; cases.0.samples.0.initial_weight ; cases.0.samples.0.intermediate_dimension ; cases.0.samples.0.longest_dimension ; cases.0.samples.0.portions.0.weight ; cases.0.samples.0.shortest_dimension
 version_procesamiento	tecnica	analysis.workflow_link	bam.updated_datetime

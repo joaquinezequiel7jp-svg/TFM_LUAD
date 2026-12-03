@@ -1,0 +1,47 @@
+Producción de Seo, tanda_06 (2026-12-02 22:04)
+
+[org] historia bbd44e69cb8906b51cd59621a2615bb2; workflow f912e661fee3d39d; GTF f9cad7b01a47213551034200d544eaa5 (hid 1, 1383072363 bytes); 20 corridas; lista igual al plan
+  ERR164609: ok (servidor org, intento 1, invocación 5ebd9aa3b59644f2)
+  ERR164524: ok (servidor org, intento 1, invocación 5ebd9aa3b59644f2)
+  ERR164610: ok (servidor org, intento 1, invocación 19c96ea8f0f4789b)
+  ERR164525: ok (servidor org, intento 1, invocación 19c96ea8f0f4789b)
+  ERR164611: ok (servidor org, intento 1, invocación c2d97d5a268cee07)
+  ERR164526: ok (servidor org, intento 1, invocación c2d97d5a268cee07)
+  ERR164612: ok (servidor org, intento 1, invocación 16f53d67357faf57)
+  ERR164527: ok (servidor org, intento 1, invocación 16f53d67357faf57)
+  ERR164613: ok (servidor org, intento 1, invocación 3e10ae0f242bda60)
+  ERR164528: ok (servidor org, intento 1, invocación 3e10ae0f242bda60)
+  ERR164614: ok (servidor org, intento 1, invocación c32f3caf9c33313b)
+  ERR164529: ok (servidor org, intento 1, invocación c32f3caf9c33313b)
+  ERR164615: ok (servidor org, intento 1, invocación fdda8e17d9b976a8)
+  ERR164530: ok (servidor org, intento 1, invocación fdda8e17d9b976a8)
+  ERR164616: ok (servidor org, intento 1, invocación 6cd6cf160f2dc4f2)
+  ERR164531: ok (servidor org, intento 1, invocación 6cd6cf160f2dc4f2)
+  ERR164617: ok (servidor org, intento 1, invocación ef32a7639b59d05e)
+  ERR164532: ok (servidor org, intento 1, invocación ef32a7639b59d05e)
+  ERR164618: ok (servidor org, intento 1, invocación deff54968430aa70)
+  ERR164533: ok (servidor org, intento 1, invocación deff54968430aa70)
+
+Invocaciones de la tanda: 10 (0 relanzamiento(s): D1 o descarga por par)
+  org 5ebd9aa3b59644f2 intento 1: ERR164609,ERR164524
+  org 19c96ea8f0f4789b intento 1: ERR164610,ERR164525
+  org c2d97d5a268cee07 intento 1: ERR164611,ERR164526
+  org 16f53d67357faf57 intento 1: ERR164612,ERR164527
+  org 3e10ae0f242bda60 intento 1: ERR164613,ERR164528
+  org c32f3caf9c33313b intento 1: ERR164614,ERR164529
+  org fdda8e17d9b976a8 intento 1: ERR164615,ERR164530
+  org 6cd6cf160f2dc4f2 intento 1: ERR164616,ERR164531
+  org ef32a7639b59d05e intento 1: ERR164617,ERR164532
+  org deff54968430aa70 intento 1: ERR164618,ERR164533
+
+Parámetros (D3), valores completados por el servidor:
+  FastQC R1: R-b igual a referencia_produccion_fastqc.json
+  FastQC R2: R-b igual a referencia_produccion_fastqc.json
+  STAR: R-b igual a referencia_produccion_rna_star.json
+  aplanado: R-b igual a referencia_produccion_flatten.json
+  descarga: R-b igual a referencia_produccion_fasterq_dump.json
+  featureCounts: R-b igual a referencia_produccion_featurecounts.json
+  flagstat: R-b igual a referencia_produccion_samtools_flagstat.json
+
+PURGA: sin --purgar no se borró nada; se purgarían 160 datasets (483.6 GB), listados en purga_pendiente.tsv (D5-3)
+RESULTADO: las 20 corridas de tanda_06 quedaron verificadas y descargadas

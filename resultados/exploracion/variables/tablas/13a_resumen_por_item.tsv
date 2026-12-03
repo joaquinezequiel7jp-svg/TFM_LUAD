@@ -499,71 +499,70 @@ TCGA-LUAD	tumores	patología	C199	cases.0.samples.0.portions.0.slides.0.percent_
 TCGA-LUAD	tumores	patología	C202	cases.0.samples.0.portions.0.slides.1.percent_lymphocyte_infiltration	familia	continua	0		0	0.12353022879517	
 TCGA-LUAD	tumores	patología	C203	cases.0.samples.0.portions.0.slides.1.percent_monocyte_infiltration	familia	continua	0		0	0.311364230318798	
 TCGA-LUAD	tumores	patología	C205	cases.0.samples.0.portions.0.slides.1.percent_neutrophil_infiltration	familia	continua	0		0	0.310119715773318	
-TCGA-LUAD	tumores	técnico	G528	derivada.placa	familia	grupos	6.1303709378047	0.393633989245463	9	6.3921081252623e-30	grande
-TCGA-LUAD	tumores	técnico	pct_sin_gen	pct_sin_gen	métrica	continua	4.40395410413727	0.26770978298699	4	8.84909552686224e-33	grande
-TCGA-LUAD	tumores	técnico	G513	cases.0.tissue_source_site.code	familia	grupos	3.52548876495278	0.196304876711853	6	5.5015304092701e-12	grande
-TCGA-LUAD	tumores	técnico	pct_ambiguas	pct_ambiguas	métrica	continua	3.02253365115371	0.243872962768964	6	1.26461320479859e-29	grande
-TCGA-LUAD	tumores	técnico	G497	cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_volume	familia	grupos	2.86530582332266	0.165492202095587	9	2.34797373374429e-16	grande
-TCGA-LUAD	tumores	técnico	G507	cases.0.samples.0.preservation_method	familia	grupos	2.78028793002044	0.155257896628195	8	4.27731483456347e-16	grande
-TCGA-LUAD	tumores	técnico	C194	cases.0.samples.0.portions.0.creation_datetime	familia	continua	2.34506605580475	0.27682190133238	6	7.89928494493418e-34	grande
-TCGA-LUAD	tumores	técnico	C189	cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_volume	familia	continua	2.11236738045764	0.170286632517057	5	6.91442776406261e-20	grande
-TCGA-LUAD	tumores	técnico	pct_asignadas	pct_asignadas	métrica	continua	1.96018094053894	0.191027370141435	9	1.43794778177903e-22	grande
-TCGA-LUAD	tumores	técnico	C2	bam.average_insert_size	familia	continua	1.86171110622311	0.0740926970328876	8	1.02855321712269e-08	mediano
-TCGA-LUAD	tumores	técnico	pct_gen_top	pct_gen_top	métrica	continua	1.79793139970617	0.0824457343141516	8	1.28910992516467e-09	mediano
-TCGA-LUAD	tumores	técnico	C191	cases.0.samples.0.portions.0.analytes.0.aliquots.0.source_center	familia	continua	1.78179088826993	0.119773472389559	7	7.97130708497823e-14	mediano
-TCGA-LUAD	tumores	técnico	G509	cases.0.samples.0.shortest_dimension	familia	grupos	1.74806008017327	0.168276753960602	4	2.18792219479048e-14	grande
-TCGA-LUAD	tumores	técnico	G499	cases.0.samples.0.portions.0.analytes.0.aliquots.0.source_center	familia	grupos	1.72411841564642	0.117991637313424	7	4.87501554980241e-13	mediano
-TCGA-LUAD	tumores	técnico	genes_detectados	genes_detectados	métrica	continua	1.61077261734207	0.0853800089463626	4	6.42298601648777e-10	mediano
-TCGA-LUAD	tumores	técnico	G500	cases.0.samples.0.portions.0.analytes.0.experimental_protocol_type	familia	grupos	1.60460866548343	0.0627739878746733	8	1.60662850367594e-07	mediano
-TCGA-LUAD	tumores	técnico	G501	cases.0.samples.0.portions.0.is_ffpe	familia	grupos	1.60460866548343	0.0627739878746733	8	1.60662850367594e-07	mediano
-TCGA-LUAD	tumores	técnico	pct_mito	pct_mito	métrica	continua	1.49601726731142	0.154736316737691	4	6.32039767753523e-18	grande
-TCGA-LUAD	tumores	técnico	G517	bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_sequence_gc_content	familia	grupos	1.45547220681386	0.0547636954777452	8	1.08355317470405e-05	pequeño
-TCGA-LUAD	tumores	técnico	pct_multimapeo	pct_multimapeo	métrica	continua	1.45481954467822	0.140925237674425	7	2.96443889390116e-16	grande
-TCGA-LUAD	tumores	técnico	G496	cases.0.samples.0.pathology_report_uuid	familia	grupos	1.40546910453773	0.0871714375595898	4	8.83549330738919e-07	mediano
-TCGA-LUAD	tumores	técnico	C217	bam.analysis.metadata.read_groups.0.read_group_qcs.1.percent_gc_content	familia	continua	1.36539237785114	0.0958362538774339	4	5.21519763879698e-11	mediano
-TCGA-LUAD	tumores	técnico	C215	bam.analysis.metadata.read_groups.0.read_group_qcs.0.percent_gc_content	familia	continua	1.35793119169064	0.0953458179354927	4	5.75922414085632e-11	mediano
-TCGA-LUAD	tumores	técnico	G523	bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_sequence_gc_content	familia	grupos	1.29529409315738	0.0535351464122037	7	1.40459231437144e-05	pequeño
-TCGA-LUAD	tumores	técnico	C187	cases.0.samples.0.portions.0.analytes.0.a260_a280_ratio	familia	continua	1.20178943091184	0.139321442367871	4	4.10295213158994e-11	mediano
-TCGA-LUAD	tumores	técnico	G527	derivada.vial	familia	grupos	1.09543951966517	0.0495390414684845	6	3.81841974065131e-06	pequeño
-TCGA-LUAD	tumores	técnico	C193	cases.0.samples.0.portions.0.analytes.0.rna_integrity_number	familia	continua	1.04148280093549	0.0660338035943586	6	7.11771154025625e-08	mediano
-TCGA-LUAD	tumores	técnico	G498	cases.0.samples.0.portions.0.analytes.0.concentration	familia	grupos	0.975523635954515	0.12836582173487	3	9.17400203739168e-12	mediano
-TCGA-LUAD	tumores	técnico	C220	derivada.porcion	familia	continua	0.968391177021861	0.139723159770394	4	3.5640826723476e-16	mediano
-TCGA-LUAD	tumores	técnico	C195	cases.0.samples.0.portions.0.portion_number	familia	continua	0.968346739445509	0.139717214434404	4	3.5640826723476e-16	mediano
-TCGA-LUAD	tumores	técnico	frac_hebra2	frac_hebra2	métrica	continua	0.876969589298213	0.0913168776534157	3	1.41101427253339e-10	mediano
-TCGA-LUAD	tumores	técnico	C190	cases.0.samples.0.portions.0.analytes.0.concentration	familia	continua	0.747159909826753	0.0960574791227313	3	4.36541526430318e-11	mediano
-TCGA-LUAD	tumores	técnico	C192	cases.0.samples.0.portions.0.analytes.0.ribosomal_rna_28s_18s_ratio	familia	continua	0.734521960899325	0.0424670893000328	7	2.48939082961661e-05	pequeño
-TCGA-LUAD	tumores	técnico	pct_sin_mapear	pct_sin_mapear	métrica	continua	0.73260454605841	0.0406234981605739	5	3.89879614068405e-05	pequeño
-TCGA-LUAD	tumores	técnico	C212	cases.0.samples.0.portions.0.weight	familia	continua	0.694884656565295	0.137073599586139	3	6.65222980586841e-16	mediano
-TCGA-LUAD	tumores	técnico	C7	bam.proportion_reads_mapped	familia	continua	0.616838773623592	0.0388003545531822	5	5.96125933528007e-05	pequeño
-TCGA-LUAD	tumores	técnico	C5	bam.pairs_on_diff_chr	familia	continua	0.575896390205773	0.0318769735418556	7	0.000336104868460732	pequeño
-TCGA-LUAD	tumores	técnico	pct_ribosomal	pct_ribosomal	métrica	continua	0.46070810059093	0.0431732695816679	4	2.12199963651149e-05	pequeño
-TCGA-LUAD	tumores	técnico	C188	cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_quantity	familia	continua	0.416745614743016	0.0746491451620392	4	9.22740555411806e-09	mediano
-TCGA-LUAD	tumores	técnico	G514	bam.analysis.metadata.read_groups.0.read_group_qcs.0.overrepresented_sequences	familia	grupos	0.409196112335699	0.0452714697877655	4	7.866388153476e-05	pequeño
-TCGA-LUAD	tumores	técnico	G519	bam.analysis.metadata.read_groups.0.read_group_qcs.0.sequence_duplication_levels	familia	grupos	0.331800062407147	0.0206337351302524	2	0.0140541140245429	pequeño
-TCGA-LUAD	tumores	técnico	G512	cases.0.tissue_source_site.bcr_id	familia	grupos	0.304759045520503	0.0596677330118471	3	3.14892978168217e-07	pequeño
-TCGA-LUAD	tumores	técnico	G526	bam.analysis.metadata.read_groups.0.read_length	familia	grupos	0.301060958094392	0.0242639814328758	3	0.00672988681170441	pequeño
-TCGA-LUAD	tumores	técnico	G525	bam.analysis.metadata.read_groups.0.read_group_qcs.1.sequence_duplication_levels	familia	grupos	0.231716529161437	0.031928462370753	1	0.00141421880902787	pequeño
-TCGA-LUAD	tumores	técnico	G2	bam.average_read_length	familia	grupos	0.218109324304894	0.0237452974836942	2	0.00160903940392639	pequeño
-TCGA-LUAD	tumores	técnico	G1	bam.average_base_quality	familia	grupos	0.196203975799674	0.0310461037480858	2	0.00625481960154064	pequeño
-TCGA-LUAD	tumores	técnico	C3	bam.average_read_length	familia	continua	0.194445407419967	0.0237693746725837	2	0.00236291691045612	pequeño
-TCGA-LUAD	tumores	técnico	C218	bam.analysis.metadata.read_groups.0.read_length	familia	continua	0.17281656446762	0.023937152943423	3	0.0022715875844162	pequeño
-TCGA-LUAD	tumores	técnico	C213	cases.0.samples.0.shortest_dimension	familia	continua	0.158451169552016	0.0248467730280906	1	0.00689568124294894	pequeño
-TCGA-LUAD	tumores	técnico	C6	bam.proportion_base_mismatch	familia	continua	0.137958908486436	0.0153080822392027	2	0.0182434840096816	pequeño
-TCGA-LUAD	tumores	técnico	C183	cases.0.samples.0.days_to_collection	familia	continua	0.129408535719483	0.0591466546997799	1	0.0308078860624163	pequeño
-TCGA-LUAD	tumores	técnico	C4	bam.file_size	familia	continua	0.0945577324955682	0.0148276249649076	1	0.0204736974307054	pequeño
-TCGA-LUAD	tumores	técnico	G510	cases.0.samples.0.specimen_type	familia	grupos	0.0930020793152276	0.0191133978339405	2	0.00457720185940638	pequeño
-TCGA-LUAD	tumores	técnico	G520	bam.analysis.metadata.read_groups.0.read_group_qcs.1.overrepresented_sequences	familia	grupos	0.0904882472659832	0.0195101420757039	2	0.0176773855376325	pequeño
-TCGA-LUAD	tumores	técnico	lecturas_totales_M	lecturas_totales_M	métrica	continua	0.0868986645883902	0.0136266043448995	1	0.0266963425062387	pequeño
-TCGA-LUAD	tumores	técnico	G3	bam.updated_datetime	familia	grupos	0.085860415294632	0.0118307962267204	1	0.0258827271223794	pequeño
-TCGA-LUAD	tumores	técnico	C8	bam.total_reads	familia	continua	0.0856075719407672	0.013424147739092	1	0.0280188294739984	pequeño
-TCGA-LUAD	tumores	técnico	C216	bam.analysis.metadata.read_groups.0.read_group_qcs.0.total_sequences	familia	continua	0.077125596427236	0.012094086742948	1	0.0396171504918532	pequeño
-TCGA-LUAD	tumores	técnico	G522	bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_base_sequence_quality	familia	grupos	0.0703801165708458	0.0182285234964623	1	0.013697419796428	pequeño
-TCGA-LUAD	tumores	técnico	G515	bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_base_n_content	familia	grupos	0		0	0.0600523995870044	
-TCGA-LUAD	tumores	técnico	G516	bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_base_sequence_quality	familia	grupos	0		0	0.0696038991208101	
-TCGA-LUAD	tumores	técnico	G518	bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_tile_sequence_quality	familia	grupos	0		0	0.146935775824291	
-TCGA-LUAD	tumores	técnico	G521	bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_base_n_content	familia	grupos	0		0	0.0953233832859614	
-TCGA-LUAD	tumores	técnico	G524	bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_tile_sequence_quality	familia	grupos	0		0	0.0731450321998477	
-TCGA-LUAD	tumores	técnico	C1	bam.average_base_quality	familia	continua	0		0	0.0731450321998477	
-TCGA-LUAD	tumores	técnico	C184	cases.0.samples.0.initial_weight	familia	continua	0		0	0.181201611546065	
-TCGA-LUAD	tumores	técnico	C185	cases.0.samples.0.intermediate_dimension	familia	continua	0		0	0.179510006953128	
-TCGA-LUAD	tumores	técnico	C186	cases.0.samples.0.longest_dimension	familia	continua	0		0	0.148934564780073	
+TCGA-LUAD	tumores	técnico	G528	derivada.placa	familia	grupos	6.1303709378047	0.393633989245463	9	6.29810653518491e-30	grande
+TCGA-LUAD	tumores	técnico	pct_sin_gen	pct_sin_gen	métrica	continua	4.40395410413727	0.26770978298699	4	8.71896176911427e-33	grande
+TCGA-LUAD	tumores	técnico	G513	cases.0.tissue_source_site.code	familia	grupos	3.52548876495278	0.196304876711853	6	5.42062555031025e-12	grande
+TCGA-LUAD	tumores	técnico	pct_ambiguas	pct_ambiguas	métrica	continua	3.02253365115371	0.243872962768964	6	1.24601595178685e-29	grande
+TCGA-LUAD	tumores	técnico	G497	cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_volume	familia	grupos	2.86530582332266	0.165492202095587	9	2.31344470824805e-16	grande
+TCGA-LUAD	tumores	técnico	G507	cases.0.samples.0.preservation_method	familia	grupos	2.78028793002044	0.155257896628195	8	4.21441314581989e-16	grande
+TCGA-LUAD	tumores	técnico	C194	cases.0.samples.0.portions.0.creation_datetime	familia	continua	2.34506605580475	0.27682190133238	6	7.78311898986162e-34	grande
+TCGA-LUAD	tumores	técnico	C189	cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_volume	familia	continua	2.11236738045764	0.170286632517057	5	6.81274500282639e-20	grande
+TCGA-LUAD	tumores	técnico	pct_asignadas	pct_asignadas	métrica	continua	1.96018094053894	0.191027370141435	9	1.41680149087051e-22	grande
+TCGA-LUAD	tumores	técnico	C2	bam.average_insert_size	familia	continua	1.86171110622311	0.0740926970328876	8	1.01342743451795e-08	mediano
+TCGA-LUAD	tumores	técnico	pct_gen_top	pct_gen_top	métrica	continua	1.79793139970617	0.0824457343141516	8	1.27015242626519e-09	mediano
+TCGA-LUAD	tumores	técnico	C191	cases.0.samples.0.portions.0.analytes.0.aliquots.0.source_center	familia	continua	1.78179088826993	0.119773472389559	7	7.85408198078737e-14	mediano
+TCGA-LUAD	tumores	técnico	G509	cases.0.samples.0.shortest_dimension	familia	grupos	1.74806008017327	0.168276753960602	4	2.1557468683965e-14	grande
+TCGA-LUAD	tumores	técnico	G499	cases.0.samples.0.portions.0.analytes.0.aliquots.0.source_center	familia	grupos	1.72411841564642	0.117991637313424	7	4.80332414465826e-13	mediano
+TCGA-LUAD	tumores	técnico	genes_detectados	genes_detectados	métrica	continua	1.61077261734207	0.0853800089463626	4	6.32853033977471e-10	mediano
+TCGA-LUAD	tumores	técnico	G500	cases.0.samples.0.portions.0.analytes.0.experimental_protocol_type	familia	grupos	1.60460866548343	0.0627739878746733	8	1.583001613916e-07	mediano
+TCGA-LUAD	tumores	técnico	G501	cases.0.samples.0.portions.0.is_ffpe	familia	grupos	1.60460866548343	0.0627739878746733	8	1.583001613916e-07	mediano
+TCGA-LUAD	tumores	técnico	pct_mito	pct_mito	métrica	continua	1.49601726731142	0.154736316737691	4	6.2274506528656e-18	grande
+TCGA-LUAD	tumores	técnico	G517	bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_sequence_gc_content	familia	grupos	1.45547220681386	0.0547636954777452	8	1.07975059838908e-05	pequeño
+TCGA-LUAD	tumores	técnico	pct_multimapeo	pct_multimapeo	métrica	continua	1.45481954467822	0.140925237674425	7	2.92084420428496e-16	grande
+TCGA-LUAD	tumores	técnico	C217	bam.analysis.metadata.read_groups.0.read_group_qcs.1.percent_gc_content	familia	continua	1.36539237785114	0.0958362538774339	4	5.13850355587349e-11	mediano
+TCGA-LUAD	tumores	técnico	C215	bam.analysis.metadata.read_groups.0.read_group_qcs.0.percent_gc_content	familia	continua	1.35793119169064	0.0953458179354927	4	5.67452966819667e-11	mediano
+TCGA-LUAD	tumores	técnico	G523	bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_sequence_gc_content	familia	grupos	1.29529409315738	0.0535351464122037	7	1.39914463894402e-05	pequeño
+TCGA-LUAD	tumores	técnico	C187	cases.0.samples.0.portions.0.analytes.0.a260_a280_ratio	familia	continua	1.20178943091184	0.139321442367871	4	4.04261460024303e-11	mediano
+TCGA-LUAD	tumores	técnico	G527	derivada.vial	familia	grupos	1.09543951966517	0.0495390414684845	6	3.80871424385227e-06	pequeño
+TCGA-LUAD	tumores	técnico	C193	cases.0.samples.0.portions.0.analytes.0.rna_integrity_number	familia	continua	1.04148280093549	0.0660338035943586	6	7.01303931172307e-08	mediano
+TCGA-LUAD	tumores	técnico	G498	cases.0.samples.0.portions.0.analytes.0.concentration	familia	grupos	0.975523635954515	0.12836582173487	3	9.03909024272416e-12	mediano
+TCGA-LUAD	tumores	técnico	C220	derivada.porcion	familia	continua	0.968391177021861	0.139723159770394	4	3.5116696918719e-16	mediano
+TCGA-LUAD	tumores	técnico	C195	cases.0.samples.0.portions.0.portion_number	familia	continua	0.968346739445509	0.139717214434404	4	3.5116696918719e-16	mediano
+TCGA-LUAD	tumores	técnico	frac_hebra2	frac_hebra2	métrica	continua	0.876969589298213	0.0913168776534157	3	1.39026406264319e-10	mediano
+TCGA-LUAD	tumores	técnico	C190	cases.0.samples.0.portions.0.analytes.0.concentration	familia	continua	0.747159909826753	0.0960574791227313	3	4.3012179810046e-11	mediano
+TCGA-LUAD	tumores	técnico	C192	cases.0.samples.0.portions.0.analytes.0.ribosomal_rna_28s_18s_ratio	familia	continua	0.734521960899325	0.0424670893000328	7	2.47730996235523e-05	pequeño
+TCGA-LUAD	tumores	técnico	pct_sin_mapear	pct_sin_mapear	métrica	continua	0.73260454605841	0.0406234981605739	5	3.87804624525744e-05	pequeño
+TCGA-LUAD	tumores	técnico	C212	cases.0.samples.0.portions.0.weight	familia	continua	0.694884656565295	0.137073599586139	3	6.55440289695858e-16	mediano
+TCGA-LUAD	tumores	técnico	C7	bam.proportion_reads_mapped	familia	continua	0.616838773623592	0.0388003545531822	5	5.97942427496097e-05	pequeño
+TCGA-LUAD	tumores	técnico	C5	bam.pairs_on_diff_chr	familia	continua	0.575896390205773	0.0318769735418556	7	0.000339046962897538	pequeño
+TCGA-LUAD	tumores	técnico	pct_ribosomal	pct_ribosomal	métrica	continua	0.46070810059093	0.0431732695816679	4	2.11234833434422e-05	pequeño
+TCGA-LUAD	tumores	técnico	C188	cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_quantity	familia	continua	0.416745614743016	0.0746491451620392	4	9.09170841361633e-09	mediano
+TCGA-LUAD	tumores	técnico	G514	bam.analysis.metadata.read_groups.0.read_group_qcs.0.overrepresented_sequences	familia	grupos	0.409196112335699	0.0452714697877655	4	7.88550086126578e-05	pequeño
+TCGA-LUAD	tumores	técnico	G519	bam.analysis.metadata.read_groups.0.read_group_qcs.0.sequence_duplication_levels	familia	grupos	0.331800062407147	0.0206337351302524	2	0.0140490975646541	pequeño
+TCGA-LUAD	tumores	técnico	G512	cases.0.tissue_source_site.bcr_id	familia	grupos	0.304759045520503	0.0596677330118471	3	3.10262199077507e-07	pequeño
+TCGA-LUAD	tumores	técnico	G526	bam.analysis.metadata.read_groups.0.read_length	familia	grupos	0.301060958094392	0.0242639814328758	3	0.00673786817651905	pequeño
+TCGA-LUAD	tumores	técnico	G525	bam.analysis.metadata.read_groups.0.read_group_qcs.1.sequence_duplication_levels	familia	grupos	0.231716529161437	0.031928462370753	1	0.00142166650347128	pequeño
+TCGA-LUAD	tumores	técnico	G2	bam.average_read_length	familia	grupos	0.218109324304894	0.0237452974836942	2	0.0016168746172295	pequeño
+TCGA-LUAD	tumores	técnico	G1	bam.average_base_quality	familia	grupos	0.196203975799674	0.0310461037480858	2	0.0062627748569957	pequeño
+TCGA-LUAD	tumores	técnico	C3	bam.average_read_length	familia	continua	0.194445407419967	0.0237693746725837	2	0.00237155014724989	pequeño
+TCGA-LUAD	tumores	técnico	C218	bam.analysis.metadata.read_groups.0.read_length	familia	continua	0.17281656446762	0.023937152943423	3	0.00228014779498247	pequeño
+TCGA-LUAD	tumores	técnico	C213	cases.0.samples.0.shortest_dimension	familia	continua	0.158451169552016	0.0248467730280906	1	0.00690211978752686	pequeño
+TCGA-LUAD	tumores	técnico	C6	bam.proportion_base_mismatch	familia	continua	0.137958908486436	0.0153080822392027	2	0.0182283692756222	pequeño
+TCGA-LUAD	tumores	técnico	C183	cases.0.samples.0.days_to_collection	familia	continua	0.129408535719483	0.0591466546997799	1	0.030740695383691	pequeño
+TCGA-LUAD	tumores	técnico	C4	bam.file_size	familia	continua	0.0945577324955682	0.0148276249649076	1	0.0204514977045675	pequeño
+TCGA-LUAD	tumores	técnico	G510	cases.0.samples.0.specimen_type	familia	grupos	0.0930020793152276	0.0191133978339405	2	0.00458505490181222	pequeño
+TCGA-LUAD	tumores	técnico	G520	bam.analysis.metadata.read_groups.0.read_group_qcs.1.overrepresented_sequences	familia	grupos	0.0904882472659832	0.0195101420757039	2	0.017663896966537	pequeño
+TCGA-LUAD	tumores	técnico	lecturas_totales_M	lecturas_totales_M	métrica	continua	0.0868986645883902	0.0136266043448995	1	0.0266424241169305	pequeño
+TCGA-LUAD	tumores	técnico	G3	bam.updated_datetime	familia	grupos	0.085860415294632	0.0118307962267204	1	0.0258332948704268	pequeño
+TCGA-LUAD	tumores	técnico	C8	bam.total_reads	familia	continua	0.0856075719407672	0.013424147739092	1	0.0279592149432026	pequeño
+TCGA-LUAD	tumores	técnico	C216	bam.analysis.metadata.read_groups.0.read_group_qcs.0.total_sequences	familia	continua	0.077125596427236	0.012094086742948	1	0.0395086491270863	pequeño
+TCGA-LUAD	tumores	técnico	G522	bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_base_sequence_quality	familia	grupos	0.0703801165708458	0.0182285234964623	1	0.013693489403373	pequeño
+TCGA-LUAD	tumores	técnico	G515	bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_base_n_content	familia	grupos	0		0	0.060273180467839	
+TCGA-LUAD	tumores	técnico	G516	bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_base_sequence_quality	familia	grupos	0		0	0.0698363620461221	
+TCGA-LUAD	tumores	técnico	G518	bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_tile_sequence_quality	familia	grupos	0		0	0.148846751217594	
+TCGA-LUAD	tumores	técnico	G521	bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_base_n_content	familia	grupos	0		0	0.0964013462206163	
+TCGA-LUAD	tumores	técnico	G524	bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_tile_sequence_quality	familia	grupos	0		0	0.0733337448732219	
+TCGA-LUAD	tumores	técnico	C1	bam.average_base_quality	familia	continua	0		0	0.0733337448732219	
+TCGA-LUAD	tumores	técnico	C184	cases.0.samples.0.initial_weight	familia	continua	0		0	0.183101745423824	
+TCGA-LUAD	tumores	técnico	C185	cases.0.samples.0.intermediate_dimension	familia	continua	0		0	0.181431275357228	
+TCGA-LUAD	tumores	técnico	C186	cases.0.samples.0.longest_dimension	familia	continua	0		0	0.150845900763961	

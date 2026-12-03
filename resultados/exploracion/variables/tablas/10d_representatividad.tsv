@@ -2,7 +2,6 @@ cohorte	bloque	familia	representante	tipo	nivel	pacientes	con_par	sin_par	n_grup
 TCGA-LUAD	técnico	G1	bam.average_base_quality	grupos	muestra	463	48	415	7	V de Cramér (permutación)	0.162486007448707	0.10805445425471	0.0659340659340659	1000	0.134505494505495
 TCGA-LUAD	técnico	G2	bam.average_read_length	grupos	muestra	463	48	415	2	Fisher	0.338590213016659		0.196975226086037	0	0.334857884346263
 TCGA-LUAD	técnico	G3	bam.updated_datetime	grupos	muestra	463	48	415	1	no evaluable				0	
-TCGA-LUAD	técnico	G496	cases.0.samples.0.pathology_report_uuid	grupos	muestra	464	48	416	1	no evaluable				0	
 TCGA-LUAD	técnico	G497	cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_volume	grupos	muestra	464	48	416	4	V de Cramér (permutación)	0.180163147831756	0.0727724326464613	0.003996003996004	1000	0.0135864135864136
 TCGA-LUAD	técnico	G498	cases.0.samples.0.portions.0.analytes.0.concentration	grupos	muestra	462	48	414	6	V de Cramér (permutación)	0.175788296760249	0.0990042828831357	0.020979020979021	1000	0.0509490509490509
 TCGA-LUAD	técnico	G499	cases.0.samples.0.portions.0.analytes.0.aliquots.0.source_center	grupos	muestra	464	48	416	2	Fisher	Inf		7.63902598574988e-06	0	0.000194795162636622

@@ -1,14 +1,19 @@
-# Estado actual del TFM (actualizado 2026-12-02, 19:20)
+# Estado actual del TFM (actualizado 2026-12-02, 21:30)
 
 **Dónde están los registros (decidido el 02/12, 19:26):** la versión vigente de `bitacora_TFM.md`, `diseno_analisis.md`, `preguntas_repaso.md`, `versiones.md` y de los scripts está **solo en la carpeta local** `TFM_LUAD/documentacion` (y `scripts/`). Las copias de esos registros en el proyecto de claude.ai son del 02/12, 15:40 y **no se actualizan**. En el proyecto se mantienen al día solo este archivo y `estado_produccion_seo.md`.
 
 ## Estado al 02/12, 19:20 (resumen; lo de abajo es el historial)
 
 - **Exploración, script 4 (`explorar_variables.R`):** partes 1–5 escritas (preguntas 5, 6, 7, 10 y 13); prueba 45 OK; partes 2–5 corridas con los datos reales (parte 5: 02/12, 19:30). Detalles de implementación de las partes 3–5 elegidos por Claude, sin aprobar (`diseno_analisis.md` §1).
-- **Siguiente de la exploración:** script 5 (`explorar_informe.R`: 4a–4c, 8b, 9b–9c, lista de covariables por vía, pregunta 14); Seo (producción, unión D9, scripts 1–5); con las salidas, umbral de extremo, reglas de exclusión y decisiones d, e y f.
-- **Producción de Seo:** 58 de 164 corridas listas; tanda_03 purgada (02/12, 19:08); tanda_04 retomada (02/12, 19:30). Detalle en `estado_produccion_seo.md`.
+- **(02/12, 20:33) E12 dentro de cada condición (opción d):** pruebas 45 OK y 11 OK; scripts 4 y 5 corridos con los datos reales (21:26). Marca solo G496 (pathology_report_uuid, TCGA).
+- **Script 5 (`explorar_informe.R`):** escrito el 02/12 (puntos 1–8 aprobados, salida 4d); prueba **11 OK**; corrido con los datos reales (21:26). 4d a 5 MAD: salen 26 tumores de TCGA (1 par perdido); nada en normales ni en CPTAC.
+- **Siguiente de la exploración:** Seo (producción, unión D9, scripts 1–5); con las salidas, umbral de extremo, reglas de exclusión y decisiones d, e y f.
+- **Producción de Seo:** 58 de 164 corridas listas; tanda_03 purgada (02/12, 19:08); tanda_04 detenida (19:37) por cuota de eu llena (purga sin descontar); uso recalculado (18,9 GB) y datasets pausados borrados (21:35); tanda_04 relanzada (21:34): 12 de 16 corridas relanzadas en eu por falla de servidor en org. tanda_05 (eu) en espera hasta purgar tanda_04 y recalcular la cuota; tanda_04 (16/16) y tanda_06 (20/20) terminadas el 03/12 (06:55); falta purgarlas y recalcular la cuota de eu; después tanda_05 (eu) y tanda_08 (org). Seo: 94 de 164. Detalle en `estado_produccion_seo.md`.
 - **Git:** último commit `3af3ca5` (02/12, 15:40); falta uno con las partes 4 y 5 y los registros de la tarde.
 - **Entrega:** 15/12/2026.
+- **Conjunto de análisis (02/12):** regla del archivo extremo = (b), solo métricas de destino con peso; umbral = 5 MAD. Salida 4d hecha y corrida. Regla de la hebra confirmada (21:36; en TCGA no agrega archivos a la regla b); la 4d la muestra (prueba 12, falta correrla). Decisión d cerrada (22:07: exclusión técnica primero, d de respaldo; hoy no se aplica a nadie); la 8b lo muestra. Decisión e cerrada (22:15, opción iv: salen neoadyuvancia y primario dudoso; el resto, sensibilidad; 9d del script 5). Prueba 14 OK y corrida real (22:23). Anotación de CPTAC verificada (22:27: ARN de reemplazo; el archivo es válido, queda en sensibilidad). Decisión f cerrada (22:40: la muestra que sobra pasa a "sin par"). Pares que ingresan hoy: TCGA 51, CPTAC 215 (pregunta 12 cerrada el 03/12: sin sospecha de intercambio, no cambia). Conjunto de análisis de TCGA y CPTAC: decisiones cerradas. **Pendiente aprobado (03/12, 12:19, para después):** tabla `conjunto_analisis_resumen.tsv` en el script 5 (por cohorte: pares totales, perdidos por c, e y sexo, pares que ingresan, muestras que pasan a "sin par"; la regla de sexo lee `12a_sexo_por_par.tsv`).
+- **Para analizar después (idea del usuario, 02/12, 20:57):** usar los tumores de TCGA sin par como conjunto de prueba de la intersección de los paneles de las 3 combinaciones de cohortes.
+- **Si alcanza el tiempo (pedido del usuario, 02/12):** análisis de entropía de todo el proyecto para ver si hay redundancia en las salidas de los scripts y en los análisis.
 
 Leer esto primero al iniciar una conversación nueva. El detalle está en los archivos indicados.
 

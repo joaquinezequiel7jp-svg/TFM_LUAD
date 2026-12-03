@@ -1,0 +1,37 @@
+cohorte	categoria	umbral	contra	anotados	anotados_con	resto_con	razon_odds	p_valor	q
+TCGA-LUAD	Synchronous malignancy	2.5	extremo_destino	17	1	80	0.354373148913805	0.489283444143375	1
+TCGA-LUAD	Synchronous malignancy	2.5	atipico	17	0	42	0	0.631716291126869	1
+TCGA-LUAD	Synchronous malignancy	3.5	extremo_destino	17	1	41	0.750377195693872	1	1
+TCGA-LUAD	Synchronous malignancy	3.5	atipico	17	0	17	0	1	1
+TCGA-LUAD	Synchronous malignancy	5	extremo_destino	17	1	26	1.2182719299531	0.580528397056538	1
+TCGA-LUAD	Synchronous malignancy	5	atipico	17	0	11	0	1	1
+TCGA-LUAD	Neoadjuvant therapy	2.5	extremo_destino	5	0	81	0	1	1
+TCGA-LUAD	Neoadjuvant therapy	2.5	atipico	5	1	41	3.06326744216679	0.328805264347243	0.880499986920355
+TCGA-LUAD	Neoadjuvant therapy	3.5	extremo_destino	5	0	42	0	1	1
+TCGA-LUAD	Neoadjuvant therapy	3.5	atipico	5	0	17	0	1	1
+TCGA-LUAD	Neoadjuvant therapy	5	extremo_destino	5	0	27	0	1	1
+TCGA-LUAD	Neoadjuvant therapy	5	atipico	5	0	11	0	1	1
+TCGA-LUAD	Prior malignancy	2.5	extremo_destino	56	10	71	1.2945077411484	0.549376516496279	1
+TCGA-LUAD	Prior malignancy	2.5	atipico	56	4	38	0.923188926765802	1	1
+TCGA-LUAD	Prior malignancy	3.5	extremo_destino	56	5	37	1.21045289681564	0.603148923324011	1
+TCGA-LUAD	Prior malignancy	3.5	atipico	56	1	16	0.543661889158381	1	1
+TCGA-LUAD	Prior malignancy	5	extremo_destino	56	4	23	1.57371456193102	0.342416661580138	0.880499986920355
+TCGA-LUAD	Prior malignancy	5	atipico	56	1	10	0.88017803072932	1	1
+TCGA-LUAD	History of acceptable prior treatment related to a prior/other malignancy	2.5	extremo_destino	7	1	80	0.96464154382084	1	1
+TCGA-LUAD	History of acceptable prior treatment related to a prior/other malignancy	2.5	atipico	7	0	42	0	1	1
+TCGA-LUAD	History of acceptable prior treatment related to a prior/other malignancy	3.5	extremo_destino	7	0	42	0	1	1
+TCGA-LUAD	History of acceptable prior treatment related to a prior/other malignancy	3.5	atipico	7	0	17	0	1	1
+TCGA-LUAD	History of acceptable prior treatment related to a prior/other malignancy	5	extremo_destino	7	0	27	0	1	1
+TCGA-LUAD	History of acceptable prior treatment related to a prior/other malignancy	5	atipico	7	0	11	0	1	1
+TCGA-LUAD	History of unacceptable prior treatment related to a prior/other malignancy	2.5	extremo_destino	10	4	77	3.9938069690223	0.045524022977284	0.204858103397778
+TCGA-LUAD	History of unacceptable prior treatment related to a prior/other malignancy	2.5	atipico	10	3	39	5.47276566535177	0.0340995139294783	0.175368928780174
+TCGA-LUAD	History of unacceptable prior treatment related to a prior/other malignancy	3.5	extremo_destino	10	4	38	8.73082815707333	0.00442368594461852	0.0318505388012534
+TCGA-LUAD	History of unacceptable prior treatment related to a prior/other malignancy	3.5	atipico	10	1	16	3.62300778033656	0.271384456705587	0.81415337011676
+TCGA-LUAD	History of unacceptable prior treatment related to a prior/other malignancy	5	extremo_destino	10	3	24	9.1208793992405	0.0100760645080133	0.0604563870480799
+TCGA-LUAD	History of unacceptable prior treatment related to a prior/other malignancy	5	atipico	10	1	10	5.84413867303689	0.184306422888158	0.603184656724881
+TCGA-LUAD	Qualification metrics changed	2.5	extremo_destino	3	3	78	Inf	0.00309375917847858	0.0278438326063072
+TCGA-LUAD	Qualification metrics changed	2.5	atipico	3	3	39	Inf	0.000416272332031576	0.00499526798437891
+TCGA-LUAD	Qualification metrics changed	3.5	extremo_destino	3	3	39	Inf	0.000416272332031576	0.00499526798437891
+TCGA-LUAD	Qualification metrics changed	3.5	atipico	3	1	16	16.2807923740341	0.0900494957955769	0.324178184864077
+TCGA-LUAD	Qualification metrics changed	5	extremo_destino	3	3	24	Inf	0.000106062419093411	0.00381824708736281
+TCGA-LUAD	Qualification metrics changed	5	atipico	3	1	10	26.0474204257262	0.0589130868333932	0.235652347333573

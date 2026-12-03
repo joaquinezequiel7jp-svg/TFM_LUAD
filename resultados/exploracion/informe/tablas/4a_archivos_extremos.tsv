@@ -1,0 +1,428 @@
+umbral	cohorte	archivo	n_metricas	n_destino	metricas	paciente	condicion	pareado	atipico
+2.5	CPTAC-3	8173a955-2e7f-4e1a-af97-90552297b251	6	4	pct_asignadas=31.86; pct_mito=4.327; pct_multimapeo=21.69; pct_ribosomal=3.412; pct_sin_gen=36.11; pct_sin_mapear=6.192	C3L-03642	normal	si	FALSE
+2.5	CPTAC-3	9bbb1218-271e-4685-bc4b-40b98dd1a256	6	3	lecturas_totales_M=125.1; pct_mito=3.54; pct_multimapeo=17.39; pct_ribosomal=2.754; pct_sin_gen=37.43; pct_sin_mapear=7.807	C3N-04176	normal	si	FALSE
+2.5	CPTAC-3	9f4a87cf-4651-4ce8-ab4e-316ed6d96379	6	3	genes_detectados=38800; pct_mito=5.319; pct_multimapeo=25.58; pct_ribosomal=4.633; pct_sin_gen=25.32; pct_sin_mapear=10.65	C3N-03764	tumor	si	FALSE
+2.5	CPTAC-3	594b0f6e-9661-46b6-bd57-3a38ccad74ec	5	3	genes_detectados=38700; pct_ambiguas=11.16; pct_gen_top=6.174; pct_multimapeo=18.81; pct_sin_gen=25.98	C3N-01419	normal	si	TRUE
+2.5	CPTAC-3	7ada7c8e-2a15-49a8-973c-4b4283ddf1b5	5	2	lecturas_totales_M=135.7; pct_mito=2.501; pct_multimapeo=15.69; pct_ribosomal=1.87; pct_sin_mapear=3.362	C3L-04365	normal	si	FALSE
+2.5	CPTAC-3	83cc7259-bd8e-4821-90de-7daf02238659	5	3	pct_ambiguas=9.719; pct_gen_top=4.393; pct_multimapeo=18.58; pct_ribosomal=0.7288; pct_sin_gen=27.23	C3N-01405	normal	si	FALSE
+2.5	CPTAC-3	a826079b-78ec-4816-a95d-d45ab15a88f4	5	3	pct_asignadas=30.6; pct_mito=4.143; pct_multimapeo=20.05; pct_ribosomal=3.439; pct_sin_mapear=4.001	C3N-04168	normal	si	FALSE
+2.5	CPTAC-3	b2eb36bf-b0c6-460f-add9-deac1ab51b08	5	3	pct_mito=3.636; pct_multimapeo=25.59; pct_ribosomal=2.633; pct_sin_gen=25.25; pct_sin_mapear=6.651	C3N-04173	tumor	si	FALSE
+2.5	CPTAC-3	fd6f4cd7-77d2-483b-b002-94353f821b20	5	3	pct_asignadas=30.46; pct_mito=2.888; pct_multimapeo=17.88; pct_ribosomal=1.725; pct_sin_mapear=3.789	C3L-04031	normal	si	FALSE
+2.5	CPTAC-3	07ecb69b-ba00-430c-bbc6-66cc711d7888	4	2	pct_asignadas=32.05; pct_mito=3.217; pct_multimapeo=18.8; pct_ribosomal=2.547	C3N-02828	normal	si	FALSE
+2.5	CPTAC-3	0f8d9955-f171-43ba-96d2-0050ae93644c	4	2	pct_mito=3.356; pct_multimapeo=18.44; pct_ribosomal=1.967; pct_sin_mapear=3.753	C3N-04176	tumor	si	FALSE
+2.5	CPTAC-3	3740b99b-4991-459e-9a8c-1af5ad4e498c	4	3	pct_ambiguas=8.012; pct_gen_top=3.187; pct_multimapeo=15.96; pct_sin_gen=33.43	C3N-01417	normal	si	FALSE
+2.5	CPTAC-3	8186e514-ae06-478e-9ade-c751fe5dd139	4	2	pct_mito=2.316; pct_multimapeo=15.52; pct_ribosomal=1.428; pct_sin_mapear=3.867	C3N-03921	normal	si	FALSE
+2.5	CPTAC-3	91ee8fd1-4e0d-4d24-ae90-255e50761426	4	2	pct_mito=3.536; pct_multimapeo=20.31; pct_ribosomal=1.983; pct_sin_mapear=4.514	C3N-04180	tumor	si	TRUE
+2.5	CPTAC-3	f85f94dd-1e5c-48b5-b619-ce49362c6b46	4	2	pct_gen_top=6.121; pct_multimapeo=19.52; pct_ribosomal=2.073; pct_sin_mapear=4.758	C3L-02961	tumor	si	FALSE
+2.5	CPTAC-3	04822974-f030-4f26-9f67-f8bf28a54154	3	1	pct_mito=2.37; pct_multimapeo=17.53; pct_ribosomal=1.739	C3N-04157	normal	si	FALSE
+2.5	CPTAC-3	202e122e-1750-459f-b2ec-45c9b638962b	3	1	pct_mito=1.934; pct_multimapeo=15.48; pct_ribosomal=1.074	C3L-03976	normal	si	FALSE
+2.5	CPTAC-3	264541dd-c1b2-4d04-8553-aed23aafa546	3	1	pct_mito=2.577; pct_multimapeo=19; pct_ribosomal=1.814	C3L-02893	normal	si	FALSE
+2.5	CPTAC-3	28c5e16f-0a55-4b87-a494-0c73b527bec5	3	1	pct_mito=1.962; pct_multimapeo=14.59; pct_ribosomal=1.234	C3L-02954	normal	si	FALSE
+2.5	CPTAC-3	2ecee597-08e6-485c-b4d6-ee270893c7c5	3	2	pct_asignadas=27.63; pct_mito=0.1264; pct_sin_mapear=15.8	C3L-00083	tumor	si	FALSE
+2.5	CPTAC-3	3a02e0fa-959e-45a0-b2f9-16892fe4cadd	3	1	pct_mito=2.131; pct_multimapeo=14.95; pct_ribosomal=1.172	C3L-04757	normal	si	TRUE
+2.5	CPTAC-3	3caddfd8-aed3-4ab9-9670-35b553d384a2	3	2	pct_multimapeo=20.99; pct_ribosomal=1.807; pct_sin_mapear=5.212	C3N-03038	tumor	si	FALSE
+2.5	CPTAC-3	5b67aca3-b93e-4b81-8e0c-9fde02203a35	3	2	pct_multimapeo=19.8; pct_ribosomal=1.889; pct_sin_mapear=4.387	C3L-03679	tumor	si	FALSE
+2.5	CPTAC-3	5bdc82d6-7854-4cc8-83da-10979c9ede05	3	2	pct_multimapeo=21.19; pct_ribosomal=2.39; pct_sin_mapear=9.003	C3L-03463	tumor	si	FALSE
+2.5	CPTAC-3	61761914-373e-406f-8bd9-c4c77ca0a782	3	0	pct_gen_top=6.154; pct_mito=4.465; pct_ribosomal=2.379	C3N-00175	tumor	si	FALSE
+2.5	CPTAC-3	635fa3ba-a336-4625-ab17-d57574283299	3	2	pct_ambiguas=11.04; pct_gen_top=6.325; pct_sin_gen=25.19	C3N-01419	tumor	si	FALSE
+2.5	CPTAC-3	685ee5a5-2110-4756-a17b-aaf1b57c44ca	3	1	pct_mito=4.162; pct_ribosomal=2.33; pct_sin_mapear=6.119	C3L-03642	tumor	si	FALSE
+2.5	CPTAC-3	6978a122-c928-43a6-8fdc-ff5c6a8526df	3	1	pct_mito=1.919; pct_multimapeo=15.16; pct_ribosomal=0.9768	C3N-03890	normal	si	TRUE
+2.5	CPTAC-3	a00852ef-b522-4960-8cbd-23589b22b4e5	3	1	pct_mito=1.977; pct_multimapeo=14.73; pct_ribosomal=0.974	C3L-03268	normal	si	FALSE
+2.5	CPTAC-3	a9ab3d43-9750-4700-a999-ad9a035394e7	3	1	pct_mito=1.953; pct_multimapeo=14.2; pct_ribosomal=1.244	C3L-03271	normal	si	FALSE
+2.5	CPTAC-3	af8e6a65-3486-4062-a6b9-b95874d8068e	3	1	pct_mito=1.929; pct_multimapeo=16.78; pct_ribosomal=1.232	C3N-03765	normal	si	FALSE
+2.5	CPTAC-3	b3b68b70-9ef3-44be-bda0-b82912dcebf0	3	2	pct_asignadas=44.89; pct_gen_top=3.442; pct_sin_gen=35.48	C3L-02165	normal	si	FALSE
+2.5	CPTAC-3	c6d7291b-7639-40a0-9740-a01bbfc99055	3	2	pct_multimapeo=19.48; pct_ribosomal=1.819; pct_sin_mapear=3.777	C3N-03765	tumor	si	FALSE
+2.5	CPTAC-3	d238616f-43ee-49dd-b163-c69de02373c4	3	1	pct_mito=2.267; pct_multimapeo=14.53; pct_ribosomal=1.121	C3L-04037	normal	si	FALSE
+2.5	CPTAC-3	e086e4ae-af80-4565-858c-d8eb31f8ebc0	3	1	pct_mito=2.368; pct_multimapeo=17.13; pct_ribosomal=1.681	C3L-03679	normal	si	FALSE
+2.5	CPTAC-3	e8930982-0895-4d21-ae92-f5180dae0aa8	3	1	pct_mito=2.23; pct_multimapeo=15.17; pct_ribosomal=1.57	C3L-02967	normal	si	FALSE
+2.5	CPTAC-3	ea7375d5-dc6c-4d71-ab75-0a7dccf7ff87	3	1	pct_mito=2.246; pct_multimapeo=15.42; pct_ribosomal=1.264	C3L-03969	normal	si	TRUE
+2.5	CPTAC-3	edb03f98-bd9c-4665-8259-b0214175f4fa	3	1	lecturas_totales_M=68.72; pct_mito=3.791; pct_multimapeo=19.08	C3L-02643	tumor	si	FALSE
+2.5	CPTAC-3	fefb2a51-9eff-464a-bb88-99b886e31698	3	2	pct_multimapeo=23.49; pct_ribosomal=2.118; pct_sin_mapear=10.23	C3N-03202	tumor	si	FALSE
+2.5	CPTAC-3	0dfb6a3d-fa81-4d2b-b734-a2f443280c03	2	1	pct_multimapeo=13.87; pct_ribosomal=0.8619	C3N-03911	normal	si	FALSE
+2.5	CPTAC-3	1223318d-76d9-4ba5-8553-ffebb5b8afac	2	0	lecturas_totales_M=128.1; pct_ribosomal=1.1	C3L-03462	normal	si	FALSE
+2.5	CPTAC-3	1af8fb08-9f78-4db3-92f5-ee4df320c12e	2	1	pct_mito=3.46; pct_multimapeo=22.49	C3N-02948	tumor	si	FALSE
+2.5	CPTAC-3	4d9abbb0-abe1-4c05-b531-d884e890555b	2	2	pct_sin_gen=37.13; pct_sin_mapear=3.68	C3N-02718	normal	si	TRUE
+2.5	CPTAC-3	4f693c4f-7981-46a6-9201-0b031ce5769c	2	0	pct_mito=4.098; pct_ribosomal=2.385	C3L-00412	tumor	si	FALSE
+2.5	CPTAC-3	57ede4c4-ac47-4caf-8168-ab4a2db28a3f	2	0	pct_mito=2.034; pct_ribosomal=0.8816	C3L-03985	normal	si	FALSE
+2.5	CPTAC-3	69e5ad60-4e16-4426-be6e-b82e326a7e94	2	1	pct_multimapeo=13.96; pct_ribosomal=1.31	C3L-02961	normal	si	FALSE
+2.5	CPTAC-3	7979a151-4110-456d-911a-3c0bc7aa7d79	2	1	genes_detectados=44130; pct_sin_mapear=3.442	C3N-02926	normal	si	FALSE
+2.5	CPTAC-3	a2c1c32c-81e4-4ac9-9571-e96e259dcdf4	2	1	lecturas_totales_M=63.57; pct_sin_mapear=4.169	C3L-01890	tumor	si	FALSE
+2.5	CPTAC-3	afe08253-b95c-48c8-a856-85e65603ae30	2	1	pct_ambiguas=9.701; pct_gen_top=5.58	C3L-02350	tumor	si	FALSE
+2.5	CPTAC-3	b069556c-1463-4d65-8872-99bdad31fef3	2	1	pct_gen_top=5.446; pct_sin_mapear=4.754	C3L-00444	tumor	si	FALSE
+2.5	CPTAC-3	b492b42a-5124-4328-a6f0-19a2b78676b7	2	0	pct_mito=2.14; pct_ribosomal=1.423	C3L-02513	normal	si	FALSE
+2.5	CPTAC-3	c9904df2-278e-4a70-b2e7-203d31aee6a4	2	1	pct_gen_top=3.555; pct_sin_gen=36.61	C3N-02281	normal	si	TRUE
+2.5	CPTAC-3	cc438ab3-8c6b-493a-ae84-f1b10ffa5bd1	2	1	pct_mito=3.656; pct_multimapeo=19.05	C3N-01417	tumor	si	FALSE
+2.5	CPTAC-3	e0ddf105-4c89-4e8f-959e-b7c27edd2fed	2	0	genes_detectados=44190; lecturas_totales_M=121.6	C3N-02421	normal	si	FALSE
+2.5	CPTAC-3	eeea1378-531a-4440-98d3-29cfc74ff6cf	2	1	pct_multimapeo=15.57; pct_ribosomal=0.7544	C3N-02586	normal	si	FALSE
+2.5	CPTAC-3	fb8b1e66-d3f1-4ddd-b076-e2a5efdcc2a8	2	2	pct_asignadas=49.74; pct_sin_gen=24.4	C3L-02508	tumor	si	FALSE
+2.5	CPTAC-3	0791f456-b9b0-456d-ae7b-52534bfb485f	1	0	lecturas_totales_M=67.14	C3N-01408	tumor	si	FALSE
+2.5	CPTAC-3	0a7d4db5-4dd8-4eb7-9798-afb3c0a7ebd7	1	0	pct_gen_top=5.398	C3N-04157	tumor	si	FALSE
+2.5	CPTAC-3	0ab4a1bc-c9e6-4ab0-9582-4b364cd029db	1	1	pct_sin_mapear=4.721	C3N-03911	tumor	si	FALSE
+2.5	CPTAC-3	0ba182bb-6f71-4648-bca3-26185d3d08eb	1	1	pct_sin_mapear=4.777	C3N-01489	tumor	si	FALSE
+2.5	CPTAC-3	0f33de26-bdfd-4ae1-9b84-e28665056eb0	1	1	pct_sin_mapear=3.932	C3N-01413	tumor	si	FALSE
+2.5	CPTAC-3	104467e9-4e35-4123-ab36-98a03517901f	1	0	lecturas_totales_M=125	C3N-00293	tumor	si	FALSE
+2.5	CPTAC-3	129c1f60-ef76-4564-83e8-cc5ce3d4eb16	1	1	pct_multimapeo=19.19	C3N-02928	tumor	si	FALSE
+2.5	CPTAC-3	27457554-63c2-4bff-bbe0-ecf64451ea54	1	0	genes_detectados=39390	C3N-00572	normal	si	FALSE
+2.5	CPTAC-3	287a49c3-5971-4e4a-a7e3-334607818d9d	1	0	pct_ribosomal=0.7966	C3L-03463	normal	si	FALSE
+2.5	CPTAC-3	28c4e11e-05cc-476b-9c17-97854f8f0533	1	1	pct_sin_mapear=4.255	C3L-02513	tumor	si	FALSE
+2.5	CPTAC-3	2e6b934e-48c8-4087-aa2c-e926badee25f	1	0	pct_gen_top=2.984	C3N-02380	normal	si	FALSE
+2.5	CPTAC-3	36c3a3fc-0c9c-4919-b16a-9a46f27bfacd	1	0	pct_ribosomal=0.03386	C3N-02919	normal	si	FALSE
+2.5	CPTAC-3	391f5d20-0adc-4c44-ac1f-c03abd5eb350	1	1	pct_sin_mapear=3.62	C3N-02672	tumor	si	FALSE
+2.5	CPTAC-3	3fda6937-0bd4-46ae-a47e-5c64518ee1ff	1	0	pct_gen_top=2.914	C3N-02000	normal	si	FALSE
+2.5	CPTAC-3	40390549-49db-467f-be6d-6dea152d6b21	1	0	lecturas_totales_M=120.2	C3L-00446	tumor	si	FALSE
+2.5	CPTAC-3	4086a57b-e41a-40fe-b2ba-8f337c00438f	1	1	pct_sin_mapear=3.6	C3N-03233	tumor	si	FALSE
+2.5	CPTAC-3	4177e87d-f965-4f57-b759-8c1797d80332	1	0	pct_ribosomal=0.03403	C3N-02950	normal	si	FALSE
+2.5	CPTAC-3	44b7898f-4a1a-4e16-b6df-3d92525b026e	1	1	pct_multimapeo=19.84	C3N-02922	tumor	si	FALSE
+2.5	CPTAC-3	4558d507-e05a-4cff-8ce1-edb5b416e211	1	1	pct_multimapeo=18.88	C3N-02143	tumor	si	FALSE
+2.5	CPTAC-3	4ac2b293-a3c3-4441-b669-02a24518cab7	1	1	pct_sin_mapear=3.927	C3L-02954	tumor	si	FALSE
+2.5	CPTAC-3	4b3d6048-0800-4f17-a30a-2374a82ea1d9	1	1	pct_sin_gen=38.28	C3N-02149	normal	si	FALSE
+2.5	CPTAC-3	4b5499c4-6607-4e29-92b7-4db1c4411fa9	1	1	pct_asignadas=43.75	C3N-02150	normal	si	FALSE
+2.5	CPTAC-3	4f445830-077b-4d1c-b696-02e8e2be2400	1	0	lecturas_totales_M=69.01	C3N-01016	tumor	si	FALSE
+2.5	CPTAC-3	5ee8c1db-8fd4-4242-9e60-5651cce2059d	1	0	pct_ribosomal=0.7278	C3L-03726	normal	si	FALSE
+2.5	CPTAC-3	624dbe76-d5ec-410f-ab2e-d8c81bc3b93d	1	1	pct_sin_mapear=3.409	C3N-02764	normal	si	FALSE
+2.5	CPTAC-3	62a31fe9-37df-432f-be85-8bd0f2c9437d	1	1	pct_sin_mapear=5.904	C3N-02192	normal	si	FALSE
+2.5	CPTAC-3	73a00576-e79f-4f6d-8d9d-de23f7cc2897	1	0	genes_detectados=44880	C3L-02616	normal	si	TRUE
+2.5	CPTAC-3	757349fd-229e-47d1-a4d3-a586e91d980f	1	1	pct_sin_mapear=4.224	C3L-02654	tumor	si	FALSE
+2.5	CPTAC-3	7ab3854b-f05e-4741-81c4-7a5df8dcc6c5	1	0	pct_gen_top=3.513	C3N-02424	normal	si	FALSE
+2.5	CPTAC-3	7c42870e-d318-452a-8e9f-84029160a77a	1	0	genes_detectados=39120	C3L-00083	normal	si	FALSE
+2.5	CPTAC-3	7dac2a14-4be7-4101-a8ea-70080d788548	1	0	pct_ribosomal=0.8703	C3L-02958	normal	si	FALSE
+2.5	CPTAC-3	7f9d07b6-f233-4056-a0d7-54c42ebfa75b	1	1	pct_sin_mapear=3.958	C3N-03238	tumor	si	FALSE
+2.5	CPTAC-3	829f28aa-772e-409f-9563-16a5cfd939a7	1	1	pct_sin_mapear=3.845	C3L-01683	tumor	si	FALSE
+2.5	CPTAC-3	857fbc73-c2db-4bf4-8a93-55a8ecf3d5ef	1	0	pct_gen_top=6.24	C3N-02421	tumor	si	FALSE
+2.5	CPTAC-3	8ea9cd2a-457e-422b-a1b3-5623661a6743	1	0	pct_gen_top=5.524	C3L-03262	tumor	si	FALSE
+2.5	CPTAC-3	94844fdc-504a-4431-a9e5-9397ba154bfc	1	1	pct_sin_mapear=3.605	C3N-02728	normal	si	FALSE
+2.5	CPTAC-3	9529e541-f035-4274-885f-f530af1d87d0	1	1	pct_multimapeo=18.97	C3N-02828	tumor	si	FALSE
+2.5	CPTAC-3	98cc11cb-ed82-4949-b96f-1898ba42d899	1	0	genes_detectados=39350	C3L-00412	normal	si	FALSE
+2.5	CPTAC-3	994c115a-a579-42c1-b416-4636bf0eeb3a	1	1	pct_sin_gen=52.65	C3N-02728	tumor	si	TRUE
+2.5	CPTAC-3	99a40d7c-6b6d-497f-b684-a2afc967196c	1	1	pct_sin_gen=37.32	C3L-02169	normal	si	FALSE
+2.5	CPTAC-3	9e0be69d-4237-4fcb-a91d-8d74eea96c5f	1	0	pct_ribosomal=0.02531	C3N-03052	normal	si	FALSE
+2.5	CPTAC-3	9e7b35cc-ffff-4699-8cc6-d13217071e79	1	0	genes_detectados=38130	C3N-01021	normal	si	FALSE
+2.5	CPTAC-3	9ed88957-0991-432d-956a-5317efbbc5b5	1	0	pct_gen_top=6.236	C3N-00737	tumor	si	FALSE
+2.5	CPTAC-3	a0516e5a-dc8d-490f-9755-d571b737252c	1	0	pct_ribosomal=0.03076	C3N-02152	normal	si	FALSE
+2.5	CPTAC-3	a061111c-cfa6-4e75-bfc9-fcea2e6c6129	1	0	pct_gen_top=2.947	C3L-02560	normal	si	FALSE
+2.5	CPTAC-3	a262af4b-61f1-4e5f-a6f1-8c5e73cfd39d	1	0	pct_ribosomal=0.6882	C3N-02193	normal	si	FALSE
+2.5	CPTAC-3	a581261d-3adf-4299-b867-8bf4a590a643	1	0	pct_mito=3.5	C3L-04037	tumor	si	TRUE
+2.5	CPTAC-3	a8b91eb0-957c-4c56-b46b-e4a6766ed098	1	1	pct_sin_mapear=4.098	C3L-03462	tumor	si	FALSE
+2.5	CPTAC-3	a9668f17-f4fa-41bb-8b79-45efbac6a7d4	1	0	lecturas_totales_M=67.73	C3N-02919	tumor	si	FALSE
+2.5	CPTAC-3	aaadbaed-bcf5-4d30-a2de-09552d3d83f0	1	0	pct_gen_top=5.634	C3L-00001	tumor	si	FALSE
+2.5	CPTAC-3	bff0e827-2b15-4f7d-9571-2b795659e825	1	1	pct_sin_mapear=4.375	C3L-02515	tumor	si	FALSE
+2.5	CPTAC-3	c5387f8c-51d6-4647-b268-4c8c74311194	1	1	pct_ambiguas=9.381	C3L-01632	tumor	si	FALSE
+2.5	CPTAC-3	c715a19e-edf5-4b70-b331-b784ad341a09	1	0	genes_detectados=38660	C3L-02515	normal	si	TRUE
+2.5	CPTAC-3	c95b7f17-919c-4e56-85d8-d1c89bfa35a9	1	1	pct_sin_gen=38.56	C3N-02142	normal	si	FALSE
+2.5	CPTAC-3	ca609db4-8e75-426a-920e-20ab0ee39afb	1	1	pct_asignadas=43.65	C3L-00263	normal	si	TRUE
+2.5	CPTAC-3	d1cd32d0-a9d5-4225-86a5-9309e42a2ef1	1	1	pct_multimapeo=18.63	C3L-03969	tumor	si	FALSE
+2.5	CPTAC-3	e2a4cf03-0b12-477c-b292-c238627c3071	1	1	pct_sin_mapear=3.542	C3N-00552	normal	si	FALSE
+2.5	CPTAC-3	e482a7c1-5986-47f8-bd3e-813a227b9358	1	1	pct_sin_gen=38.17	C3L-02601	normal	si	FALSE
+2.5	CPTAC-3	ec95a8df-d3f9-432d-af86-d5be5b697634	1	1	pct_asignadas=44.47	C3L-00279	normal	si	FALSE
+2.5	CPTAC-3	ecf70659-be5e-4c15-b9f2-f90839e22117	1	0	genes_detectados=38320	C3N-00294	tumor	no	FALSE
+2.5	CPTAC-3	f3f4afe4-9af3-4034-9605-d3a649583916	1	1	pct_sin_mapear=3.65	C3N-02715	normal	si	FALSE
+2.5	CPTAC-3	f5c5e4f8-c470-4220-b7e5-e86fd731e26c	1	0	lecturas_totales_M=123.9	C3N-00169	tumor	si	FALSE
+2.5	CPTAC-3	fcbd3365-3acc-440b-8333-67676fd2e270	1	0	pct_gen_top=3.04	C3N-03929	normal	si	FALSE
+2.5	CPTAC-3	fdfac8d6-035f-451b-b96d-2cc010c7e015	1	0	genes_detectados=45460	C3L-02616	tumor	si	FALSE
+2.5	CPTAC-3	ffc619ed-9dc5-4364-9384-46c9a7fee273	1	0	pct_gen_top=2.919	C3N-02757	normal	si	FALSE
+2.5	TCGA-LUAD	fc732523-d387-4a1d-ab81-34e44e869bac	7	5	pct_ambiguas=0.551; pct_asignadas=7.741; pct_gen_top=5.507; pct_multimapeo=19.85; pct_ribosomal=2.092; pct_sin_gen=24.03; pct_sin_mapear=47.83	TCGA-44-2665	tumor	si	TRUE
+2.5	TCGA-LUAD	091d2c9e-a8cb-4212-a434-7c7d4fd75f7b	6	4	genes_detectados=42900; pct_ambiguas=2.034; pct_asignadas=23.44; pct_gen_top=10.36; pct_multimapeo=4.621; pct_sin_gen=66.56	TCGA-44-5645	tumor	si	TRUE
+2.5	TCGA-LUAD	1ab1279d-7ccd-4450-8de8-9987bf6627dd	6	4	genes_detectados=46210; pct_ambiguas=1.717; pct_asignadas=22.56; pct_gen_top=5.007; pct_multimapeo=4.776; pct_sin_gen=67.9	TCGA-44-2662	tumor	si	TRUE
+2.5	TCGA-LUAD	3c9960fd-92f3-4bab-9771-933c95edc37f	6	5	genes_detectados=40540; pct_ambiguas=7.059; pct_asignadas=39.39; pct_multimapeo=18.42; pct_sin_gen=18.87; pct_sin_mapear=16.26	TCGA-44-6147	tumor	si	FALSE
+2.5	TCGA-LUAD	5f2d965a-25df-4736-a675-efeb59341a04	6	4	pct_ambiguas=5.047; pct_asignadas=28.23; pct_gen_top=5.222; pct_multimapeo=19.64; pct_ribosomal=2.635; pct_sin_mapear=42.2	TCGA-44-2668	tumor	si	FALSE
+2.5	TCGA-LUAD	9a6d8661-241e-4a3e-a6fa-e2eb1962b758	6	4	genes_detectados=40170; pct_ambiguas=1.505; pct_asignadas=21.36; pct_ribosomal=6.037; pct_sin_gen=56.59; pct_sin_mapear=10.7	TCGA-44-6147	tumor	si	TRUE
+2.5	TCGA-LUAD	9af8b2eb-3dbb-4688-a5fd-15abc0460f57	6	5	pct_ambiguas=10.64; pct_asignadas=33.49; pct_gen_top=13.24; pct_multimapeo=24.84; pct_sin_gen=16.18; pct_sin_mapear=14.86	TCGA-44-4112	tumor	no	FALSE
+2.5	TCGA-LUAD	b0b5b05d-f782-449d-94cf-8fd74a4bd30c	6	5	pct_ambiguas=13; pct_asignadas=33.25; pct_gen_top=11.06; pct_multimapeo=25.98; pct_sin_gen=10.65; pct_sin_mapear=17.12	TCGA-44-3917	tumor	no	TRUE
+2.5	TCGA-LUAD	c4bcc6b0-96a1-452b-9169-b4a16bcb9403	6	3	genes_detectados=40220; pct_ambiguas=2.11; pct_asignadas=25.86; pct_gen_top=7.908; pct_ribosomal=5.117; pct_sin_gen=59.04	TCGA-44-2656	tumor	no	TRUE
+2.5	TCGA-LUAD	f0890456-1013-4e8a-9132-f05e2a1be5f2	6	4	genes_detectados=43210; pct_ambiguas=2.535; pct_asignadas=23.41; pct_ribosomal=1.633; pct_sin_gen=57.42; pct_sin_mapear=10.16	TCGA-44-2666	tumor	no	TRUE
+2.5	TCGA-LUAD	369058a0-4e50-43b3-b3e0-e2a7eafd5c76	5	4	pct_ambiguas=18.45; pct_asignadas=34.47; pct_gen_top=15.76; pct_multimapeo=31.73; pct_sin_mapear=9.026	TCGA-05-4245	tumor	no	TRUE
+2.5	TCGA-LUAD	36c7d3a4-193f-49fd-b367-e7aacc4eebe2	5	4	pct_asignadas=37.63; pct_gen_top=5.413; pct_multimapeo=19.62; pct_sin_gen=12.99; pct_sin_mapear=21.07	TCGA-44-2666	tumor	no	FALSE
+2.5	TCGA-LUAD	3e6105ba-3a23-4ac6-bf0d-1193fb2e679e	5	4	genes_detectados=42130; pct_ambiguas=2.802; pct_asignadas=26.65; pct_sin_gen=53.36; pct_sin_mapear=9.661	TCGA-44-2668	tumor	si	TRUE
+2.5	TCGA-LUAD	978939fa-a27f-46ff-9120-7a43e3588b28	5	3	genes_detectados=43990; pct_ambiguas=2.659; pct_asignadas=24.31; pct_gen_top=8.013; pct_sin_gen=61.74	TCGA-44-4112	tumor	no	TRUE
+2.5	TCGA-LUAD	b9610938-1f47-4556-ae92-794df8ae6401	5	4	genes_detectados=42060; pct_ambiguas=1.89; pct_asignadas=25.44; pct_multimapeo=4.547; pct_sin_gen=65.51	TCGA-44-6775	tumor	no	TRUE
+2.5	TCGA-LUAD	bbea4239-0ce8-4540-8818-d73d076b3aa6	5	4	pct_ambiguas=3.855; pct_asignadas=32.82; pct_multimapeo=14.1; pct_ribosomal=2.339; pct_sin_mapear=40.77	TCGA-44-6775	tumor	no	FALSE
+2.5	TCGA-LUAD	1c9ada61-d900-4498-9ef1-14a91212faf6	4	4	pct_asignadas=44.69; pct_multimapeo=16.36; pct_sin_gen=13.64; pct_sin_mapear=17.25	TCGA-44-5645	tumor	si	FALSE
+2.5	TCGA-LUAD	201c0fbc-124c-4ef0-b767-393443a47892	4	4	pct_asignadas=51.77; pct_multimapeo=13.9; pct_sin_gen=19.95; pct_sin_mapear=6.954	TCGA-44-2656	tumor	no	FALSE
+2.5	TCGA-LUAD	32876f27-f304-4be0-8881-f9842a9fbb67	4	3	pct_asignadas=65.89; pct_gen_top=5.171; pct_multimapeo=12.83; pct_sin_mapear=6.833	TCGA-91-A4BC	tumor	no	FALSE
+2.5	TCGA-LUAD	36432508-6673-489b-aefe-d172b83abac2	4	3	pct_ambiguas=6.805; pct_asignadas=60.89; pct_gen_top=6.104; pct_sin_mapear=17.26	TCGA-69-A59K	tumor	no	FALSE
+2.5	TCGA-LUAD	88885dc7-5edd-4fac-95f8-9586880078a8	4	3	genes_detectados=40570; pct_ambiguas=2.503; pct_asignadas=23.63; pct_sin_gen=64.34	TCGA-44-3917	tumor	no	TRUE
+2.5	TCGA-LUAD	946692ad-ed52-4bd8-85ac-efe5178b15b4	4	4	pct_asignadas=43.38; pct_multimapeo=18.79; pct_sin_gen=11.32; pct_sin_mapear=18.55	TCGA-44-2662	tumor	si	FALSE
+2.5	TCGA-LUAD	ac98f8d2-fdc4-4925-8fce-7e86d7b89dec	4	3	genes_detectados=42540; pct_ambiguas=2.356; pct_asignadas=23.26; pct_sin_gen=63.87	TCGA-44-3918	tumor	no	TRUE
+2.5	TCGA-LUAD	cff4fca2-d0e1-4e90-9d3c-639f995fc9ed	4	4	pct_asignadas=43.9; pct_multimapeo=17.12; pct_sin_gen=22.31; pct_sin_mapear=9.412	TCGA-44-3918	tumor	no	TRUE
+2.5	TCGA-LUAD	41f852c7-01e8-46b3-8082-da2e00a4ef9d	3	0	pct_gen_top=6.042; pct_mito=23.85; pct_ribosomal=3.08	TCGA-78-7166	tumor	no	FALSE
+2.5	TCGA-LUAD	bca264e4-3883-409f-ad4e-f56f81c7c93e	3	1	pct_mito=21.3; pct_multimapeo=14.37; pct_ribosomal=2.264	TCGA-62-8397	tumor	no	FALSE
+2.5	TCGA-LUAD	e8da0b02-8b75-4a85-b91a-6f8d1582a95c	3	3	pct_asignadas=45.06; pct_multimapeo=21.88; pct_sin_gen=17.47	TCGA-44-2665	tumor	si	TRUE
+2.5	TCGA-LUAD	09fb135f-1c19-45d6-ae31-a8c32a0e06bf	2	1	pct_multimapeo=10.24; pct_ribosomal=1.118	TCGA-49-4512	normal	si	TRUE
+2.5	TCGA-LUAD	0ece8b9b-d1c3-4f03-b70d-6bc06c6f52ce	2	1	pct_ambiguas=10.06; pct_gen_top=5.823	TCGA-55-A492	tumor	no	FALSE
+2.5	TCGA-LUAD	12272d02-341e-43a2-aa23-7232a8dde730	2	0	pct_mito=13.12; pct_ribosomal=1.91	TCGA-62-A46R	tumor	no	FALSE
+2.5	TCGA-LUAD	133bfadb-ed2e-4b10-a5bf-46d31ade6dd4	2	2	pct_asignadas=65.63; pct_sin_mapear=7.664	TCGA-55-8092	tumor	no	FALSE
+2.5	TCGA-LUAD	19bb0296-340e-4594-9a87-4134b15c7187	2	2	pct_ambiguas=6.966; pct_sin_mapear=7.735	TCGA-J2-8192	tumor	no	FALSE
+2.5	TCGA-LUAD	3baa9c28-dfb3-4ec3-9e3c-1d2f1421b00f	2	1	pct_ribosomal=1.963; pct_sin_gen=10.24	TCGA-55-A4DG	tumor	no	FALSE
+2.5	TCGA-LUAD	3f441cc8-98bd-4650-b5ad-19ae8542b666	2	0	pct_mito=10.73; pct_ribosomal=1.034	TCGA-91-6829	normal	si	FALSE
+2.5	TCGA-LUAD	3f474548-c7b2-4d5e-9f8d-03c800a094fe	2	0	genes_detectados=38430; lecturas_totales_M=101.4	TCGA-55-6986	normal	si	TRUE
+2.5	TCGA-LUAD	4089d037-ab25-47a6-be68-19742473cbc6	2	0	pct_mito=13.4; pct_ribosomal=3.341	TCGA-49-AARE	tumor	no	FALSE
+2.5	TCGA-LUAD	40e350a6-fda3-43ff-9405-bda7a7c534ae	2	1	pct_gen_top=5.719; pct_multimapeo=13.62	TCGA-55-6642	tumor	no	FALSE
+2.5	TCGA-LUAD	42be8d70-f8a0-49ea-94a9-58e320337843	2	2	pct_asignadas=68.51; pct_sin_mapear=9.491	TCGA-49-4487	tumor	no	FALSE
+2.5	TCGA-LUAD	43b8c3f7-2d0b-4020-807d-b7386825ecc0	2	1	pct_ambiguas=10.8; pct_ribosomal=1.968	TCGA-49-4507	tumor	no	FALSE
+2.5	TCGA-LUAD	46a5c6c0-f460-4036-b3e6-eea9ec82ea14	2	0	pct_mito=20.48; pct_ribosomal=4.335	TCGA-NJ-A4YF	tumor	no	FALSE
+2.5	TCGA-LUAD	5caf3127-967f-4d07-b49d-7126728e2048	2	0	pct_mito=13.18; pct_ribosomal=2.796	TCGA-44-A4SU	tumor	no	FALSE
+2.5	TCGA-LUAD	5ef157e9-bb3d-4214-a946-f5bc2bbf74b6	2	0	pct_mito=11.69; pct_ribosomal=1.81	TCGA-MN-A4N1	tumor	no	FALSE
+2.5	TCGA-LUAD	648b0d02-f264-4d88-9997-baed8f000a60	2	1	pct_gen_top=5.686; pct_sin_mapear=9.771	TCGA-MP-A5C7	tumor	no	FALSE
+2.5	TCGA-LUAD	69e97c5b-4c8a-4710-a0f6-48ebfd917f5a	2	0	pct_mito=12.56; pct_ribosomal=1.633	TCGA-55-7724	tumor	no	FALSE
+2.5	TCGA-LUAD	6c20a899-c806-46d0-b744-a26e53a9cb45	2	0	pct_mito=8.363; pct_ribosomal=0.9042	TCGA-55-6985	normal	si	FALSE
+2.5	TCGA-LUAD	765f26d4-120a-459d-90c7-74a8532b407c	2	2	pct_asignadas=65.64; pct_sin_mapear=10.68	TCGA-55-6979	tumor	si	FALSE
+2.5	TCGA-LUAD	7f70c9bb-a18a-45e8-8177-34145a6c0dc9	2	2	pct_ambiguas=6.862; pct_sin_mapear=6.895	TCGA-97-7547	tumor	no	FALSE
+2.5	TCGA-LUAD	82a68e91-48cc-400b-8520-4abcbff1a163	2	0	pct_mito=21.05; pct_ribosomal=2.406	TCGA-49-AARQ	tumor	no	TRUE
+2.5	TCGA-LUAD	82e982fc-138a-48f8-8127-fb20caa019a2	2	2	pct_ambiguas=10.25; pct_multimapeo=13.08	TCGA-64-1678	tumor	no	TRUE
+2.5	TCGA-LUAD	85c794c1-3fd0-4a10-a613-9db7eff3c78f	2	0	pct_mito=21.55; pct_ribosomal=3.337	TCGA-49-4514	tumor	no	FALSE
+2.5	TCGA-LUAD	929473bf-434c-438e-b16c-c34bfb0b98ea	2	0	pct_mito=12.64; pct_ribosomal=1.947	TCGA-50-5051	tumor	no	FALSE
+2.5	TCGA-LUAD	93db566e-8ff9-45b0-afa2-0fbe82b8f580	2	2	pct_asignadas=68.49; pct_multimapeo=13.75	TCGA-44-2657	tumor	si	FALSE
+2.5	TCGA-LUAD	9bd26335-dd71-4821-b7d1-a4e24430fbb3	2	2	pct_asignadas=67.23; pct_sin_mapear=8.082	TCGA-L9-A444	tumor	no	FALSE
+2.5	TCGA-LUAD	a5c19494-731c-4519-b8a7-b7307aea2f9c	2	2	pct_ambiguas=7.122; pct_sin_mapear=7.456	TCGA-44-6776	normal	si	FALSE
+2.5	TCGA-LUAD	b0eade9b-2ce4-4ffd-9db3-56958b452af6	2	2	pct_ambiguas=10.91; pct_multimapeo=14.72	TCGA-05-5420	tumor	no	FALSE
+2.5	TCGA-LUAD	b5b3c685-304f-4279-904a-c86c18f61576	2	2	pct_asignadas=66.98; pct_sin_gen=9.452	TCGA-55-7910	tumor	no	FALSE
+2.5	TCGA-LUAD	cb6a3198-2662-4150-bee9-51b692968209	2	2	pct_ambiguas=10.44; pct_multimapeo=13.55	TCGA-50-5066	tumor	no	FALSE
+2.5	TCGA-LUAD	d21e7461-c76d-4ae7-be02-313c3c34118d	2	0	pct_mito=16.31; pct_ribosomal=1.607	TCGA-69-7760	tumor	no	FALSE
+2.5	TCGA-LUAD	db5e9553-ca85-4dcd-9229-2ac1ba208d52	2	0	genes_detectados=40000; pct_mito=12.56	TCGA-NJ-A55R	tumor	no	FALSE
+2.5	TCGA-LUAD	dc8e99bb-f021-44e4-8c60-213405ee156a	2	0	pct_mito=11.52; pct_ribosomal=2.308	TCGA-44-2659	tumor	no	FALSE
+2.5	TCGA-LUAD	deb2d529-5ea7-4a41-be07-f9239d7ac759	2	2	pct_asignadas=65.93; pct_sin_mapear=8.713	TCGA-S2-AA1A	tumor	no	FALSE
+2.5	TCGA-LUAD	e6e83fd4-2f80-44e1-8dce-588a37308dbb	2	2	pct_multimapeo=9.319; pct_sin_mapear=5.44	TCGA-38-4626	normal	si	FALSE
+2.5	TCGA-LUAD	ed3bcbbc-0f04-415f-a083-e34cefa9e310	2	2	pct_asignadas=68.29; pct_sin_mapear=9.489	TCGA-MP-A4TF	tumor	no	FALSE
+2.5	TCGA-LUAD	0052ae83-7ae5-470a-a125-5cd94a9fa9e9	1	1	pct_ambiguas=10.01	TCGA-35-5375	tumor	no	TRUE
+2.5	TCGA-LUAD	023a34d9-c000-4053-b695-5b984b4a6fc1	1	1	pct_sin_gen=9.945	TCGA-55-A4DF	tumor	no	FALSE
+2.5	TCGA-LUAD	07a53d2a-ebf6-4517-880a-064bae5ee972	1	1	pct_sin_mapear=6.943	TCGA-05-4424	tumor	no	FALSE
+2.5	TCGA-LUAD	0f01f50f-495a-455d-986d-28c65e345a80	1	0	pct_gen_top=5.462	TCGA-78-7633	tumor	no	FALSE
+2.5	TCGA-LUAD	15998b11-5041-4e2d-94d9-cf714c796c13	1	0	pct_gen_top=6.071	TCGA-69-8253	tumor	no	FALSE
+2.5	TCGA-LUAD	16dc015e-0f5b-4278-a0cb-9ae30a280161	1	0	pct_gen_top=6.351	TCGA-97-8174	tumor	no	FALSE
+2.5	TCGA-LUAD	24fa0c9f-c679-486d-846a-66fbc8d30b0a	1	1	pct_asignadas=67.42	TCGA-86-6851	tumor	no	FALSE
+2.5	TCGA-LUAD	254bed99-398d-4c34-a804-67516d257e70	1	1	pct_sin_mapear=8.482	TCGA-44-6779	tumor	no	FALSE
+2.5	TCGA-LUAD	30e51b69-6778-4125-bb18-86694d42a6e9	1	1	pct_sin_mapear=6.773	TCGA-99-AA5R	tumor	no	FALSE
+2.5	TCGA-LUAD	3c0ce8a7-a730-4f1a-9e03-335b3e36849b	1	1	pct_ambiguas=10.15	TCGA-49-4494	tumor	no	FALSE
+2.5	TCGA-LUAD	3d6cb261-d0c4-4e98-8918-d7d678cb97ae	1	0	pct_gen_top=5.137	TCGA-50-8460	tumor	no	FALSE
+2.5	TCGA-LUAD	4297f902-2495-48fb-af36-31e61f727215	1	1	pct_sin_mapear=7.402	TCGA-05-4427	tumor	no	FALSE
+2.5	TCGA-LUAD	44964e02-9283-4a48-a9e4-006a75d4120e	1	0	pct_mito=11.59	TCGA-55-8514	tumor	no	FALSE
+2.5	TCGA-LUAD	45d4b468-9089-46fd-8b5e-ad80a5148abd	1	1	pct_multimapeo=12.83	TCGA-55-6969	tumor	si	FALSE
+2.5	TCGA-LUAD	48d5fe32-37ca-4717-af64-1343a3561849	1	1	pct_sin_gen=11.27	TCGA-MP-A4T6	tumor	no	FALSE
+2.5	TCGA-LUAD	49453e81-56b8-43b7-b56f-6195038a1142	1	1	pct_ambiguas=10.1	TCGA-64-1677	tumor	no	FALSE
+2.5	TCGA-LUAD	4bd86df0-6768-4741-8d01-51fe34dd57fd	1	0	pct_gen_top=6.053	TCGA-78-7167	tumor	no	FALSE
+2.5	TCGA-LUAD	4c2a4d47-67dd-4c12-8f3b-1c55eb6fd00e	1	0	pct_ribosomal=1.914	TCGA-55-8615	tumor	no	FALSE
+2.5	TCGA-LUAD	4c37a5fe-812f-42ac-aa56-259b31df6894	1	1	pct_sin_gen=9.793	TCGA-55-A494	tumor	no	TRUE
+2.5	TCGA-LUAD	505bfb1f-dc96-4f7e-ba2c-8e20eb0e1f6c	1	0	pct_gen_top=5.021	TCGA-64-1680	tumor	no	FALSE
+2.5	TCGA-LUAD	51ec5a15-11e8-435a-a3e0-2a99690309b9	1	0	pct_ribosomal=1.631	TCGA-55-8094	tumor	no	TRUE
+2.5	TCGA-LUAD	53b14fb6-9f29-412a-921b-49e270fa2039	1	0	pct_ribosomal=1.029	TCGA-55-6984	normal	si	FALSE
+2.5	TCGA-LUAD	58dcd45a-714f-4a22-b367-813dd41829de	1	1	pct_ambiguas=10.05	TCGA-35-4122	tumor	no	FALSE
+2.5	TCGA-LUAD	5a37129a-9672-4fda-8576-e7de1db7b2c2	1	1	pct_ambiguas=9.28	TCGA-38-4627	normal	si	TRUE
+2.5	TCGA-LUAD	5ecf82a3-8658-4a64-a14c-fc5d1d6f56f8	1	0	genes_detectados=26000	TCGA-55-7815	tumor	no	TRUE
+2.5	TCGA-LUAD	5f4fa91b-489e-4ac9-b685-53952f77bd7a	1	1	pct_sin_mapear=6.826	TCGA-44-6777	tumor	si	FALSE
+2.5	TCGA-LUAD	614afd6a-05ff-4914-896c-3ac4280e510d	1	1	pct_multimapeo=13.05	TCGA-49-4506	tumor	no	FALSE
+2.5	TCGA-LUAD	62560d5c-0cae-4fc7-820a-9c1236eb2c80	1	1	pct_sin_mapear=7.225	TCGA-05-4417	tumor	no	FALSE
+2.5	TCGA-LUAD	66e79734-9053-4f61-9a32-bee376f5dab0	1	1	pct_asignadas=68.33	TCGA-86-7701	tumor	no	FALSE
+2.5	TCGA-LUAD	6d4fc521-df92-4d04-8118-d363ac31bfa8	1	1	pct_ambiguas=10.05	TCGA-50-5068	tumor	no	FALSE
+2.5	TCGA-LUAD	736227d9-3cee-40ed-bdec-0e88968ef179	1	0	pct_gen_top=5.756	TCGA-44-6776	tumor	si	FALSE
+2.5	TCGA-LUAD	7429ab01-a223-4be3-9b41-99100ea06d99	1	1	pct_ambiguas=10.01	TCGA-05-4418	tumor	no	FALSE
+2.5	TCGA-LUAD	76ac1fee-bf40-463f-a4d8-cb9affe0e7c5	1	1	pct_sin_mapear=6.707	TCGA-55-8204	tumor	no	FALSE
+2.5	TCGA-LUAD	84f2b69e-86e5-4bf6-a11c-289b1971775f	1	1	pct_ambiguas=10.53	TCGA-05-4395	tumor	no	FALSE
+2.5	TCGA-LUAD	850bb68e-cea7-4d66-b044-24dbef74e255	1	0	pct_gen_top=4.979	TCGA-44-A479	tumor	no	FALSE
+2.5	TCGA-LUAD	8dbb93bd-bf45-4148-acdb-6609d5c4a1e3	1	1	pct_ambiguas=7.123	TCGA-55-6975	normal	si	FALSE
+2.5	TCGA-LUAD	92b4ef29-b45a-4ec4-9251-8d6fb32cde90	1	0	pct_gen_top=5.469	TCGA-97-A4M3	tumor	no	FALSE
+2.5	TCGA-LUAD	94861d8a-3b40-4334-9fb5-c9df71a1e1da	1	1	pct_ambiguas=12.34	TCGA-91-6840	tumor	no	FALSE
+2.5	TCGA-LUAD	9711a58c-08fc-428f-93a1-3d3db7df213e	1	0	pct_ribosomal=1.63	TCGA-55-7726	tumor	no	FALSE
+2.5	TCGA-LUAD	9835daf0-92cc-4237-838d-b122a15aa1f1	1	0	pct_mito=15.7	TCGA-53-7813	tumor	no	FALSE
+2.5	TCGA-LUAD	9ee64463-e09f-4983-b83d-a6a5481cab9a	1	0	pct_gen_top=4.988	TCGA-MP-A4TH	tumor	no	FALSE
+2.5	TCGA-LUAD	a14f02d4-6d07-409d-af7a-5d5f23640ad6	1	0	pct_ribosomal=1.802	TCGA-95-7944	tumor	no	FALSE
+2.5	TCGA-LUAD	a35c257e-f8b8-4d58-8ecb-92b1b0bc59f3	1	0	pct_gen_top=5.327	TCGA-78-7161	tumor	no	FALSE
+2.5	TCGA-LUAD	a62db40f-4e4f-496c-84ed-ab9500b89757	1	1	pct_ambiguas=10.15	TCGA-64-1676	tumor	no	FALSE
+2.5	TCGA-LUAD	a9e3a464-50ea-49a0-9482-1513ed167bf4	1	1	pct_sin_gen=9.096	TCGA-L9-A7SV	tumor	no	FALSE
+2.5	TCGA-LUAD	ad636e79-be59-4821-8303-7d2e7389b22f	1	0	pct_mito=16.3	TCGA-78-7535	tumor	no	FALSE
+2.5	TCGA-LUAD	bae11f13-84a4-4fe3-b9e4-9d48b74896af	1	0	pct_ribosomal=1.828	TCGA-55-A48Z	tumor	no	FALSE
+2.5	TCGA-LUAD	c36f84e5-8c59-46fe-af32-7f70684383b2	1	1	pct_ambiguas=7.004	TCGA-55-6971	normal	si	FALSE
+2.5	TCGA-LUAD	c5a1245e-f3c5-4f42-afd6-9b12f01a6445	1	1	pct_sin_mapear=8.787	TCGA-44-6778	tumor	si	FALSE
+2.5	TCGA-LUAD	cab5b00a-9cf2-4e1f-b2f3-93d27b73631e	1	1	pct_ambiguas=10.18	TCGA-38-4631	tumor	no	TRUE
+2.5	TCGA-LUAD	cc640c34-516e-4cd8-a32c-d6f9b856696d	1	1	pct_sin_mapear=7.083	TCGA-49-AAR0	tumor	no	FALSE
+2.5	TCGA-LUAD	d05a80fc-d08a-47df-b7cd-0172b9977d46	1	0	pct_ribosomal=1.867	TCGA-49-AAQV	tumor	no	FALSE
+2.5	TCGA-LUAD	d52fa71c-9f59-407e-8481-d0ac47ba88b2	1	0	pct_ribosomal=1.821	TCGA-44-7660	tumor	no	FALSE
+2.5	TCGA-LUAD	d54e9279-578f-40cd-8e55-fbd7af5279dd	1	0	pct_ribosomal=1.956	TCGA-MP-A4T7	tumor	no	FALSE
+2.5	TCGA-LUAD	dcff773b-20f4-4c90-9a3f-78ef2e0f484e	1	0	pct_ribosomal=3.255	TCGA-4B-A93V	tumor	no	FALSE
+2.5	TCGA-LUAD	e20ecad8-f22d-4e2d-99af-bc1be98c5128	1	0	pct_mito=16.79	TCGA-49-4512	tumor	si	FALSE
+2.5	TCGA-LUAD	e3339500-9481-4a24-a3b8-65b86dabc920	1	1	pct_sin_mapear=9.198	TCGA-NJ-A4YP	tumor	no	FALSE
+2.5	TCGA-LUAD	e39f6bf6-2206-45f2-a1c0-81fc1d858fd2	1	1	pct_multimapeo=10.59	TCGA-44-2657	normal	si	FALSE
+2.5	TCGA-LUAD	e4988cad-67b9-41a6-9640-2226d6b7424a	1	0	genes_detectados=26890	TCGA-73-4676	normal	si	FALSE
+2.5	TCGA-LUAD	eac45bfd-6795-47a4-8d6b-5a7c8bc76cd1	1	1	pct_multimapeo=9.667	TCGA-49-4490	normal	si	TRUE
+2.5	TCGA-LUAD	efc4983d-f573-4996-bf5c-5aaa1aafd730	1	0	pct_gen_top=5.27	TCGA-73-4677	tumor	no	FALSE
+2.5	TCGA-LUAD	f2dbb2df-c98b-42d1-9fad-9708bc42fa03	1	1	pct_sin_gen=9.576	TCGA-J2-A4AE	tumor	no	FALSE
+2.5	TCGA-LUAD	f8cee5c6-bfd7-439d-8ba7-20ee2dfa5d68	1	0	lecturas_totales_M=94.86	TCGA-44-3396	normal	si	FALSE
+3.5	CPTAC-3	8173a955-2e7f-4e1a-af97-90552297b251	5	3	pct_mito=4.327; pct_multimapeo=21.69; pct_ribosomal=3.412; pct_sin_gen=36.11; pct_sin_mapear=6.192	C3L-03642	normal	si	FALSE
+3.5	CPTAC-3	594b0f6e-9661-46b6-bd57-3a38ccad74ec	4	3	pct_ambiguas=11.16; pct_gen_top=6.174; pct_multimapeo=18.81; pct_sin_gen=25.98	C3N-01419	normal	si	TRUE
+3.5	CPTAC-3	7ada7c8e-2a15-49a8-973c-4b4283ddf1b5	4	1	lecturas_totales_M=135.7; pct_mito=2.501; pct_multimapeo=15.69; pct_ribosomal=1.87	C3L-04365	normal	si	FALSE
+3.5	CPTAC-3	83cc7259-bd8e-4821-90de-7daf02238659	4	3	pct_ambiguas=9.719; pct_gen_top=4.393; pct_multimapeo=18.58; pct_sin_gen=27.23	C3N-01405	normal	si	FALSE
+3.5	CPTAC-3	9bbb1218-271e-4685-bc4b-40b98dd1a256	4	2	pct_mito=3.54; pct_multimapeo=17.39; pct_ribosomal=2.754; pct_sin_mapear=7.807	C3N-04176	normal	si	FALSE
+3.5	CPTAC-3	9f4a87cf-4651-4ce8-ab4e-316ed6d96379	4	2	pct_mito=5.319; pct_multimapeo=25.58; pct_ribosomal=4.633; pct_sin_mapear=10.65	C3N-03764	tumor	si	FALSE
+3.5	CPTAC-3	04822974-f030-4f26-9f67-f8bf28a54154	3	1	pct_mito=2.37; pct_multimapeo=17.53; pct_ribosomal=1.739	C3N-04157	normal	si	FALSE
+3.5	CPTAC-3	07ecb69b-ba00-430c-bbc6-66cc711d7888	3	1	pct_mito=3.217; pct_multimapeo=18.8; pct_ribosomal=2.547	C3N-02828	normal	si	FALSE
+3.5	CPTAC-3	264541dd-c1b2-4d04-8553-aed23aafa546	3	1	pct_mito=2.577; pct_multimapeo=19; pct_ribosomal=1.814	C3L-02893	normal	si	FALSE
+3.5	CPTAC-3	61761914-373e-406f-8bd9-c4c77ca0a782	3	0	pct_gen_top=6.154; pct_mito=4.465; pct_ribosomal=2.379	C3N-00175	tumor	si	FALSE
+3.5	CPTAC-3	8186e514-ae06-478e-9ade-c751fe5dd139	3	1	pct_mito=2.316; pct_multimapeo=15.52; pct_ribosomal=1.428	C3N-03921	normal	si	FALSE
+3.5	CPTAC-3	a826079b-78ec-4816-a95d-d45ab15a88f4	3	1	pct_mito=4.143; pct_multimapeo=20.05; pct_ribosomal=3.439	C3N-04168	normal	si	FALSE
+3.5	CPTAC-3	b2eb36bf-b0c6-460f-add9-deac1ab51b08	3	2	pct_multimapeo=25.59; pct_ribosomal=2.633; pct_sin_mapear=6.651	C3N-04173	tumor	si	FALSE
+3.5	CPTAC-3	e086e4ae-af80-4565-858c-d8eb31f8ebc0	3	1	pct_mito=2.368; pct_multimapeo=17.13; pct_ribosomal=1.681	C3L-03679	normal	si	FALSE
+3.5	CPTAC-3	fd6f4cd7-77d2-483b-b002-94353f821b20	3	1	pct_mito=2.888; pct_multimapeo=17.88; pct_ribosomal=1.725	C3L-04031	normal	si	FALSE
+3.5	CPTAC-3	fefb2a51-9eff-464a-bb88-99b886e31698	3	2	pct_multimapeo=23.49; pct_ribosomal=2.118; pct_sin_mapear=10.23	C3N-03202	tumor	si	FALSE
+3.5	CPTAC-3	202e122e-1750-459f-b2ec-45c9b638962b	2	1	pct_multimapeo=15.48; pct_ribosomal=1.074	C3L-03976	normal	si	FALSE
+3.5	CPTAC-3	3740b99b-4991-459e-9a8c-1af5ad4e498c	2	2	pct_multimapeo=15.96; pct_sin_gen=33.43	C3N-01417	normal	si	FALSE
+3.5	CPTAC-3	5bdc82d6-7854-4cc8-83da-10979c9ede05	2	1	pct_ribosomal=2.39; pct_sin_mapear=9.003	C3L-03463	tumor	si	FALSE
+3.5	CPTAC-3	635fa3ba-a336-4625-ab17-d57574283299	2	1	pct_ambiguas=11.04; pct_gen_top=6.325	C3N-01419	tumor	si	FALSE
+3.5	CPTAC-3	685ee5a5-2110-4756-a17b-aaf1b57c44ca	2	1	pct_ribosomal=2.33; pct_sin_mapear=6.119	C3L-03642	tumor	si	FALSE
+3.5	CPTAC-3	af8e6a65-3486-4062-a6b9-b95874d8068e	2	1	pct_multimapeo=16.78; pct_ribosomal=1.232	C3N-03765	normal	si	FALSE
+3.5	CPTAC-3	b3b68b70-9ef3-44be-bda0-b82912dcebf0	2	1	pct_gen_top=3.442; pct_sin_gen=35.48	C3L-02165	normal	si	FALSE
+3.5	CPTAC-3	c9904df2-278e-4a70-b2e7-203d31aee6a4	2	1	pct_gen_top=3.555; pct_sin_gen=36.61	C3N-02281	normal	si	TRUE
+3.5	CPTAC-3	ea7375d5-dc6c-4d71-ab75-0a7dccf7ff87	2	1	pct_multimapeo=15.42; pct_ribosomal=1.264	C3L-03969	normal	si	FALSE
+3.5	CPTAC-3	f85f94dd-1e5c-48b5-b619-ce49362c6b46	2	1	pct_gen_top=6.121; pct_sin_mapear=4.758	C3L-02961	tumor	si	FALSE
+3.5	CPTAC-3	0ab4a1bc-c9e6-4ab0-9582-4b364cd029db	1	1	pct_sin_mapear=4.721	C3N-03911	tumor	si	FALSE
+3.5	CPTAC-3	0ba182bb-6f71-4648-bca3-26185d3d08eb	1	1	pct_sin_mapear=4.777	C3N-01489	tumor	si	FALSE
+3.5	CPTAC-3	0dfb6a3d-fa81-4d2b-b734-a2f443280c03	1	0	pct_ribosomal=0.8619	C3N-03911	normal	si	FALSE
+3.5	CPTAC-3	1223318d-76d9-4ba5-8553-ffebb5b8afac	1	0	pct_ribosomal=1.1	C3L-03462	normal	si	FALSE
+3.5	CPTAC-3	1af8fb08-9f78-4db3-92f5-ee4df320c12e	1	1	pct_multimapeo=22.49	C3N-02948	tumor	si	FALSE
+3.5	CPTAC-3	28c4e11e-05cc-476b-9c17-97854f8f0533	1	1	pct_sin_mapear=4.255	C3L-02513	tumor	si	FALSE
+3.5	CPTAC-3	28c5e16f-0a55-4b87-a494-0c73b527bec5	1	0	pct_ribosomal=1.234	C3L-02954	normal	si	FALSE
+3.5	CPTAC-3	2ecee597-08e6-485c-b4d6-ee270893c7c5	1	1	pct_sin_mapear=15.8	C3L-00083	tumor	si	FALSE
+3.5	CPTAC-3	3a02e0fa-959e-45a0-b2f9-16892fe4cadd	1	0	pct_ribosomal=1.172	C3L-04757	normal	si	TRUE
+3.5	CPTAC-3	3caddfd8-aed3-4ab9-9670-35b553d384a2	1	1	pct_sin_mapear=5.212	C3N-03038	tumor	si	FALSE
+3.5	CPTAC-3	4f693c4f-7981-46a6-9201-0b031ce5769c	1	0	pct_ribosomal=2.385	C3L-00412	tumor	si	FALSE
+3.5	CPTAC-3	57ede4c4-ac47-4caf-8168-ab4a2db28a3f	1	0	pct_ribosomal=0.8816	C3L-03985	normal	si	FALSE
+3.5	CPTAC-3	5b67aca3-b93e-4b81-8e0c-9fde02203a35	1	1	pct_sin_mapear=4.387	C3L-03679	tumor	si	FALSE
+3.5	CPTAC-3	62a31fe9-37df-432f-be85-8bd0f2c9437d	1	1	pct_sin_mapear=5.904	C3N-02192	normal	si	FALSE
+3.5	CPTAC-3	6978a122-c928-43a6-8fdc-ff5c6a8526df	1	0	pct_ribosomal=0.9768	C3N-03890	normal	si	TRUE
+3.5	CPTAC-3	69e5ad60-4e16-4426-be6e-b82e326a7e94	1	0	pct_ribosomal=1.31	C3L-02961	normal	si	FALSE
+3.5	CPTAC-3	7ab3854b-f05e-4741-81c4-7a5df8dcc6c5	1	0	pct_gen_top=3.513	C3N-02424	normal	si	FALSE
+3.5	CPTAC-3	7dac2a14-4be7-4101-a8ea-70080d788548	1	0	pct_ribosomal=0.8703	C3L-02958	normal	si	FALSE
+3.5	CPTAC-3	857fbc73-c2db-4bf4-8a93-55a8ecf3d5ef	1	0	pct_gen_top=6.24	C3N-02421	tumor	si	FALSE
+3.5	CPTAC-3	91ee8fd1-4e0d-4d24-ae90-255e50761426	1	1	pct_sin_mapear=4.514	C3N-04180	tumor	si	FALSE
+3.5	CPTAC-3	9e7b35cc-ffff-4699-8cc6-d13217071e79	1	0	genes_detectados=38130	C3N-01021	normal	si	FALSE
+3.5	CPTAC-3	9ed88957-0991-432d-956a-5317efbbc5b5	1	0	pct_gen_top=6.236	C3N-00737	tumor	si	FALSE
+3.5	CPTAC-3	a00852ef-b522-4960-8cbd-23589b22b4e5	1	0	pct_ribosomal=0.974	C3L-03268	normal	si	FALSE
+3.5	CPTAC-3	a9ab3d43-9750-4700-a999-ad9a035394e7	1	0	pct_ribosomal=1.244	C3L-03271	normal	si	FALSE
+3.5	CPTAC-3	b069556c-1463-4d65-8872-99bdad31fef3	1	1	pct_sin_mapear=4.754	C3L-00444	tumor	si	FALSE
+3.5	CPTAC-3	b492b42a-5124-4328-a6f0-19a2b78676b7	1	0	pct_ribosomal=1.423	C3L-02513	normal	si	FALSE
+3.5	CPTAC-3	bff0e827-2b15-4f7d-9571-2b795659e825	1	1	pct_sin_mapear=4.375	C3L-02515	tumor	si	FALSE
+3.5	CPTAC-3	d238616f-43ee-49dd-b163-c69de02373c4	1	0	pct_ribosomal=1.121	C3L-04037	normal	si	FALSE
+3.5	CPTAC-3	e8930982-0895-4d21-ae92-f5180dae0aa8	1	0	pct_ribosomal=1.57	C3L-02967	normal	si	FALSE
+3.5	CPTAC-3	eeea1378-531a-4440-98d3-29cfc74ff6cf	1	1	pct_multimapeo=15.57	C3N-02586	normal	si	FALSE
+3.5	TCGA-LUAD	9af8b2eb-3dbb-4688-a5fd-15abc0460f57	6	5	pct_ambiguas=10.64; pct_asignadas=33.49; pct_gen_top=13.24; pct_multimapeo=24.84; pct_sin_gen=16.18; pct_sin_mapear=14.86	TCGA-44-4112	tumor	no	FALSE
+3.5	TCGA-LUAD	fc732523-d387-4a1d-ab81-34e44e869bac	6	5	pct_ambiguas=0.551; pct_asignadas=7.741; pct_multimapeo=19.85; pct_ribosomal=2.092; pct_sin_gen=24.03; pct_sin_mapear=47.83	TCGA-44-2665	tumor	si	TRUE
+3.5	TCGA-LUAD	091d2c9e-a8cb-4212-a434-7c7d4fd75f7b	5	3	genes_detectados=42900; pct_ambiguas=2.034; pct_asignadas=23.44; pct_gen_top=10.36; pct_sin_gen=66.56	TCGA-44-5645	tumor	si	TRUE
+3.5	TCGA-LUAD	369058a0-4e50-43b3-b3e0-e2a7eafd5c76	5	4	pct_ambiguas=18.45; pct_asignadas=34.47; pct_gen_top=15.76; pct_multimapeo=31.73; pct_sin_mapear=9.026	TCGA-05-4245	tumor	no	FALSE
+3.5	TCGA-LUAD	5f2d965a-25df-4736-a675-efeb59341a04	5	4	pct_ambiguas=5.047; pct_asignadas=28.23; pct_multimapeo=19.64; pct_ribosomal=2.635; pct_sin_mapear=42.2	TCGA-44-2668	tumor	si	FALSE
+3.5	TCGA-LUAD	978939fa-a27f-46ff-9120-7a43e3588b28	5	3	genes_detectados=43990; pct_ambiguas=2.659; pct_asignadas=24.31; pct_gen_top=8.013; pct_sin_gen=61.74	TCGA-44-4112	tumor	no	TRUE
+3.5	TCGA-LUAD	9a6d8661-241e-4a3e-a6fa-e2eb1962b758	5	4	pct_ambiguas=1.505; pct_asignadas=21.36; pct_ribosomal=6.037; pct_sin_gen=56.59; pct_sin_mapear=10.7	TCGA-44-6147	tumor	si	TRUE
+3.5	TCGA-LUAD	b0b5b05d-f782-449d-94cf-8fd74a4bd30c	5	4	pct_ambiguas=13; pct_asignadas=33.25; pct_gen_top=11.06; pct_multimapeo=25.98; pct_sin_mapear=17.12	TCGA-44-3917	tumor	no	FALSE
+3.5	TCGA-LUAD	c4bcc6b0-96a1-452b-9169-b4a16bcb9403	5	3	pct_ambiguas=2.11; pct_asignadas=25.86; pct_gen_top=7.908; pct_ribosomal=5.117; pct_sin_gen=59.04	TCGA-44-2656	tumor	no	TRUE
+3.5	TCGA-LUAD	f0890456-1013-4e8a-9132-f05e2a1be5f2	5	4	genes_detectados=43210; pct_ambiguas=2.535; pct_asignadas=23.41; pct_sin_gen=57.42; pct_sin_mapear=10.16	TCGA-44-2666	tumor	no	TRUE
+3.5	TCGA-LUAD	1ab1279d-7ccd-4450-8de8-9987bf6627dd	4	3	genes_detectados=46210; pct_ambiguas=1.717; pct_asignadas=22.56; pct_sin_gen=67.9	TCGA-44-2662	tumor	si	TRUE
+3.5	TCGA-LUAD	1c9ada61-d900-4498-9ef1-14a91212faf6	4	4	pct_asignadas=44.69; pct_multimapeo=16.36; pct_sin_gen=13.64; pct_sin_mapear=17.25	TCGA-44-5645	tumor	si	FALSE
+3.5	TCGA-LUAD	36c7d3a4-193f-49fd-b367-e7aacc4eebe2	4	4	pct_asignadas=37.63; pct_multimapeo=19.62; pct_sin_gen=12.99; pct_sin_mapear=21.07	TCGA-44-2666	tumor	no	FALSE
+3.5	TCGA-LUAD	3c9960fd-92f3-4bab-9771-933c95edc37f	4	4	pct_asignadas=39.39; pct_multimapeo=18.42; pct_sin_gen=18.87; pct_sin_mapear=16.26	TCGA-44-6147	tumor	si	FALSE
+3.5	TCGA-LUAD	3e6105ba-3a23-4ac6-bf0d-1193fb2e679e	4	4	pct_ambiguas=2.802; pct_asignadas=26.65; pct_sin_gen=53.36; pct_sin_mapear=9.661	TCGA-44-2668	tumor	si	TRUE
+3.5	TCGA-LUAD	946692ad-ed52-4bd8-85ac-efe5178b15b4	4	4	pct_asignadas=43.38; pct_multimapeo=18.79; pct_sin_gen=11.32; pct_sin_mapear=18.55	TCGA-44-2662	tumor	si	FALSE
+3.5	TCGA-LUAD	b9610938-1f47-4556-ae92-794df8ae6401	4	4	pct_ambiguas=1.89; pct_asignadas=25.44; pct_multimapeo=4.547; pct_sin_gen=65.51	TCGA-44-6775	tumor	no	TRUE
+3.5	TCGA-LUAD	bbea4239-0ce8-4540-8818-d73d076b3aa6	4	3	pct_ambiguas=3.855; pct_asignadas=32.82; pct_ribosomal=2.339; pct_sin_mapear=40.77	TCGA-44-6775	tumor	no	FALSE
+3.5	TCGA-LUAD	cff4fca2-d0e1-4e90-9d3c-639f995fc9ed	4	4	pct_asignadas=43.9; pct_multimapeo=17.12; pct_sin_gen=22.31; pct_sin_mapear=9.412	TCGA-44-3918	tumor	no	TRUE
+3.5	TCGA-LUAD	88885dc7-5edd-4fac-95f8-9586880078a8	3	3	pct_ambiguas=2.503; pct_asignadas=23.63; pct_sin_gen=64.34	TCGA-44-3917	tumor	no	TRUE
+3.5	TCGA-LUAD	ac98f8d2-fdc4-4925-8fce-7e86d7b89dec	3	3	pct_ambiguas=2.356; pct_asignadas=23.26; pct_sin_gen=63.87	TCGA-44-3918	tumor	no	TRUE
+3.5	TCGA-LUAD	bca264e4-3883-409f-ad4e-f56f81c7c93e	3	1	pct_mito=21.3; pct_multimapeo=14.37; pct_ribosomal=2.264	TCGA-62-8397	tumor	no	FALSE
+3.5	TCGA-LUAD	e8da0b02-8b75-4a85-b91a-6f8d1582a95c	3	3	pct_asignadas=45.06; pct_multimapeo=21.88; pct_sin_gen=17.47	TCGA-44-2665	tumor	si	FALSE
+3.5	TCGA-LUAD	201c0fbc-124c-4ef0-b767-393443a47892	2	2	pct_asignadas=51.77; pct_sin_gen=19.95	TCGA-44-2656	tumor	no	FALSE
+3.5	TCGA-LUAD	36432508-6673-489b-aefe-d172b83abac2	2	2	pct_asignadas=60.89; pct_sin_mapear=17.26	TCGA-69-A59K	tumor	no	FALSE
+3.5	TCGA-LUAD	3f441cc8-98bd-4650-b5ad-19ae8542b666	2	0	pct_mito=10.73; pct_ribosomal=1.034	TCGA-91-6829	normal	si	FALSE
+3.5	TCGA-LUAD	41f852c7-01e8-46b3-8082-da2e00a4ef9d	2	0	pct_mito=23.85; pct_ribosomal=3.08	TCGA-78-7166	tumor	no	FALSE
+3.5	TCGA-LUAD	46a5c6c0-f460-4036-b3e6-eea9ec82ea14	2	0	pct_mito=20.48; pct_ribosomal=4.335	TCGA-NJ-A4YF	tumor	no	FALSE
+3.5	TCGA-LUAD	765f26d4-120a-459d-90c7-74a8532b407c	2	2	pct_asignadas=65.64; pct_sin_mapear=10.68	TCGA-55-6979	tumor	si	FALSE
+3.5	TCGA-LUAD	82a68e91-48cc-400b-8520-4abcbff1a163	2	0	pct_mito=21.05; pct_ribosomal=2.406	TCGA-49-AARQ	tumor	no	FALSE
+3.5	TCGA-LUAD	85c794c1-3fd0-4a10-a613-9db7eff3c78f	2	0	pct_mito=21.55; pct_ribosomal=3.337	TCGA-49-4514	tumor	no	FALSE
+3.5	TCGA-LUAD	b0eade9b-2ce4-4ffd-9db3-56958b452af6	2	2	pct_ambiguas=10.91; pct_multimapeo=14.72	TCGA-05-5420	tumor	no	FALSE
+3.5	TCGA-LUAD	deb2d529-5ea7-4a41-be07-f9239d7ac759	2	2	pct_asignadas=65.93; pct_sin_mapear=8.713	TCGA-S2-AA1A	tumor	no	FALSE
+3.5	TCGA-LUAD	09fb135f-1c19-45d6-ae31-a8c32a0e06bf	1	0	pct_ribosomal=1.118	TCGA-49-4512	normal	si	TRUE
+3.5	TCGA-LUAD	133bfadb-ed2e-4b10-a5bf-46d31ade6dd4	1	1	pct_asignadas=65.63	TCGA-55-8092	tumor	no	FALSE
+3.5	TCGA-LUAD	16dc015e-0f5b-4278-a0cb-9ae30a280161	1	0	pct_gen_top=6.351	TCGA-97-8174	tumor	no	FALSE
+3.5	TCGA-LUAD	254bed99-398d-4c34-a804-67516d257e70	1	1	pct_sin_mapear=8.482	TCGA-44-6779	tumor	no	FALSE
+3.5	TCGA-LUAD	32876f27-f304-4be0-8881-f9842a9fbb67	1	1	pct_asignadas=65.89	TCGA-91-A4BC	tumor	no	FALSE
+3.5	TCGA-LUAD	3f474548-c7b2-4d5e-9f8d-03c800a094fe	1	0	genes_detectados=38430	TCGA-55-6986	normal	si	FALSE
+3.5	TCGA-LUAD	4089d037-ab25-47a6-be68-19742473cbc6	1	0	pct_ribosomal=3.341	TCGA-49-AARE	tumor	no	FALSE
+3.5	TCGA-LUAD	42be8d70-f8a0-49ea-94a9-58e320337843	1	1	pct_sin_mapear=9.491	TCGA-49-4487	tumor	no	FALSE
+3.5	TCGA-LUAD	43b8c3f7-2d0b-4020-807d-b7386825ecc0	1	1	pct_ambiguas=10.8	TCGA-49-4507	tumor	no	FALSE
+3.5	TCGA-LUAD	48d5fe32-37ca-4717-af64-1343a3561849	1	1	pct_sin_gen=11.27	TCGA-MP-A4T6	tumor	no	FALSE
+3.5	TCGA-LUAD	53b14fb6-9f29-412a-921b-49e270fa2039	1	0	pct_ribosomal=1.029	TCGA-55-6984	normal	si	FALSE
+3.5	TCGA-LUAD	5caf3127-967f-4d07-b49d-7126728e2048	1	0	pct_ribosomal=2.796	TCGA-44-A4SU	tumor	no	FALSE
+3.5	TCGA-LUAD	648b0d02-f264-4d88-9997-baed8f000a60	1	1	pct_sin_mapear=9.771	TCGA-MP-A5C7	tumor	no	FALSE
+3.5	TCGA-LUAD	94861d8a-3b40-4334-9fb5-c9df71a1e1da	1	1	pct_ambiguas=12.34	TCGA-91-6840	tumor	no	FALSE
+3.5	TCGA-LUAD	9835daf0-92cc-4237-838d-b122a15aa1f1	1	0	pct_mito=15.7	TCGA-53-7813	tumor	no	FALSE
+3.5	TCGA-LUAD	a5c19494-731c-4519-b8a7-b7307aea2f9c	1	1	pct_sin_mapear=7.456	TCGA-44-6776	normal	si	FALSE
+3.5	TCGA-LUAD	ad636e79-be59-4821-8303-7d2e7389b22f	1	0	pct_mito=16.3	TCGA-78-7535	tumor	no	FALSE
+3.5	TCGA-LUAD	c5a1245e-f3c5-4f42-afd6-9b12f01a6445	1	1	pct_sin_mapear=8.787	TCGA-44-6778	tumor	si	FALSE
+3.5	TCGA-LUAD	d21e7461-c76d-4ae7-be02-313c3c34118d	1	0	pct_mito=16.31	TCGA-69-7760	tumor	no	FALSE
+3.5	TCGA-LUAD	dc8e99bb-f021-44e4-8c60-213405ee156a	1	0	pct_ribosomal=2.308	TCGA-44-2659	tumor	no	FALSE
+3.5	TCGA-LUAD	dcff773b-20f4-4c90-9a3f-78ef2e0f484e	1	0	pct_ribosomal=3.255	TCGA-4B-A93V	tumor	no	FALSE
+3.5	TCGA-LUAD	e20ecad8-f22d-4e2d-99af-bc1be98c5128	1	0	pct_mito=16.79	TCGA-49-4512	tumor	si	FALSE
+3.5	TCGA-LUAD	e3339500-9481-4a24-a3b8-65b86dabc920	1	1	pct_sin_mapear=9.198	TCGA-NJ-A4YP	tumor	no	FALSE
+3.5	TCGA-LUAD	e39f6bf6-2206-45f2-a1c0-81fc1d858fd2	1	1	pct_multimapeo=10.59	TCGA-44-2657	normal	si	FALSE
+3.5	TCGA-LUAD	e6e83fd4-2f80-44e1-8dce-588a37308dbb	1	1	pct_sin_mapear=5.44	TCGA-38-4626	normal	si	FALSE
+3.5	TCGA-LUAD	ed3bcbbc-0f04-415f-a083-e34cefa9e310	1	1	pct_sin_mapear=9.489	TCGA-MP-A4TF	tumor	no	FALSE
+5	CPTAC-3	594b0f6e-9661-46b6-bd57-3a38ccad74ec	4	3	pct_ambiguas=11.16; pct_gen_top=6.174; pct_multimapeo=18.81; pct_sin_gen=25.98	C3N-01419	normal	si	TRUE
+5	CPTAC-3	8173a955-2e7f-4e1a-af97-90552297b251	4	2	pct_mito=4.327; pct_multimapeo=21.69; pct_ribosomal=3.412; pct_sin_mapear=6.192	C3L-03642	normal	si	FALSE
+5	CPTAC-3	83cc7259-bd8e-4821-90de-7daf02238659	4	3	pct_ambiguas=9.719; pct_gen_top=4.393; pct_multimapeo=18.58; pct_sin_gen=27.23	C3N-01405	normal	si	FALSE
+5	CPTAC-3	07ecb69b-ba00-430c-bbc6-66cc711d7888	3	1	pct_mito=3.217; pct_multimapeo=18.8; pct_ribosomal=2.547	C3N-02828	normal	si	FALSE
+5	CPTAC-3	9bbb1218-271e-4685-bc4b-40b98dd1a256	3	1	pct_mito=3.54; pct_ribosomal=2.754; pct_sin_mapear=7.807	C3N-04176	normal	si	FALSE
+5	CPTAC-3	9f4a87cf-4651-4ce8-ab4e-316ed6d96379	3	2	pct_multimapeo=25.58; pct_ribosomal=4.633; pct_sin_mapear=10.65	C3N-03764	tumor	si	FALSE
+5	CPTAC-3	a826079b-78ec-4816-a95d-d45ab15a88f4	3	1	pct_mito=4.143; pct_multimapeo=20.05; pct_ribosomal=3.439	C3N-04168	normal	si	FALSE
+5	CPTAC-3	fd6f4cd7-77d2-483b-b002-94353f821b20	3	1	pct_mito=2.888; pct_multimapeo=17.88; pct_ribosomal=1.725	C3L-04031	normal	si	FALSE
+5	CPTAC-3	264541dd-c1b2-4d04-8553-aed23aafa546	2	1	pct_multimapeo=19; pct_ribosomal=1.814	C3L-02893	normal	si	FALSE
+5	CPTAC-3	b2eb36bf-b0c6-460f-add9-deac1ab51b08	2	2	pct_multimapeo=25.59; pct_sin_mapear=6.651	C3N-04173	tumor	si	FALSE
+5	CPTAC-3	04822974-f030-4f26-9f67-f8bf28a54154	1	0	pct_ribosomal=1.739	C3N-04157	normal	si	FALSE
+5	CPTAC-3	1223318d-76d9-4ba5-8553-ffebb5b8afac	1	0	pct_ribosomal=1.1	C3L-03462	normal	si	FALSE
+5	CPTAC-3	28c5e16f-0a55-4b87-a494-0c73b527bec5	1	0	pct_ribosomal=1.234	C3L-02954	normal	si	FALSE
+5	CPTAC-3	2ecee597-08e6-485c-b4d6-ee270893c7c5	1	1	pct_sin_mapear=15.8	C3L-00083	tumor	si	FALSE
+5	CPTAC-3	3740b99b-4991-459e-9a8c-1af5ad4e498c	1	1	pct_sin_gen=33.43	C3N-01417	normal	si	FALSE
+5	CPTAC-3	3a02e0fa-959e-45a0-b2f9-16892fe4cadd	1	0	pct_ribosomal=1.172	C3L-04757	normal	si	FALSE
+5	CPTAC-3	5bdc82d6-7854-4cc8-83da-10979c9ede05	1	1	pct_sin_mapear=9.003	C3L-03463	tumor	si	FALSE
+5	CPTAC-3	62a31fe9-37df-432f-be85-8bd0f2c9437d	1	1	pct_sin_mapear=5.904	C3N-02192	normal	si	FALSE
+5	CPTAC-3	685ee5a5-2110-4756-a17b-aaf1b57c44ca	1	1	pct_sin_mapear=6.119	C3L-03642	tumor	si	FALSE
+5	CPTAC-3	69e5ad60-4e16-4426-be6e-b82e326a7e94	1	0	pct_ribosomal=1.31	C3L-02961	normal	si	FALSE
+5	CPTAC-3	7ada7c8e-2a15-49a8-973c-4b4283ddf1b5	1	0	pct_ribosomal=1.87	C3L-04365	normal	si	FALSE
+5	CPTAC-3	8186e514-ae06-478e-9ade-c751fe5dd139	1	0	pct_ribosomal=1.428	C3N-03921	normal	si	FALSE
+5	CPTAC-3	a9ab3d43-9750-4700-a999-ad9a035394e7	1	0	pct_ribosomal=1.244	C3L-03271	normal	si	FALSE
+5	CPTAC-3	af8e6a65-3486-4062-a6b9-b95874d8068e	1	0	pct_ribosomal=1.232	C3N-03765	normal	si	FALSE
+5	CPTAC-3	b492b42a-5124-4328-a6f0-19a2b78676b7	1	0	pct_ribosomal=1.423	C3L-02513	normal	si	FALSE
+5	CPTAC-3	d238616f-43ee-49dd-b163-c69de02373c4	1	0	pct_ribosomal=1.121	C3L-04037	normal	si	FALSE
+5	CPTAC-3	e086e4ae-af80-4565-858c-d8eb31f8ebc0	1	0	pct_ribosomal=1.681	C3L-03679	normal	si	FALSE
+5	CPTAC-3	e8930982-0895-4d21-ae92-f5180dae0aa8	1	0	pct_ribosomal=1.57	C3L-02967	normal	si	FALSE
+5	CPTAC-3	ea7375d5-dc6c-4d71-ab75-0a7dccf7ff87	1	0	pct_ribosomal=1.264	C3L-03969	normal	si	FALSE
+5	CPTAC-3	fefb2a51-9eff-464a-bb88-99b886e31698	1	1	pct_sin_mapear=10.23	C3N-03202	tumor	si	FALSE
+5	TCGA-LUAD	9a6d8661-241e-4a3e-a6fa-e2eb1962b758	5	4	pct_ambiguas=1.505; pct_asignadas=21.36; pct_ribosomal=6.037; pct_sin_gen=56.59; pct_sin_mapear=10.7	TCGA-44-6147	tumor	si	TRUE
+5	TCGA-LUAD	9af8b2eb-3dbb-4688-a5fd-15abc0460f57	5	4	pct_asignadas=33.49; pct_gen_top=13.24; pct_multimapeo=24.84; pct_sin_gen=16.18; pct_sin_mapear=14.86	TCGA-44-4112	tumor	no	FALSE
+5	TCGA-LUAD	b0b5b05d-f782-449d-94cf-8fd74a4bd30c	5	4	pct_ambiguas=13; pct_asignadas=33.25; pct_gen_top=11.06; pct_multimapeo=25.98; pct_sin_mapear=17.12	TCGA-44-3917	tumor	no	FALSE
+5	TCGA-LUAD	fc732523-d387-4a1d-ab81-34e44e869bac	5	5	pct_ambiguas=0.551; pct_asignadas=7.741; pct_multimapeo=19.85; pct_sin_gen=24.03; pct_sin_mapear=47.83	TCGA-44-2665	tumor	si	TRUE
+5	TCGA-LUAD	091d2c9e-a8cb-4212-a434-7c7d4fd75f7b	4	3	pct_ambiguas=2.034; pct_asignadas=23.44; pct_gen_top=10.36; pct_sin_gen=66.56	TCGA-44-5645	tumor	si	TRUE
+5	TCGA-LUAD	369058a0-4e50-43b3-b3e0-e2a7eafd5c76	4	3	pct_ambiguas=18.45; pct_asignadas=34.47; pct_gen_top=15.76; pct_multimapeo=31.73	TCGA-05-4245	tumor	no	FALSE
+5	TCGA-LUAD	3c9960fd-92f3-4bab-9771-933c95edc37f	4	4	pct_asignadas=39.39; pct_multimapeo=18.42; pct_sin_gen=18.87; pct_sin_mapear=16.26	TCGA-44-6147	tumor	si	FALSE
+5	TCGA-LUAD	5f2d965a-25df-4736-a675-efeb59341a04	4	4	pct_ambiguas=5.047; pct_asignadas=28.23; pct_multimapeo=19.64; pct_sin_mapear=42.2	TCGA-44-2668	tumor	si	FALSE
+5	TCGA-LUAD	c4bcc6b0-96a1-452b-9169-b4a16bcb9403	4	3	pct_ambiguas=2.11; pct_asignadas=25.86; pct_ribosomal=5.117; pct_sin_gen=59.04	TCGA-44-2656	tumor	no	TRUE
+5	TCGA-LUAD	1ab1279d-7ccd-4450-8de8-9987bf6627dd	3	3	pct_ambiguas=1.717; pct_asignadas=22.56; pct_sin_gen=67.9	TCGA-44-2662	tumor	si	TRUE
+5	TCGA-LUAD	1c9ada61-d900-4498-9ef1-14a91212faf6	3	3	pct_asignadas=44.69; pct_sin_gen=13.64; pct_sin_mapear=17.25	TCGA-44-5645	tumor	si	FALSE
+5	TCGA-LUAD	36c7d3a4-193f-49fd-b367-e7aacc4eebe2	3	3	pct_asignadas=37.63; pct_multimapeo=19.62; pct_sin_mapear=21.07	TCGA-44-2666	tumor	no	FALSE
+5	TCGA-LUAD	3e6105ba-3a23-4ac6-bf0d-1193fb2e679e	3	3	pct_ambiguas=2.802; pct_asignadas=26.65; pct_sin_gen=53.36	TCGA-44-2668	tumor	si	FALSE
+5	TCGA-LUAD	88885dc7-5edd-4fac-95f8-9586880078a8	3	3	pct_ambiguas=2.503; pct_asignadas=23.63; pct_sin_gen=64.34	TCGA-44-3917	tumor	no	TRUE
+5	TCGA-LUAD	946692ad-ed52-4bd8-85ac-efe5178b15b4	3	3	pct_asignadas=43.38; pct_multimapeo=18.79; pct_sin_mapear=18.55	TCGA-44-2662	tumor	si	FALSE
+5	TCGA-LUAD	978939fa-a27f-46ff-9120-7a43e3588b28	3	3	pct_ambiguas=2.659; pct_asignadas=24.31; pct_sin_gen=61.74	TCGA-44-4112	tumor	no	TRUE
+5	TCGA-LUAD	ac98f8d2-fdc4-4925-8fce-7e86d7b89dec	3	3	pct_ambiguas=2.356; pct_asignadas=23.26; pct_sin_gen=63.87	TCGA-44-3918	tumor	no	TRUE
+5	TCGA-LUAD	b9610938-1f47-4556-ae92-794df8ae6401	3	3	pct_ambiguas=1.89; pct_asignadas=25.44; pct_sin_gen=65.51	TCGA-44-6775	tumor	no	TRUE
+5	TCGA-LUAD	bbea4239-0ce8-4540-8818-d73d076b3aa6	3	3	pct_ambiguas=3.855; pct_asignadas=32.82; pct_sin_mapear=40.77	TCGA-44-6775	tumor	no	FALSE
+5	TCGA-LUAD	cff4fca2-d0e1-4e90-9d3c-639f995fc9ed	3	3	pct_asignadas=43.9; pct_multimapeo=17.12; pct_sin_gen=22.31	TCGA-44-3918	tumor	no	FALSE
+5	TCGA-LUAD	e8da0b02-8b75-4a85-b91a-6f8d1582a95c	3	3	pct_asignadas=45.06; pct_multimapeo=21.88; pct_sin_gen=17.47	TCGA-44-2665	tumor	si	FALSE
+5	TCGA-LUAD	f0890456-1013-4e8a-9132-f05e2a1be5f2	3	3	pct_ambiguas=2.535; pct_asignadas=23.41; pct_sin_gen=57.42	TCGA-44-2666	tumor	no	TRUE
+5	TCGA-LUAD	201c0fbc-124c-4ef0-b767-393443a47892	2	2	pct_asignadas=51.77; pct_sin_gen=19.95	TCGA-44-2656	tumor	no	FALSE
+5	TCGA-LUAD	36432508-6673-489b-aefe-d172b83abac2	2	2	pct_asignadas=60.89; pct_sin_mapear=17.26	TCGA-69-A59K	tumor	no	FALSE
+5	TCGA-LUAD	41f852c7-01e8-46b3-8082-da2e00a4ef9d	2	0	pct_mito=23.85; pct_ribosomal=3.08	TCGA-78-7166	tumor	no	FALSE
+5	TCGA-LUAD	46a5c6c0-f460-4036-b3e6-eea9ec82ea14	2	0	pct_mito=20.48; pct_ribosomal=4.335	TCGA-NJ-A4YF	tumor	no	FALSE
+5	TCGA-LUAD	85c794c1-3fd0-4a10-a613-9db7eff3c78f	2	0	pct_mito=21.55; pct_ribosomal=3.337	TCGA-49-4514	tumor	no	FALSE
+5	TCGA-LUAD	4089d037-ab25-47a6-be68-19742473cbc6	1	0	pct_ribosomal=3.341	TCGA-49-AARE	tumor	no	FALSE
+5	TCGA-LUAD	5caf3127-967f-4d07-b49d-7126728e2048	1	0	pct_ribosomal=2.796	TCGA-44-A4SU	tumor	no	FALSE
+5	TCGA-LUAD	765f26d4-120a-459d-90c7-74a8532b407c	1	1	pct_sin_mapear=10.68	TCGA-55-6979	tumor	si	FALSE
+5	TCGA-LUAD	82a68e91-48cc-400b-8520-4abcbff1a163	1	0	pct_mito=21.05	TCGA-49-AARQ	tumor	no	FALSE
+5	TCGA-LUAD	94861d8a-3b40-4334-9fb5-c9df71a1e1da	1	1	pct_ambiguas=12.34	TCGA-91-6840	tumor	no	FALSE
+5	TCGA-LUAD	a5c19494-731c-4519-b8a7-b7307aea2f9c	1	1	pct_sin_mapear=7.456	TCGA-44-6776	normal	si	FALSE
+5	TCGA-LUAD	bca264e4-3883-409f-ad4e-f56f81c7c93e	1	0	pct_mito=21.3	TCGA-62-8397	tumor	no	FALSE
+5	TCGA-LUAD	dcff773b-20f4-4c90-9a3f-78ef2e0f484e	1	0	pct_ribosomal=3.255	TCGA-4B-A93V	tumor	no	FALSE

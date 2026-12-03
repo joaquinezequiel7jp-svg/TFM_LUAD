@@ -1,0 +1,12 @@
+cohorte	paciente	condicion	pareado	archivos	salen_por_exclusion_tecnica	quedan	se_aplica_d
+TCGA-LUAD	TCGA-44-2656	tumor	no	3	2	1	FALSE
+TCGA-LUAD	TCGA-44-2662	tumor	si	3	2	1	FALSE
+TCGA-LUAD	TCGA-44-2665	tumor	si	3	2	1	FALSE
+TCGA-LUAD	TCGA-44-2666	tumor	no	3	2	1	FALSE
+TCGA-LUAD	TCGA-44-2668	tumor	si	3	2	1	FALSE
+TCGA-LUAD	TCGA-44-3917	tumor	no	2	2	0	FALSE
+TCGA-LUAD	TCGA-44-3918	tumor	no	3	2	1	FALSE
+TCGA-LUAD	TCGA-44-4112	tumor	no	3	2	1	FALSE
+TCGA-LUAD	TCGA-44-5645	tumor	si	3	2	1	FALSE
+TCGA-LUAD	TCGA-44-6147	tumor	si	3	2	1	FALSE
+TCGA-LUAD	TCGA-44-6775	tumor	no	3	2	1	FALSE

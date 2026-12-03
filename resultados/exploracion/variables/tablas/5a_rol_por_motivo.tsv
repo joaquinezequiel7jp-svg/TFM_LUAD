@@ -42,9 +42,10 @@ TCGA-LUAD	patologia	constante	2	0
 TCGA-LUAD	patologia	menos de 2 grupos (o menos de 3 valores)	4	0
 TCGA-LUAD	patologia	ninguno	10	3
 TCGA-LUAD	patologia	vacio	16	0
-TCGA-LUAD	tecnica	anidada en la condición	4	2
+TCGA-LUAD	tecnica	anidada en la condición	2	1
 TCGA-LUAD	tecnica	análisis posterior del GDC (solo en la 5)	18	0
 TCGA-LUAD	tecnica	constante	34	0
+TCGA-LUAD	tecnica	identificador de paciente (dentro de tumor)	2	1
 TCGA-LUAD	tecnica	idéntica a la condición	6	1
 TCGA-LUAD	tecnica	menos de 2 grupos (o menos de 3 valores)	57	0
 TCGA-LUAD	tecnica	ninguno	121	55

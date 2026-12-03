@@ -9,13 +9,13 @@ CPTAC-3	10d	técnico	26	0	técnicas (entre tumores; las anidadas entran)
 CPTAC-3	10d	clínico (las 4 de diseño, V2/E2)	4	0	4 clínicas (V2)
 CPTAC-3	14 (candidatas)	técnico	25	1	técnicas; técnica contra técnica solo entre las señaladas (script 5)
 CPTAC-3	14 (candidatas)	clínico (las 4 de diseño, V2/E2)	4	0	4 clínicas (V2)
-TCGA-LUAD	6, 7 y 13	técnico	55	2	técnicas, patología y administrativas; anidadas solo dentro de cada condición
+TCGA-LUAD	6, 7 y 13	técnico	55	1	técnicas, patología y administrativas; anidadas solo dentro de cada condición
 TCGA-LUAD	6, 7 y 13	administrativo	45	1	técnicas, patología y administrativas; anidadas solo dentro de cada condición
 TCGA-LUAD	6, 7 y 13	patología	3	16	técnicas, patología y administrativas; anidadas solo dentro de cada condición
 TCGA-LUAD	6, 7 y 13	clínico (las 4 de diseño, V2/E2)	4	0	bloque clínico aparte (V2)
 TCGA-LUAD	10a	técnico	55	0	solo técnicas; las anidadas no entran (V3)
 TCGA-LUAD	10b (vía iii)	técnico	53	0	técnicas de nivel muestra; las anidadas no entran (V3)
-TCGA-LUAD	10d	técnico	57	0	técnicas (entre tumores; las anidadas entran)
+TCGA-LUAD	10d	técnico	56	0	técnicas (entre tumores; las anidadas entran)
 TCGA-LUAD	10d	clínico (las 4 de diseño, V2/E2)	4	0	4 clínicas (V2)
-TCGA-LUAD	14 (candidatas)	técnico	55	2	técnicas; técnica contra técnica solo entre las señaladas (script 5)
+TCGA-LUAD	14 (candidatas)	técnico	55	1	técnicas; técnica contra técnica solo entre las señaladas (script 5)
 TCGA-LUAD	14 (candidatas)	clínico (las 4 de diseño, V2/E2)	4	0	4 clínicas (V2)

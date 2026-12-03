@@ -1,0 +1,84 @@
+cohorte	archivo	paciente	condicion	pareado	sale_por_exclusion_tecnica	categorias	sale_por_anotacion	en_sensibilidad
+TCGA-LUAD	369058a0-4e50-43b3-b3e0-e2a7eafd5c76	TCGA-05-4245	tumor	no	TRUE	History of unacceptable prior treatment related to a prior/other malignancy ; Prior malignancy ; Qualification metrics changed	FALSE	FALSE
+TCGA-LUAD	f2d6b758-501e-447a-a3d0-f899e532ac84	TCGA-05-4382	tumor	no	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	b4de06a8-883b-4d02-afc6-d926c588c4ee	TCGA-05-4384	tumor	no	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	5ddf8f4a-edd8-4b97-8d4d-76655d9018c5	TCGA-05-4396	tumor	no	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	2e0c7cfb-2794-4c86-b43e-8215c39186d8	TCGA-05-4402	tumor	no	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	9dffc7c0-da78-48a9-b438-a4886a45048e	TCGA-05-4405	tumor	no	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	38259364-ebcb-4f5f-8471-8ffe7e3267a7	TCGA-05-4410	tumor	no	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	7429ab01-a223-4be3-9b41-99100ea06d99	TCGA-05-4418	tumor	no	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	4297f902-2495-48fb-af36-31e61f727215	TCGA-05-4427	tumor	no	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	25f44be3-2e4f-4121-ac23-21bd3866dbce	TCGA-05-4434	tumor	no	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	b0eade9b-2ce4-4ffd-9db3-56958b452af6	TCGA-05-5420	tumor	no	FALSE	History of unacceptable prior treatment related to a prior/other malignancy ; Prior malignancy	FALSE	TRUE
+TCGA-LUAD	6855a406-c085-45c7-b789-981786f0c775	TCGA-38-4629	tumor	no	FALSE	History of unacceptable prior treatment related to a prior/other malignancy	FALSE	TRUE
+TCGA-LUAD	739b3fc4-0924-4d13-aecc-acc93cb9f486	TCGA-38-4630	tumor	no	FALSE	History of unacceptable prior treatment related to a prior/other malignancy ; Item may not meet study protocol	TRUE	FALSE
+TCGA-LUAD	cab5b00a-9cf2-4e1f-b2f3-93d27b73631e	TCGA-38-4631	tumor	no	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	ace52699-f049-4a11-ab3d-ce3719c62e41	TCGA-38-6178	tumor	no	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	81d92351-c619-4585-9281-de33eaaabba4	TCGA-38-7271	tumor	no	FALSE	Synchronous malignancy	FALSE	TRUE
+TCGA-LUAD	359d07bf-89e3-49fd-8237-723ffb299cfb	TCGA-44-2661	normal	si	FALSE	History of unacceptable prior treatment related to a prior/other malignancy ; Synchronous malignancy	FALSE	TRUE
+TCGA-LUAD	c3e2e99a-537a-4263-a835-fef5ed2c3588	TCGA-44-2661	tumor	si	FALSE	History of unacceptable prior treatment related to a prior/other malignancy ; Synchronous malignancy	FALSE	TRUE
+TCGA-LUAD	88885dc7-5edd-4fac-95f8-9586880078a8	TCGA-44-3917	tumor	no	TRUE	Qualification metrics changed	FALSE	FALSE
+TCGA-LUAD	b0b5b05d-f782-449d-94cf-8fd74a4bd30c	TCGA-44-3917	tumor	no	TRUE	Qualification metrics changed	FALSE	FALSE
+TCGA-LUAD	bdae198f-aedf-46cc-8156-c1ec37eac88f	TCGA-44-6147	normal	si	FALSE	History of unacceptable prior treatment related to a prior/other malignancy ; Prior malignancy	FALSE	TRUE
+TCGA-LUAD	3c9960fd-92f3-4bab-9771-933c95edc37f	TCGA-44-6147	tumor	si	TRUE	History of unacceptable prior treatment related to a prior/other malignancy ; Prior malignancy	FALSE	FALSE
+TCGA-LUAD	9a64a124-9787-4378-ba01-b79aa183f25f	TCGA-44-6147	tumor	si	FALSE	History of unacceptable prior treatment related to a prior/other malignancy ; Prior malignancy	FALSE	TRUE
+TCGA-LUAD	9a6d8661-241e-4a3e-a6fa-e2eb1962b758	TCGA-44-6147	tumor	si	TRUE	History of unacceptable prior treatment related to a prior/other malignancy ; Prior malignancy	FALSE	FALSE
+TCGA-LUAD	a5c19494-731c-4519-b8a7-b7307aea2f9c	TCGA-44-6776	normal	si	FALSE	Synchronous malignancy	FALSE	TRUE
+TCGA-LUAD	736227d9-3cee-40ed-bdec-0e88968ef179	TCGA-44-6776	tumor	si	FALSE	Synchronous malignancy	FALSE	TRUE
+TCGA-LUAD	906a6a3f-91ce-4433-9a0d-e010a61782f0	TCGA-44-7661	tumor	no	FALSE	Synchronous malignancy	FALSE	TRUE
+TCGA-LUAD	c69e8ef1-57a7-439a-9b05-66f14b019322	TCGA-44-7670	tumor	no	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	1a4c524e-8e75-436e-8ccf-cce6ae3d6eb3	TCGA-44-7671	tumor	no	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	e585878b-98af-4e3f-b03c-6b5a4e7a202c	TCGA-44-8119	tumor	no	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	8b55c916-963b-41d6-b7ce-7e8ccf958c80	TCGA-49-4501	tumor	no	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	24079217-3899-4843-81fc-638293771d93	TCGA-49-6745	normal	si	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	9db8b103-5f3a-439b-993c-14879744c30a	TCGA-49-6745	tumor	si	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	148c1368-6302-4daf-b389-2c92f5da0529	TCGA-50-5072	tumor	no	FALSE	Neoadjuvant therapy	TRUE	FALSE
+TCGA-LUAD	75473987-65e2-43eb-a5bb-04cb7a40c902	TCGA-50-5932	normal	si	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	b080156e-0711-42f5-83c7-a34de25cbba9	TCGA-50-5932	tumor	si	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	2ff24c33-39c6-4171-af42-f54e4ee8b021	TCGA-50-5935	normal	si	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	d3d249ab-0483-4e9c-99f3-07afb5b6dabc	TCGA-50-5935	tumor	si	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	81152340-ffac-4122-8b21-bef3a474a18e	TCGA-50-5939	normal	si	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	8148f34c-1ddd-454a-8761-8b76e97e8534	TCGA-50-5939	tumor	si	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	f6582ef5-5f6d-41d7-850a-614257c9e3b2	TCGA-50-6597	tumor	no	FALSE	Synchronous malignancy	FALSE	TRUE
+TCGA-LUAD	b9ac77d6-9a1b-443d-8ef5-e8ef2e3008dd	TCGA-55-1592	tumor	no	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	aabb1f03-8a4e-4d38-b09e-d9b56b5b921c	TCGA-55-1595	tumor	no	FALSE	History of acceptable prior treatment related to a prior/other malignancy ; Prior malignancy	FALSE	TRUE
+TCGA-LUAD	bbb426a9-806b-4417-a3cd-4dd1b0c87792	TCGA-55-6978	normal	si	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	deddc259-f962-468a-bfcf-60da1e695833	TCGA-55-6978	tumor	si	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	3ce6800e-9df0-45a7-9e18-7e141911e4e9	TCGA-55-6979	normal	si	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	765f26d4-120a-459d-90c7-74a8532b407c	TCGA-55-6979	tumor	si	TRUE	Prior malignancy	FALSE	FALSE
+TCGA-LUAD	4f00f94a-f0db-4840-a230-3bc9866bc184	TCGA-55-7573	tumor	no	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	69e97c5b-4c8a-4710-a0f6-48ebfd917f5a	TCGA-55-7724	tumor	no	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	6ac6539b-76a3-4b1c-8da3-6d621308454a	TCGA-55-7725	tumor	no	FALSE	History of acceptable prior treatment related to a prior/other malignancy ; Prior malignancy	FALSE	TRUE
+TCGA-LUAD	9711a58c-08fc-428f-93a1-3d3db7df213e	TCGA-55-7726	tumor	no	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	2e5071ce-d8cf-46e5-9cc0-91353f0d643c	TCGA-55-7914	tumor	no	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	2f6e63bb-17bd-4b53-8666-45c7159aa1f4	TCGA-55-8090	tumor	no	FALSE	Synchronous malignancy	FALSE	TRUE
+TCGA-LUAD	3e752bb7-c91d-46f8-ba39-a40e26357b4d	TCGA-55-8091	tumor	no	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	c96036a1-2f21-47fc-a5ea-54389bf26502	TCGA-55-8203	tumor	no	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	4b2e6f07-59e6-47c0-85ea-1e73f3354a01	TCGA-55-8511	tumor	no	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	8b26e78c-f162-48fc-8c1b-9628baa3ca62	TCGA-55-8621	tumor	no	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	49453e81-56b8-43b7-b56f-6195038a1142	TCGA-64-1677	tumor	no	FALSE	History of acceptable prior treatment related to a prior/other malignancy ; Prior malignancy	FALSE	TRUE
+TCGA-LUAD	c140ee8e-c45f-47fb-b214-c3c8cdde972e	TCGA-64-5775	tumor	no	FALSE	Neoadjuvant therapy	TRUE	FALSE
+TCGA-LUAD	7a26df49-5d12-4dc2-b686-07e015a415b0	TCGA-67-6217	tumor	no	FALSE	Synchronous malignancy	FALSE	TRUE
+TCGA-LUAD	c568fdc8-6942-44ff-a9d9-3f7a03fdc62a	TCGA-73-4658	tumor	no	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	38bc7dc7-3a4f-4fd9-ad6d-306dc8a3b7f6	TCGA-73-4662	tumor	no	FALSE	Synchronous malignancy	FALSE	TRUE
+TCGA-LUAD	f4288244-7a1c-4a61-98f6-6c1a06ccde2d	TCGA-73-4670	tumor	no	FALSE	Neoadjuvant therapy	TRUE	FALSE
+TCGA-LUAD	e4988cad-67b9-41a6-9640-2226d6b7424a	TCGA-73-4676	normal	si	FALSE	Neoadjuvant therapy	TRUE	FALSE
+TCGA-LUAD	4320b770-69f3-4dd2-afea-8b7f7cdf44c2	TCGA-73-4676	tumor	si	FALSE	Neoadjuvant therapy	TRUE	FALSE
+TCGA-LUAD	7181e057-0ec7-410b-b0fe-ff8de3d14d98	TCGA-73-7498	tumor	no	FALSE	Synchronous malignancy	FALSE	TRUE
+TCGA-LUAD	41f852c7-01e8-46b3-8082-da2e00a4ef9d	TCGA-78-7166	tumor	no	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	0f01f50f-495a-455d-986d-28c65e345a80	TCGA-78-7633	tumor	no	FALSE	Synchronous malignancy	FALSE	TRUE
+TCGA-LUAD	c97d6c2a-9866-4893-8cff-ee747c4a4550	TCGA-78-8660	tumor	no	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	ac9d6b6d-37e9-44ca-9f70-0e6351c39341	TCGA-80-5607	tumor	no	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	1d8df3eb-b059-47f7-b3fa-f4eb3f568423	TCGA-80-5611	tumor	no	FALSE	History of acceptable prior treatment related to a prior/other malignancy ; Prior malignancy	FALSE	TRUE
+TCGA-LUAD	dd6ec250-8d4d-4129-9664-7451c1760f4b	TCGA-86-8076	tumor	no	FALSE	History of acceptable prior treatment related to a prior/other malignancy	FALSE	TRUE
+TCGA-LUAD	e1a4e922-876b-45d1-8fb6-5d39dbf6ff60	TCGA-91-6836	normal	si	FALSE	Synchronous malignancy	FALSE	TRUE
+TCGA-LUAD	e7ae9253-4c2d-41bd-9d3a-c37e9841f479	TCGA-91-6836	tumor	si	FALSE	Synchronous malignancy	FALSE	TRUE
+TCGA-LUAD	a4ed7fd8-e220-46e6-90f7-3b208dbf4e05	TCGA-91-7771	tumor	no	FALSE	Synchronous malignancy	FALSE	TRUE
+TCGA-LUAD	d86a1079-2f10-4c42-9b6a-14498715c4ad	TCGA-93-8067	tumor	no	FALSE	History of acceptable prior treatment related to a prior/other malignancy ; Prior malignancy	FALSE	TRUE
+TCGA-LUAD	d3f1b81f-37ce-47b6-b98d-8530076007c7	TCGA-95-7043	tumor	no	FALSE	Synchronous malignancy	FALSE	TRUE
+TCGA-LUAD	d2000aa0-a3c5-4155-8995-80ec5f4436e2	TCGA-95-7562	tumor	no	FALSE	History of acceptable prior treatment related to a prior/other malignancy ; Prior malignancy	FALSE	TRUE
+TCGA-LUAD	8a898b7d-6f1b-4d2a-9f5d-0751ced1d7bf	TCGA-95-7947	tumor	no	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	218eb2f2-24b1-4e41-9071-26ed97a2edc1	TCGA-95-7948	tumor	no	FALSE	Prior malignancy ; Synchronous malignancy	FALSE	TRUE
+TCGA-LUAD	19bb0296-340e-4594-9a87-4134b15c7187	TCGA-J2-8192	tumor	no	FALSE	Prior malignancy	FALSE	TRUE
+TCGA-LUAD	d88c062b-3c19-46e9-92b8-b80f6c3eef56	TCGA-J2-8194	tumor	no	FALSE	Prior malignancy	FALSE	TRUE
+CPTAC-3	82c310bb-80f3-4c8c-a971-6fa3f4080946	C3N-00545	tumor	si	FALSE	General	FALSE	TRUE

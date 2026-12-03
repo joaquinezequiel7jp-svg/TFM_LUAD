@@ -1451,7 +1451,7 @@ TCGA-LUAD	cases.0.samples.0.freezing_method	FALSE	2_muestra	vacio	0	0	FALSE	""		
 TCGA-LUAD	cases.0.samples.0.initial_weight	FALSE	2_muestra	varia	114	38	TRUE	continuo			C184	ninguno	tecnica	ruta sin bam. (etapa 2_muestra)	tecnica
 TCGA-LUAD	cases.0.samples.0.intermediate_dimension	FALSE	2_muestra	varia	438	19	TRUE	continuo			C185	ninguno	tecnica	ruta sin bam. (etapa 2_muestra)	tecnica
 TCGA-LUAD	cases.0.samples.0.longest_dimension	FALSE	2_muestra	varia	438	30	TRUE	continuo			C186	ninguno	tecnica	ruta sin bam. (etapa 2_muestra)	tecnica
-TCGA-LUAD	cases.0.samples.0.pathology_report_uuid	FALSE	2_muestra	varia	496	475	FALSE	grupos	12	G496		anidada en la condición	tecnica	ruta sin bam. (etapa 2_muestra)	tecnica
+TCGA-LUAD	cases.0.samples.0.pathology_report_uuid	FALSE	2_muestra	varia	496	475	FALSE	grupos	12	G496		identificador de paciente (dentro de tumor)	tecnica	ruta sin bam. (etapa 2_muestra)	tecnica
 TCGA-LUAD	cases.0.samples.0.portions.0.analytes.0.a260_a280_ratio	FALSE	4_extraccion	varia	390	35	TRUE	continuo			C187	ninguno	tecnica	ruta sin bam. (etapa 4_extraccion)	tecnica
 TCGA-LUAD	cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_id	FALSE	4_extraccion	unico_por_archivo	550	550	FALSE	""				un valor distinto por archivo	tecnica	ruta sin bam. (etapa 4_extraccion)	
 TCGA-LUAD	cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_quantity	FALSE	4_extraccion	varia	550	23	TRUE	continuo			C188	ninguno	tecnica	ruta sin bam. (etapa 4_extraccion)	tecnica
@@ -3078,7 +3078,7 @@ TCGA-LUAD	bam.cases.0.samples.0.freezing_method	FALSE	5_libreria_secuenciacion	v
 TCGA-LUAD	bam.cases.0.samples.0.initial_weight	FALSE	5_libreria_secuenciacion	varia	114	38	TRUE	continuo			C184	ninguno	tecnica	ruta sin bam. (etapa 2_muestra)	tecnica
 TCGA-LUAD	bam.cases.0.samples.0.intermediate_dimension	FALSE	5_libreria_secuenciacion	varia	438	19	TRUE	continuo			C185	ninguno	tecnica	ruta sin bam. (etapa 2_muestra)	tecnica
 TCGA-LUAD	bam.cases.0.samples.0.longest_dimension	FALSE	5_libreria_secuenciacion	varia	438	30	TRUE	continuo			C186	ninguno	tecnica	ruta sin bam. (etapa 2_muestra)	tecnica
-TCGA-LUAD	bam.cases.0.samples.0.pathology_report_uuid	FALSE	5_libreria_secuenciacion	varia	496	475	FALSE	grupos	12	G496		anidada en la condición	tecnica	ruta sin bam. (etapa 2_muestra)	tecnica
+TCGA-LUAD	bam.cases.0.samples.0.pathology_report_uuid	FALSE	5_libreria_secuenciacion	varia	496	475	FALSE	grupos	12	G496		identificador de paciente (dentro de tumor)	tecnica	ruta sin bam. (etapa 2_muestra)	tecnica
 TCGA-LUAD	bam.cases.0.samples.0.portions.0.analytes.0.a260_a280_ratio	FALSE	5_libreria_secuenciacion	varia	390	35	TRUE	continuo			C187	ninguno	tecnica	ruta sin bam. (etapa 4_extraccion)	tecnica
 TCGA-LUAD	bam.cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_id	FALSE	5_libreria_secuenciacion	unico_por_archivo	550	550	FALSE	""				un valor distinto por archivo	tecnica	ruta sin bam. (etapa 4_extraccion)	
 TCGA-LUAD	bam.cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_quantity	FALSE	5_libreria_secuenciacion	varia	550	23	TRUE	continuo			C188	ninguno	tecnica	ruta sin bam. (etapa 4_extraccion)	tecnica

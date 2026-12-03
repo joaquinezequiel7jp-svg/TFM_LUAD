@@ -1,5 +1,5 @@
 EXPLORACIÓN v0.2 · SCRIPT 4 · VARIABLES (parte 2: pregunta 5)
-Fecha: 2026-12-02 19:14
+Fecha: 2026-12-02 20:39
 
 Solo los archivos que entran (tumor primario y normal sólido). Este informe describe; no excluye archivos.
 Tablas en tablas/ (valores completos).
@@ -26,58 +26,59 @@ PREGUNTA 5. ¿Qué variables están registradas en cada cohorte y cuáles forman
 
 5a. Rol de la familia (técnica > patología > clínica > administrativa, punto 2.1) por motivo de exclusión (capa 1):
     campos (para los que no forman familia, el rol del campo) y familias [tablas/5a_rol_por_motivo.tsv]:
- cohorte   rol_familia    motivo_exclusion                           campos familias
- CPTAC-3   administrativa análisis posterior del GDC (solo en la 5)   219     0     
- CPTAC-3   administrativa constante                                    61     0     
- CPTAC-3   administrativa menos de 2 grupos (o menos de 3 valores)     34     0     
- CPTAC-3   administrativa ninguno                                      63    33     
- CPTAC-3   administrativa otra muestra de la alícuota (solo en la 5)   24     0     
- CPTAC-3   administrativa un valor distinto por archivo                29     0     
- CPTAC-3   administrativa vacio                                        10     0     
- CPTAC-3   clinica        constante                                    16     0     
- CPTAC-3   clinica        menos de 2 grupos (o menos de 3 valores)     28     0     
- CPTAC-3   clinica        ninguno                                     412   170     
- CPTAC-3   clinica        vacio                                       120     0     
- CPTAC-3   patologia      anidada en la condición                       4     4     
- CPTAC-3   patologia      constante                                     2     0     
- CPTAC-3   patologia      ninguno                                       2     1     
- CPTAC-3   patologia      otra muestra de la alícuota (solo en la 5)   24     0     
- CPTAC-3   patologia      un valor distinto por archivo                 4     0     
- CPTAC-3   tecnica        anidada en la condición                       2     1     
- CPTAC-3   tecnica        análisis posterior del GDC (solo en la 5)    21     0     
- CPTAC-3   tecnica        constante                                    43     0     
- CPTAC-3   tecnica        idéntica a la condición                       8     1     
- CPTAC-3   tecnica        menos de 2 grupos (o menos de 3 valores)      8     0     
- CPTAC-3   tecnica        ninguno                                      40    25     
- CPTAC-3   tecnica        otra muestra de la alícuota (solo en la 5)  104     0     
- CPTAC-3   tecnica        un valor distinto por archivo                27     0     
- CPTAC-3   tecnica        vacio                                       192     0     
- TCGA-LUAD administrativa anidada en la condición                       2     1     
- TCGA-LUAD administrativa análisis posterior del GDC (solo en la 5)   186     0     
- TCGA-LUAD administrativa constante                                    60     0     
- TCGA-LUAD administrativa menos de 2 grupos (o menos de 3 valores)    138     0     
- TCGA-LUAD administrativa ninguno                                     178    45     
- TCGA-LUAD administrativa un valor distinto por archivo                35     0     
- TCGA-LUAD administrativa vacio                                        18     0     
- TCGA-LUAD clinica        anidada en la condición                       6    42     
- TCGA-LUAD clinica        constante                                     8     0     
- TCGA-LUAD clinica        identificador de paciente                    32     1     
- TCGA-LUAD clinica        menos de 2 grupos (o menos de 3 valores)    708     0     
- TCGA-LUAD clinica        ninguno                                    1640   582     
- TCGA-LUAD clinica        vacio                                        84     0     
- TCGA-LUAD patologia      anidada en la condición                      32    16     
- TCGA-LUAD patologia      constante                                     2     0     
- TCGA-LUAD patologia      menos de 2 grupos (o menos de 3 valores)      4     0     
- TCGA-LUAD patologia      ninguno                                      10     3     
- TCGA-LUAD patologia      vacio                                        16     0     
- TCGA-LUAD tecnica        anidada en la condición                       4     2     
- TCGA-LUAD tecnica        análisis posterior del GDC (solo en la 5)    18     0     
- TCGA-LUAD tecnica        constante                                    34     0     
- TCGA-LUAD tecnica        idéntica a la condición                       6     1     
- TCGA-LUAD tecnica        menos de 2 grupos (o menos de 3 valores)     57     0     
- TCGA-LUAD tecnica        ninguno                                     121    55     
- TCGA-LUAD tecnica        un valor distinto por archivo                16     0     
- TCGA-LUAD tecnica        vacio                                        20     0     
+ cohorte   rol_familia    motivo_exclusion                            campos familias
+ CPTAC-3   administrativa análisis posterior del GDC (solo en la 5)    219     0     
+ CPTAC-3   administrativa constante                                     61     0     
+ CPTAC-3   administrativa menos de 2 grupos (o menos de 3 valores)      34     0     
+ CPTAC-3   administrativa ninguno                                       63    33     
+ CPTAC-3   administrativa otra muestra de la alícuota (solo en la 5)    24     0     
+ CPTAC-3   administrativa un valor distinto por archivo                 29     0     
+ CPTAC-3   administrativa vacio                                         10     0     
+ CPTAC-3   clinica        constante                                     16     0     
+ CPTAC-3   clinica        menos de 2 grupos (o menos de 3 valores)      28     0     
+ CPTAC-3   clinica        ninguno                                      412   170     
+ CPTAC-3   clinica        vacio                                        120     0     
+ CPTAC-3   patologia      anidada en la condición                        4     4     
+ CPTAC-3   patologia      constante                                      2     0     
+ CPTAC-3   patologia      ninguno                                        2     1     
+ CPTAC-3   patologia      otra muestra de la alícuota (solo en la 5)    24     0     
+ CPTAC-3   patologia      un valor distinto por archivo                  4     0     
+ CPTAC-3   tecnica        anidada en la condición                        2     1     
+ CPTAC-3   tecnica        análisis posterior del GDC (solo en la 5)     21     0     
+ CPTAC-3   tecnica        constante                                     43     0     
+ CPTAC-3   tecnica        idéntica a la condición                        8     1     
+ CPTAC-3   tecnica        menos de 2 grupos (o menos de 3 valores)       8     0     
+ CPTAC-3   tecnica        ninguno                                       40    25     
+ CPTAC-3   tecnica        otra muestra de la alícuota (solo en la 5)   104     0     
+ CPTAC-3   tecnica        un valor distinto por archivo                 27     0     
+ CPTAC-3   tecnica        vacio                                        192     0     
+ TCGA-LUAD administrativa anidada en la condición                        2     1     
+ TCGA-LUAD administrativa análisis posterior del GDC (solo en la 5)    186     0     
+ TCGA-LUAD administrativa constante                                     60     0     
+ TCGA-LUAD administrativa menos de 2 grupos (o menos de 3 valores)     138     0     
+ TCGA-LUAD administrativa ninguno                                      178    45     
+ TCGA-LUAD administrativa un valor distinto por archivo                 35     0     
+ TCGA-LUAD administrativa vacio                                         18     0     
+ TCGA-LUAD clinica        anidada en la condición                        6    42     
+ TCGA-LUAD clinica        constante                                      8     0     
+ TCGA-LUAD clinica        identificador de paciente                     32     1     
+ TCGA-LUAD clinica        menos de 2 grupos (o menos de 3 valores)     708     0     
+ TCGA-LUAD clinica        ninguno                                     1640   582     
+ TCGA-LUAD clinica        vacio                                         84     0     
+ TCGA-LUAD patologia      anidada en la condición                       32    16     
+ TCGA-LUAD patologia      constante                                      2     0     
+ TCGA-LUAD patologia      menos de 2 grupos (o menos de 3 valores)       4     0     
+ TCGA-LUAD patologia      ninguno                                       10     3     
+ TCGA-LUAD patologia      vacio                                         16     0     
+ TCGA-LUAD tecnica        anidada en la condición                        2     1     
+ TCGA-LUAD tecnica        análisis posterior del GDC (solo en la 5)     18     0     
+ TCGA-LUAD tecnica        constante                                     34     0     
+ TCGA-LUAD tecnica        identificador de paciente (dentro de tumor)    2     1     
+ TCGA-LUAD tecnica        idéntica a la condición                        6     1     
+ TCGA-LUAD tecnica        menos de 2 grupos (o menos de 3 valores)      57     0     
+ TCGA-LUAD tecnica        ninguno                                      121    55     
+ TCGA-LUAD tecnica        un valor distinto por archivo                 16     0     
+ TCGA-LUAD tecnica        vacio                                         20     0     
     'análisis posterior del GDC (solo en la 5)': campos de la lista de análisis que el GDC corrió después sobre el BAM
     (downstream_analyses); el orden de la lista es arbitrario. Excepción declarada del 02/12: no forman familias.
     'otra muestra de la alícuota (solo en la 5)': datos de la 2.ª y 3.ª muestra de una alícuota hecha con varias (samples.1,
@@ -96,15 +97,15 @@ PREGUNTA 5. ¿Qué variables están registradas en cada cohorte y cuáles forman
  CPTAC-3   10d             clínico (las 4 de diseño, V2/E2)  4     0          4 clínicas (V2)                                                              
  CPTAC-3   14 (candidatas) técnico                          25     1          técnicas; técnica contra técnica solo entre las señaladas (script 5)         
  CPTAC-3   14 (candidatas) clínico (las 4 de diseño, V2/E2)  4     0          4 clínicas (V2)                                                              
- TCGA-LUAD 6, 7 y 13       técnico                          55     2          técnicas, patología y administrativas; anidadas solo dentro de cada condición
+ TCGA-LUAD 6, 7 y 13       técnico                          55     1          técnicas, patología y administrativas; anidadas solo dentro de cada condición
  TCGA-LUAD 6, 7 y 13       administrativo                   45     1          técnicas, patología y administrativas; anidadas solo dentro de cada condición
  TCGA-LUAD 6, 7 y 13       patología                         3    16          técnicas, patología y administrativas; anidadas solo dentro de cada condición
  TCGA-LUAD 6, 7 y 13       clínico (las 4 de diseño, V2/E2)  4     0          bloque clínico aparte (V2)                                                   
  TCGA-LUAD 10a             técnico                          55     0          solo técnicas; las anidadas no entran (V3)                                   
  TCGA-LUAD 10b (vía iii)   técnico                          53     0          técnicas de nivel muestra; las anidadas no entran (V3)                       
- TCGA-LUAD 10d             técnico                          57     0          técnicas (entre tumores; las anidadas entran)                                
+ TCGA-LUAD 10d             técnico                          56     0          técnicas (entre tumores; las anidadas entran)                                
  TCGA-LUAD 10d             clínico (las 4 de diseño, V2/E2)  4     0          4 clínicas (V2)                                                              
- TCGA-LUAD 14 (candidatas) técnico                          55     2          técnicas; técnica contra técnica solo entre las señaladas (script 5)         
+ TCGA-LUAD 14 (candidatas) técnico                          55     1          técnicas; técnica contra técnica solo entre las señaladas (script 5)         
  TCGA-LUAD 14 (candidatas) clínico (las 4 de diseño, V2/E2)  4     0          4 clínicas (V2)                                                              
 
 5b. Una fila por campo: tablas/5b_campos.tsv
@@ -116,7 +117,6 @@ PREGUNTA 5. ¿Qué variables están registradas en cada cohorte y cuáles forman
  G1      grupos   bam.average_base_quality                                                          2       muestra   7         5             ninguno                
  G2      grupos   bam.average_read_length                                                           2       muestra   2        10             ninguno                
  G3      grupos   bam.updated_datetime                                                             39       muestra   2         3             ninguno                
- G496    grupos   cases.0.samples.0.pathology_report_uuid                                           2       muestra  12         3             anidada en la condición
  G497    grupos   cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_volume                 2       muestra   4         6             ninguno                
  G498    grupos   cases.0.samples.0.portions.0.analytes.0.concentration                             4       muestra   7         3             ninguno                
  G499    grupos   cases.0.samples.0.portions.0.analytes.0.aliquots.0.source_center                  2       muestra   2       121             ninguno                
@@ -219,7 +219,7 @@ PREGUNTA 5. ¿Qué variables están registradas en cada cohorte y cuáles forman
  lote_secuenciacion     tecnica        bam.analysis.metadata.read_groups.0.flow_cell_barcode ; bam.analysis.metadata.read_groups.0.multiplex_barcode ; bam.analysis.metadata.read_groups.0.sequencing_date                                  no disponible                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
  protocolo_biblioteca   tecnica        bam.analysis.metadata.read_groups.0.adapter_sequence ; bam.analysis.metadata.read_groups.0.target_capture_kit ; bam.analysis.metadata.read_groups.0.size_selection_range                             bam.average_read_length ; bam.analysis.metadata.read_groups.0.read_length ; bam.average_read_length ; bam.analysis.metadata.read_groups.0.read_length                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
  protocolo_extraccion   tecnica        no disponible                                                                                                                                                                                        cases.0.samples.0.portions.0.analytes.0.experimental_protocol_type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
- registro_muestra       tecnica        no disponible                                                                                                                                                                                        cases.0.samples.0.pathology_report_uuid                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+ registro_muestra       tecnica        no disponible                                                                                                                                                                                        no disponible                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
  tiempo_hasta_obtencion tecnica        cases.0.samples.0.days_to_sample_procurement                                                                                                                                                         cases.0.samples.0.days_to_collection                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         
  tipo_y_tamano_muestra  tecnica        cases.0.samples.0.current_weight ; cases.0.samples.0.initial_weight                                                                                                                                  cases.0.samples.0.shortest_dimension ; cases.0.samples.0.specimen_type ; cases.0.samples.0.initial_weight ; cases.0.samples.0.intermediate_dimension ; cases.0.samples.0.longest_dimension ; cases.0.samples.0.portions.0.weight ; cases.0.samples.0.shortest_dimension                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
  version_procesamiento  tecnica        analysis.workflow_link                                                                                                                                                                               bam.updated_datetime                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         
@@ -471,7 +471,7 @@ PREGUNTA 10. ¿Las variables técnicas tienen otra proporción de tumores y norm
     [tablas/10d_representatividad.tsv]
     Por grupo (Fisher grupo contra el resto): [tablas/10d_grupos.tsv]
  cohorte   bloque  familias evaluables q_menor_005
- TCGA-LUAD técnico 57       51         20         
+ TCGA-LUAD técnico 56       51         20         
  TCGA-LUAD clínico  4        4          1         
  CPTAC-3   técnico 26       26          0         
  CPTAC-3   clínico  4        4          0         
@@ -530,7 +530,7 @@ PREGUNTA 13. ¿Qué métricas y variables se asocian con los ejes de la PCA? (V8
  CPTAC-3   tumores  25     16        9      
  TCGA-LUAD normales 15      9        6      
  TCGA-LUAD todos    54     44       10      
- TCGA-LUAD tumores  59     48       11      
+ TCGA-LUAD tumores  58     47       11      
 
   TCGA-LUAD, PCA todos (10 primeras):
  representante                                                     clase   ponderado fraccion_max categoria ejes_q005
@@ -635,26 +635,26 @@ PREGUNTA 13. ¿Qué métricas y variables se asocian con los ejes de la PCA? (V8
  TCGA-LUAD todos    18   cases.0.samples.0.portions.0.weight                                            18.722396  0.09896000 0.9907828              5
  TCGA-LUAD todos    19   cases.0.samples.0.shortest_dimension                                           18.808861  0.08646445 0.9953584              5
  TCGA-LUAD todos    20   pct_asignadas                                                                  18.896570  0.08770970 1.0000000              5
- TCGA-LUAD tumores   1   derivada.placa                                                                  6.222379  6.22237850 0.3476188              5
- TCGA-LUAD tumores   2   pct_sin_gen                                                                     8.326760  2.10438162 0.4651819              5
- TCGA-LUAD tumores   3   pct_gen_top                                                                    10.074861  1.74810135 0.5628412              5
- TCGA-LUAD tumores   4   pct_ambiguas                                                                   11.509044  1.43418203 0.6429631              5
- TCGA-LUAD tumores   5   bam.average_insert_size                                                        12.837738  1.32869419 0.7171918              5
- TCGA-LUAD tumores   6   pct_multimapeo                                                                 13.908355  1.07061751 0.7770028              5
- TCGA-LUAD tumores   7   bam.analysis.metadata.read_groups.0.read_group_qcs.1.percent_gc_content        14.969350  1.06099435 0.8362762              5
- TCGA-LUAD tumores   8   cases.0.tissue_source_site.code                                                15.432731  0.46338155 0.8621634              5
- TCGA-LUAD tumores   9   cases.0.samples.0.pathology_report_uuid                                        15.839708  0.40697701 0.8848995              5
- TCGA-LUAD tumores  10   bam.analysis.metadata.read_groups.0.read_group_qcs.0.per_sequence_gc_content   16.187655  0.34794641 0.9043379              5
- TCGA-LUAD tumores  11   pct_ribosomal                                                                  16.423316  0.23566099 0.9175033              5
- TCGA-LUAD tumores  12   cases.0.samples.0.portions.0.analytes.0.rna_integrity_number                   16.600305  0.17698964 0.9273910              5
- TCGA-LUAD tumores  13   genes_detectados                                                               16.725984  0.12567859 0.9344121              5
- TCGA-LUAD tumores  14   bam.file_size                                                                  17.333043  0.60705928 0.9683260              5
- TCGA-LUAD tumores  15   bam.analysis.metadata.read_groups.0.read_length                                17.439713  0.10667024 0.9742853              5
- TCGA-LUAD tumores  16   pct_asignadas                                                                  17.545346  0.10563285 0.9801865              5
- TCGA-LUAD tumores  17   cases.0.samples.0.portions.0.analytes.0.ribosomal_rna_28s_18s_ratio            17.650465  0.10511849 0.9860591              5
- TCGA-LUAD tumores  18   bam.pairs_on_diff_chr                                                          17.739548  0.08908377 0.9910358              5
- TCGA-LUAD tumores  19   bam.proportion_base_mismatch                                                   17.840128  0.10057940 0.9966548              5
- TCGA-LUAD tumores  20   bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_sequence_gc_content   17.900007  0.05987944 1.0000000              5
+ TCGA-LUAD tumores   1   derivada.placa                                                                  6.222379  6.22237850 0.3504034              5
+ TCGA-LUAD tumores   2   pct_sin_gen                                                                     8.326760  2.10438162 0.4689083              5
+ TCGA-LUAD tumores   3   pct_gen_top                                                                    10.074861  1.74810135 0.5673499              5
+ TCGA-LUAD tumores   4   pct_ambiguas                                                                   11.509044  1.43418203 0.6481136              5
+ TCGA-LUAD tumores   5   bam.average_insert_size                                                        12.837738  1.32869419 0.7229369              5
+ TCGA-LUAD tumores   6   pct_multimapeo                                                                 13.908355  1.07061751 0.7832270              5
+ TCGA-LUAD tumores   7   bam.analysis.metadata.read_groups.0.read_group_qcs.1.percent_gc_content        14.969350  1.06099435 0.8429752              5
+ TCGA-LUAD tumores   8   cases.0.tissue_source_site.code                                                15.432731  0.46338155 0.8690698              5
+ TCGA-LUAD tumores   9   bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_sequence_gc_content   15.784199  0.35146833 0.8888622              5
+ TCGA-LUAD tumores  10   cases.0.samples.0.portions.0.analytes.0.rna_integrity_number                   16.088011  0.30381183 0.9059709              5
+ TCGA-LUAD tumores  11   pct_ribosomal                                                                  16.348914  0.26090244 0.9206632              5
+ TCGA-LUAD tumores  12   pct_asignadas                                                                  16.494083  0.14516898 0.9288382              5
+ TCGA-LUAD tumores  13   genes_detectados                                                               16.619647  0.12556440 0.9359091              5
+ TCGA-LUAD tumores  14   bam.file_size                                                                  17.246245  0.62659757 0.9711950              5
+ TCGA-LUAD tumores  15   bam.analysis.metadata.read_groups.0.read_length                                17.359526  0.11328139 0.9775742              5
+ TCGA-LUAD tumores  16   bam.proportion_base_mismatch                                                   17.455238  0.09571158 0.9829641              5
+ TCGA-LUAD tumores  17   bam.pairs_on_diff_chr                                                          17.549624  0.09438619 0.9882793              5
+ TCGA-LUAD tumores  18   cases.0.samples.0.portions.0.analytes.0.ribosomal_rna_28s_18s_ratio            17.645479  0.09585475 0.9936772              5
+ TCGA-LUAD tumores  19   cases.0.samples.0.shortest_dimension                                           17.699700  0.05422131 0.9967306              5
+ TCGA-LUAD tumores  20   bam.analysis.metadata.read_groups.0.read_group_qcs.1.per_base_sequence_quality 17.757757  0.05805753 1.0000000              5
  TCGA-LUAD normales  1   cases.0.tissue_source_site.code                                                12.656839 12.65683919 0.4040350              5
  TCGA-LUAD normales  2   pct_multimapeo                                                                 17.240321  4.58348194 0.5503501              5
  TCGA-LUAD normales  3   genes_detectados                                                               21.098531  3.85820983 0.6735129              5

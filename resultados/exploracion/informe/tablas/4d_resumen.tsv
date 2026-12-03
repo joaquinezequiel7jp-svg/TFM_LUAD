@@ -1,0 +1,13 @@
+cohorte	condicion	umbral	salen	agrega_frente_al_siguiente	agregados_atipicos	agregados_con_par	pares_perdidos_cohorte	salen_otra_hebra	hebra_no_regla_b	salen_union	pares_perdidos_union
+TCGA-LUAD	tumor	2.5	73	34	4	3	5	23	0	73	5
+TCGA-LUAD	normal	2.5	0	0	0	0	5	0	0	0	5
+TCGA-LUAD	tumor	3.5	39	13	0	1	2	23	0	39	2
+TCGA-LUAD	normal	3.5	0	0	0	0	2	0	0	0	2
+TCGA-LUAD	tumor	5	26	26	10	11	1	23	0	26	1
+TCGA-LUAD	normal	5	0	0	0	0	1	0	0	0	1
+CPTAC-3	tumor	2.5	0	0	0	0	0	0	0	0	0
+CPTAC-3	normal	2.5	0	0	0	0	0	0	0	0	0
+CPTAC-3	tumor	3.5	0	0	0	0	0	0	0	0	0
+CPTAC-3	normal	3.5	0	0	0	0	0	0	0	0	0
+CPTAC-3	tumor	5	0	0	0	0	0	0	0	0	0
+CPTAC-3	normal	5	0	0	0	0	0	0	0	0	0

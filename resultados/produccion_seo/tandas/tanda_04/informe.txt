@@ -1,0 +1,54 @@
+Producción de Seo, tanda_04 (2026-12-02 21:34)
+
+[org] historia bbd44e69cb8906b51cd59621a2615bb2; workflow f912e661fee3d39d; GTF f9cad7b01a47213551034200d544eaa5 (hid 1, 1383072363 bytes); 16 corridas; lista igual al plan
+  retoma lo registrado: [('org', '383d3add7e0d4bee', '1'), ('org', '882f214918bf06bd', '1'), ('org', '12dc526a2b55e131', '1'), ('org', '4fc62270c0f0c257', '1'), ('org', '2b3945de5057ac03', '1'), ('org', '0c48fcce0da71a85', '1'), ('org', '288c46125282783f', '1'), ('org', '7cae281c19101291', '1')]
+  ERR164590: ok (servidor eu, intento 2, invocación 237c892b362c06dd)
+  ERR164508: ok (servidor eu, intento 2, invocación 0f75abdd59b34df7)
+  ERR164591: ok (servidor eu, intento 2, invocación 17814a3c867ce9d5)
+  ERR164509: ok (servidor eu, intento 2, invocación e0b2760ca3fa7fc0)
+  ERR164593: ok (servidor org, intento 1, invocación 12dc526a2b55e131)
+  ERR164510: ok (servidor eu, intento 2, invocación 3f4fffd032f42565)
+  ERR164594: ok (servidor eu, intento 2, invocación c9184989a985cc49)
+  ERR164511: ok (servidor eu, intento 2, invocación 85e49fb34f9e0486)
+  ERR164595: ok (servidor org, intento 1, invocación 2b3945de5057ac03)
+  ERR164512: ok (servidor eu, intento 2, invocación 8f2c38e7ed6ef99a)
+  ERR164596: ok (servidor eu, intento 2, invocación 428199c847fe8bf2)
+  ERR164513: ok (servidor eu, intento 2, invocación 7940f21cfe72905d)
+  ERR164588: ok (servidor org, intento 1, invocación 288c46125282783f)
+  ERR164506: ok (servidor eu, intento 2, invocación a454981289a1968f)
+  ERR164589: ok (servidor eu, intento 2, invocación 9ce174f10d8a965d)
+  ERR164507: ok (servidor org, intento 1, invocación 7cae281c19101291)
+
+Invocaciones de la tanda: 20 (12 relanzamiento(s): D1 o descarga por par)
+  org 383d3add7e0d4bee intento 1: ERR164590,ERR164508
+  org 882f214918bf06bd intento 1: ERR164591,ERR164509
+  org 12dc526a2b55e131 intento 1: ERR164593,ERR164510
+  org 4fc62270c0f0c257 intento 1: ERR164594,ERR164511
+  org 2b3945de5057ac03 intento 1: ERR164595,ERR164512
+  org 0c48fcce0da71a85 intento 1: ERR164596,ERR164513
+  org 288c46125282783f intento 1: ERR164588,ERR164506
+  org 7cae281c19101291 intento 1: ERR164589,ERR164507
+  eu 237c892b362c06dd intento 2: ERR164590 (falla de servidor en org (invocación 383d3add7e0d4bee): STAR: error del servidor remoto (trabajo bbd44e69cb8906b5f1ee18e669c32f82))
+  eu 0f75abdd59b34df7 intento 2: ERR164508 (falla de servidor en org (invocación 383d3add7e0d4bee): STAR: error del servidor remoto (trabajo bbd44e69cb8906b5eeef7661956323b3))
+  eu 17814a3c867ce9d5 intento 2: ERR164591 (falla de servidor en org (invocación 882f214918bf06bd): STAR: error del servidor remoto (trabajo bbd44e69cb8906b572060b9d16c3087b))
+  eu e0b2760ca3fa7fc0 intento 2: ERR164509 (falla de servidor en org (invocación 882f214918bf06bd): FastQC R2: error del servidor remoto (trabajo bbd44e69cb8906b57e82541cadcce78a))
+  eu 3f4fffd032f42565 intento 2: ERR164510 (falla de servidor en org (invocación 12dc526a2b55e131): STAR: error del servidor remoto (trabajo bbd44e69cb8906b5b2a056ef5125f988))
+  eu c9184989a985cc49 intento 2: ERR164594 (falla de servidor en org (invocación 4fc62270c0f0c257): STAR: error del servidor remoto (trabajo bbd44e69cb8906b5f3a06a960419f0cf))
+  eu 85e49fb34f9e0486 intento 2: ERR164511 (falla de servidor en org (invocación 4fc62270c0f0c257): STAR: error del servidor remoto (trabajo bbd44e69cb8906b53e428e189dac6ad1))
+  eu 8f2c38e7ed6ef99a intento 2: ERR164512 (falla de servidor en org (invocación 2b3945de5057ac03): STAR: error del servidor remoto (trabajo bbd44e69cb8906b5959cb83413d2618a))
+  eu 428199c847fe8bf2 intento 2: ERR164596 (falla de servidor en org (invocación 0c48fcce0da71a85): STAR: error del servidor remoto (trabajo bbd44e69cb8906b529f620cdf5469a40))
+  eu 7940f21cfe72905d intento 2: ERR164513 (falla de servidor en org (invocación 0c48fcce0da71a85): STAR: error del servidor remoto (trabajo bbd44e69cb8906b5a0822975c93e9aad))
+  eu a454981289a1968f intento 2: ERR164506 (falla de servidor en org (invocación 288c46125282783f): STAR: error del servidor remoto (trabajo bbd44e69cb8906b5f7158fe9830bb291))
+  eu 9ce174f10d8a965d intento 2: ERR164589 (falla de servidor en org (invocación 7cae281c19101291): FastQC R1: error del servidor remoto (trabajo bbd44e69cb8906b5200627019c4ad067))
+
+Parámetros (D3), valores completados por el servidor:
+  FastQC R1: R-b igual a referencia_produccion_fastqc.json
+  FastQC R2: R-b igual a referencia_produccion_fastqc.json
+  STAR: R-b igual a referencia_produccion_rna_star.json
+  aplanado: R-b igual a referencia_produccion_flatten.json
+  descarga: R-b igual a referencia_produccion_fasterq_dump.json
+  featureCounts: R-b igual a referencia_produccion_featurecounts.json
+  flagstat: R-b igual a referencia_produccion_samtools_flagstat.json
+
+PURGA: sin --purgar no se borró nada; se purgarían 320 datasets (507.8 GB), listados en purga_pendiente.tsv (D5-3)
+RESULTADO: las 16 corridas de tanda_04 quedaron verificadas y descargadas
