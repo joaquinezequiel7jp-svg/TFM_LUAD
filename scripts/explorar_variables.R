@@ -32,7 +32,9 @@
 #     numéricos con los mismos valores en todos los archivos forman una familia continua
 #     (punto 2.2). Un numérico con hasta 10 valores distintos va a las dos (V9).
 #     Motivo de exclusión de una familia: "identificador de <entidad>" (misma partición que el
-#     id de paciente, muestra, porción, analito, alícuota o lámina; E12 generalizada, C3);
+#     id de paciente, muestra, porción, analito, alícuota o lámina; E12 generalizada, C3), también
+#     comparando dentro de los tumores y dentro de los normales: "identificador de <entidad> (dentro
+#     de <condición>)" (02/12, opción d; caso: pathology_report_uuid, vacío en los normales);
 #     "idéntica a la condición" o "anidada en la condición" (V3; en una familia continua,
 #     anidada = solo tiene valores en una condición); si no, "ninguno".
 #   CAPA 2 (rol por regla escrita, E1, E3, E4, C2b):
@@ -300,13 +302,25 @@ analizar_cohorte <- function(p) {
   }
 
   # Particiones de referencia: identificadores de entidad (E12 / C3) y condición (V3)
-  ref_id <- c()
+  ref_id <- c(); ref_cond <- list()
   for (ent in names(ENTIDADES)) {
     cand <- campos[!startsWith(campos, "bam.") & grepl(paste0("(^|[.])", ENTIDADES[[ent]], "$"), campos)]
     if (length(cand)) {
       cn <- cand[which.min(nchar(cand))]; g <- agrupar(tabla[[cn]])
       if (uniqueN(g[!is.na(g)]) >= 2) ref_id[ent] <- firma(g)
+      # E12 dentro de cada condición (02/12, opción d): partición del identificador entre los tumores y entre los normales
+      for (cc in unique(cond)) {
+        gc <- agrupar(tabla[[cn]][cond == cc])
+        if (uniqueN(gc[!is.na(gc)]) >= 2) ref_cond[[paste(ent, cc, sep = "|")]] <- firma(gc)
+      }
     }
+  }
+  # Vuelve a aplicar la regla de grupos (< MIN_GRUPO -> "(otros)") a una familia ya agrupada, dentro de un subconjunto
+  reagrupar <- function(x) {
+    n <- table(x[!is.na(x)]); chicos <- names(n)[n < MIN_GRUPO]
+    x[x %in% chicos] <- "(otros)"
+    if (sum(x %in% "(otros)") < MIN_GRUPO) x[x %in% "(otros)"] <- NA
+    x
   }
   motivo_familia <- function(f) {
     fila <- fam[familia == f]
@@ -314,6 +328,11 @@ analizar_cohorte <- function(p) {
     if (fila$tipo == "grupos") {
       g <- grupos[[cs[1]]]; fg <- firma(g)
       if (length(ref_id) && fg %in% ref_id) return(paste0("identificador de ", names(ref_id)[match(fg, ref_id)]))
+      for (k in names(ref_cond)) {
+        cc <- sub(".*[|]", "", k); gc <- reagrupar(g[cond == cc])
+        if (uniqueN(gc[!is.na(gc)]) >= 2 && firma(gc) == ref_cond[[k]])
+          return(sprintf("identificador de %s (dentro de %s)", sub("[|].*", "", k), cc))
+      }
       ok <- !is.na(g); tb <- table(g[ok], cond[ok])
       if (ncol(tb) == 2) {
         if (all(rowSums(tb > 0) == 1) && all(colSums(tb > 0) == 1)) return("idéntica a la condición")

@@ -20,7 +20,8 @@
 #     la misma partición como grupos (tumores "(otros)", normales "(sin dato)") -> misma familia,
 #     técnica por prioridad; como continua: anidada (solo hay valores en tumores)
 #   specimen_type: anidada (un grupo tiene todos los normales y ningún tumor)
-#   updated_datetime (bajo samples): administrativa por fecha de sistema (C2b);
+#   updated_datetime (bajo samples): administrativa por fecha de sistema (C2b); T5 en 2020 para que,
+#     entre los tumores, no repita por azar la partición del paciente (E12 dentro de cada condición);
 #     creation_datetime (bajo portions): técnica (no es fecha de sistema)
 #   rna_integrity_number (12 valores): continua; aliquot_volume (3 valores): grupos y continua (V9)
 #   sequencing_center (solo en el BAM, read_groups): técnica, nivel muestra
@@ -32,8 +33,12 @@
 #   cases.0.samples.1.sample_id en T3, T4 y T5 (alícuota de 2 muestras): motivo "otra muestra de
 #     la alícuota"; derivada.muestras_alicuota (1 / 2; grupo de 3): familia de grupos y continua,
 #     técnica, nivel muestra (02/12, opción c)
-# Totales esperados: 18 familias; técnica/ninguno 10, técnica/idéntica 1, técnica/anidada 1,
-#   patología/anidada 1, clínica/ninguno 1, clínica/identificador de paciente 1,
+#   cases.0.samples.0.pathology_report_uuid (R1 en los 3 tumores de P1, R2 en los de P2, uno propio en
+#     cada otro tumor, vacío en los normales): con todos los archivos no iguala a ningún identificador;
+#     entre los tumores iguala la partición del paciente -> "identificador de paciente (dentro de tumor)"
+#     (E12 dentro de cada condición, 02/12, opción d)
+# Totales esperados: 19 familias; técnica/ninguno 10, técnica/idéntica 1, técnica/anidada 1,
+#   técnica/identificador dentro de tumor 1, patología/anidada 1, clínica/ninguno 1, clínica/identificador de paciente 1,
 #   administrativa/ninguno 3. Pregunta 6, 7 y 13: técnicas 10 (+1 solo dentro de cada
 #   condición); 10a: 10; 10b (nivel muestra): 9. Tabla archivo x familia: 15 familias x 14.
 #   5d con el YAML vacío: "(sin tipo)" técnica 11, administrativa 3, patología 1, clínica 1.
@@ -92,10 +97,11 @@ crudo[["cases.0.samples.0.specimen_type"]] <- c("A", "A", "A", "C", "A", "A", "B
 crudo[["cases.0.samples.0.sample_id"]] <- c("S1", "S1", "S_T1c", "S_N1", "S_T2a", "S_T2b", "S_T2c", "S_N2", "S_T3", "S_N3", "S_T4", "S_N4", "S_T5", "S_N5", "S_X1")
 crudo[["cases.0.samples.1.sample_id"]] <- c("", "", "", "", "", "", "", "", "S_T3b", "", "S_T4b", "", "S_T5b", "", "")
 crudo[["cases.0.samples.0.days_to_collection"]] <- c("", "", "", "", "", "", "", "", "", "", "", "", "", "", "")
-crudo[["cases.0.samples.0.updated_datetime"]] <- c("2019-05-01T00:00:00", "2019-05-01T00:00:00", "2019-05-01T00:00:00", "2019-05-01T00:00:00", "2020-05-01T00:00:00", "2020-05-01T00:00:00", "2020-05-01T00:00:00", "2019-05-01T00:00:00", "2021-05-01T00:00:00", "2020-05-01T00:00:00", "2021-05-01T00:00:00", "2020-05-01T00:00:00", "2021-05-01T00:00:00", "2021-05-01T00:00:00", "2021-05-01T00:00:00")
+crudo[["cases.0.samples.0.updated_datetime"]] <- c("2019-05-01T00:00:00", "2019-05-01T00:00:00", "2019-05-01T00:00:00", "2019-05-01T00:00:00", "2020-05-01T00:00:00", "2020-05-01T00:00:00", "2020-05-01T00:00:00", "2019-05-01T00:00:00", "2021-05-01T00:00:00", "2020-05-01T00:00:00", "2021-05-01T00:00:00", "2020-05-01T00:00:00", "2020-05-01T00:00:00", "2021-05-01T00:00:00", "2021-05-01T00:00:00")
 crudo[["cases.0.samples.0.portions.0.creation_datetime"]] <- c("1290000000", "1290001000", "1290002000", "1290003000", "1290004000", "1290005000", "1290006000", "1290007000", "1290008000", "1290009000", "1290010000", "1290011000", "1290012000", "1290013000", "1290014000")
 crudo[["cases.0.samples.0.portions.0.analytes.0.rna_integrity_number"]] <- c("7.1", "7.4", "6.9", "8.2", "7.8", "6.5", "7.0", "8.4", "7.3", "8.0", "6.8", "8.2", "7.1", "8.6", "5.0")
 crudo[["cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_volume"]] <- c("13", "13", "13", "20", "13", "13", "13", "20", "20", "30", "20", "30", "20", "30", "13")
+crudo[["cases.0.samples.0.pathology_report_uuid"]] <- c("R1", "R1", "R1", "", "R2", "R2", "R2", "", "R3", "", "R4", "", "R5", "", "R6")
 crudo[["cases.0.samples.0.portions.0.slides.0.percent_tumor_nuclei"]] <- c("70", "80", "65", "", "90", "75", "60", "", "85", "", "55", "", "95", "", "50")
 bam <- data.table(bam_id = paste0("bam_", ids), file_id = ids)
 bam[["bam.total_reads"]] <- c("50100000", "51100000", "52100000", "53100000", "54100000", "55100000", "56100000", "57100000", "58100000", "59100000", "60100000", "61100000", "62100000", "63100000", "64100000")
@@ -114,13 +120,13 @@ campos_tsv <- data.table(
             "cases.0.samples.0.days_to_collection", "cases.0.samples.0.updated_datetime",
             "cases.0.samples.0.portions.0.creation_datetime", "cases.0.samples.0.portions.0.analytes.0.rna_integrity_number",
             "cases.0.samples.0.portions.0.analytes.0.aliquots.0.aliquot_volume",
-            "cases.0.samples.0.portions.0.slides.0.percent_tumor_nuclei", "bam.total_reads",
+            "cases.0.samples.0.portions.0.slides.0.percent_tumor_nuclei", "cases.0.samples.0.pathology_report_uuid", "bam.total_reads",
             "bam.cases.0.tissue_source_site.code", "bam.cases.0.demographic.gender",
             "bam.analysis.metadata.read_groups.0.sequencing_center", "bam.downstream_analyses.0.workflow_type",
             "bam.downstream_analyses.1.workflow_type", "bam.file_name"),
   etapa = c("otros_archivo", "otros_archivo", "6_procesamiento", "otros_archivo", "clinica", "clinica", "otros_archivo",
             "otros_archivo", "1_origen_hospital", "2_muestra", "2_muestra", "2_muestra", "2_muestra", "2_muestra", "2_muestra",
-            "3_porcion", "4_extraccion", "4_extraccion", "3_porcion", rep("5_libreria_secuenciacion", 7)))
+            "3_porcion", "4_extraccion", "4_extraccion", "3_porcion", "2_muestra", rep("5_libreria_secuenciacion", 7)))
 
 # Parte 3 (preguntas 6 y 7): métricas inventadas (4base y 2b del script 2) y clínica de diseño.
 #   pct_sin_gen: extremo (2,5 y 3,5) en los 5 archivos de la placa A277 (T1a, T2a, T3, N4, N5) y
@@ -214,14 +220,15 @@ s1 <- file.path(base, "salida1"); r1 <- correr(s1, y_vacio)
 comprobar("termina sin error", r1$estado == 0, r1$texto)
 if (r1$estado == 0) {
   F <- leer(s1, "5c_familias.tsv"); B <- leer(s1, "5b_campos.tsv")
-  comprobar("18 familias", nrow(F) == 18, paste("hay", nrow(F)))
+  comprobar("19 familias", nrow(F) == 19, paste("hay", nrow(F)))
   cuenta <- F[, .N, by = .(rol, motivo_exclusion)]
-  esperado <- data.table(rol = c("tecnica", "tecnica", "tecnica", "patologia", "clinica", "clinica", "administrativa"),
+  esperado <- data.table(rol = c("tecnica", "tecnica", "tecnica", "tecnica", "patologia", "clinica", "clinica", "administrativa"),
                          motivo_exclusion = c("ninguno", "idéntica a la condición", "anidada en la condición",
+                                              "identificador de paciente (dentro de tumor)",
                                               "anidada en la condición", "ninguno", "identificador de paciente", "ninguno"),
-                         N = c(10L, 1L, 1L, 1L, 1L, 1L, 3L))
+                         N = c(10L, 1L, 1L, 1L, 1L, 1L, 1L, 3L))
   m <- merge(esperado, cuenta, by = c("rol", "motivo_exclusion"), all = TRUE, suffixes = c("_esp", "_obs"))
-  comprobar("familias por rol y motivo (capas 1 y 2)", nrow(m) == 7 && all(m$N_esp == m$N_obs, na.rm = FALSE),
+  comprobar("familias por rol y motivo (capas 1 y 2)", nrow(m) == 8 && all(m$N_esp == m$N_obs, na.rm = FALSE),
             capture.output(print(m)))
   fam_de <- function(cn, col = "familia_grupos") B[campo == cn][[col]]
   ft <- F[familia == fam_de("analysis.input_files.0.total_reads", "familia_continua")]
