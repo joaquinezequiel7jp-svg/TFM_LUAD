@@ -13,6 +13,7 @@
 #   8b: P1, 2 archivos; campo elegido preservation_method (T1a FFPE); analysis_id (identificador) no.
 #   8b: T1a sale por exclusión técnica, T1b queda; a P1 le queda 1 (no se aplica d).
 #   9d (e): T2 (P2) con neoadyuvancia sale; T1a anotado pero ya sale por c; T4 y T5 en sensibilidad.
+#   Conjunto de análisis: sospecha de intercambio solo en la combinación T1a-N1 (T1a ya salió): P1 ingresa con T1b.
 #   9c: solo "Prior malignancy" (3 archivos): 3 umbrales x 2 (extremo, atípico) = 6 filas.
 #   Covariables: placa vías i+ii+iii (6b con 2,5 y 3,5); hospital solo i (7b);
 #     la familia marcada como identificador por el script 4 (E12 dentro de cada condición) no entra; RIN sin vías.
@@ -55,6 +56,9 @@ w(rbind(ext_m("pct_sin_gen", ifelse(ids %in% c("T1a", "T3"), 60, 5), ids %in% c(
 w(data.table(cohorte = P, archivo = ids, clase_hebra = ifelse(ids == "N5", "con hebra", "sin hebra"), coincide = ids != "N5"), dM, "3b_hebra_por_archivo.tsv")
 at <- ids %in% c("T1a", "T3")
 w(data.table(cohorte = P, archivo = ids, `atipico_spearman_2.5` = at, `atipico_spearman_3.5` = at, `atipico_spearman_5` = at), dE, "4atipico_por_archivo.tsv")
+w(data.table(cohorte = P, paciente = c("P1", "P1", "P2", "P3", "P5"), archivo_tumor = c("T1a", "T1b", "T2", "T3", "T5"),
+             archivo_normal = c("N1", "N1", "N2", "N3", "N5"),
+             patron = c("sospecha de intercambio (tumor y normal de personas distintas)", rep("concordante", 4))), dE, "12a_sexo_por_par.tsv")
 w(data.table(cohorte = P, familia = c("G1", "G2", "G3", "C1"), tipo = c("grupos", "grupos", "grupos", "continua"),
              representante = c("derivada.placa", "cases.0.tissue_source_site.code", "cases.0.samples.0.pathology_report_uuid",
                                "cases.0.samples.0.portions.0.analytes.0.rna_integrity_number"),
@@ -122,6 +126,16 @@ if (is.null(est) || est == 0) {
             E9$anotados == 4 && E9$salen_por_anotacion == 1 && E9$salen_por_anotacion_y_no_por_c == 1 && E9$en_sensibilidad == 2 &&
               E9$pares_perdidos_c == 2 && E9$pares_perdidos_c_y_e == 3 && isTRUE(A9[archivo == "T2"]$sale_por_anotacion) &&
               setequal(A9[en_sensibilidad == TRUE]$archivo, c("T4", "T5")), capture.output(print(E9)))
+  CA <- leer("conjunto_analisis_resumen.tsv")
+  comprobar("conjunto de análisis: 4 pares; c pierde 2 (P3, P5), e 1 más (P2), sexo 0 (la sospecha de P1 es con T1a, que ya salió); ingresa 1 (P1); 3 muestras a sin par (N3, T5, N2)",
+            CA$pares_totales == 4 && CA$perdidos_exclusion_tecnica == 2 && CA$perdidos_ademas_anotaciones == 1 &&
+              CA$perdidos_ademas_sexo == 0 && CA$pares_que_ingresan == 1 && CA$muestras_a_sin_par == 3, capture.output(print(CA)))
+  LPa <- leer("conjunto_analisis_pares.tsv"); LSa <- leer("conjunto_analisis_sin_par.tsv")
+  comprobar("listas: 1 par (P1: T1b con N1, sin sensibilidad ni sexo dudoso); sin par = N3, T5, N2 (par perdido) y T4, T6-T9 (nunca tuvo par)",
+            nrow(LPa) == 1 && LPa$paciente == "P1" && LPa$archivo_tumor == "T1b" && LPa$archivo_normal == "N1" &&
+              !isTRUE(LPa$en_sensibilidad) && !isTRUE(LPa$sexo_registrado_dudoso) &&
+              setequal(LSa[origen == "par perdido"]$archivo, c("N3", "T5", "N2")) &&
+              setequal(LSa[origen == "nunca tuvo par"]$archivo, c("T4", "T6", "T7", "T8", "T9")), capture.output(print(LSa)))
   N9 <- leer("9c_fisher_anotaciones.tsv")
   comprobar("9c: solo 'Prior malignancy' (3 archivos), 6 filas", nrow(N9) == 6 && all(N9$categoria == "Prior malignancy") && all(N9$anotados == 3))
   CV <- leer("covariables_por_via.tsv")

@@ -708,3 +708,63 @@ Ordenados por cuántas veces volvieron a aparecer:
 **¿Qué es un análisis de sensibilidad?** Repetir el análisis con y sin un grupo dudoso y mirar si el resultado cambia. Si no cambia, el resultado es robusto a ese grupo; no hace falta estimar su efecto.
 
 **¿Qué es la neoadyuvancia?** Quimioterapia o radioterapia dada antes de la cirugía; el tumor operado ya está tratado y su expresión cambia (muerte celular, respuesta al estrés).
+
+**¿Qué es el FDR?** La tasa de falsos descubrimientos: entre los resultados que se declaran significativos, la proporción que se espera que sean falsos. FDR < 0,05 = se espera que menos del 5 % de lo marcado sea falso. Se calcula con Benjamini–Hochberg (valor ajustado q o padj); es lo mismo que el padj de DESeq2 y la columna q de la exploración.
+
+**¿limma ajusta un modelo por gen?** Sí, una regresión por gen (una fila por par), pero comparte entre genes la estimación de la varianza (Bayes empírico, "t moderado"): corre la varianza de cada gen hacia la típica, lo que estabiliza los resultados con pocos pacientes.
+
+**¿Cómo funciona el GSEA preranked y qué significa el signo del NES?** Se ordenan todos los genes del que más sube en el tumor (arriba) al que más baja (abajo). Para una ruta, se recorre la lista sumando un paso positivo cuando aparece un gen de la ruta y restando uno chico cuando no; el puntaje de enriquecimiento (ES) es el máximo alejamiento de cero de ese recorrido. ES positivo = los genes de la ruta se concentran arriba (la ruta sube en el tumor); negativo = se concentran abajo (baja en el tumor). El NES normaliza el ES por el tamaño de la ruta para poder comparar rutas; la significación sale de permutaciones y se corrige con FDR. El *leading edge* son los genes de la ruta que aparecen antes del pico: los que "llevan" el enriquecimiento.
+
+### Repaso del 2026-12-07: selección del panel y validación funcional
+
+**¿A1 elige los genes finales?** No: en A1 la validación cruzada solo sirve para elegir n (curva AUC(n)) y medir la estabilidad dentro de la cohorte; sus paneles se descartan. El panel de cada cohorte (A2) sale de aplicar S una vez con todos los pares. El rendimiento honesto lo da el test en la cohorte que quedó afuera.
+
+**¿Por qué no la selección por estabilidad (Meinshausen y Bühlmann, 2010)?** La intersección de dos cohortes independientes ya es un filtro de estabilidad más exigente; el consenso de m de M métodos descarta genes por azar; cambiaría la lógica de n (umbral de frecuencia) y multiplica el cómputo. Se informa la frecuencia por gen (nivel 3) y se discute como alternativa.
+
+**¿Por qué no Optuna?** Es de Python (la selección va en R), el espacio de hiperparámetros es chico y cada paquete trae su ajuste, y con pocos pares probar muchas combinaciones sobreajusta la propia validación cruzada.
+
+**¿Qué hace Boruta?** Agrega a cada gen una copia barajada ("sombra"), entrena un random forest, compara cada gen con la sombra más importante y, tras muchas iteraciones, una prueba binomial lo confirma, rechaza o deja tentativo. Busca todos los genes relevantes (no el conjunto mínimo). En el TFM: VST centrada por paciente, valores por defecto, K = confirmados, orden por importancia mediana.
+
+**¿Por qué centrar por paciente la entrada de Boruta y elastic net?** Restar a cada gen el promedio del tumor y el normal del mismo paciente deja solo lo que cambia dentro del par (lógica pareada, como `~ paciente + condición`); sin centrar, el nivel propio de cada paciente mete ruido. El clasificador no recibe esto: con el centrado la separación sería trivial y el AUC se inflaría.
+
+**¿Qué es elastic net y qué son α y λ?** Regresión logística penalizada: la parte lasso anula pesos (elige pocos genes), la parte ridge reparte el peso entre genes correlacionados. α es la mezcla (0,5 en el TFM) y λ la fuerza de la penalización. Se ordena por el orden de entrada de cada gen en el camino de λ, así no hace falta elegir λ.
+
+**¿Por qué `lfcThreshold = 1` y no cortar después por |log2FC| > 1?** Con el umbral dentro de la prueba, la nula es "cambia a lo sumo al doble" y el gen pasa solo si hay evidencia de que cambia más; el doble filtro deja pasar genes con un cambio estimado grande pero muy incierto.
+
+**¿El filtro y el método de Wald son lo mismo?** Son la misma prueba de Wald usada dos veces: su padj corta (entra a G) y su estadístico ordena dentro de G. No es fuga, pero Wald no es tan independiente del filtro como Boruta y elastic net; se declara.
+
+**¿Por qué WGCNA salió de S?** Muchos parámetros nuevos, módulos inestables entre grupos, red sesgada si se arma con G o costosa si se arma con todos, y ordenar por GS repite la familia univariada de Wald. Sirve mejor para interpretar (validación funcional).
+
+**¿Qué son K, m, M, G y n?** G: genes que pasan el filtro. M: métodos (3). K: cuántos genes aporta cada método (los confirmados por Boruta, entre 20 y 200). m: en cuántos métodos debe estar un gen (con M = 3, m = 3: intersección). n: tamaño del panel.
+
+**¿Cómo se ordena y completa el consenso?** Por cantidad de votos (3, 2, 1) y, dentro de cada nivel, por rango promedio (puesto de cada método contado dentro de G).
+
+**¿Por qué logística con ridge?** Tumor y normal se separan casi perfectamente y con n cerca del número de muestras la logística común no converge (pesos infinitos); ridge achica los pesos. λ por `cv.glmnet` con grupos por paciente.
+
+**¿Qué es la regla de un error estándar?** Elegir el n más chico cuyo AUC promedio esté a menos de un error estándar del máximo: dentro del margen de error, nada justifica un panel más grande. Limitación: el error estándar entre grupos subestima la incertidumbre.
+
+**¿Por qué el umbral con sensibilidad ≥ 0,95 y en predicciones fuera de grupo?** En diagnóstico pesa más el tumor que se escapa; y elegirlo con predicciones de modelos que no vieron esas muestras evita un umbral optimista. En el test la sensibilidad puede salir menor: es lo que el test mide.
+
+**¿Qué es una interacción clínica en el diseño pareado?** Que la diferencia tumor − normal de un gen cambie según sexo, edad, tabaquismo o estadio. Se marca con limma sobre d (FDR < 0,05 y diferencia ≥ 1 en log2), dentro de S, y se compara el panel con y sin esos genes (mismo tamaño; principal = sin filtrar).
+
+**¿Por qué los genes del cromosoma Y pueden aparecer?** Por la pérdida del cromosoma Y en tumores de varones (frecuente en pulmón): es una interacción con el sexo; no se excluyen, se informan aparte.
+
+**¿Qué permuta el GSEA preranked?** Genes, no muestras (fenotipo); es lo único posible con una lista ordenada. En la actividad 39 se permutó por fenotipo porque se usó la matriz completa.
+
+**¿Qué diferencia hay entre GSEA y ORA?** El GSEA usa todos los genes ordenados y pregunta si una ruta se amontona en un extremo; el ORA usa solo una lista (el panel) y pregunta si tiene más genes de una ruta que lo esperado, contra un fondo (los genes analizados).
+
+**¿Qué es el nivel 4 de estabilidad y por qué es caro?** Repetir todo el procedimiento con remuestreo de pacientes (~100 veces); cada corrida aplica S 102 veces (A1: 100; A2: 2), así que serían ~10 200 aplicaciones. Se decidirá cómo reducirlo después de medir cuánto tarda una aplicación de S.
+
+**¿Por qué el filtro de baja expresión no puede exigir expresión "en la mayoría" de las muestras?** Porque en un conjunto con mitad tumores y mitad normales, un gen expresado solo en el tumor está en el 50 % de las muestras: el filtro lo eliminaría, y es justo un biomarcador candidato. Por eso CPM ≥ 1 en al menos el 10 %. CPM = conteos por millón (corrige por la profundidad de cada muestra).
+
+**¿Qué hace la VST y qué cambia con `blind`?** Transforma los conteos para que la varianza no crezca con la media (parecido a un logaritmo, mejor con pocos conteos), estimando cuánto varía cada gen según su nivel. Con `blind = TRUE` lo estima sin mirar tumor/normal; con `blind = FALSE` usa el diseño. En el TFM, `blind = TRUE` por cohorte: con `blind = FALSE`, la cohorte de test usaría sus propias etiquetas (fuga). Costo: puede achicar algo las diferencias (conservador).
+
+**¿Por qué Seo no pasa por el script 4 (variables técnicas)?** (decidido el 07/12, 19:22) El script 4 recorre los campos de metadatos del GDC (familias, rutas, roles) y busca cuáles separan grupos de muestras. Seo no viene del GDC: solo tiene dos variables técnicas, la serie (C o S) y el lote (2011 o 2012). Para esas dos alcanza con mirar, en la revisión del panel (P1–P4), si algún gen del panel cambia con la serie o el lote dentro de los pares. Lo que sí se aplica a Seo son las reglas del conjunto de análisis (métricas extremas, hebra, sexo), porque sin ellas no hay conjunto. Costo: en Seo no hay lista de covariables por vía; se declara como limitación.
+
+**¿Para qué se guardaban las uniones quiméricas de STAR y por qué dejaron de bajarse?** (07/12, 20:05) Una lectura quimérica tiene partes que alinean en dos lugares del genoma que no están juntos; si muchas apoyan la misma unión, puede ser una fusión génica (como EML4-ALK en el adenocarcinoma de pulmón). Se guardaban para una extensión opcional con STAR-Fusion, que validaría el pipeline recuperando fusiones conocidas de Seo; sin el BAM no se pueden volver a obtener. No cambian los conteos por gen ni los usa ningún objetivo aprobado, y desde usegalaxy.org bajaban a 15–20 KB/s: quedan en Galaxy (salida marcada, no se purga) y se pueden bajar después.
+
+**¿Por qué Boruta pasó a usar la VST sin centrar y 5000 árboles?** (07/12, 21:52) Con la VST centrada por paciente, ~330 genes separan tumor y normal sin error: cada árbol hace un solo corte, la mayoría de los genes y todas las sombras no se usan, y Boruta no puede comparar contra el azar (la mejor sombra vale 0). Sin centrar, separar deja de ser trivial y los árboles usan más genes y también sombras; con 5000 árboles por ronda cada gen relevante se usa en casi todas las rondas y su importancia se estabiliza. Resultado: ~350 confirmados, estables entre semillas (Jaccard 0,92). Se declara una desviación: la condición "sin avisos de NaN" del criterio fijado antes se descartó después de ver los resultados, porque el aviso aparece con que un solo gen irrelevante no se use nunca.
+
+**¿Por qué el filtro de S pasó de DESeq2 a limma-voom (decisión H1)?** (08/12, 20:43) DESeq2 pareado tarda cada vez más con más pares (~ pares^2,8, por el ajuste de la dispersión con una columna por paciente): A1 + A2 en CPTAC llevarían cientos de horas. limma-voom hace lo mismo en segundos: TMM, log-CPM, una curva de la variabilidad contra la expresión que da pesos a cada observación, regresión ponderada, Bayes empírico y `treat` con |log2FC| > 1. En los datos reales de TCGA, con el signo invertido en la mitad de los pares (sin señal real), ninguno de los dos declaró genes: los dos controlan los falsos positivos. Coinciden en la mayoría de los genes (Jaccard 0,81; 143 de los 200 primeros), y el panel sale de los comunes, los más fuertes. Lo que se pierde: DESeq2 es más sensible cerca del umbral (genes de cambio moderado pero consistente), y se declara. DESeq2 sigue para el orden del GSEA.
+
+**¿Por qué no usar DESeq2 en A2 y limma solo en A1 (opción D)?** Porque la validación cruzada tiene que evaluar el mismo procedimiento que después se aplica: si A1 elige n y mide estabilidad con un filtro distinto del que da el panel de A2, lo que se midió no es el procedimiento usado.

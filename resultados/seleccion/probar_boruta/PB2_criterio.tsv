@@ -1,0 +1,5 @@
+variante	entrada	arboles	sin_avisos_nan	sombra_mayor_0	confirma_alguno	confirmados_semilla_1	confirmados_semilla_2	jaccard	estable	cumple	elegida
+B1	centrada	500	FALSE	FALSE	FALSE	0	0		FALSE	FALSE	FALSE
+B2	centrada	5000	FALSE	FALSE	TRUE	478	476	0.996	TRUE	FALSE	FALSE
+B3	sin_centrar	500	FALSE	FALSE	TRUE	45	46	0.936	TRUE	FALSE	FALSE
+B4	sin_centrar	5000	FALSE	TRUE	TRUE	352	351	0.921	TRUE	FALSE	FALSE

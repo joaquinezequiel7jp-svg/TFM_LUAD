@@ -225,12 +225,77 @@ X   <- t(assay(vsd))              # muestras x genes, para el machine learning
 
 ---
 
-## 12. Stacking y metaclasificador
+## 12. Stacking y metaclasificador (ampliado paso a paso el 2026-12-07, pedido del usuario)
 
-- **Stacking:** clasificadores base (nivel 1) predicen cada muestra; un **metaclasificador** (nivel 2, p. ej., regresión logística) aprende a combinar esas probabilidades (`logit = b₀ + w₁·p_NB + w₂·p_RF + w₃·p_árbol`). A diferencia del voto mayoritario, la regla se aprende.
-- **Cuidado:** el metaclasificador se entrena con las predicciones **fuera del grupo** de una **validación cruzada interna sobre el entrenamiento** (cada muestra predicha por modelos que no la vieron). Después se reentrenan los modelos base con todo el entrenamiento. El test final solo mide. Dentro de una validación cruzada externa, quedaría anidado.
-- **WEKA:** programa en Java (Universidad de Waikato) con interfaz gráfica; J48 = su implementación de C4.5 (usa razón de ganancia, no Gini); REPTree = árbol rápido. En genómica se prefieren scripts en R o Python por reproducibilidad.
-- No se incluye en el TFM: suma complejidad sin resolver la pregunta principal (estabilidad del panel).
+**Decisión vigente:** no se incluye en el TFM (suma complejidad sin responder la pregunta principal, la estabilidad del panel). Se explica porque se discutió y para poder justificar por qué no se usa.
+
+### 12.1 La idea
+
+Hay varios clasificadores distintos, cada uno con sus aciertos y errores. En lugar de quedarse con uno, o de hacerlos votar, se entrena **un modelo más** que aprende **cuánto confiar en cada uno**.
+- **Nivel 1 (clasificadores base):** por ejemplo, regresión logística (RL), random forest (RF) y Naive Bayes (NB). Cada uno da, para cada muestra, una probabilidad de tumor: p_RL, p_RF, p_NB.
+- **Nivel 2 (metaclasificador):** típicamente una regresión logística cuyas variables **no son genes, sino esas tres probabilidades**: `logit(p_final) = b₀ + w₁·p_RL + w₂·p_RF + w₃·p_NB`.
+- **Diferencia con el voto o el promedio:** en el voto cada clasificador pesa igual y la regla está fija; en el stacking los pesos w se **aprenden de los datos**. Si RF acierta más, recibe más peso; si NB es casi una copia de RL, su peso baja.
+
+### 12.2 Paso a paso, con un ejemplo de juguete
+
+Supongamos 100 muestras de entrenamiento (50 pacientes, tumor y normal de cada uno) y una cohorte de test aparte.
+
+**Paso 1. Partir el entrenamiento en k grupos** (por ejemplo, k = 5), **por paciente**: el tumor y el normal de un paciente van siempre al mismo grupo (si no, habría fuga: ver §9).
+
+**Paso 2. Predicciones "fuera del grupo" de cada clasificador base.** Para cada grupo j = 1…5:
+- se entrenan RL, RF y NB con los otros 4 grupos (80 muestras);
+- con esos modelos se predicen las 20 muestras del grupo j, que no vieron.
+
+Al terminar las 5 vueltas, **cada una de las 100 muestras tiene tres probabilidades predichas por modelos que no la vieron**. Por ejemplo (números inventados):
+
+| Muestra | Clase real | p_RL | p_RF | p_NB |
+|---|---|---|---|---|
+| M1 | tumor | 0,92 | 0,80 | 0,60 |
+| M2 | normal | 0,15 | 0,30 | 0,45 |
+| M3 | tumor | 0,55 | 0,85 | 0,70 |
+| M4 | normal | 0,40 | 0,10 | 0,35 |
+
+**Paso 3. Entrenar el metaclasificador** con esa tabla: la respuesta es la clase real; las variables, las tres columnas de probabilidades. Supongamos que da (pesos ilustrativos, no ajustados): `logit = −4 + 3·p_RL + 5·p_RF + 0,5·p_NB`.
+- Lectura: RF recibe el mayor peso (en la tabla rescata a M3, que RL dudaba, y a M4); NB casi no aporta (sus probabilidades están cerca de 0,5 y no agregan nada a lo que ya dicen los otros dos).
+
+**Paso 4. Reentrenar cada clasificador base con las 100 muestras.** Los modelos de los grupos solo servían para fabricar la tabla del paso 2; para predecir casos nuevos se usan modelos entrenados con todo el entrenamiento.
+
+**Paso 5. Predecir el test** (que no participó en nada de lo anterior):
+1. cada base reentrenado da su probabilidad para una muestra nueva, por ejemplo p_RL = 0,90, p_RF = 0,70, p_NB = 0,40;
+2. el metaclasificador las combina: logit = −4 + 3·0,90 + 5·0,70 + 0,5·0,40 = −4 + 2,7 + 3,5 + 0,2 = **2,4**;
+3. p_final = 1 / (1 + e^−2,4) = **0,917** → tumor (con umbral 0,5).
+
+El test **solo mide**: no se toca ningún peso con él.
+
+### 12.3 Por qué el paso 2 tiene que ser "fuera del grupo"
+
+Si el metaclasificador se entrenara con las predicciones de los base **sobre las mismas muestras con las que fueron entrenados**:
+- RF casi memoriza el entrenamiento: daría p ≈ 0,99 a cada tumor y p ≈ 0,01 a cada normal;
+- el metaclasificador vería que RF "acierta todo" y le daría casi todo el peso;
+- en el test, RF ya no da 0,99 sino, por ejemplo, 0,70, y el peso exagerado hace que la combinación funcione **peor** que un clasificador solo.
+
+Con las predicciones fuera del grupo, cada base se ve como se va a comportar con datos nuevos, y los pesos reflejan eso. Es la misma lógica de la fuga de información (§9).
+
+### 12.4 Cuánto cuesta
+
+- Un clasificador solo: 1 ajuste.
+- Stacking con 3 bases y k = 5: 3 × 5 (paso 2) + 1 (meta) + 3 (paso 4) = **19 ajustes**.
+- Si además el rendimiento se estima con una validación cruzada externa (5 grupos × 10 repeticiones), todo lo anterior va **adentro** de cada grupo externo (validación cruzada anidada): 50 × 19 = **950 ajustes**, más la elección de n.
+
+### 12.5 Qué es y qué no es, en este TFM
+
+- Stacking combina **clasificadores** (correspondería al paso C, donde tenemos regresión logística con ridge como principal y random forest como secundario).
+- El consenso del procedimiento S combina **métodos de selección de genes** (Boruta, elastic net, Wald). Es otra familia de ensambles (selección por ensamble: Saeys, Abeel y Van de Peer, 2008). El stacking no cambia qué genes entran al panel, así que no resuelve la redundancia entre genes.
+- Por qué no se incluye: con cientos de genes que separan tumor y normal sin error (diagnóstico del 07/12), un solo clasificador ya debería discriminar casi perfecto; el stacking agregaría ajustes y decisiones sin mejorar lo que mide el objetivo 4 (estabilidad).
+
+### 12.6 Referencias (por verificar en la tabla de respaldo bibliográfico)
+
+- Wolpert (1992), *Stacked generalization*, Neural Networks 5: 241–259 (origen del método).
+- Breiman (1996), *Stacked regressions*, Machine Learning 24: 49–64 (pesos no negativos para el metamodelo).
+
+### 12.7 WEKA (mencionado en la actividad)
+
+Programa en Java (Universidad de Waikato) con interfaz gráfica; J48 = su implementación de C4.5 (usa razón de ganancia, no Gini); REPTree = árbol rápido. En genómica se prefieren scripts en R o Python por reproducibilidad.
 
 ---
 
@@ -622,3 +687,122 @@ Los p-valores dicen si se rechaza la hipótesis nula. A, η² y las proporciones
 - **Consulta (GET) y pedido que crea algo (POST) (24/11):** una consulta solo lee (estado de una invocación, contenido de una historia); repetirla no cambia nada, así que es seguro reintentarla. Un POST crea algo (sube la lista, lanza la invocación); si la respuesta se pierde, no se sabe si se creó, y repetirlo puede crear dos (dos invocaciones con las mismas corridas). Por eso el script reintenta solo las consultas (P2) y, si falla un POST, se detiene y pide comprobar en Galaxy (P3). En informática a esta propiedad de "repetir no cambia el resultado" se la llama *idempotencia*.
 
 - **Hueco entre dos nubes y corte (24/11, pregunta 11):** con los valores de un eje ordenados de menor a mayor, el hueco es la resta más grande entre dos valores consecutivos; el corte, su punto medio. Ejemplo: 4,1; 4,3; 4,4; 4,6; 11,8; 12,1; 12,5 → restas 0,2; 0,1; 0,2; **7,2**; 0,3; 0,4 → hueco entre 4,6 y 11,8, corte 8,2. Se busca entre los **normales** porque no tienen las alteraciones cromosómicas del tumor (pérdida del Y, XIST encendido), que rellenan el espacio entre las nubes. No usa el sexo registrado (se cuenta a cada lado, como control). Un SVM lineal haría algo parecido (recta con la franja vacía más ancha) pero necesita etiquetas, mezcla los dos ejes en una recta y su franja la definen 2–4 puntos.
+
+---
+
+## 17. DESeq2, edgeR QL y limma-voom en detalle (2026-12-08, pedido del usuario)
+
+Contexto: el filtro de S (G) se hace hoy con DESeq2 pareado; el 08/12 se midió que su tiempo crece ~ (pares)^2,8 y se compara con edgeR QL y limma-voom (`--probar-alternativas`). Esta sección explica qué hace cada uno, paso por paso.
+
+### 17.1 Lo común a los tres
+
+- **Datos:** K_ij = conteo del gen i en la muestra j (n muestras = 2 × pares).
+- **Diseño (el mismo en los tres):** `~ paciente + condición`. La matriz X tiene n filas y p columnas: intercepto, una columna por paciente (menos uno) y la columna de condición. TCGA, grupo de A1: n = 82, p = 42; CPTAC, grupo de A1: n ≈ 344, p ≈ 173.
+- **Lo que se estima:** β_condición = log2FC dentro del par (el nivel de cada paciente lo absorben sus columnas).
+- **Grados de libertad residuales:** n − p = pares − 1 (TCGA: 40). Es la información que queda, en cada gen, para estimar su variabilidad.
+- **La pregunta (los tres):** ¿|log2FC| > 1? (prueba con umbral: `lfcThreshold` en DESeq2, `treat` en limma, `glmTreat` en edgeR), con BH y padj < 0,01.
+
+### 17.2 El problema de fondo: media y varianza de un conteo
+
+- Un conteo tiene dos fuentes de variación: el **azar del muestreo** de lecturas (Poisson: varianza = media) y la **variación biológica** entre personas.
+- La binomial negativa las junta: **varianza = μ + α·μ²**. α es la **dispersión**; √α es el **coeficiente de variación biológico** (BCV).
+  - Ejemplo con α = 0,1: media 100 → varianza 100 + 1000 = 1100 (CV 33 %; domina lo biológico); media 10 → varianza 10 + 10 = 20 (CV 45 %; pesa mucho el muestreo).
+- Cada método resuelve de forma distinta cómo estimar esa variabilidad de cada gen. **Ahí está la diferencia de fondo y de costo.**
+
+### 17.3 DESeq2 (Love, Huber y Anders, 2014)
+
+1. **Normalización:** factor de tamaño s_j por mediana de los cocientes (§1).
+2. **Modelo de cada gen:** K_ij ~ BN(μ_ij, α_i), con log(μ_ij) = log(s_j) + (X β_i)_j. Es un modelo lineal **generalizado** (GLM): lineal en la escala log, conteos en la escala original.
+3. **Dispersión gen por gen (`estimateDispersionsGeneEst`, ~50 % del tiempo):** para cada gen busca el α que maximiza la verosimilitud **ajustada de Cox-Reid**: ℓ(α) − ½·log det(Xᵀ W X).
+   - El término de Cox-Reid corrige que los β se estimaron con los mismos datos (la misma idea que dividir por n − p y no por n al calcular una varianza). Con 42 coeficientes y 82 muestras la corrección es grande, por eso importa.
+   - **Por qué es caro:** cada valor de α que prueba exige reajustar los β del gen (iterativo: IRLS) y calcular el determinante de una matriz p × p con pesos W propios del gen. Prueba muchos α por gen (búsqueda en una línea), y lo hace para 18 360 genes.
+4. **Tendencia (`estimateDispersionsFit`, < 1 %):** ajusta α(μ) = a₁/μ + a₀ entre genes.
+5. **Contracción (`estimateDispersionsMAP`, ~31 %):** combina el α de cada gen con la tendencia (a priori log-normal centrada en la tendencia) y busca el máximo a posteriori; **otra vez** iterativo y con Cox-Reid, gen por gen. Los genes con dispersión muy por encima de la tendencia conservan su valor propio.
+6. **Coeficientes y prueba (`nbinomWaldTest`, ~19 %):** reajusta los β con el α final (IRLS, gen por gen) y calcula el error estándar de β_condición. Con `lfcThreshold = 1` y `greaterAbs`, el estadístico es, en esencia, (|β| − 1)/EE, con p de la normal.
+7. **`results()`:** BH; además, el filtrado independiente (descarta genes de conteo muy bajo antes del BH; optimizado por defecto para 0,1) y la distancia de Cook (no se activa en nuestro diseño: cada muestra es única en X).
+- **Resumen del costo:** tres búsquedas iterativas por gen, cada una con matrices p × p y pesos propios del gen → no se reutiliza nada entre genes → con p = pares, ~ pares^2,8.
+
+### 17.4 edgeR con cuasi-verosimilitud (QL) (Robinson et al. 2010; Lun, Chen y Smyth 2016)
+
+1. **Normalización TMM:** compara cada muestra con una de referencia usando los log-cocientes (M) de los genes, recorta los extremos (los genes que cambian mucho o se expresan muy poco) y promedia; el factor corrige el tamaño de biblioteca. Distinto cálculo, mismo objetivo que la mediana de los cocientes.
+2. **Mismo modelo BN** que DESeq2.
+3. **Dispersión (`estimateDisp`):** también con la verosimilitud ajustada de Cox-Reid, pero **evaluada en una grilla fija de valores de α para todos los genes a la vez** e interpolada; con eso estima una dispersión común, una tendencia y una por gen (contraída hacia la tendencia por verosimilitud ponderada). Evaluar en una grilla común es mucho más barato que buscar α gen por gen.
+4. **Ajuste QL (`glmQLFit`):** ajusta el GLM de cada gen con la dispersión de la **tendencia** (no busca un α propio) y, encima, estima un **factor de cuasi-dispersión** Φ_i a partir de la desviación residual del gen; esos Φ_i se **contraen entre genes con Bayes empírico** (como limma, 17.5).
+5. **Prueba (`glmTreat`, lfc = 1):** con F de cuasi-verosimilitud; el F tiene en cuenta que la variabilidad se estimó (no la trata como conocida), lo que da un control del error más conservador que el Wald.
+- **Costo:** un ajuste por gen con α fijo y evaluaciones en grilla, en código compilado: debería quedar entre DESeq2 y limma.
+
+### 17.5 limma-voom (Law, Chen, Shi y Smyth 2014; limma: Smyth 2004)
+
+1. **Normalización TMM** (la de edgeR) y paso a **log-CPM:** y_ij = log₂((K_ij + 0,5) / (N_j + 1) × 10⁶), con N_j = tamaño de biblioteca efectivo. Desde acá los datos son **continuos**.
+2. **La relación media-varianza, una sola vez (lo que hace "voom"):**
+   - ajusta a cada gen un modelo lineal **sin pesos** (como la matriz X es la misma para todos los genes, la descomposición de X se calcula **una vez**);
+   - para cada gen toma la raíz de su desvío residual y su expresión media, y ajusta una curva suave (lowess) **entre todos los genes**;
+   - de esa curva sale, para **cada observación**, cuánta varianza se espera según su conteo ajustado → **peso** = 1 / varianza esperada. Las observaciones con pocas lecturas (más ruidosas) pesan menos.
+3. **Modelo lineal con pesos (`lmFit`):** mínimos cuadrados ponderados por gen. **Solución exacta en un paso**, sin iteraciones ni búsqueda.
+4. **Bayes empírico (`eBayes`/`treat`):** la varianza de cada gen s_i² se **modera** hacia una varianza común s₀² estimada de todos los genes: s̃_i² = (d₀·s₀² + d·s_i²) / (d₀ + d), con d = grados de libertad residuales del gen y d₀ = "grados de libertad previos" (cuánto pesa la varianza común).
+   - Ejemplo inventado: d = 40 (TCGA), s_i² = 0,5, s₀² = 0,2, d₀ = 4 → s̃² = (0,8 + 20)/44 = **0,473**: con 40 grados de libertad la moderación casi no cambia nada. Con 3 réplicas (d = 2) cambiaría mucho. **Con nuestros tamaños, la ventaja de cualquier "contracción" (la de DESeq2 también) es chica: cada gen tiene información de sobra.**
+5. **Prueba (`treat`, lfc = 1):** t moderado para |β| > 1, con d₀ + d grados de libertad; BH.
+- **Costo:** álgebra lineal directa; segundos aun con CPTAC.
+
+### 17.6 Comparación
+
+| | DESeq2 | edgeR QL | limma-voom |
+|---|---|---|---|
+| Escala | conteos | conteos | log-CPM (continua) |
+| Distribución | binomial negativa | binomial negativa + cuasi-verosimilitud | normal con pesos |
+| Normalización | mediana de los cocientes | TMM | TMM |
+| Variabilidad del gen | α propio (búsqueda con Cox-Reid), contraído a la tendencia | α de la tendencia + Φ propio contraído (Bayes empírico) | curva media-varianza común + varianza propia moderada (Bayes empírico) |
+| Ajuste por gen | iterativo (3 veces) | iterativo (1 vez, α fijo) | exacto (1 paso) |
+| Prueba con umbral | Wald con `lfcThreshold` | F QL con `glmTreat` | t moderado con `treat` |
+| Fuerte con | pocas réplicas, conteos bajos | pocas réplicas, control del error | diseños complejos, muchas muestras, rapidez |
+| Costo con muchos pacientes | muy alto (~pares^2,8) | intermedio (a medir) | bajo |
+
+### 17.7 Qué significa para el TFM
+
+- Con 41–215 pares, las tres estimaciones de variabilidad se apoyan sobre todo en los datos de cada gen (muchos grados de libertad), así que se espera que coincidan en los genes con cambios claros; las diferencias, en los genes cerca del umbral.
+- Lo decide la medición (`--probar-alternativas`: Jaccard de G, correlación del estadístico, top 200) y la bibliografía (punto pendiente del diseño, 08/12).
+- Referencias (por verificar en la tabla de respaldo): Love, Huber y Anders 2014 (Genome Biol 15:550); Robinson, McCarthy y Smyth 2010 (Bioinformatics 26:139); Lun, Chen y Smyth 2016 (Methods Mol Biol 1418:391); Law et al. 2014 (Genome Biol 15:R29); Smyth 2004 (Stat Appl Genet Mol Biol 3:3); McCarthy y Smyth 2009 (Bioinformatics 25:765, TREAT); Li et al. 2022 (Genome Biol 23:79).
+
+### 17.8 limma-voom frente a DESeq2, paso a paso (2026-12-08, 20:29, pregunta del usuario)
+
+**Corrección al resumen de DESeq2:** la "recta" es una **curva** (α(μ) = a₁/μ + a₀) y la dispersión final de cada gen **no es la de la curva**: es un compromiso entre la del gen y la de la curva (contracción), más cerca de la curva cuanto menos información tiene el gen.
+
+**limma-voom:**
+1. **Escala log:** TMM y log-CPM. Desde acá cada valor es un número continuo; un cambio de 2 a 4 pesa igual que uno de 2000 a 4000 (los dos son log2FC = 1).
+2. **Un ajuste rápido sin pesos para cada gen:** la matriz del diseño es la misma para todos los genes, así que la proyección se calcula una vez y se aplica a todos. De ahí sale, por gen, el desvío residual s_g y su expresión media.
+3. **La curva de voom (el equivalente de la curva de DESeq2):** se grafica √s_g contra la expresión media de todos los genes y se ajusta una curva suave (lowess). Los genes de pocas lecturas tienen más ruido en escala log (por el azar de contar pocas lecturas); la curva lo describe.
+4. **Para qué se usa la curva (la diferencia clave):** en DESeq2, la curva corrige la **dispersión de cada gen**. En voom, la curva da un **peso a cada observación** (cada gen en cada muestra): con el valor ajustado de esa observación se lee en la curva cuánta varianza se espera, y el peso es 1/varianza. Una observación con pocas lecturas (por ejemplo, el normal de un paciente con un gen casi apagado) pesa poco.
+5. **Modelo lineal con esos pesos:** mínimos cuadrados ponderados por gen, con solución exacta (sin iterar). Da el log2FC y la varianza residual del gen, s_g².
+6. **Bayes empírico (el equivalente de la contracción de DESeq2):** la varianza del gen se acerca a una varianza común de todos los genes: s̃² = (d₀·s₀² + d·s_g²)/(d₀ + d). En DESeq2 se contrae la **dispersión** hacia la curva; en limma se contrae la **varianza residual** hacia un valor común. Los dos "toman prestada" información de los demás genes.
+7. **Prueba:** t moderado (con d₀ + d grados de libertad, que tiene en cuenta que la varianza se estimó) con `treat` para |log2FC| > 1. DESeq2 usa un Wald con la normal.
+
+**Por qué pueden discrepar en genes concretos: el promedio de los cambios por par.** limma promedia los cambios en escala log de cada par (con pesos); su varianza refleja qué tan **parecidos** son entre pares. Ejemplo inventado, 5 pares, cambio log2 por par:
+- gen A: 2,1; 1,9; 2,0; 2,2; 1,8 → media 2,0, desvío 0,16 → t para |log2FC| > 1 ≈ **14**: pasa.
+- gen B: 0,2; 0,1; 6,0; 5,5; 0,3 → media 2,42, desvío 3,05 → t ≈ **1,0**: no pasa (el cambio está en 2 de 5 pacientes).
+
+Para B, un modelo de conteos puede dar un log2FC grande y bastante seguro si los dos pares con cambio enorme tienen muchas lecturas (en la escala de conteos pesan más). Eso es lo que mide la prueba de consistencia (PA3/PA4): si los genes que solo declara DESeq2 se parecen a A o a B.
+
+### 17.9 Los pasos 2 y 3 de voom en detalle (2026-12-08, 20:37, pedido del usuario)
+
+**Paso 2. Ajuste sin pesos de cada gen.**
+1. Para cada gen g, los datos son un vector y_g con un log-CPM por muestra (82 valores en un grupo de A1 de TCGA). El modelo es y_g = X·β_g + error, con la misma matriz X (diseño `~ paciente + condición`) para todos los genes.
+2. Mínimos cuadrados: β̂_g = (XᵀX)⁻¹Xᵀ·y_g. La parte (XᵀX)⁻¹Xᵀ **depende solo del diseño**, no del gen: se calcula **una vez**, y después cada gen es una multiplicación (en la práctica, todos los genes juntos en un solo producto de matrices). Esta es la razón principal de que limma sea rápido: DESeq2 no puede hacerlo porque cada gen tiene sus propios pesos y su propia dispersión.
+3. Residuos: r_g = y_g − X·β̂_g. Varianza residual: s_g² = Σ r² / (n − p), con n − p = pares − 1 (40 en TCGA).
+4. **Qué mide s_g en nuestro diseño pareado:** con `~ paciente + condición`, el residuo de cada muestra es ± la mitad de cuánto se aparta el cambio de su par (d_i = tumor − normal) del cambio promedio d̄. Haciendo la cuenta: **s_g² = varianza de los d_i / 2**. O sea, s_g mide **qué tan distinto es el cambio de un paciente a otro**. En el ejemplo de 17.8: gen A (cambios 2,1 … 1,8) → s_g² = 0,026/2 = 0,013; gen B (0,2 … 0,3) → s_g² = 9,3/2 = 4,65.
+5. Expresión media de cada gen: el promedio de su log-CPM, pasado a escala de conteos (se le suma el log2 del tamaño de biblioteca típico): "cuántas lecturas tiene, en promedio, en log2".
+
+**Paso 3. La curva.**
+1. Cada gen es un punto: eje x = expresión media (log2 de conteos); eje y = √s_g (raíz del desvío; la raíz suaviza la relación y hace más estable el ajuste).
+2. Forma esperada: **baja y después se aplana.** En escala log, el ruido de contar lecturas (Poisson) tiene desvío ≈ 1/(ln 2·√μ): grande con pocas lecturas y casi nulo con muchas. Encima está la variación biológica entre personas, que no depende de μ. Ejemplo calculado (Claude, fuera de los scripts), con variación biológica de 30 % (≈ 0,43 en log2):
+
+   | Lecturas medias (μ) | Desvío por conteo | Desvío total | √desvío (eje y) | Peso = 1/varianza |
+   |---|---|---|---|---|
+   | 10 | 0,456 | 0,629 | 0,793 | 2,5 |
+   | 100 | 0,144 | 0,456 | 0,675 | 4,8 |
+   | 1 000 | 0,046 | 0,435 | 0,660 | 5,3 |
+   | 10 000 | 0,014 | 0,433 | 0,658 | 5,3 |
+
+   Con pocas lecturas manda el ruido del conteo; con muchas, el piso es la variación biológica.
+3. Ajuste de la curva: **lowess** (regresión local): para cada punto del eje x se ajusta una recta usando solo los genes vecinos, con más peso a los más cercanos; uniendo esas rectas queda una curva suave f(x) sin suponer una fórmula. (DESeq2, en cambio, impone la forma α = a₁/μ + a₀.)
+4. **De la curva a los pesos (paso 4):** para cada observación (gen g en la muestra j) se toma su valor **ajustado** por el modelo del paso 2, se pasa a conteo, se lee en la curva el √desvío esperado, se eleva a la cuarta para tener la varianza y el peso es 1/varianza. En la tabla: una observación con ~10 lecturas pesa 2,5 y una con ~1 000 pesa 5,3 (la mitad de confianza para la primera).
+5. Se usa el valor **ajustado** y no el observado para que una observación extrema no se dé a sí misma un peso alto o bajo.

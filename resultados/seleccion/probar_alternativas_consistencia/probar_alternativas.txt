@@ -1,0 +1,21 @@
+Alternativas al filtro pareado de DESeq2 (TCGA-LUAD, 41 pares = 4/5 de los pacientes; 18360 genes; ~ paciente + condicion; |log2FC| > 1; padj < 0,01), 2026-12-08 20:37
+Comparación con DESeq2 [PA1_metodos.tsv]:
+Índice: <metodo>
+       metodo segundos     G jaccard_G entran salen pearson_stat spearman_stat top200_coinciden   nota veces_mas_rapido
+       <char>    <num> <int>     <num>  <int> <int>        <num>         <num>            <int> <char>            <num>
+1:     DESeq2    441.0  2600    1.0000      0     0       1.0000        1.0000              200                     1.0
+2: limma_voom      7.5  2324    0.8070    125   401       0.7471        0.7108              143                    58.8
+3:   edgeR_QL    364.4  2679    0.9003    178    99       0.8110        0.9260              120                     1.2
+
+Genes que entran o salen de G respecto de DESeq2: 803 filas [PA2_genes_distintos.tsv].
+
+Consistencia del cambio entre pares (d = VST tumor - VST normal; dirección = signo del log2FC de DESeq2) [PA4_consistencia_resumen.tsv; por gen en PA3]:
+  frac_misma_direccion: fracción de pares que cambian en la dirección del log2FC; frac_cambio_mayor_1: además con |d| > 1.
+       metodo           grupo genes mediana_frac_misma_direccion mediana_frac_cambio_mayor_1 mediana_abs_d mediana_abs_log2FC_DESeq2
+       <char>          <char> <int>                        <num>                       <num>         <num>                     <num>
+1: limma_voom     solo DESeq2   401                        0.854                       0.585          1.20                      1.96
+2: limma_voom solo limma_voom   125                        0.732                       0.366          0.56                      1.68
+3: limma_voom      en los dos  2199                        0.951                       0.707          1.59                      2.51
+4:   edgeR_QL     solo DESeq2    99                        0.805                       0.512          1.07                      2.02
+5:   edgeR_QL   solo edgeR_QL   178                        0.805                       0.341          0.55                      1.60
+6:   edgeR_QL      en los dos  2501                        0.927                       0.683          1.51                      2.44

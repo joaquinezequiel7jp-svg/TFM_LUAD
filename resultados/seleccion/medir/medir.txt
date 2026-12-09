@@ -1,0 +1,41 @@
+Medición de S (TCGA-LUAD), 2026-12-07 19:35
+Genes comunes entre TCGA-LUAD, CPTAC-3: 60660; después del filtro de baja expresión: 18360
+VST (una vez): 7.6 s
+
+Aplicaciones de S [medicion_S.tsv]:
+                              aplicacion pares segundos     G
+                                  <char> <num>    <num> <int>
+1:                  todos los pares (A2)    51    898.3  2882
+2: 4/5 de los pacientes (un grupo de A1)    41    486.1  2600
+   confirmados_boruta     K     m en_interseccion avisos segundos_vst_una_vez
+                <int> <int> <int>           <int>  <int>                <num>
+1:                  0    20     2              13     99                  7.6
+2:                  0    20     2              11     99                  7.6
+
+Estimación (calculada por el script con el tiempo del grupo de A1; la cohorte de 4/5 y la otra cohorte pueden tardar distinto) [estimacion_tiempos.tsv]:
+                                                               opcion
+                                                               <char>
+1: una corrida del procedimiento (A1: 50 grupos x 2 cohortes + A2: 2)
+2:                                nivel 4 completo (100 repeticiones)
+3:                             nivel 4, opción a (n fijo: 100 x 2 A2)
+4:                      nivel 4, opción b (20 repeticiones completas)
+   aplicaciones_S horas_estimadas
+            <num>           <num>
+1:            102            13.8
+2:          10200          1377.3
+3:            200            27.0
+4:           2040           275.5
+
+Avisos de R (mensaje y cantidad) [avisos_S.tsv]: 2 mensajes distintos
+                              aplicacion
+                                  <char>
+1:                  todos los pares (A2)
+2: 4/5 de los pacientes (un grupo de A1)
+                                                                                  aviso
+                                                                                 <char>
+1: getImp result contains NA(s) or NaN(s); replacing with 0(s), yet this is suspicious.
+2: getImp result contains NA(s) or NaN(s); replacing with 0(s), yet this is suspicious.
+   veces
+   <int>
+1:    99
+2:    99

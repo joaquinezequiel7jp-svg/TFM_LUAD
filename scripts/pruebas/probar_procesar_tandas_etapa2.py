@@ -21,7 +21,9 @@ Escenarios:
   PC  el GTF queda sin descomprimir (como el 20/11): se detiene.
   PD  dos historias con el mismo nombre: se detiene.
   TA  tanda piloto --sin-lanzar: dice qué lanzaría (una invocación por par); no sube ni lanza nada.
-  TB  piloto completo (26/11: dos invocaciones, una por par): 4 corridas ok; 11 archivos por corrida;
+  TB  piloto completo (26/11: dos invocaciones, una por par): 4 corridas ok; 10 archivos por corrida
+      (07/12: sin star_quimericos.tsv, que queda en Galaxy; origen.tsv lo dice).
+  TX  (07/12) copia local de los quiméricos de una descarga anterior: completa (con sha256) o INCOMPLETA.
       listas subidas sin retorno de carro;
       almacenamientos de la invocación; registro; métricas; referencias R-b; sin --purgar no
       borra nada y lista lo que purgaría (FASTQ, aplanados, BAM, HTML, uniones de empalme), nunca
@@ -502,9 +504,33 @@ def main():
               and "quedaron verificadas" in txt, txt[-1500:])
     carpeta = tmp / "datos_seo" / "muestras" / "ERR164481"
     esperados = {"log_descarga.txt", "fastqc_forward.txt", "fastqc_reverse.txt", "star_log.txt", "star_genecounts.tab",
-                 "star_quimericos.tsv", "fc_conteos.tsv", "fc_resumen.tsv", "flagstat.txt", "trabajos.json", "origen.tsv"}
-    comprobar("11 archivos por corrida con los nombres de D6", carpeta.exists() and {p.name for p in carpeta.iterdir()} == esperados,
+                 "fc_conteos.tsv", "fc_resumen.tsv", "flagstat.txt", "trabajos.json", "origen.tsv"}
+    comprobar("10 archivos por corrida con los nombres de D6, sin star_quimericos.tsv (decisión del 07/12)",
+              carpeta.exists() and {p.name for p in carpeta.iterdir()} == esperados,
               sorted(p.name for p in carpeta.iterdir()) if carpeta.exists() else "sin carpeta")
+    org_q = [f for f in csv.DictReader(open(carpeta / "origen.tsv", encoding="utf-8"), delimiter="\t")
+             if f["archivo"] == "star_quimericos.tsv"] if carpeta.exists() else []
+    comprobar("origen.tsv: star_quimericos.tsv NO DESCARGADO, con el dataset de Galaxy y sus bytes, sin sha256",
+              len(org_q) == 1 and org_q[0]["origen"].startswith("NO DESCARGADO") and "dataset " in org_q[0]["origen"]
+              and " bytes" in org_q[0]["origen"] and org_q[0]["sha256"] == "", org_q)
+    # (07/12) TX: copias locales de una descarga anterior (las corridas que el script viejo ya bajó, o una
+    # descarga cortada): se dice si la copia está completa (con su sha256) o incompleta; nunca se borra.
+    import re as _re
+    tam_q = int(_re.search(r"; (\d+) bytes;", org_q[0]["origen"]).group(1)) if org_q else -1
+    tmp_q, con_q, inst_q, m_q = escenario("TX: copias locales de los quiméricos (completa e incompleta)")
+    mq = tmp_q / "datos_seo" / "muestras"
+    (mq / "ERR164481").mkdir(parents=True); (mq / "ERR164622").mkdir(parents=True)
+    (mq / "ERR164481" / "star_quimericos.tsv").write_bytes(b"x" * tam_q)
+    (mq / "ERR164622" / "star_quimericos.tsv").write_bytes(b"x" * 5)
+    cod_q, txt_q = correr(tmp_q, con_q, PILOTO_T)
+    def fila_q(err):
+        p = mq / err / "origen.tsv"
+        return [f for f in csv.DictReader(open(p, encoding="utf-8"), delimiter="\t") if f["archivo"] == "star_quimericos.tsv"][0] if p.exists() else {}
+    fc_, fi_ = fila_q("ERR164481"), fila_q("ERR164622")
+    comprobar("copia local completa: se informa con su sha256; incompleta: «INCOMPLETA … no usarla», sin sha256; las dos quedan",
+              cod_q == 0 and tam_q > 0 and "copia local completa" in fc_.get("origen", "") and len(fc_.get("sha256", "")) == 64
+              and "INCOMPLETA" in fi_.get("origen", "") and fi_.get("sha256") == ""
+              and (mq / "ERR164622" / "star_quimericos.tsv").stat().st_size == 5, [fc_, fi_, txt_q[-400:]])
     sub = [c[1] for c in inst["org"].llamadas if c[0] == "subida"]
     lista_sub = sorted((tmp / "tandas" / "piloto" / "listas_subidas").iterdir())
     pares = [PILOTO[:2], PILOTO[2:]]

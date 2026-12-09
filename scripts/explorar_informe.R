@@ -30,6 +30,14 @@
 #     CATS_EXCLUYE_E (el tejido medido no representa un primario de pulmón sin tratar); los demás
 #     anotados quedan, vigilados, y se marcan para el análisis de sensibilidad de la selección.
 #     9d_por_archivo (anotados) y 9d_resumen (por cohorte; pares perdidos con c y con c + e).
+# CA  conjunto de análisis (aprobado el 03/12, escrito el 07/12): por cohorte, pares totales, pares
+#     perdidos por la exclusión técnica (c), además por anotaciones (e) y además por sexo (sospecha de
+#     intercambio en 12a del script 3, entre las combinaciones tumor-normal que quedan), pares que
+#     ingresan y muestras que pasan al grupo "sin par" (decisión f).
+#     Listas (07/12): conjunto_analisis_pares.tsv (un tumor y un normal por paciente, con marcas de
+#     sensibilidad y de sexo registrado dudoso) y conjunto_analisis_sin_par.tsv (nunca tuvo par o
+#     perdió el par). Si a un paciente le queda más de un archivo en una condición, el script se detiene
+#     (la decisión d no se aplica hoy a nadie; su criterio 1 necesita los grupos de 6 y 7).
 # 9b  anotaciones del GDC con extremo y atípico por umbral. 9c: Fisher descriptivo de dos colas
 #     (anotados contra extremos o atípicos), categorías con >= 3 archivos; BH por cohorte.
 # Covariables por vía (solo familias técnicas): (i) 6b con cualquier umbral (punto 5) o 7b;
@@ -271,6 +279,50 @@ T9dr <- rbindlist(lapply(opc$proyectos, function(coh) {
 }))
 T9d <- P9d[anotado == TRUE][, anotado := NULL]
 
+# CA: conjunto de análisis
+S12 <- leer_tabla_validada(ruta(opc$expresion, "12a_sexo_por_par.tsv"), c("cohorte", "paciente", "archivo_tumor", "archivo_normal", "patron"))
+TCA <- rbindlist(lapply(opc$proyectos, function(coh) {
+  pa <- P9d[cohorte == coh]; p0 <- par_de9(pa)
+  sale_ce <- pa$sale_por_exclusion_tecnica | pa$sale_por_anotacion
+  p_c <- par_de9(pa[!(sale_por_exclusion_tecnica)]); p_ce <- par_de9(pa[!sale_ce])
+  quedan <- pa$archivo[!sale_ce]
+  s <- S12[cohorte == coh & archivo_tumor %in% quedan & archivo_normal %in% quedan]
+  p_sexo <- unique(s[grepl("^sospecha de intercambio", patron)]$paciente)
+  p_fin <- setdiff(p_ce, p_sexo)
+  sin_par <- pa[!sale_ce & paciente %in% setdiff(p0, p_fin) & !(paciente %in% p_sexo)]
+  data.table(cohorte = coh, pares_totales = length(p0),
+             perdidos_exclusion_tecnica = length(setdiff(p0, p_c)),
+             perdidos_ademas_anotaciones = length(setdiff(p_c, p_ce)),
+             perdidos_ademas_sexo = length(intersect(p_ce, p_sexo)),
+             pares_que_ingresan = length(p_fin), muestras_a_sin_par = nrow(sin_par))
+}))
+
+# listas del conjunto de análisis
+LP <- list(); LS <- list()
+for (coh in opc$proyectos) {
+  pa <- P9d[cohorte == coh]; p0 <- par_de9(pa)
+  sale_ce <- pa$sale_por_exclusion_tecnica | pa$sale_por_anotacion
+  qa <- pa[!sale_ce]
+  rep_d <- qa[, .N, by = .(paciente, condicion)][N > 1]
+  if (nrow(rep_d)) stop(sprintf("%s: %d paciente(s) con más de un archivo en una condición después de c y e (se aplica la decisión d, no implementada): %s",
+                                coh, uniqueN(rep_d$paciente), paste(head(unique(rep_d$paciente), 5), collapse = ", ")))
+  s <- S12[cohorte == coh & archivo_tumor %in% qa$archivo & archivo_normal %in% qa$archivo]
+  p_sexo <- unique(s[grepl("^sospecha de intercambio", patron)]$paciente)
+  p_fin <- setdiff(par_de9(qa), p_sexo)
+  dud <- unique(s[grepl("^tumor y normal coinciden entre sí", patron)]$paciente)
+  tt <- qa[paciente %in% p_fin & condicion == "tumor"]; nn <- qa[paciente %in% p_fin & condicion == "normal"]
+  lp <- merge(tt[, .(paciente, archivo_tumor = archivo, sens_t = en_sensibilidad)],
+              nn[, .(paciente, archivo_normal = archivo, sens_n = en_sensibilidad)], by = "paciente")
+  lp[, `:=`(cohorte = coh, en_sensibilidad = sens_t | sens_n, sexo_registrado_dudoso = paciente %in% dud)]
+  LP[[coh]] <- lp[, .(cohorte, paciente, archivo_tumor, archivo_normal, en_sensibilidad, sexo_registrado_dudoso)]
+  ls <- qa[!(paciente %in% p_fin) & !(paciente %in% p_sexo)]
+  ls[, origen := ifelse(paciente %in% p0, "par perdido", "nunca tuvo par")]
+  LS[[coh]] <- ls[, .(cohorte, paciente, archivo, condicion, origen, en_sensibilidad)]
+}
+TLP <- rbindlist(LP); TLS <- rbindlist(LS)
+setorder(TLP, cohorte, paciente); setorder(TLS, cohorte, origen, paciente, archivo)
+TLSr <- TLS[, .N, by = .(cohorte, origen, condicion)]
+
 # ------------------------------------------------------------- covariables ----
 cat(format(Sys.time(), "%H:%M:%S"), "lista de covariables\n")
 tec <- F5c[rol == "tecnica" & motivo_exclusion %in% c("ninguno", "anidada en la condición") & cohorte %in% opc$proyectos]
@@ -385,6 +437,9 @@ guardar_tabla(T9b, opc$salida, "9b_anotaciones_cruzadas.tsv")
 guardar_tabla(T9c, opc$salida, "9c_fisher_anotaciones.tsv")
 guardar_tabla(T9d, opc$salida, "9d_por_archivo.tsv")
 guardar_tabla(T9dr, opc$salida, "9d_resumen.tsv")
+guardar_tabla(TCA, opc$salida, "conjunto_analisis_resumen.tsv")
+guardar_tabla(TLP, opc$salida, "conjunto_analisis_pares.tsv")
+guardar_tabla(TLS, opc$salida, "conjunto_analisis_sin_par.tsv")
 guardar_tabla(COV, opc$salida, "covariables_por_via.tsv")
 guardar_tabla(RCOV, opc$salida, "covariables_resumen.tsv")
 guardar_tabla(T14, opc$salida, "14a_confusion.tsv")
@@ -429,6 +484,16 @@ add("EXPLORACIÓN v0.2 · SCRIPT 5 · INFORME (preguntas 4, 8, 9, 14 y covariabl
     "    anotación ni por la exclusión técnica (c): se saca en el análisis de sensibilidad de la selección. Pares perdidos con c",
     "    sola y con c + e [tablas/9d_resumen.tsv]:", tabla_txt(T9dr),
     "    Anotados, con sus categorías y si salen [tablas/9d_por_archivo.tsv]", "",
+    "CONJUNTO DE ANÁLISIS (decisiones c, d, e, f y sexo). Por cohorte: pares totales; pares perdidos por la exclusión técnica",
+    "    (c: regla del archivo extremo con 5 MAD y regla de la hebra); además por anotaciones (e); además por sexo (patrón",
+    "    'sospecha de intercambio' del script 3 entre las combinaciones tumor-normal que quedan); pares que ingresan; y",
+    "    muestras que quedan sin su par y pasan al grupo 'sin par' (f). La decisión d no cambia pares (elige un archivo)",
+    "    [tablas/conjunto_analisis_resumen.tsv]:", tabla_txt(TCA),
+    "    Lista de pares que entran a la selección: un tumor y un normal por paciente; 'en_sensibilidad' = alguno de los dos",
+    "    está anotado (se saca en el análisis de sensibilidad); 'sexo_registrado_dudoso' = expresión de tumor y normal",
+    "    coinciden entre sí y no con el registro (el sexo registrado se trata como NA) [tablas/conjunto_analisis_pares.tsv]",
+    "    Muestras del grupo 'sin par' (nunca tuvieron par o lo perdieron por c o e), por origen y condición",
+    "    [tablas/conjunto_analisis_sin_par.tsv]:", tabla_txt(TLSr), "",
     "COVARIABLES POR VÍA (solo familias técnicas): (i) 6b con cualquier umbral o 7b; (ii) 13a vía ii; (iii) 10b alineadas",
     "    Resumen [tablas/covariables_resumen.tsv]:", tabla_txt(RCOV),
     "    Lista [tablas/covariables_por_via.tsv]", "")

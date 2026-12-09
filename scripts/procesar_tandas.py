@@ -43,7 +43,8 @@ Modo de tandas (--tanda T [T ...]):
   4. Espera y verifica cada corrida: trabajos ok y salidas no vacías; D3 (herramienta y versión;
      R-a, R-b, R-c) en los 7 pasos (descarga y aplanado, una vez por invocación); descarga completa
      (FastQC R1 y R2 y entrada de STAR iguales a los pares de referencia, D8); formato de cada archivo.
-     Descarga a <datos>/muestras/<ERR>/ (D6): los 9 archivos de D6 más trabajos.json y origen.tsv;
+     Descarga a <datos>/muestras/<ERR>/ (D6): los 9 archivos de D6 más trabajos.json y origen.tsv
+     (desde el 07/12, 20:05, sin star_quimericos.tsv: queda en Galaxy, ver NO_DESCARGAR);
      el log de fasterq-dump es uno por invocación (se baja una vez y se copia a cada carpeta del par).
   5. Falla de servidor (decisión F: error con el mensaje del servidor remoto, o "ok" con salida
      vacía, incluido un FASTQ vacío; 30/11, T1: error por el límite de tiempo del clúster, "ran longer
@@ -192,6 +193,11 @@ POR_CORRIDA = ("star_log", "star_genecounts", "star_quimericos", "fc_conteos", "
 ARCHIVO = {"fastqc_forward": "fastqc_forward.txt", "fastqc_reverse": "fastqc_reverse.txt", "star_log": "star_log.txt",
            "star_genecounts": "star_genecounts.tab", "star_quimericos": "star_quimericos.tsv",
            "fc_conteos": "fc_conteos.tsv", "fc_resumen": "fc_resumen.tsv", "flagstat": "flagstat.txt"}
+# (2026-12-07, 20:05, decisión del usuario, opción b) salidas que NO se descargan en el modo de tandas:
+# las uniones quiméricas de STAR (~40 MB por corrida; desde usegalaxy.org bajaban a 15-20 KB/s, ~38 min
+# por corrida). Quedan en Galaxy como salida marcada (almacenamiento permanente; la purga no las toca) para
+# la extensión opcional de fusiones (STAR-Fusion; decisión D del 21/11). origen.tsv dice dónde quedaron.
+NO_DESCARGAR = {"star_quimericos"}
 
 
 class Detener(Exception):
@@ -1153,6 +1159,25 @@ def guardar_tanda(gi, a, servidor, inv_id, intento, err, r, fila_plan, log_id):
     dest.mkdir(parents=True, exist_ok=True)
     problemas, origen = [], []
     for clave, nombre in ARCHIVO.items():
+        if clave in NO_DESCARGAR:
+            # (07/12, 20:05, decisión del usuario, opción b) las uniones quiméricas quedan en Galaxy: salida
+            # marcada en el almacenamiento permanente (la purga no la toca); se comprueba que esté ok y no vacía.
+            d = gi.datasets.show_dataset(r["ids"][clave])
+            tam = d.get("file_size") or 0
+            if d.get("state") != "ok" or tam == 0:
+                problemas.append(f"{nombre}: en Galaxy está {d.get('state')} con {tam} bytes")
+            txt = (f"NO DESCARGADO (decisión del 2026-12-07): queda en Galaxy {servidor}, invocación {inv_id} "
+                   f"(dataset {r['ids'][clave]}; {tam} bytes; salida marcada, no se purga)")
+            sha = ""
+            local = dest / nombre
+            if local.exists():   # copia de una corrida anterior del script (antes del cambio): se dice si está completa
+                if local.stat().st_size == tam:
+                    txt += "; hay una copia local completa de una descarga anterior (sha256 en esta fila)"
+                    sha = sha256(local)
+                else:
+                    txt += f"; hay una copia local INCOMPLETA de una descarga anterior ({local.stat().st_size} de {tam} bytes): no usarla"
+            origen.append({"archivo": nombre, "origen": txt, "sha256": sha})
+            continue
         gi.datasets.download_dataset(r["ids"][clave], file_path=str(dest / nombre), use_default_filename=False)
         m = control_formato(clave, dest / nombre)
         if m:

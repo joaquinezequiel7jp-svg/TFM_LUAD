@@ -1,0 +1,23 @@
+Etiquetas permutadas dentro de los pares (TCGA-LUAD, 41 pares = 4/5 de los pacientes; 18360 genes; |log2FC| > 1, padj < 0,01), 2026-12-08 19:37
+Con las etiquetas permutadas no hay diferencia real: los genes que pasan son falsos positivos.
+
+Por permutación y método [PP1_permutaciones.tsv]:
+Índice: <permutacion>
+   permutacion  semilla pares_invertidos pares     metodo segundos pasan padj_menor_005 menor_padj
+         <int>    <int>            <int> <int>     <char>    <num> <int>          <int>      <num>
+1:           0       NA                0    41 limma_voom      7.7  2324           2701   1.93e-16
+2:           0       NA                0    41     DESeq2    236.8  2600           2922   4.52e-96
+3:           1 20261308               22    41 limma_voom      8.7     0              0   1.00e+00
+4:           1 20261308               22    41     DESeq2    306.8     0              0   8.95e-01
+5:           2 20261309               22    41 limma_voom     11.6     0              0   1.00e+00
+6:           2 20261309               22    41     DESeq2    313.1     0              0   1.00e+00
+7:           3 20261310               12    41 limma_voom     12.4     0              1   4.06e-02
+8:           3 20261310               12    41     DESeq2    345.2   118            164   8.13e-15
+
+Resumen por método (permutaciones 1 en adelante; % = falsos promedio / genes que pasan sin permutar):
+       metodo permutaciones pasan_promedio pasan_maximo pasan_sin_permutar falsos_sobre_reales_pct
+       <char>         <int>          <num>        <int>              <int>                   <num>
+1: limma_voom             3            0.0            0               2324                    0.00
+2:     DESeq2             3           39.3          118               2600                    1.51
+
+Genes que pasan con etiquetas permutadas: 118 filas [PP2_genes_falsos.tsv].

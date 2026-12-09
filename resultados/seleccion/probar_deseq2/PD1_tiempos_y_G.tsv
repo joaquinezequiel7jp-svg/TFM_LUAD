@@ -1,0 +1,4 @@
+forma	nucleos	segundos	G	jaccard_G	entran	salen	pearson_wald	spearman_wald	max_dif_wald	top200_wald_coinciden	nota	veces_mas_rapido
+actual	1	330.9	2600	1	0	0	1	1	0	200	""	1
+paralelo	4	271.7	2600	1	0	0	1	1	0	200	""	1.22
+glmGamPoi	1	303.4	2680	0.9679	83	3	0.998491	0.999187	9.415	191	""	1.09

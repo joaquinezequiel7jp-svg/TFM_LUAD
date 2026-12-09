@@ -1,0 +1,10 @@
+Prueba de formas de ajustar DESeq2 (TCGA-LUAD, 41 pares = 4/5 de los pacientes, como un grupo de A1; 18360 genes tras el filtro de baja expresión), 2026-12-08 12:55
+Comparación con la forma actual (DESeq() por defecto, un núcleo) [PD1_tiempos_y_G.tsv]:
+Índice: <forma>
+       forma nucleos segundos     G jaccard_G entran salen pearson_wald spearman_wald max_dif_wald top200_wald_coinciden   nota veces_mas_rapido
+      <char>   <int>    <num> <int>     <num>  <int> <int>        <num>         <num>        <num>                 <int> <char>            <num>
+1:    actual       1    330.9  2600    1.0000      0     0     1.000000      1.000000        0.000                   200                    1.00
+2:  paralelo       4    271.7  2600    1.0000      0     0     1.000000      1.000000        0.000                   200                    1.22
+3: glmGamPoi       1    303.4  2680    0.9679     83     3     0.998491      0.999187        9.415                   191                    1.09
+
+Genes que entran o salen de G respecto del actual: 86 filas [PD2_genes_distintos.tsv].

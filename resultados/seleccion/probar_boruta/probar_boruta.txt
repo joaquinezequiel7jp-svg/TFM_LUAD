@@ -1,0 +1,27 @@
+Prueba de variantes de Boruta (TCGA-LUAD, 51 pares, G = 2882 de resultados/seleccion/diagnostico/D3_boruta_por_gen.tsv), 2026-12-07 21:46
+Genes de G que separan tumor y normal en todos los pares: 329. Semillas: 20261207, 20261208.
+Criterio (fijado antes de correr): sin avisos NaN, mediana de shadowMax > 0, al menos 1 confirmado y Jaccard >= 0,8 entre semillas; la más simple en el orden B1, B2, B3, B4.
+
+Por variante y semilla [PB1_variantes.tsv]:
+   variante     entrada arboles  semilla segundos rondas confirmados tentativos rechazados pct_importancias_0 avisos_nan mediana_shadowMax confirmados_separadores confirmados_en_top200_wald
+     <char>      <char>   <int>    <int>    <num>  <int>       <int>      <int>      <int>              <num>      <int>             <num>                   <int>                      <int>
+1:       B1    centrada     500 20261207     12.4     99           0        190       2692               89.1         99            0.0000                       0                          0
+2:       B1    centrada     500 20261208     15.5     99           0        193       2689               89.2         99            0.0000                       0                          0
+3:       B2    centrada    5000 20261207     64.6     99         478        162       2242               49.5         99            0.0000                     329                        181
+4:       B2    centrada    5000 20261208     59.1     99         476        167       2239               49.5         99            0.0000                     329                        181
+5:       B3 sin_centrar     500 20261207     13.6     99          45         61       2776               88.2         99            0.0000                      42                         41
+6:       B3 sin_centrar     500 20261208     10.8     99          46         63       2773               88.2         99            0.0000                      43                         42
+7:       B4 sin_centrar    5000 20261207     63.6     99         352        349       2181               56.9         99            0.0141                     216                        160
+8:       B4 sin_centrar    5000 20261208     48.5     99         351        333       2198               56.7         99            0.0186                     214                        159
+
+Criterio por variante [PB2_criterio.tsv]:
+   variante     entrada arboles sin_avisos_nan sombra_mayor_0 confirma_alguno confirmados_semilla_1 confirmados_semilla_2 jaccard estable cumple elegida
+     <char>      <char>   <int>         <lgcl>         <lgcl>          <lgcl>                 <int>                 <int>   <num>  <lgcl> <lgcl>  <lgcl>
+1:       B1    centrada     500          FALSE          FALSE           FALSE                     0                     0      NA   FALSE  FALSE   FALSE
+2:       B2    centrada    5000          FALSE          FALSE            TRUE                   478                   476   0.996    TRUE  FALSE   FALSE
+3:       B3 sin_centrar     500          FALSE          FALSE            TRUE                    45                    46   0.936    TRUE  FALSE   FALSE
+4:       B4 sin_centrar    5000          FALSE           TRUE            TRUE                   352                   351   0.921    TRUE  FALSE   FALSE
+
+Ninguna variante cumple el criterio: se evalúa otro método (decisión del usuario, 07/12, 21:07).
+
+Confirmados por variante y semilla: PB3_confirmados.tsv. Avisos: PB4_avisos.tsv (8 filas).

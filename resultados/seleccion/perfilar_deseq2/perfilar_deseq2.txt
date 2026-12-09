@@ -1,0 +1,49 @@
+Perfil de DESeq2 paso por paso (TCGA-LUAD, 41 pares = 4/5 de los pacientes; 18360 genes; 42 coeficientes), 2026-12-08 13:14
+G = 2600 (comparar con la forma actual de --probar-deseq2). Genes sin convergencia: dispersión NA; coeficientes 2.
+
+Tiempo por paso [PF1_tiempos_por_paso.tsv]:
+                         paso segundos porcentaje
+                       <char>    <num>      <num>
+1:     DESeqDataSetFromMatrix      0.5        0.1
+2:        estimateSizeFactors      0.5        0.1
+3: estimateDispersionsGeneEst    281.9       49.6
+4:     estimateDispersionsFit      0.9        0.2
+5:     estimateDispersionsMAP    176.0       31.0
+6:             nbinomWaldTest    108.3       19.1
+7: results (lfcThreshold = 1)      0.4        0.1
+8:                      total    568.5      100.0
+
+Mensajes de DESeq2 [PF2_mensajes.tsv]:
+                     paso                                                                                                                                                                                                                                                                                                      mensaje veces
+                   <char>                                                                                                                                                                                                                                                                                                       <char> <int>
+1: DESeqDataSetFromMatrix                                                                                                                                                                                                                                                                            converting counts to integer mode     1
+2: DESeqDataSetFromMatrix Note: levels of factors in the design contain characters other than\n  letters, numbers, '_' and '.'. It is recommended (but not required) to use\n  only letters, numbers, and delimiters '_' or '.', as these are safe characters\n  for column names in R. [This is a message, not a warning or an error]     1
+3:    estimateSizeFactors Note: levels of factors in the design contain characters other than\n  letters, numbers, '_' and '.'. It is recommended (but not required) to use\n  only letters, numbers, and delimiters '_' or '.', as these are safe characters\n  for column names in R. [This is a message, not a warning or an error]     1
+4: estimateDispersionsFit Note: levels of factors in the design contain characters other than\n  letters, numbers, '_' and '.'. It is recommended (but not required) to use\n  only letters, numbers, and delimiters '_' or '.', as these are safe characters\n  for column names in R. [This is a message, not a warning or an error]     1
+5:         nbinomWaldTest                                                                                                                                                                                           2 rows did not converge in beta, labelled in mcols(object)$betaConv. Use larger maxit argument with nbinomWaldTest     1
+
+Funciones de R con más tiempo (Rprof; total = incluye lo que llaman; propio = solo su código) [PF3_perfil_funciones.tsv]:
+                         funcion segundos_total pct_total segundos_propio pct_propio
+                          <char>          <num>     <num>           <num>      <num>
+ 1:                       "paso"         452.75    100.00            0.00       0.00
+ 2:        "withCallingHandlers"         452.75    100.00            0.00       0.00
+ 3:                      ".Call"         415.60     91.79          415.60      91.79
+ 4:                    "fitDisp"         284.65     62.87            0.00       0.00
+ 5:             "fitDispWrapper"         284.65     62.87            0.00       0.00
+ 6: "estimateDispersionsGeneEst"         224.45     49.57            0.00       0.00
+ 7:              "fitNbinomGLMs"         160.60     35.47            0.25       0.06
+ 8:     "estimateDispersionsMAP"         141.15     31.18            0.00       0.00
+ 9:             "fitBetaWrapper"         130.90     28.91            0.00       0.00
+10:                    "fitBeta"         130.85     28.90            0.00       0.00
+11:             "nbinomWaldTest"          85.30     18.84            0.00       0.00
+12:         "fitNbinomGLMsOptim"          27.30      6.03            0.05       0.01
+13:                 ".External2"          26.70      5.90            1.00       0.22
+14:                      "optim"          26.60      5.88            0.00       0.00
+15:                "<Anonymous>"          26.15      5.78            0.55       0.12
+16:                         "fn"          25.15      5.55            6.30       1.39
+17:                    "dnbinom"          14.40      3.18           14.40       3.18
+18:                        "FUN"           3.25      0.72            0.10       0.02
+19:                        "%*%"           3.20      0.71            3.20       0.71
+20:            "standardGeneric"           3.15      0.70            0.30       0.07
+                         funcion segundos_total pct_total segundos_propio pct_propio
+                          <char>          <num>     <num>           <num>      <num>

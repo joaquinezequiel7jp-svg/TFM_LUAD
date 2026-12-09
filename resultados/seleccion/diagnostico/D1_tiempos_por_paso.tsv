@@ -1,0 +1,7 @@
+paso	segundos	porcentaje
+DESeq2 pareado (filtro, da G)	925.3	99
+Boruta	8.9	1
+elastic net	0.3	0
+Wald (orden)	0	0
+consenso (K, m y lista)	0	0
+total	934.5	100
