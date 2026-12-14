@@ -63,6 +63,30 @@
 #   (13/12, 22:10: la opción se llamaba --sin-par, igual que el modo, y leer_opcion encontraba dos; se renombró.)
 #   Salidas en --salida/sin_par_<prueba>/: SP1_predicciones.tsv, SP2_metricas.tsv, sin_par.txt.
 #
+# --estabilidad (niveles 3 y 4 de estabilidad, diseno_analisis.md §1 del 13/11; opción "a)" decidida por el usuario el 14/12,
+#   11:55): repetir la selección del panel de una rotación con remuestreo de pacientes. En cada repetición r se sortea, sin
+#   reposición, la fracción --fraccion (0,8) de los pares de cada cohorte de entrenamiento (semilla SEMILLA_SELECCION + 6000 + r),
+#   se aplica S a cada cohorte con esos pares y se arma el panel como en B (panel_rotacion: intersección de los primeros n de
+#   cada lista, sin signo opuesto, completado por puesto promedio), con n fijo = n* de cada cohorte (--n-panel, o el largo del
+#   panel de --selecciones). Simplificación declarada: no se repite A1 (n no se vuelve a elegir) y el filtro y la VST se hacen una
+#   vez con todos los pares (como en A1). Nivel 4: Jaccard entre los paneles de todas las repeticiones y de cada uno con el panel
+#   entregado (--principal, R1_panel.tsv). Nivel 3: frecuencia de cada gen en los paneles de las repeticiones. Cada S queda en
+#   corridas/<cohorte>_rep<r>.rds: con --solo <cohorte> se corren solo las de esa cohorte (para repartir entre dos PC) y
+#   --desde/--hasta limitan las repeticiones; el informe se arma con las repeticiones que tienen las dos cohortes.
+#   Opciones: --cohortes <c1> <c2> --datos --pares [--selecciones | --n-panel n1 n2] --principal --repeticiones (50) --fraccion
+#     [--solo] [--desde --hasta] --salida. Salidas en --salida/estabilidad_<c1>_<c2>/: E1_paneles.tsv, E2_frecuencia_genes.tsv,
+#     E3_jaccard.tsv, E4_jaccard_pares.tsv, estabilidad.txt.
+# --pureza (14/12, decisión "a)" del usuario, 12:25): puntajes ESTIMATE (Yoshihara et al., 2013; paquete tidyestimate)
+#   estromal, inmune y su suma por muestra, con log2(CPM + 1) de cada cohorte y símbolos de msigdbr (o --simbolos gen\tsimbolo).
+#   ESTIMATE ordena los genes dentro de cada muestra (ssGSEA), así que depende menos del procesamiento de cada cohorte que los
+#   niveles absolutos; igual, la comparación entre cohortes es descriptiva. Sin corrección por largo de gen (igual en las tres).
+#   Preguntas: (1) por condición, Seo contra cada otra cohorte (medianas, A de Vargha y Delaney, p de Mann-Whitney);
+#   (1b) tumor contra normal dentro de cada cohorte (pareado); (2) en cada cohorte de prueba, tumores falsos negativos contra
+#   verdaderos positivos del panel principal con ridge (R7) y, en Seo, por sexo y tabaquismo; (3) Spearman entre la probabilidad
+#   de tumor y cada puntaje, en los tumores y en los normales. Todo descriptivo, sin corrección por comparaciones múltiples.
+#   Opciones: --cohortes --datos --pares --rotaciones <carpetas con R7 y R10> [--simbolos] --salida. Salidas en
+#   --salida/pureza/: PZ1_puntajes.tsv, PZ2_entre_cohortes.tsv, PZ3_tumor_normal.tsv, PZ4_falsos_negativos.tsv,
+#   PZ5_spearman.tsv, PZ6_seo_subgrupos.tsv, figuras/, pureza.txt.
 # Regla del 12/12 (Nygaard): ningún p sobre datos centrados sin ese factor en el modelo. Acá todos los p son sobre d (la
 #   diferencia del propio par) o dentro de una condición; las predicciones centradas se usan solo para clasificar.
 # Semillas (detalle de Claude): bootstrap SEMILLA_SELECCION + 4000; paneles por subgrupo SEMILLA_SELECCION + 5000 (+ repetición).
@@ -86,7 +110,7 @@ leer_opcion <- function(nombre, defecto = NULL, multiple = FALSE) {
   v <- args[(i + 1):(fin - 1)]; if (multiple) v else v[1]
 }
 aviso <- function(...) cat(format(Sys.time(), "%H:%M:%S"), sprintf(...), "\n")
-MODOS <- c("tecnico", "subgrupos", "paneles-subgrupo", "sin-par")
+MODOS <- c("tecnico", "subgrupos", "paneles-subgrupo", "sin-par", "estabilidad", "pureza")
 modo <- MODOS[vapply(MODOS, function(m) paste0("--", m) %in% args, logical(1))]
 if (length(modo) != 1) stop("Indicar un modo: ", paste0("--", MODOS, collapse = ", "), call. = FALSE)
 sal <- leer_opcion("salida"); if (is.null(sal)) stop("Falta --salida", call. = FALSE)
@@ -303,6 +327,7 @@ if (modo == "subgrupos") {
     cl <- r10[cohorte == pru][, paciente := sub("^[^|]*\\|", "", paciente)]
     cl[, edad_grupo := fifelse(is.na(edad), NA_character_, fifelse(edad < 65, "< 65", ">= 65"))]
     r7 <- merge(r7, cl[, .(paciente, sexo, tabaquismo, estadio, edad_grupo)], by = "paciente", all.x = TRUE)
+    for (v in c("sexo", "tabaquismo", "estadio", "edad_grupo")) set(r7, which(r7[[v]] == ""), v, NA_character_)   # 14/12: R10 guarda los NA como vacío
     aviso("%s: %d pacientes de prueba", pru, uniqueN(r7$paciente))
     for (ver in unique(r7$version)) for (clf in unique(r7$clasificador)) {
       z <- r7[version == ver & clasificador == clf]; u <- unique(z$umbral)
@@ -488,4 +513,177 @@ if (modo == "sin-par") {
                "R6 de la rotación (para comparar el control):", if (nrow(r6)) imprimir(r6) else "(no se encontró R6_metricas.tsv)"),
              file.path(dv, "sin_par.txt"))
   aviso("Listo. Informe en %s", file.path(dv, "sin_par.txt"))
+}
+
+# =============================================================================
+if (modo == "estabilidad") {
+  coh <- leer_opcion("cohortes", multiple = TRUE); dirs <- leer_opcion("datos", multiple = TRUE); fp <- leer_opcion("pares", multiple = TRUE)
+  if (length(coh) != 2 || is.null(dirs) || is.null(fp)) stop("Faltan --cohortes (dos), --datos o --pares", call. = FALSE)
+  R <- suppressWarnings(as.integer(leer_opcion("repeticiones", "50"))); fr <- suppressWarnings(as.numeric(leer_opcion("fraccion", "0.8")))
+  desde <- suppressWarnings(as.integer(leer_opcion("desde", "1"))); hasta <- suppressWarnings(as.integer(leer_opcion("hasta", as.character(R))))
+  solo <- leer_opcion("solo")
+  if (is.na(R) || R < 2 || is.na(fr) || fr <= 0 || fr >= 1 || is.na(desde) || is.na(hasta) || desde < 1 || hasta > R || desde > hasta)
+    stop("Revisar --repeticiones (>= 2), --fraccion (entre 0 y 1), --desde y --hasta", call. = FALSE)
+  if (!is.null(solo) && !solo %in% coh) stop("--solo tiene que ser una de --cohortes", call. = FALSE)
+  f_sel <- leer_opcion("selecciones", multiple = TRUE)
+  n_raw <- leer_opcion("n-panel", multiple = TRUE)
+  if (is.null(f_sel) && is.null(n_raw)) stop("Indicar --selecciones (dos .rds, en el orden de --cohortes) o --n-panel n1 n2", call. = FALSE)
+  n_p <- if (!is.null(f_sel)) vapply(f_sel, function(f) length(readRDS(f)$panel), 0L) else suppressWarnings(as.integer(n_raw))
+  if (length(n_p) == 2) names(n_p) <- coh
+  if (length(n_p) != 2 || anyNA(n_p) || any(n_p < 1)) stop("Indicar --selecciones (dos .rds, en el orden de --cohortes) o --n-panel n1 n2", call. = FALSE)
+  dv <- file.path(sal, paste0("estabilidad_", paste(coh, collapse = "_"))); dir.create(file.path(dv, "corridas"), recursive = TRUE, showWarnings = FALSE)
+  correr <- if (is.null(solo)) coh else solo
+  X <- list()
+  for (co in correr) {
+    aviso("%s: conteos, pares, filtro y VST con todos los pares", co); X[[co]] <- preparar_cohorte(co, dirs, fp)
+    pacs <- unique(X[[co]]$pares$paciente); np <- length(pacs); k <- round(fr * np)
+    for (r in desde:hasta) {
+      f <- file.path(dv, "corridas", sprintf("%s_rep%03d.rds", co, r)); if (file.exists(f)) next
+      set.seed(SEMILLA_SELECCION + 6000L + r); sp <- sort(sample(pacs, k)); i <- which(X[[co]]$paciente %in% sp); t0 <- Sys.time()
+      o <- tryCatch({ s <- aplicar_S(X[[co]]$cont[, i, drop = FALSE], X[[co]]$vst[, i, drop = FALSE], X[[co]]$paciente[i], X[[co]]$condicion[i])
+        list(lista = s$lista[, .(gene, orden)], lfc = setNames(s$de$log2FC, s$de$gene), G = s$G, error = NA_character_) },
+        error = function(e) list(lista = NULL, lfc = NULL, G = NA_integer_, error = conditionMessage(e)))
+      o$pacientes <- sp; o$segundos <- as.numeric(difftime(Sys.time(), t0, units = "secs")); saveRDS(o, f)
+      aviso("%s: repetición %d de %d (%d pares, %.0f s%s)", co, r, R, k, o$segundos, if (is.na(o$error)) "" else paste0(", error: ", o$error))
+    }
+  }
+  # ---- informe con las repeticiones que tienen las dos cohortes
+  reps <- Filter(function(r) all(file.exists(file.path(dv, "corridas", sprintf("%s_rep%03d.rds", coh, r)))), seq_len(R))
+  e1 <- list(); errores <- character(); tiempos <- list()
+  for (r in reps) {
+    o <- lapply(coh, function(co) readRDS(file.path(dv, "corridas", sprintf("%s_rep%03d.rds", co, r))))
+    tiempos[[length(tiempos) + 1]] <- data.table(repeticion = r, cohorte = coh, segundos = round(vapply(o, `[[`, 0, "segundos")), G = vapply(o, function(x) as.integer(x$G), 0L))
+    if (any(!is.na(vapply(o, `[[`, "", "error")))) { errores <- c(errores, sprintf("rep %d: %s", r, paste(na.omit(vapply(o, `[[`, "", "error")), collapse = " | "))); next }
+    pr <- tryCatch(panel_rotacion(o[[1]]$lista, o[[2]]$lista, head(o[[1]]$lista$gene, n_p[1]), head(o[[2]]$lista$gene, n_p[2]), o[[1]]$lfc, o[[2]]$lfc),
+                   error = function(e) { errores <<- c(errores, sprintf("rep %d: %s", r, conditionMessage(e))); NULL })
+    if (!is.null(pr)) e1[[length(e1) + 1]] <- pr$panel[, .(repeticion = r, gene, origen)]
+  }
+  e1 <- rbindlist(e1); tiempos <- rbindlist(tiempos)
+  escribir_tabla(e1, dv, "E1_paneles.tsv")
+  if (!nrow(e1)) { writeLines(c(sprintf("Estabilidad: %d repeticiones con las dos cohortes; ninguna dio panel.", length(reps)), errores), file.path(dv, "estabilidad.txt"))
+    aviso("Sin paneles todavía (%d repeticiones completas)", length(reps)); quit(save = "no", status = 0) }
+  pans <- split(e1$gene, e1$repeticion); nr <- length(pans)
+  principal <- { f <- leer_opcion("principal"); if (is.null(f)) character() else unique(fread(f, colClasses = "character")$gene) }
+  e2 <- e1[, .(repeticiones = .N, frecuencia = round(.N / nr, 3), como_interseccion = sum(origen == "intersección")), by = gene]
+  e2[, en_panel_entregado := gene %in% principal]
+  nunca <- setdiff(principal, e2$gene)
+  if (length(nunca)) e2 <- rbind(e2, data.table(gene = nunca, repeticiones = 0L, frecuencia = 0, como_interseccion = 0L, en_panel_entregado = TRUE))
+  e2 <- e2[order(-frecuencia, gene)]
+  escribir_tabla(e2, dv, "E2_frecuencia_genes.tsv")
+  pj <- if (nr >= 2) rbindlist(combn(names(pans), 2, function(p) data.table(rep_a = as.integer(p[1]), rep_b = as.integer(p[2]), jaccard = jaccard(pans[[p[1]]], pans[[p[2]]])), simplify = FALSE)) else data.table()
+  escribir_tabla(pj, dv, "E4_jaccard_pares.tsv")
+  jp <- if (length(principal)) vapply(pans, function(p) jaccard(p, principal), 0) else numeric()
+  resumen <- function(x, que) data.table(comparacion = que, valores = length(x), media = round(mean(x), 3), de = round(sd(x), 3), mediana = round(median(x), 3),
+                                          minimo = round(min(x), 3), maximo = round(max(x), 3))
+  e3 <- rbind(if (nrow(pj)) resumen(pj$jaccard, "entre repeticiones (nivel 4)"), if (length(jp)) resumen(jp, "cada repetición contra el panel entregado"))
+  escribir_tabla(e3, dv, "E3_jaccard.tsv")
+  writeLines(c(sprintf("Estabilidad del panel de la rotación (niveles 3 y 4): %s + %s; %s", coh[1], coh[2], format(Sys.time(), "%Y-%m-%d %H:%M")),
+               sprintf("%d repeticiones con las dos cohortes de %d previstas; %.0f %% de los pares por cohorte, sin reposición; n fijo: %s = %d, %s = %d (A1 no se repite).",
+                       length(reps), R, 100 * fr, coh[1], n_p[1], coh[2], n_p[2]),
+               if (length(errores)) c("Repeticiones con error (sin panel):", paste0("  ", errores)) else "Sin errores.", "",
+               "Nivel 4. Jaccard entre los paneles de las repeticiones y con el panel entregado [E3_jaccard.tsv; por par en E4_jaccard_pares.tsv]:", imprimir(e3), "",
+               sprintf("Nivel 3. Frecuencia de cada gen en los %d paneles (los del panel entregado, marcados; los que nunca salieron, con 0) [E2_frecuencia_genes.tsv; paneles en E1_paneles.tsv]:", nr),
+               imprimir(e2, 100), "", "Tiempo y G de cada S:", imprimir(tiempos[, .(segundos_media = round(mean(segundos)), G_media = round(mean(G, na.rm = TRUE))), by = cohorte])),
+             file.path(dv, "estabilidad.txt"))
+  aviso("Listo. Informe en %s", file.path(dv, "estabilidad.txt"))
+}
+
+# =============================================================================
+if (modo == "pureza") {
+  if (!requireNamespace("tidyestimate", quietly = TRUE)) stop("Falta el paquete tidyestimate: install.packages(\"tidyestimate\")", call. = FALSE)
+  coh <- leer_opcion("cohortes", multiple = TRUE); dirs <- leer_opcion("datos", multiple = TRUE); fp <- leer_opcion("pares", multiple = TRUE)
+  rot <- leer_opcion("rotaciones", multiple = TRUE)
+  if (is.null(coh) || is.null(dirs) || is.null(fp) || is.null(rot)) stop("Faltan --cohortes, --datos, --pares o --rotaciones", call. = FALSE)
+  dv <- file.path(sal, "pureza"); dir.create(file.path(dv, "figuras"), recursive = TRUE, showWarnings = FALSE)
+  f_sim <- leer_opcion("simbolos")
+  mapa <- if (!is.null(f_sim)) unique(fread(f_sim, colClasses = "character")[, .(gen = gen, simbolo = simbolo)]) else {
+    m <- as.data.table(msigdbr::msigdbr(species = "Homo sapiens"))
+    ce <- intersect(c("db_ensembl_gene", "ensembl_gene"), names(m))[1]; cs <- intersect(c("db_gene_symbol", "gene_symbol"), names(m))[1]
+    if (is.na(ce) || is.na(cs)) stop("msigdbr sin columnas de Ensembl o de símbolo", call. = FALSE)
+    unique(data.table(gen = m[[ce]], simbolo = m[[cs]]))[!is.na(gen) & gen != ""] }
+  mapa <- mapa[!duplicated(gen)]
+  estimar <- function(lc) {
+    g <- sin_version(rownames(lc)); sm <- mapa$simbolo[match(g, mapa$gen)]; ok <- !is.na(sm) & !duplicated(sm)
+    df <- as.data.frame(lc[ok, , drop = FALSE]); rownames(df) <- sm[ok]
+    f <- tidyestimate::filter_common_genes(df, id = "hgnc_symbol", tidy = FALSE, tell_missing = FALSE, find_alias = FALSE)
+    e <- as.data.table(tidyestimate::estimate_score(f, is_affymetrix = FALSE))
+    setnames(e, names(e), sub("^sample$", "archivo", names(e)))
+    list(puntajes = e, genes_con_simbolo = sum(ok), genes_comunes = nrow(f))
+  }
+  pz <- list(); avisos <- character()
+  for (co in coh) {
+    x <- readRDS(buscar(dirs, paste0("conteos_", co, ".rds")))$conteos
+    pp <- rbindlist(lapply(fp, fread, colClasses = "character"), fill = TRUE)[cohorte == co]
+    arch <- c(pp$archivo_tumor, pp$archivo_normal); x <- x[, arch, drop = FALSE]
+    lc <- log2(t(t(x) / colSums(x)) * 1e6 + 1)
+    aviso("%s: ESTIMATE en %d muestras", co, ncol(lc))
+    r <- estimar(lc)
+    avisos <- c(avisos, sprintf("%s: %d genes con símbolo; %d de los genes comunes de ESTIMATE presentes", co, r$genes_con_simbolo, r$genes_comunes))
+    pz[[co]] <- merge(data.table(cohorte = co, paciente = c(pp$paciente, pp$paciente), archivo = arch, condicion = rep(c("tumor", "normal"), each = nrow(pp))),
+                      r$puntajes, by = "archivo")
+  }
+  pz <- rbindlist(pz)
+  puntos <- intersect(c("stromal", "immune", "estimate"), names(pz))
+  # predicciones (panel principal, ridge) y clínica armonizada
+  r7 <- rbindlist(lapply(rot, function(r) fread(file.path(r, "R7_predicciones.tsv"))[version == "principal" & clasificador == "ridge",
+                  .(archivo, prueba = cohorte, probabilidad, umbral)]))
+  cl <- unique(rbindlist(lapply(rot, function(r) fread(file.path(r, "R10_clinica_armonizada.tsv"))))[, paciente := sub("^[^|]*\\|", "", paciente)], by = c("cohorte", "paciente"))
+  pz <- merge(pz, r7, by = "archivo", all.x = TRUE)
+  pz <- merge(pz, cl[, .(cohorte, paciente, sexo, tabaquismo)], by = c("cohorte", "paciente"), all.x = TRUE)
+  for (v in c("sexo", "tabaquismo")) set(pz, which(pz[[v]] == ""), v, NA_character_)   # 14/12: R10 guarda los NA como vacío (PZ6 salteaba tabaquismo)
+  pz[condicion == "tumor" & !is.na(probabilidad), resultado := fifelse(probabilidad >= umbral, "verdadero positivo", "falso negativo")]
+  pz[condicion == "normal" & !is.na(probabilidad), resultado := fifelse(probabilidad >= umbral, "falso positivo", "verdadero negativo")]
+  escribir_tabla(pz, dv, "PZ1_puntajes.tsv")
+  comparar <- function(a, b) { r <- prob_mayor(a, b); list(n_a = sum(!is.na(a)), n_b = sum(!is.na(b)), mediana_a = round(median(a, na.rm = TRUE)),
+    mediana_b = round(median(b, na.rm = TRUE)), A = round(r$A, 3), p = signif(r$p, 3)) }
+  # (1) entre cohortes, por condición: Seo (o la última de --cohortes) contra cada otra
+  ref <- if ("Seo" %in% coh) "Seo" else tail(coh, 1)
+  pz2 <- rbindlist(lapply(c("tumor", "normal"), function(cd) rbindlist(lapply(setdiff(coh, ref), function(o) rbindlist(lapply(puntos, function(pt)
+    c(list(condicion = cd, puntaje = pt, cohorte_a = ref, cohorte_b = o), comparar(pz[cohorte == ref & condicion == cd][[pt]], pz[cohorte == o & condicion == cd][[pt]]))))))))
+  escribir_tabla(pz2, dv, "PZ2_entre_cohortes.tsv")
+  # (1b) tumor contra normal dentro de cada cohorte, pareado
+  pz3 <- rbindlist(lapply(coh, function(co) rbindlist(lapply(puntos, function(pt) {
+    w <- dcast(pz[cohorte == co], paciente ~ condicion, value.var = pt); d <- w$tumor - w$normal
+    list(cohorte = co, puntaje = pt, pares = sum(!is.na(d)), mediana_tumor = round(median(w$tumor, na.rm = TRUE)), mediana_normal = round(median(w$normal, na.rm = TRUE)),
+         mediana_diferencia = round(median(d, na.rm = TRUE)), pares_tumor_mayor = sum(d > 0, na.rm = TRUE),
+         p_wilcoxon_pareado = if (sum(!is.na(d)) >= MIN_GRUPO_R) signif(suppressWarnings(wilcox.test(d)$p.value), 3) else NA_real_) }))))   # 14/12: sin pares con puntaje -> NA
+  escribir_tabla(pz3, dv, "PZ3_tumor_normal.tsv")
+  # (2) falsos negativos contra verdaderos positivos, por cohorte de prueba
+  pz4 <- rbindlist(lapply(unique(na.omit(pz$prueba)), function(co) rbindlist(lapply(puntos, function(pt) {
+    t <- pz[cohorte == co & condicion == "tumor"]
+    c(list(prueba = co, puntaje = pt, comparacion = "falsos negativos - verdaderos positivos"),
+      comparar(t[resultado == "falso negativo"][[pt]], t[resultado == "verdadero positivo"][[pt]])) }))))
+  escribir_tabla(pz4, dv, "PZ4_falsos_negativos.tsv")
+  # (3) Spearman entre probabilidad y puntaje
+  pz5 <- rbindlist(lapply(unique(na.omit(pz$prueba)), function(co) rbindlist(lapply(c("tumor", "normal"), function(cd) rbindlist(lapply(puntos, function(pt) {
+    w <- pz[cohorte == co & condicion == cd]; r <- rho_sp(w$probabilidad, w[[pt]])
+    list(prueba = co, condicion = cd, puntaje = pt, n = r$n, rho = round(r$rho, 3), p = signif(r$p, 3)) }))))))
+  escribir_tabla(pz5, dv, "PZ5_spearman.tsv")
+  # Seo: tumores por sexo y tabaquismo
+  pz6 <- if ("Seo" %in% coh) rbindlist(lapply(c("sexo", "tabaquismo"), function(v) {
+    t <- pz[cohorte == "Seo" & condicion == "tumor" & !is.na(get(v))]; nv <- sort(unique(t[[v]]))
+    if (length(nv) != 2) return(NULL)
+    rbindlist(lapply(puntos, function(pt) c(list(condicion = "tumor", variable = v, comparacion = paste(nv[1], "-", nv[2]), puntaje = pt),
+      comparar(t[get(v) == nv[1]][[pt]], t[get(v) == nv[2]][[pt]])))) })) else data.table()
+  escribir_tabla(pz6, dv, "PZ6_seo_subgrupos.tsv")
+  figs <- character()
+  for (pt in intersect(c("stromal", "immune"), puntos)) {
+    f <- file.path(dv, "figuras", sprintf("cajas_%s.png", pt))
+    r <- tryCatch({ png(f, width = 1400, height = 900, res = 130); op <- par(mar = c(8, 5, 3, 1))
+      pz[, grupo := factor(paste(cohorte, condicion), levels = as.vector(outer(coh, c("normal", "tumor"), paste)))]
+      boxplot(get(pt) ~ grupo, data = pz, las = 2, xlab = "", ylab = paste("Puntaje ESTIMATE", pt), main = sprintf("Puntaje %s por cohorte y condición", pt),
+              col = rep(c("#9ecae1", "#fc9272"), each = length(coh)), cex.axis = 0.8)
+      par(op); dev.off(); "ok" }, error = function(e) { try(dev.off(), silent = TRUE); conditionMessage(e) })
+    figs <- c(figs, sprintf("%s: %s", basename(f), r))
+  }
+  writeLines(c(sprintf("Pureza estimada (ESTIMATE, tidyestimate %s; script 9, modo --pureza); %s", as.character(utils::packageVersion("tidyestimate")), format(Sys.time(), "%Y-%m-%d %H:%M")),
+               "Puntaje estromal e inmune: más alto = más células no tumorales de ese tipo. Descriptivo; sin corrección por comparaciones múltiples.", avisos, "",
+               sprintf("(1) %s contra cada otra cohorte, por condición (A = P(%s > otra)) [PZ2_entre_cohortes.tsv]:", ref, ref), imprimir(pz2), "",
+               "(1b) Tumor contra normal dentro de cada cohorte, pareado [PZ3_tumor_normal.tsv]:", imprimir(pz3), "",
+               "(2) Tumores falsos negativos contra verdaderos positivos del panel principal (ridge) en cada cohorte de prueba (A = P(falso negativo > verdadero positivo)) [PZ4_falsos_negativos.tsv]:",
+               imprimir(pz4), "", "(3) Spearman entre la probabilidad de tumor y cada puntaje [PZ5_spearman.tsv]:", imprimir(pz5), "",
+               "Seo, tumores por sexo y tabaquismo [PZ6_seo_subgrupos.tsv]:", if (nrow(pz6)) imprimir(pz6) else "(no corresponde)", "",
+               "Figuras [figuras/]:", paste0("  ", figs)), file.path(dv, "pureza.txt"))
+  writeLines(capture.output(sessionInfo()), file.path(dv, "sessionInfo_pureza.txt"))
+  aviso("Listo. Informe en %s", file.path(dv, "pureza.txt"))
 }

@@ -1,0 +1,83 @@
+Pureza estimada (ESTIMATE, tidyestimate 1.1.1; script 9, modo --pureza); 2026-12-14 16:18
+Puntaje estromal e inmune: más alto = más células no tumorales de ese tipo. Descriptivo; sin corrección por comparaciones múltiples.
+TCGA-LUAD: 42727 genes con símbolo; 10348 de los genes comunes de ESTIMATE presentes
+CPTAC-3: 42727 genes con símbolo; 10348 de los genes comunes de ESTIMATE presentes
+Seo: 42727 genes con símbolo; 10348 de los genes comunes de ESTIMATE presentes
+
+(1) Seo contra cada otra cohorte, por condición (A = P(Seo > otra)) [PZ2_entre_cohortes.tsv]:
+    condicion  puntaje cohorte_a cohorte_b   n_a   n_b mediana_a mediana_b     A        p
+       <char>   <char>    <char>    <char> <int> <int>     <num>     <num> <num>    <num>
+ 1:     tumor  stromal       Seo TCGA-LUAD    71    51       684       639 0.522 6.82e-01
+ 2:     tumor   immune       Seo TCGA-LUAD    71    51      1496      1160 0.571 1.81e-01
+ 3:     tumor estimate       Seo TCGA-LUAD    71    51      2267      1863 0.552 3.29e-01
+ 4:     tumor  stromal       Seo   CPTAC-3    71   215       684       609 0.499 9.80e-01
+ 5:     tumor   immune       Seo   CPTAC-3    71   215      1496      1004 0.629 1.09e-03
+ 6:     tumor estimate       Seo   CPTAC-3    71   215      2267      1645 0.578 4.99e-02
+ 7:    normal  stromal       Seo TCGA-LUAD    71    51      1256       851 0.788 6.54e-08
+ 8:    normal   immune       Seo TCGA-LUAD    71    51      1965      1926 0.517 7.55e-01
+ 9:    normal estimate       Seo TCGA-LUAD    71    51      3283      2804 0.658 3.04e-03
+10:    normal  stromal       Seo   CPTAC-3    71   215      1256      1145 0.587 2.86e-02
+11:    normal   immune       Seo   CPTAC-3    71   215      1965      1818 0.601 1.11e-02
+12:    normal estimate       Seo   CPTAC-3    71   215      3283      2963 0.611 4.93e-03
+
+(1b) Tumor contra normal dentro de cada cohorte, pareado [PZ3_tumor_normal.tsv]:
+     cohorte  puntaje pares mediana_tumor mediana_normal mediana_diferencia pares_tumor_mayor p_wilcoxon_pareado
+      <char>   <char> <int>         <num>          <num>              <num>             <int>              <num>
+1: TCGA-LUAD  stromal    51           639            851               -343                16           7.52e-04
+2: TCGA-LUAD   immune    51          1160           1926               -712                 5           7.24e-08
+3: TCGA-LUAD estimate    51          1863           2804              -1052                 8           2.59e-07
+4:   CPTAC-3  stromal   215           609           1145               -572                34           1.69e-26
+5:   CPTAC-3   immune   215          1004           1818               -785                19           8.35e-32
+6:   CPTAC-3 estimate   215          1645           2963              -1281                21           3.24e-32
+7:       Seo  stromal    71           684           1256               -558                14           3.79e-09
+8:       Seo   immune    71          1496           1965               -425                16           7.73e-07
+9:       Seo estimate    71          2267           3283               -979                15           1.38e-08
+
+(2) Tumores falsos negativos contra verdaderos positivos del panel principal (ridge) en cada cohorte de prueba (A = P(falso negativo > verdadero positivo)) [PZ4_falsos_negativos.tsv]:
+      prueba  puntaje                             comparacion   n_a   n_b mediana_a mediana_b     A       p
+      <char>   <char>                                  <char> <int> <int>     <num>     <num> <num>   <num>
+1:   CPTAC-3  stromal falsos negativos - verdaderos positivos     3   212       992       583 0.731 0.17100
+2:   CPTAC-3   immune falsos negativos - verdaderos positivos     3   212      1574      1003 0.781 0.09530
+3:   CPTAC-3 estimate falsos negativos - verdaderos positivos     3   212      2672      1637 0.781 0.09530
+4:       Seo  stromal falsos negativos - verdaderos positivos    16    55       965       612 0.691 0.02120
+5:       Seo   immune falsos negativos - verdaderos positivos    16    55      1827      1190 0.739 0.00394
+6:       Seo estimate falsos negativos - verdaderos positivos    16    55      2652      1847 0.725 0.00657
+7: TCGA-LUAD  stromal falsos negativos - verdaderos positivos     2    49       894       595    NA      NA
+8: TCGA-LUAD   immune falsos negativos - verdaderos positivos     2    49      2108      1133    NA      NA
+9: TCGA-LUAD estimate falsos negativos - verdaderos positivos     2    49      3002      1757    NA      NA
+
+(3) Spearman entre la probabilidad de tumor y cada puntaje [PZ5_spearman.tsv]:
+       prueba condicion  puntaje     n    rho        p
+       <char>    <char>   <char> <int>  <num>    <num>
+ 1:   CPTAC-3     tumor  stromal   215 -0.190 5.21e-03
+ 2:   CPTAC-3     tumor   immune   215 -0.304 5.57e-06
+ 3:   CPTAC-3     tumor estimate   215 -0.275 4.44e-05
+ 4:   CPTAC-3    normal  stromal   215  0.220 1.19e-03
+ 5:   CPTAC-3    normal   immune   215  0.413 2.83e-10
+ 6:   CPTAC-3    normal estimate   215  0.430 4.31e-11
+ 7:       Seo     tumor  stromal    71 -0.436 1.46e-04
+ 8:       Seo     tumor   immune    71 -0.515 4.43e-06
+ 9:       Seo     tumor estimate    71 -0.501 8.78e-06
+10:       Seo    normal  stromal    71  0.365 1.73e-03
+11:       Seo    normal   immune    71  0.352 2.58e-03
+12:       Seo    normal estimate    71  0.417 2.93e-04
+13: TCGA-LUAD     tumor  stromal    51 -0.067 6.39e-01
+14: TCGA-LUAD     tumor   immune    51 -0.442 1.17e-03
+15: TCGA-LUAD     tumor estimate    51 -0.273 5.30e-02
+16: TCGA-LUAD    normal  stromal    51  0.067 6.41e-01
+17: TCGA-LUAD    normal   immune    51  0.439 1.26e-03
+18: TCGA-LUAD    normal estimate    51  0.329 1.84e-02
+
+Seo, tumores por sexo y tabaquismo [PZ6_seo_subgrupos.tsv]:
+   condicion   variable        comparacion  puntaje   n_a   n_b mediana_a mediana_b     A     p
+      <char>     <char>             <char>   <char> <int> <int>     <num>     <num> <num> <num>
+1:     tumor       sexo      female - male  stromal    33    38       772       619 0.530 0.674
+2:     tumor       sexo      female - male   immune    33    38      1576      1248 0.530 0.674
+3:     tumor       sexo      female - male estimate    33    38      2327      1887 0.537 0.600
+4:     tumor tabaquismo alguna vez - nunca  stromal    36    32       619       740 0.451 0.495
+5:     tumor tabaquismo alguna vez - nunca   immune    36    32      1248      1597 0.451 0.488
+6:     tumor tabaquismo alguna vez - nunca estimate    36    32      1887      2327 0.445 0.443
+
+Figuras [figuras/]:
+  cajas_stromal.png: ok
+  cajas_immune.png: ok

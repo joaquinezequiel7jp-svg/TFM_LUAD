@@ -1,0 +1,4 @@
+variable	nivel_1	nivel_2	pares_1	pares_2	m	jaccard_observado	jaccard_azar_media	jaccard_azar_min	jaccard_azar_max	repeticiones	p_empirico	nota
+sexo	female	male	33	18	18	0	0	0	0	10	1	""
+tabaquismo	alguna vez	nunca	39	7						0		no se corre: < 10 pares en algún nivel
+estadio	I	II-IV	28	22	22	0	0	0	0	10	1	""

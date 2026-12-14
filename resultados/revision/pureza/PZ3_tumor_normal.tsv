@@ -1,0 +1,10 @@
+cohorte	puntaje	pares	mediana_tumor	mediana_normal	mediana_diferencia	pares_tumor_mayor	p_wilcoxon_pareado
+TCGA-LUAD	stromal	51	639	851	-343	16	0.000752
+TCGA-LUAD	immune	51	1160	1926	-712	5	7.24e-08
+TCGA-LUAD	estimate	51	1863	2804	-1052	8	2.59e-07
+CPTAC-3	stromal	215	609	1145	-572	34	1.69e-26
+CPTAC-3	immune	215	1004	1818	-785	19	8.35e-32
+CPTAC-3	estimate	215	1645	2963	-1281	21	3.24e-32
+Seo	stromal	71	684	1256	-558	14	3.79e-09
+Seo	immune	71	1496	1965	-425	16	7.73e-07
+Seo	estimate	71	2267	3283	-979	15	1.38e-08

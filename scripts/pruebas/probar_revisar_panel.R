@@ -19,6 +19,9 @@
 #   --paneles-subgrupo (2 repeticiones, mínimo 5 pares): termina; sexo con 2 repeticiones y p en (0, 1]; estadio no se corre
 #     (un solo nivel) (12).
 #   --sin-par: termina; sensibilidad en los sin par >= 0,8 y AUC de control en los pares >= 0,9 (14).
+#   --estabilidad (14/12): termina con --solo y después el informe; 3 paneles con genes con efecto, Jaccard en [0, 1] y los genes
+#     del panel entregado en la tabla de frecuencias (16).
+#   --pureza (14/12): termina; puntaje inmune más alto en los falsos negativos armados y Spearman negativo (18).
 # Uso (desde TFM_LUAD): Rscript scripts/pruebas/probar_revisar_panel.R   (tarda unos minutos: --paneles-subgrupo corre S 6 veces)
 # =============================================================================
 suppressPackageStartupMessages(library(data.table))
@@ -151,4 +154,54 @@ sp2 <- leer(dS, "sin_par_A", "SP2_metricas.tsv")
 comprobar("--sin-par: sensibilidad en los sin par >= 0,8 y AUC de control en los pares >= 0,9",
           isTRUE(sp2$sensibilidad_sin_par >= 0.8) && isTRUE(sp2$control_pares_auc >= 0.9), if (nrow(sp2)) sp2)
 
+# ---- --estabilidad (14/12): A y Seo son los mismos datos inventados; 3 repeticiones; primero --solo A y después el informe
+fPrin <- file.path(base, "principal.tsv"); fwrite(data.table(gene = sprintf("g%04d", 1:5)), fPrin, sep = "\t")
+ae <- c("--estabilidad", "--cohortes", "A", "Seo", "--datos", comillas(dD), "--pares", comillas(fP), "--n-panel", "5", "5", "--principal", comillas(fPrin),
+        "--repeticiones", "3", "--salida", comillas(dS))
+s6 <- correr(c(ae, "--solo", "A")); s7 <- correr(ae)
+comprobar("--estabilidad termina sin error (--solo y después el informe)", estado(s6) == 0 && estado(s7) == 0, c(tail(s6, 4), tail(s7, 6)))
+e1 <- leer(dS, "estabilidad_A_Seo", "E1_paneles.tsv"); e3 <- leer(dS, "estabilidad_A_Seo", "E3_jaccard.tsv"); e2 <- leer(dS, "estabilidad_A_Seo", "E2_frecuencia_genes.tsv")
+comprobar("--estabilidad: 3 paneles, >= 80 % de sus genes con efecto (g0001–g0040), Jaccard en [0, 1] y los 5 genes entregados en la tabla de frecuencias",
+          uniqueN(e1$repeticion) == 3 && mean(e1$gene %in% sprintf("g%04d", 1:40)) >= 0.8 && nrow(e3) == 2 && all(e3$media >= 0 & e3$media <= 1) &&
+            all(sprintf("g%04d", 1:5) %in% e2[en_panel_entregado == TRUE, gene]), c(nrow(e1), if (nrow(e3)) e3$media))
+# ---- --pureza (14/12): solo si tidyestimate está instalado. Los genes inventados reciben símbolos: los de la firma inmune
+#   de ESTIMATE para g0501–g0640 y otros genes comunes para el resto. Trampa: en 10 tumores de A (los "impuros") los genes
+#   inmunes se multiplican por 8 y su probabilidad (R7 inventada) queda bajo el umbral -> puntaje inmune más alto en los
+#   falsos negativos (A > 0,8) y Spearman negativo entre probabilidad e inmune en los tumores.
+if (requireNamespace("tidyestimate", quietly = TRUE)) {
+  # 14/12, 13:05: los datos de tidyestimate son "lazydata" (no están en el espacio de nombres); se buscan ahí por contenido
+  ld <- getNamespaceInfo("tidyestimate", "lazydata"); objs <- ls(ld)
+  firmas <- NULL; comunes <- character()
+  for (o in objs) { x <- get(o, envir = ld)
+    if (is.data.frame(x) && "hgnc_symbol" %in% names(x)) comunes <- as.character(x$hgnc_symbol)
+    if (is.null(firmas) && is.data.frame(x) && length(grep("mmune", c(rownames(x), names(x))))) firmas <- x
+    if (is.null(firmas) && is.list(x) && !is.data.frame(x) && length(grep("mmune", names(x)))) firmas <- x }
+  # 14/12, 13:15: gene_sets (141 filas; columnas stromal_signature e immune_signature) es el de las firmas; antes lo pisaba
+  #   (probablemente) un objeto posterior de la lista con "immune" en sus nombres y sin genes; se toma gene_sets por nombre
+  if ("gene_sets" %in% objs) firmas <- get("gene_sets", envir = ld)
+  inm <- if (is.null(firmas)) character() else if (is.data.frame(firmas) && length(grep("mmune", rownames(firmas))))
+    as.character(unlist(firmas[grep("mmune", rownames(firmas)), ])) else if (is.data.frame(firmas)) as.character(firmas[[grep("mmune", names(firmas))[1]]]) else
+    as.character(unlist(firmas[grep("mmune", names(firmas))]))
+  inm <- unique(inm[!is.na(inm) & inm != "" & inm %in% comunes])
+  if (length(inm) < 100 || !length(comunes)) comprobar("--pureza: encontrar las firmas y los genes comunes de tidyestimate", FALSE, c(objs, length(inm), length(comunes))) else {
+    inm <- inm[1:min(140, length(inm))]; ni <- length(inm)
+    relleno <- setdiff(comunes, unlist(firmas))[1:(1100 - ni)]
+    sim <- data.table(gen = genes, simbolo = c(relleno[1:500], inm, relleno[501:(1100 - ni)]))
+    fSim <- file.path(base, "simbolos.tsv"); fwrite(sim, fSim, sep = "\t")
+    imp <- 1:10; cP <- cont; gi <- sprintf("g%04d", 500 + seq_len(ni)); cP[genes %in% gi, arch_t[imp]] <- cP[genes %in% gi, arch_t[imp]] * 8
+    dP <- file.path(base, "datos_pureza"); dir.create(dP); saveRDS(list(conteos = cP), file.path(dP, "conteos_A.rds"))
+    dRP <- file.path(base, "rotacion_pureza"); dir.create(dRP)
+    pr <- c(ifelse(seq_len(n) %in% imp, 0.2, 0.9), rep(0.1, n))
+    fwrite(data.table(paciente = c(pac, pac), archivo = c(arch_t, arch_n), condicion = rep(c("tumor", "normal"), each = n), probabilidad = pr,
+                      umbral = 0.5, cohorte = "A", version = "principal", clasificador = "ridge"), file.path(dRP, "R7_predicciones.tsv"), sep = "\t")
+    fwrite(data.table(cohorte = "A", paciente = paste0("A|", pac), sexo = sexo, edad = 60, tabaquismo = "alguna vez", estadio = "I"),
+           file.path(dRP, "R10_clinica_armonizada.tsv"), sep = "\t")
+    s8 <- correr(c("--pureza", "--cohortes", "A", "--datos", comillas(dP), "--pares", comillas(fP), "--rotaciones", comillas(dRP), "--simbolos", comillas(fSim), "--salida", comillas(dS)))
+    comprobar("--pureza termina sin error", estado(s8) == 0, tail(s8, 8))
+    z4 <- leer(dS, "pureza", "PZ4_falsos_negativos.tsv"); z5 <- leer(dS, "pureza", "PZ5_spearman.tsv")
+    comprobar("--pureza: inmune más alto en los falsos negativos (A > 0,8) y Spearman negativo con la probabilidad en los tumores",
+              isTRUE(z4[puntaje == "immune", A] > 0.8) && isTRUE(z5[condicion == "tumor" & puntaje == "immune", rho] < 0),
+              c(if (nrow(z4)) z4[puntaje == "immune", A], if (nrow(z5)) z5[condicion == "tumor" & puntaje == "immune", rho]))
+  }
+} else comprobar("--pureza: falta instalar tidyestimate (install.packages(\"tidyestimate\"))", FALSE)
 cat(sprintf("\nResumen: %d OK, %d FALLA\n", n_ok, n_falla))

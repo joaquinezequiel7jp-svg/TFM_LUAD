@@ -1,0 +1,71 @@
+Revisión técnica del panel (script 9, partes i y ii): Seo, 71 pares; 2026-12-14 12:37
+Genes de los paneles: 50 (6 paneles); no encontrados en la matriz: ninguno
+
+P1. Variables técnicas alineadas con tumor/normal dentro de los pares: 0 de 6 [T1_P1_variables.tsv]:
+data.table vacía (0 filas y 8 columnas): familia,representante,tipo,pares_evaluables,concordantes,discordantes...
+Ninguna variable alineada: en esta cohorte ningún gen puede ser clasificador técnico.
+
+P2–P4 por gen y variable alineada (BH por cohorte; marcado = P1 + P2 + P3) [T2_marcado.tsv]. Marcados y variación sin marcar:
+(sin pruebas)
+
+(ii) Métricas técnicas: Spearman de d con Δ de la métrica (BH por cohorte sobre gen x métrica; 11 métricas). Informativo, sin marcar [T3_metricas.tsv]. Con q < 0,05:
+                 gene     metrica pares rho_d_delta            p rho_direccion      peso           q agranda
+               <char>      <char> <int>       <num>        <num>         <num>     <num>       <num>  <lgcl>
+1: ENSG00000135604.10 pct_sin_gen    71  -0.5287726 2.134952e-06     0.5287726 0.2013707 0.001174224    TRUE
+
+Resumen por gen [T4_resumen_genes.tsv]:
+Clave <gene>
+                  gene                                        paneles encontrado pasa_filtro_cohorte mediana_d pares_que_separan metricas_asociadas metricas_agrandan
+                <char>                                         <char>     <lgcl>              <lgcl>     <num>             <num>              <int>             <int>
+ 1: ENSG00000022267.19                        rot_Seo; rot_TCGA; TCGA       TRUE                TRUE    -2.807             0.986                  0                 0
+ 2: ENSG00000099953.10                                       rot_TCGA       TRUE                TRUE     3.698             0.958                  0                 0
+ 3:  ENSG00000102683.8                                           TCGA       TRUE                TRUE    -2.245             0.986                  0                 0
+ 4: ENSG00000105974.13                       rot_CPTAC; rot_TCGA; Seo       TRUE                TRUE    -3.073             0.986                  0                 0
+ 5: ENSG00000107742.13                                            Seo       TRUE                TRUE    -2.467             0.958                  0                 0
+ 6: ENSG00000111344.11                                            Seo       TRUE                TRUE     2.068             0.986                  0                 0
+ 7: ENSG00000118322.14                                            Seo       TRUE                TRUE     2.887             0.986                  0                 0
+ 8: ENSG00000118785.14                                            Seo       TRUE                TRUE     4.729             0.986                  0                 0
+ 9: ENSG00000120156.22                                          CPTAC       TRUE                TRUE    -2.206             0.944                  0                 0
+10: ENSG00000131477.11                                        rot_Seo       TRUE                TRUE    -2.036             0.930                  0                 0
+11: ENSG00000135604.10                                  rot_TCGA; Seo       TRUE                TRUE    -2.396             0.986                  1                 1
+12: ENSG00000136160.17                                          CPTAC       TRUE                TRUE    -2.580             0.944                  0                 0
+13: ENSG00000137648.19                                            Seo       TRUE                TRUE     4.623             0.944                  0                 0
+14: ENSG00000140297.13                                            Seo       TRUE                TRUE     3.011             0.944                  0                 0
+15: ENSG00000140600.17                                  rot_TCGA; Seo       TRUE                TRUE    -1.837             0.972                  0                 0
+16: ENSG00000145247.12                                            Seo       TRUE                TRUE     2.022             0.930                  0                 0
+17: ENSG00000150625.16                CPTAC; rot_CPTAC; rot_TCGA; Seo       TRUE                TRUE    -3.507             0.986                  0                 0
+18: ENSG00000157927.17                                            Seo       TRUE                TRUE    -1.901             0.972                  0                 0
+19: ENSG00000158125.10                                            Seo       TRUE                TRUE     2.939             0.915                  0                 0
+20: ENSG00000159307.19                                            Seo       TRUE                TRUE    -2.536             0.972                  0                 0
+21: ENSG00000162367.11                                          CPTAC       TRUE                TRUE    -2.020             0.944                  0                 0
+22: ENSG00000162849.16                                            Seo       TRUE                TRUE     2.539             0.944                  0                 0
+23:  ENSG00000163815.6                                           TCGA       TRUE                TRUE    -3.041             0.958                  0                 0
+24: ENSG00000164035.10                                          CPTAC       TRUE                TRUE    -2.107             0.944                  0                 0
+25: ENSG00000164266.11                                            Seo       TRUE                TRUE     3.916             0.972                  0                 0
+26: ENSG00000165810.17                                          CPTAC       TRUE                TRUE    -2.572             0.930                  0                 0
+27: ENSG00000168309.18                                          CPTAC       TRUE                TRUE    -3.267             0.944                  0                 0
+28: ENSG00000168477.19                                            Seo       TRUE                TRUE    -2.715             0.986                  0                 0
+29: ENSG00000169218.14                                  rot_TCGA; Seo       TRUE                TRUE    -2.282             0.986                  0                 0
+30:  ENSG00000170373.8                                            Seo       TRUE                TRUE     3.151             0.958                  0                 0
+31: ENSG00000173227.14                                            Seo       TRUE                TRUE     2.684             0.972                  0                 0
+32: ENSG00000175832.13                                            Seo       TRUE                TRUE     2.746             0.972                  0                 0
+33: ENSG00000176697.20                                            Seo       TRUE                TRUE    -1.723             0.972                  0                 0
+34: ENSG00000176920.13                                            Seo       TRUE                TRUE     2.415             0.958                  0                 0
+35: ENSG00000179913.11                                            Seo       TRUE                TRUE     3.192             1.000                  0                 0
+36:  ENSG00000179914.5                                            Seo       TRUE                TRUE    -2.764             0.915                  0                 0
+37:  ENSG00000180440.4       CPTAC; rot_CPTAC; rot_Seo; rot_TCGA; Seo       TRUE                TRUE    -3.150             0.986                  0                 0
+38: ENSG00000183010.17 CPTAC; rot_CPTAC; rot_Seo; rot_TCGA; Seo; TCGA       TRUE                TRUE     2.420             0.958                  0                 0
+39: ENSG00000183287.14                                            Seo       TRUE                TRUE    -2.902             0.972                  0                 0
+40: ENSG00000186994.11                                  rot_TCGA; Seo       TRUE                TRUE    -2.483             0.972                  0                 0
+41: ENSG00000189129.14                                            Seo       TRUE                TRUE    -2.059             1.000                  0                 0
+42: ENSG00000204305.14                                 CPTAC; rot_Seo       TRUE                TRUE    -3.949             0.972                  0                 0
+43:  ENSG00000226252.1                                          CPTAC       TRUE                TRUE    -1.148             0.958                  0                 0
+44:  ENSG00000227051.7                                            Seo       TRUE                TRUE    -2.179             0.986                  0                 0
+45:  ENSG00000243566.7                 rot_CPTAC; rot_TCGA; Seo; TCGA       TRUE                TRUE    -3.397             0.972                  0                 0
+46:  ENSG00000248551.1                                          CPTAC       TRUE                TRUE    -1.007             0.944                  0                 0
+47:  ENSG00000261143.1                                       rot_TCGA       TRUE                TRUE    -3.677             0.986                  0                 0
+48:  ENSG00000262406.3                                            Seo       TRUE                TRUE     3.191             0.958                  0                 0
+49:  ENSG00000272620.2                                            Seo       TRUE                TRUE     3.731             0.944                  0                 0
+50:  ENSG00000281406.2                                            Seo       TRUE                TRUE     2.438             0.944                  0                 0
+                  gene                                        paneles encontrado pasa_filtro_cohorte mediana_d pares_que_separan metricas_asociadas metricas_agrandan
+                <char>                                         <char>     <lgcl>              <lgcl>     <num>             <num>              <int>             <int>

@@ -1,0 +1,7 @@
+condicion	variable	comparacion	puntaje	n_a	n_b	mediana_a	mediana_b	A	p
+tumor	sexo	female - male	stromal	33	38	772	619	0.53	0.674
+tumor	sexo	female - male	immune	33	38	1576	1248	0.53	0.674
+tumor	sexo	female - male	estimate	33	38	2327	1887	0.537	0.6
+tumor	tabaquismo	alguna vez - nunca	stromal	36	32	619	740	0.451	0.495
+tumor	tabaquismo	alguna vez - nunca	immune	36	32	1248	1597	0.451	0.488
+tumor	tabaquismo	alguna vez - nunca	estimate	36	32	1887	2327	0.445	0.443

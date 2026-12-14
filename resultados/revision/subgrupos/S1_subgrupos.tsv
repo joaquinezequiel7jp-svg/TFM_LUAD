@@ -1,0 +1,289 @@
+prueba	version	clasificador	variable	nivel	pacientes	metrica	valor	ic_inf	ic_sup
+Seo	principal	ridge	sexo	female	33	auc	0.9614	0.9036	0.9982
+Seo	principal	ridge	sexo	female	33	sensibilidad	0.6364	0.4848	0.7879
+Seo	principal	ridge	sexo	female	33	especificidad	1	1	1
+Seo	principal	ridge	sexo	male	38	auc	1	1	1
+Seo	principal	ridge	sexo	male	38	sensibilidad	0.8947	0.7895	0.9737
+Seo	principal	ridge	sexo	male	38	especificidad	1	1	1
+Seo	principal	ridge	tabaquismo	alguna vez	36	auc	0.9961	0.9861	1
+Seo	principal	ridge	tabaquismo	alguna vez	36	sensibilidad	0.8889	0.7778	0.9722
+Seo	principal	ridge	tabaquismo	alguna vez	36	especificidad	1	1	1
+Seo	principal	ridge	tabaquismo	nunca	32	auc	0.9648	0.9062	1
+Seo	principal	ridge	tabaquismo	nunca	32	sensibilidad	0.6562	0.4688	0.8125
+Seo	principal	ridge	tabaquismo	nunca	32	especificidad	1	1	1
+Seo	principal	ridge	estadio	I	47	auc	0.9769	0.9389	0.9986
+Seo	principal	ridge	estadio	I	47	sensibilidad	0.7234	0.5957	0.8511
+Seo	principal	ridge	estadio	I	47	especificidad	1	1	1
+Seo	principal	ridge	estadio	II-IV	22	auc	1	1	1
+Seo	principal	ridge	estadio	II-IV	22	sensibilidad	0.8636	0.7261	1
+Seo	principal	ridge	estadio	II-IV	22	especificidad	1	1	1
+Seo	principal	ridge	edad	< 65	33	auc	1	1	1
+Seo	principal	ridge	edad	< 65	33	sensibilidad	0.8485	0.7273	0.9697
+Seo	principal	ridge	edad	< 65	33	especificidad	1	1	1
+Seo	principal	ridge	edad	>= 65	38	auc	0.9647	0.91	0.9979
+Seo	principal	ridge	edad	>= 65	38	sensibilidad	0.7105	0.5789	0.8421
+Seo	principal	ridge	edad	>= 65	38	especificidad	1	1	1
+Seo	principal	random_forest	sexo	female	33	auc	0.9679	0.91	1
+Seo	principal	random_forest	sexo	female	33	sensibilidad	0.7273	0.5758	0.8788
+Seo	principal	random_forest	sexo	female	33	especificidad	1	1	1
+Seo	principal	random_forest	sexo	male	38	auc	1	1	1
+Seo	principal	random_forest	sexo	male	38	sensibilidad	0.8421	0.7105	0.9474
+Seo	principal	random_forest	sexo	male	38	especificidad	1	1	1
+Seo	principal	random_forest	tabaquismo	alguna vez	36	auc	0.9969	0.9884	1
+Seo	principal	random_forest	tabaquismo	alguna vez	36	sensibilidad	0.8333	0.6944	0.9444
+Seo	principal	random_forest	tabaquismo	alguna vez	36	especificidad	1	1	1
+Seo	principal	random_forest	tabaquismo	nunca	32	auc	0.9692	0.9121	1
+Seo	principal	random_forest	tabaquismo	nunca	32	sensibilidad	0.75	0.5938	0.875
+Seo	principal	random_forest	tabaquismo	nunca	32	especificidad	1	1	1
+Seo	principal	random_forest	estadio	I	47	auc	0.9776	0.9416	0.9986
+Seo	principal	random_forest	estadio	I	47	sensibilidad	0.766	0.6383	0.8723
+Seo	principal	random_forest	estadio	I	47	especificidad	1	1	1
+Seo	principal	random_forest	estadio	II-IV	22	auc	0.9979	0.9876	1
+Seo	principal	random_forest	estadio	II-IV	22	sensibilidad	0.8182	0.6364	0.9545
+Seo	principal	random_forest	estadio	II-IV	22	especificidad	1	1	1
+Seo	principal	random_forest	edad	< 65	33	auc	1	1	1
+Seo	principal	random_forest	edad	< 65	33	sensibilidad	0.8182	0.6667	0.9394
+Seo	principal	random_forest	edad	< 65	33	especificidad	1	1	1
+Seo	principal	random_forest	edad	>= 65	38	auc	0.9633	0.9058	0.9958
+Seo	principal	random_forest	edad	>= 65	38	sensibilidad	0.7632	0.6316	0.8947
+Seo	principal	random_forest	edad	>= 65	38	especificidad	1	1	1
+Seo	secundaria	ridge	sexo	female	33	auc	0.9614	0.9036	0.9982
+Seo	secundaria	ridge	sexo	female	33	sensibilidad	0.6364	0.4848	0.7879
+Seo	secundaria	ridge	sexo	female	33	especificidad	1	1	1
+Seo	secundaria	ridge	sexo	male	38	auc	1	1	1
+Seo	secundaria	ridge	sexo	male	38	sensibilidad	0.8947	0.7895	0.9737
+Seo	secundaria	ridge	sexo	male	38	especificidad	1	1	1
+Seo	secundaria	ridge	tabaquismo	alguna vez	36	auc	0.9961	0.9861	1
+Seo	secundaria	ridge	tabaquismo	alguna vez	36	sensibilidad	0.8889	0.7778	0.9722
+Seo	secundaria	ridge	tabaquismo	alguna vez	36	especificidad	1	1	1
+Seo	secundaria	ridge	tabaquismo	nunca	32	auc	0.9648	0.9062	1
+Seo	secundaria	ridge	tabaquismo	nunca	32	sensibilidad	0.6562	0.4688	0.8125
+Seo	secundaria	ridge	tabaquismo	nunca	32	especificidad	1	1	1
+Seo	secundaria	ridge	estadio	I	47	auc	0.9769	0.9389	0.9986
+Seo	secundaria	ridge	estadio	I	47	sensibilidad	0.7234	0.5957	0.8511
+Seo	secundaria	ridge	estadio	I	47	especificidad	1	1	1
+Seo	secundaria	ridge	estadio	II-IV	22	auc	1	1	1
+Seo	secundaria	ridge	estadio	II-IV	22	sensibilidad	0.8636	0.7261	1
+Seo	secundaria	ridge	estadio	II-IV	22	especificidad	1	1	1
+Seo	secundaria	ridge	edad	< 65	33	auc	1	1	1
+Seo	secundaria	ridge	edad	< 65	33	sensibilidad	0.8485	0.7273	0.9697
+Seo	secundaria	ridge	edad	< 65	33	especificidad	1	1	1
+Seo	secundaria	ridge	edad	>= 65	38	auc	0.9647	0.91	0.9979
+Seo	secundaria	ridge	edad	>= 65	38	sensibilidad	0.7105	0.5789	0.8421
+Seo	secundaria	ridge	edad	>= 65	38	especificidad	1	1	1
+Seo	secundaria	random_forest	sexo	female	33	auc	0.9679	0.91	1
+Seo	secundaria	random_forest	sexo	female	33	sensibilidad	0.7273	0.5758	0.8788
+Seo	secundaria	random_forest	sexo	female	33	especificidad	1	1	1
+Seo	secundaria	random_forest	sexo	male	38	auc	1	1	1
+Seo	secundaria	random_forest	sexo	male	38	sensibilidad	0.8421	0.7105	0.9474
+Seo	secundaria	random_forest	sexo	male	38	especificidad	1	1	1
+Seo	secundaria	random_forest	tabaquismo	alguna vez	36	auc	0.9969	0.9884	1
+Seo	secundaria	random_forest	tabaquismo	alguna vez	36	sensibilidad	0.8333	0.6944	0.9444
+Seo	secundaria	random_forest	tabaquismo	alguna vez	36	especificidad	1	1	1
+Seo	secundaria	random_forest	tabaquismo	nunca	32	auc	0.9692	0.9121	1
+Seo	secundaria	random_forest	tabaquismo	nunca	32	sensibilidad	0.75	0.5938	0.875
+Seo	secundaria	random_forest	tabaquismo	nunca	32	especificidad	1	1	1
+Seo	secundaria	random_forest	estadio	I	47	auc	0.9776	0.9416	0.9986
+Seo	secundaria	random_forest	estadio	I	47	sensibilidad	0.766	0.6383	0.8723
+Seo	secundaria	random_forest	estadio	I	47	especificidad	1	1	1
+Seo	secundaria	random_forest	estadio	II-IV	22	auc	0.9979	0.9876	1
+Seo	secundaria	random_forest	estadio	II-IV	22	sensibilidad	0.8182	0.6364	0.9545
+Seo	secundaria	random_forest	estadio	II-IV	22	especificidad	1	1	1
+Seo	secundaria	random_forest	edad	< 65	33	auc	1	1	1
+Seo	secundaria	random_forest	edad	< 65	33	sensibilidad	0.8182	0.6667	0.9394
+Seo	secundaria	random_forest	edad	< 65	33	especificidad	1	1	1
+Seo	secundaria	random_forest	edad	>= 65	38	auc	0.9633	0.9058	0.9958
+Seo	secundaria	random_forest	edad	>= 65	38	sensibilidad	0.7632	0.6316	0.8947
+Seo	secundaria	random_forest	edad	>= 65	38	especificidad	1	1	1
+CPTAC-3	principal	ridge	sexo	female	82	auc	0.9984	0.9943	1
+CPTAC-3	principal	ridge	sexo	female	82	sensibilidad	0.9756	0.939	1
+CPTAC-3	principal	ridge	sexo	female	82	especificidad	0.9756	0.939	1
+CPTAC-3	principal	ridge	sexo	male	133	auc	1	1	1
+CPTAC-3	principal	ridge	sexo	male	133	sensibilidad	0.9925	0.9774	1
+CPTAC-3	principal	ridge	sexo	male	133	especificidad	1	1	1
+CPTAC-3	principal	ridge	tabaquismo	alguna vez	128	auc	0.9998	0.9989	1
+CPTAC-3	principal	ridge	tabaquismo	alguna vez	128	sensibilidad	0.9844	0.9609	1
+CPTAC-3	principal	ridge	tabaquismo	alguna vez	128	especificidad	0.9922	0.9766	1
+CPTAC-3	principal	ridge	tabaquismo	nunca	80	auc	1	1	1
+CPTAC-3	principal	ridge	tabaquismo	nunca	80	sensibilidad	0.9875	0.9625	1
+CPTAC-3	principal	ridge	tabaquismo	nunca	80	especificidad	1	1	1
+CPTAC-3	principal	ridge	estadio	I	114	auc	0.9997	0.9988	1
+CPTAC-3	principal	ridge	estadio	I	114	sensibilidad	0.9825	0.9561	1
+CPTAC-3	principal	ridge	estadio	I	114	especificidad	0.9912	0.9649	1
+CPTAC-3	principal	ridge	estadio	II-IV	98	auc	0.9996	0.9983	1
+CPTAC-3	principal	ridge	estadio	II-IV	98	sensibilidad	0.9898	0.9694	1
+CPTAC-3	principal	ridge	estadio	II-IV	98	especificidad	0.9898	0.9694	1
+CPTAC-3	principal	ridge	edad	< 65	112	auc	0.9995	0.9982	1
+CPTAC-3	principal	ridge	edad	< 65	112	sensibilidad	0.9911	0.9732	1
+CPTAC-3	principal	ridge	edad	< 65	112	especificidad	0.9821	0.9554	1
+CPTAC-3	principal	ridge	edad	>= 65	100	auc	1	1	1
+CPTAC-3	principal	ridge	edad	>= 65	100	sensibilidad	0.98	0.95	1
+CPTAC-3	principal	ridge	edad	>= 65	100	especificidad	1	1	1
+CPTAC-3	principal	random_forest	sexo	female	82	auc	0.9984	0.9948	1
+CPTAC-3	principal	random_forest	sexo	female	82	sensibilidad	0.9756	0.939	1
+CPTAC-3	principal	random_forest	sexo	female	82	especificidad	0.9756	0.939	1
+CPTAC-3	principal	random_forest	sexo	male	133	auc	1	1	1
+CPTAC-3	principal	random_forest	sexo	male	133	sensibilidad	0.9925	0.9774	1
+CPTAC-3	principal	random_forest	sexo	male	133	especificidad	1	1	1
+CPTAC-3	principal	random_forest	tabaquismo	alguna vez	128	auc	0.9996	0.9985	1
+CPTAC-3	principal	random_forest	tabaquismo	alguna vez	128	sensibilidad	0.9844	0.9609	1
+CPTAC-3	principal	random_forest	tabaquismo	alguna vez	128	especificidad	0.9922	0.9766	1
+CPTAC-3	principal	random_forest	tabaquismo	nunca	80	auc	1	1	1
+CPTAC-3	principal	random_forest	tabaquismo	nunca	80	sensibilidad	0.9875	0.9625	1
+CPTAC-3	principal	random_forest	tabaquismo	nunca	80	especificidad	1	1	1
+CPTAC-3	principal	random_forest	estadio	I	114	auc	0.9996	0.9984	1
+CPTAC-3	principal	random_forest	estadio	I	114	sensibilidad	0.9737	0.9386	1
+CPTAC-3	principal	random_forest	estadio	I	114	especificidad	0.9912	0.9649	1
+CPTAC-3	principal	random_forest	estadio	II-IV	98	auc	0.9986	0.995	1
+CPTAC-3	principal	random_forest	estadio	II-IV	98	sensibilidad	1	1	1
+CPTAC-3	principal	random_forest	estadio	II-IV	98	especificidad	0.9898	0.9694	1
+CPTAC-3	principal	random_forest	edad	< 65	112	auc	0.9991	0.9968	1
+CPTAC-3	principal	random_forest	edad	< 65	112	sensibilidad	1	1	1
+CPTAC-3	principal	random_forest	edad	< 65	112	especificidad	0.9821	0.9554	1
+CPTAC-3	principal	random_forest	edad	>= 65	100	auc	1	1	1
+CPTAC-3	principal	random_forest	edad	>= 65	100	sensibilidad	0.97	0.93	1
+CPTAC-3	principal	random_forest	edad	>= 65	100	especificidad	1	1	1
+CPTAC-3	secundaria	ridge	sexo	female	82	auc	0.9984	0.9943	1
+CPTAC-3	secundaria	ridge	sexo	female	82	sensibilidad	0.9756	0.939	1
+CPTAC-3	secundaria	ridge	sexo	female	82	especificidad	0.9756	0.939	1
+CPTAC-3	secundaria	ridge	sexo	male	133	auc	1	1	1
+CPTAC-3	secundaria	ridge	sexo	male	133	sensibilidad	0.9925	0.9774	1
+CPTAC-3	secundaria	ridge	sexo	male	133	especificidad	1	1	1
+CPTAC-3	secundaria	ridge	tabaquismo	alguna vez	128	auc	0.9998	0.9989	1
+CPTAC-3	secundaria	ridge	tabaquismo	alguna vez	128	sensibilidad	0.9844	0.9609	1
+CPTAC-3	secundaria	ridge	tabaquismo	alguna vez	128	especificidad	0.9922	0.9766	1
+CPTAC-3	secundaria	ridge	tabaquismo	nunca	80	auc	1	1	1
+CPTAC-3	secundaria	ridge	tabaquismo	nunca	80	sensibilidad	0.9875	0.9625	1
+CPTAC-3	secundaria	ridge	tabaquismo	nunca	80	especificidad	1	1	1
+CPTAC-3	secundaria	ridge	estadio	I	114	auc	0.9997	0.9988	1
+CPTAC-3	secundaria	ridge	estadio	I	114	sensibilidad	0.9825	0.9561	1
+CPTAC-3	secundaria	ridge	estadio	I	114	especificidad	0.9912	0.9649	1
+CPTAC-3	secundaria	ridge	estadio	II-IV	98	auc	0.9996	0.9983	1
+CPTAC-3	secundaria	ridge	estadio	II-IV	98	sensibilidad	0.9898	0.9694	1
+CPTAC-3	secundaria	ridge	estadio	II-IV	98	especificidad	0.9898	0.9694	1
+CPTAC-3	secundaria	ridge	edad	< 65	112	auc	0.9995	0.9982	1
+CPTAC-3	secundaria	ridge	edad	< 65	112	sensibilidad	0.9911	0.9732	1
+CPTAC-3	secundaria	ridge	edad	< 65	112	especificidad	0.9821	0.9554	1
+CPTAC-3	secundaria	ridge	edad	>= 65	100	auc	1	1	1
+CPTAC-3	secundaria	ridge	edad	>= 65	100	sensibilidad	0.98	0.95	1
+CPTAC-3	secundaria	ridge	edad	>= 65	100	especificidad	1	1	1
+CPTAC-3	secundaria	random_forest	sexo	female	82	auc	0.9984	0.9948	1
+CPTAC-3	secundaria	random_forest	sexo	female	82	sensibilidad	0.9756	0.939	1
+CPTAC-3	secundaria	random_forest	sexo	female	82	especificidad	0.9756	0.939	1
+CPTAC-3	secundaria	random_forest	sexo	male	133	auc	1	1	1
+CPTAC-3	secundaria	random_forest	sexo	male	133	sensibilidad	0.9925	0.9774	1
+CPTAC-3	secundaria	random_forest	sexo	male	133	especificidad	1	1	1
+CPTAC-3	secundaria	random_forest	tabaquismo	alguna vez	128	auc	0.9996	0.9985	1
+CPTAC-3	secundaria	random_forest	tabaquismo	alguna vez	128	sensibilidad	0.9844	0.9609	1
+CPTAC-3	secundaria	random_forest	tabaquismo	alguna vez	128	especificidad	0.9922	0.9766	1
+CPTAC-3	secundaria	random_forest	tabaquismo	nunca	80	auc	1	1	1
+CPTAC-3	secundaria	random_forest	tabaquismo	nunca	80	sensibilidad	0.9875	0.9625	1
+CPTAC-3	secundaria	random_forest	tabaquismo	nunca	80	especificidad	1	1	1
+CPTAC-3	secundaria	random_forest	estadio	I	114	auc	0.9996	0.9984	1
+CPTAC-3	secundaria	random_forest	estadio	I	114	sensibilidad	0.9737	0.9386	1
+CPTAC-3	secundaria	random_forest	estadio	I	114	especificidad	0.9912	0.9649	1
+CPTAC-3	secundaria	random_forest	estadio	II-IV	98	auc	0.9986	0.995	1
+CPTAC-3	secundaria	random_forest	estadio	II-IV	98	sensibilidad	1	1	1
+CPTAC-3	secundaria	random_forest	estadio	II-IV	98	especificidad	0.9898	0.9694	1
+CPTAC-3	secundaria	random_forest	edad	< 65	112	auc	0.9991	0.9968	1
+CPTAC-3	secundaria	random_forest	edad	< 65	112	sensibilidad	1	1	1
+CPTAC-3	secundaria	random_forest	edad	< 65	112	especificidad	0.9821	0.9554	1
+CPTAC-3	secundaria	random_forest	edad	>= 65	100	auc	1	1	1
+CPTAC-3	secundaria	random_forest	edad	>= 65	100	sensibilidad	0.97	0.93	1
+CPTAC-3	secundaria	random_forest	edad	>= 65	100	especificidad	1	1	1
+TCGA-LUAD	principal	ridge	sexo	female	33	auc	1	1	1
+TCGA-LUAD	principal	ridge	sexo	female	33	sensibilidad	0.9697	0.9091	1
+TCGA-LUAD	principal	ridge	sexo	female	33	especificidad	1	1	1
+TCGA-LUAD	principal	ridge	sexo	male	18	auc	1	1	1
+TCGA-LUAD	principal	ridge	sexo	male	18	sensibilidad	0.9444	0.8333	1
+TCGA-LUAD	principal	ridge	sexo	male	18	especificidad	1	1	1
+TCGA-LUAD	principal	ridge	tabaquismo	alguna vez	39	auc	1	1	1
+TCGA-LUAD	principal	ridge	tabaquismo	alguna vez	39	sensibilidad	0.9487	0.8718	1
+TCGA-LUAD	principal	ridge	tabaquismo	alguna vez	39	especificidad	1	1	1
+TCGA-LUAD	principal	ridge	tabaquismo	nunca	7	auc	1	1	1
+TCGA-LUAD	principal	ridge	tabaquismo	nunca	7	sensibilidad	1	1	1
+TCGA-LUAD	principal	ridge	tabaquismo	nunca	7	especificidad	1	1	1
+TCGA-LUAD	principal	ridge	estadio	I	28	auc	1	1	1
+TCGA-LUAD	principal	ridge	estadio	I	28	sensibilidad	0.9643	0.8929	1
+TCGA-LUAD	principal	ridge	estadio	I	28	especificidad	1	1	1
+TCGA-LUAD	principal	ridge	estadio	II-IV	22	auc	1	1	1
+TCGA-LUAD	principal	ridge	estadio	II-IV	22	sensibilidad	1	1	1
+TCGA-LUAD	principal	ridge	estadio	II-IV	22	especificidad	1	1	1
+TCGA-LUAD	principal	ridge	edad	< 65	19	auc	1	1	1
+TCGA-LUAD	principal	ridge	edad	< 65	19	sensibilidad	0.8947	0.7368	1
+TCGA-LUAD	principal	ridge	edad	< 65	19	especificidad	1	1	1
+TCGA-LUAD	principal	ridge	edad	>= 65	26	auc	1	1	1
+TCGA-LUAD	principal	ridge	edad	>= 65	26	sensibilidad	1	1	1
+TCGA-LUAD	principal	ridge	edad	>= 65	26	especificidad	1	1	1
+TCGA-LUAD	principal	random_forest	sexo	female	33	auc	1	1	1
+TCGA-LUAD	principal	random_forest	sexo	female	33	sensibilidad	0.9697	0.9091	1
+TCGA-LUAD	principal	random_forest	sexo	female	33	especificidad	1	1	1
+TCGA-LUAD	principal	random_forest	sexo	male	18	auc	1	1	1
+TCGA-LUAD	principal	random_forest	sexo	male	18	sensibilidad	0.9444	0.8333	1
+TCGA-LUAD	principal	random_forest	sexo	male	18	especificidad	1	1	1
+TCGA-LUAD	principal	random_forest	tabaquismo	alguna vez	39	auc	1	1	1
+TCGA-LUAD	principal	random_forest	tabaquismo	alguna vez	39	sensibilidad	0.9487	0.8718	1
+TCGA-LUAD	principal	random_forest	tabaquismo	alguna vez	39	especificidad	1	1	1
+TCGA-LUAD	principal	random_forest	tabaquismo	nunca	7	auc	1	1	1
+TCGA-LUAD	principal	random_forest	tabaquismo	nunca	7	sensibilidad	1	1	1
+TCGA-LUAD	principal	random_forest	tabaquismo	nunca	7	especificidad	1	1	1
+TCGA-LUAD	principal	random_forest	estadio	I	28	auc	1	1	1
+TCGA-LUAD	principal	random_forest	estadio	I	28	sensibilidad	0.9286	0.8214	1
+TCGA-LUAD	principal	random_forest	estadio	I	28	especificidad	1	1	1
+TCGA-LUAD	principal	random_forest	estadio	II-IV	22	auc	1	1	1
+TCGA-LUAD	principal	random_forest	estadio	II-IV	22	sensibilidad	1	1	1
+TCGA-LUAD	principal	random_forest	estadio	II-IV	22	especificidad	1	1	1
+TCGA-LUAD	principal	random_forest	edad	< 65	19	auc	1	1	1
+TCGA-LUAD	principal	random_forest	edad	< 65	19	sensibilidad	0.9474	0.8421	1
+TCGA-LUAD	principal	random_forest	edad	< 65	19	especificidad	1	1	1
+TCGA-LUAD	principal	random_forest	edad	>= 65	26	auc	1	1	1
+TCGA-LUAD	principal	random_forest	edad	>= 65	26	sensibilidad	0.9615	0.8846	1
+TCGA-LUAD	principal	random_forest	edad	>= 65	26	especificidad	1	1	1
+TCGA-LUAD	secundaria	ridge	sexo	female	33	auc	1	1	1
+TCGA-LUAD	secundaria	ridge	sexo	female	33	sensibilidad	0.9697	0.9091	1
+TCGA-LUAD	secundaria	ridge	sexo	female	33	especificidad	1	1	1
+TCGA-LUAD	secundaria	ridge	sexo	male	18	auc	1	1	1
+TCGA-LUAD	secundaria	ridge	sexo	male	18	sensibilidad	0.9444	0.8333	1
+TCGA-LUAD	secundaria	ridge	sexo	male	18	especificidad	1	1	1
+TCGA-LUAD	secundaria	ridge	tabaquismo	alguna vez	39	auc	1	1	1
+TCGA-LUAD	secundaria	ridge	tabaquismo	alguna vez	39	sensibilidad	0.9487	0.8718	1
+TCGA-LUAD	secundaria	ridge	tabaquismo	alguna vez	39	especificidad	1	1	1
+TCGA-LUAD	secundaria	ridge	tabaquismo	nunca	7	auc	1	1	1
+TCGA-LUAD	secundaria	ridge	tabaquismo	nunca	7	sensibilidad	1	1	1
+TCGA-LUAD	secundaria	ridge	tabaquismo	nunca	7	especificidad	1	1	1
+TCGA-LUAD	secundaria	ridge	estadio	I	28	auc	1	1	1
+TCGA-LUAD	secundaria	ridge	estadio	I	28	sensibilidad	0.9643	0.8929	1
+TCGA-LUAD	secundaria	ridge	estadio	I	28	especificidad	1	1	1
+TCGA-LUAD	secundaria	ridge	estadio	II-IV	22	auc	1	1	1
+TCGA-LUAD	secundaria	ridge	estadio	II-IV	22	sensibilidad	1	1	1
+TCGA-LUAD	secundaria	ridge	estadio	II-IV	22	especificidad	1	1	1
+TCGA-LUAD	secundaria	ridge	edad	< 65	19	auc	1	1	1
+TCGA-LUAD	secundaria	ridge	edad	< 65	19	sensibilidad	0.8947	0.7368	1
+TCGA-LUAD	secundaria	ridge	edad	< 65	19	especificidad	1	1	1
+TCGA-LUAD	secundaria	ridge	edad	>= 65	26	auc	1	1	1
+TCGA-LUAD	secundaria	ridge	edad	>= 65	26	sensibilidad	1	1	1
+TCGA-LUAD	secundaria	ridge	edad	>= 65	26	especificidad	1	1	1
+TCGA-LUAD	secundaria	random_forest	sexo	female	33	auc	1	1	1
+TCGA-LUAD	secundaria	random_forest	sexo	female	33	sensibilidad	0.9697	0.9091	1
+TCGA-LUAD	secundaria	random_forest	sexo	female	33	especificidad	1	1	1
+TCGA-LUAD	secundaria	random_forest	sexo	male	18	auc	1	1	1
+TCGA-LUAD	secundaria	random_forest	sexo	male	18	sensibilidad	0.9444	0.8333	1
+TCGA-LUAD	secundaria	random_forest	sexo	male	18	especificidad	1	1	1
+TCGA-LUAD	secundaria	random_forest	tabaquismo	alguna vez	39	auc	1	1	1
+TCGA-LUAD	secundaria	random_forest	tabaquismo	alguna vez	39	sensibilidad	0.9487	0.8718	1
+TCGA-LUAD	secundaria	random_forest	tabaquismo	alguna vez	39	especificidad	1	1	1
+TCGA-LUAD	secundaria	random_forest	tabaquismo	nunca	7	auc	1	1	1
+TCGA-LUAD	secundaria	random_forest	tabaquismo	nunca	7	sensibilidad	1	1	1
+TCGA-LUAD	secundaria	random_forest	tabaquismo	nunca	7	especificidad	1	1	1
+TCGA-LUAD	secundaria	random_forest	estadio	I	28	auc	1	1	1
+TCGA-LUAD	secundaria	random_forest	estadio	I	28	sensibilidad	0.9286	0.8214	1
+TCGA-LUAD	secundaria	random_forest	estadio	I	28	especificidad	1	1	1
+TCGA-LUAD	secundaria	random_forest	estadio	II-IV	22	auc	1	1	1
+TCGA-LUAD	secundaria	random_forest	estadio	II-IV	22	sensibilidad	1	1	1
+TCGA-LUAD	secundaria	random_forest	estadio	II-IV	22	especificidad	1	1	1
+TCGA-LUAD	secundaria	random_forest	edad	< 65	19	auc	1	1	1
+TCGA-LUAD	secundaria	random_forest	edad	< 65	19	sensibilidad	0.9474	0.8421	1
+TCGA-LUAD	secundaria	random_forest	edad	< 65	19	especificidad	1	1	1
+TCGA-LUAD	secundaria	random_forest	edad	>= 65	26	auc	1	1	1
+TCGA-LUAD	secundaria	random_forest	edad	>= 65	26	sensibilidad	0.9615	0.8846	1
+TCGA-LUAD	secundaria	random_forest	edad	>= 65	26	especificidad	1	1	1

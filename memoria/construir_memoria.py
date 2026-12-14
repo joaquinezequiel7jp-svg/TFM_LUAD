@@ -30,6 +30,13 @@ for l in texto.split('\n'):
     if not l.strip(): continue
     m = re.match(r'^(#{1,3}) (.*)', l)
     if m: bloques.append({'t': 'h' + str(len(m.group(1))), 'x': m.group(2)}); continue
+    if l.startswith('|'):
+        celdas = [c.strip() for c in l.strip().strip('|').split('|')]
+        if all(re.fullmatch(r'-+', c) for c in celdas): continue
+        if bloques and bloques[-1]['t'] == 'tabla': bloques[-1]['filas'].append(celdas)
+        else: bloques.append({'t': 'tabla', 'filas': [celdas]})
+        continue
+    if re.match(r'^(Tabla|Figura) \d+\.', l): bloques.append({'t': 'leyenda', 'x': l}); continue
     m = re.match(r'^- (.*)', l)
     if m: bloques.append({'t': 'li', 'x': m.group(1)}); continue
     m = re.match(r'^(\d+)\. (.*)', l)

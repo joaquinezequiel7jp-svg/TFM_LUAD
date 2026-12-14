@@ -1,0 +1,10 @@
+prueba	puntaje	comparacion	n_a	n_b	mediana_a	mediana_b	A	p
+CPTAC-3	stromal	falsos negativos - verdaderos positivos	3	212	992	583	0.731	0.171
+CPTAC-3	immune	falsos negativos - verdaderos positivos	3	212	1574	1003	0.781	0.0953
+CPTAC-3	estimate	falsos negativos - verdaderos positivos	3	212	2672	1637	0.781	0.0953
+Seo	stromal	falsos negativos - verdaderos positivos	16	55	965	612	0.691	0.0212
+Seo	immune	falsos negativos - verdaderos positivos	16	55	1827	1190	0.739	0.00394
+Seo	estimate	falsos negativos - verdaderos positivos	16	55	2652	1847	0.725	0.00657
+TCGA-LUAD	stromal	falsos negativos - verdaderos positivos	2	49	894	595		
+TCGA-LUAD	immune	falsos negativos - verdaderos positivos	2	49	2108	1133		
+TCGA-LUAD	estimate	falsos negativos - verdaderos positivos	2	49	3002	1757		

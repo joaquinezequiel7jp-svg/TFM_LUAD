@@ -561,6 +561,7 @@ Estado: **D** = decidido por el usuario, **P** = propuesta (falta decidir), **A*
 
 ### 13.5 Robustez del panel según la clínica (P)
 - **Paneles por subgrupo:** S aplicado solo a mujeres y solo a varones (submuestreados al mismo tamaño); Jaccard entre ambos paneles comparado con el Jaccard entre mitades al azar del mismo tamaño (referencia nula). Igual para tabaquismo y estadio.
+  - **[DECIDIDO el 2026-12-14, 13:32, usuario: "b)"] Alcance real:** corrida solo en TCGA (sexo y estadio; tabaquismo según el informe). En TCGA, sexo (m = 18), el Jaccard de las 10 mitades al azar fue 0 (paneles de 5 genes entre 975–1775 candidatos): la prueba no tiene capacidad a estos tamaños. No se corre en Seo (grupos más chicos) ni en CPTAC (1–2 h por variable, estimación sin medir, compitiendo con la estabilidad). **[CAMBIADO el 2026-12-14, 15:49, usuario: dejó correr Seo y lanzó CPTAC; "DEJO QUE TERMINE"]** Se corrió también en Seo (panel de 35 genes; ahí la prueba sí tiene capacidad: mitades al azar con Jaccard medio 0,12–0,14) y CPTAC queda corriendo hasta donde llegue. Se declara como limitación; trabajo futuro: grupos más grandes y una medida sobre la lista ordenada (p. ej., los 100 primeros genes).
 - **Rendimiento por subgrupo** en el test: AUC, sensibilidad y especificidad estratificadas por cada variable, con IC por *bootstrap* (TRIPOD+AI).
 - La rotación de cohortes mide la parte poblacional (Seo: coreanos, muchos nunca fumadores; TCGA: mayormente fumadores).
 

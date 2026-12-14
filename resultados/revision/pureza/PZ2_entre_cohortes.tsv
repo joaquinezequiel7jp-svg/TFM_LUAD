@@ -1,0 +1,13 @@
+condicion	puntaje	cohorte_a	cohorte_b	n_a	n_b	mediana_a	mediana_b	A	p
+tumor	stromal	Seo	TCGA-LUAD	71	51	684	639	0.522	0.682
+tumor	immune	Seo	TCGA-LUAD	71	51	1496	1160	0.571	0.181
+tumor	estimate	Seo	TCGA-LUAD	71	51	2267	1863	0.552	0.329
+tumor	stromal	Seo	CPTAC-3	71	215	684	609	0.499	0.98
+tumor	immune	Seo	CPTAC-3	71	215	1496	1004	0.629	0.00109
+tumor	estimate	Seo	CPTAC-3	71	215	2267	1645	0.578	0.0499
+normal	stromal	Seo	TCGA-LUAD	71	51	1256	851	0.788	6.54e-08
+normal	immune	Seo	TCGA-LUAD	71	51	1965	1926	0.517	0.755
+normal	estimate	Seo	TCGA-LUAD	71	51	3283	2804	0.658	0.00304
+normal	stromal	Seo	CPTAC-3	71	215	1256	1145	0.587	0.0286
+normal	immune	Seo	CPTAC-3	71	215	1965	1818	0.601	0.0111
+normal	estimate	Seo	CPTAC-3	71	215	3283	2963	0.611	0.00493

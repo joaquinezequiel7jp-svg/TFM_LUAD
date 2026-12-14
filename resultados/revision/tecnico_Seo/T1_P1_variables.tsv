@@ -1,0 +1,7 @@
+familia	representante	tipo	pares_evaluables	concordantes	discordantes	p_min	q_min	alineada	origen
+serie	serie	grupos	71	71	0			FALSE	calculada acá (Seo)
+lote	lote	grupos	71	71	0			FALSE	calculada acá (Seo)
+servidor	servidor	grupos	71	62	9	1	1	FALSE	calculada acá (Seo)
+tanda	tanda	grupos	71	71	0			FALSE	calculada acá (Seo)
+intento	intento	grupos	71	63	8	0.6875	1	FALSE	calculada acá (Seo)
+relanzada	relanzada	grupos	71	65	6	0.6875	1	FALSE	calculada acá (Seo)

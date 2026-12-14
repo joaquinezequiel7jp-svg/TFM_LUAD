@@ -1,0 +1,5 @@
+version	clasificador	umbral	tumores_sin_par	sensibilidad_sin_par	ic_inf	ic_sup	control_pares_auc	control_pares_sensibilidad	control_pares_especificidad
+principal	ridge	0.788977802319243	414	0.9565	0.9348	0.9758	1	0.9804	1
+principal	random_forest	0.802212698412698	414	0.9614	0.942	0.9783	1	0.9608	1
+secundaria	ridge	0.788977802319243	414	0.9565	0.9348	0.9758	1	0.9804	1
+secundaria	random_forest	0.802212698412698	414	0.9614	0.942	0.9783	1	0.9608	1

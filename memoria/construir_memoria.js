@@ -2,7 +2,7 @@
 // (Times New Roman 12, interlineado 1,5, justificado, 6 pt antes y 0 después). Uso: node construir_memoria.js
 const fs = require('fs');
 const d = require('docx');
-const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, TableOfContents, PageBreak, Footer, PageNumber, LevelFormat } = d;
+const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, TableOfContents, PageBreak, Footer, PageNumber, LevelFormat, Table, TableRow, TableCell, WidthType, BorderStyle, ShadingType } = d;
 const J = JSON.parse(fs.readFileSync('memoria_bloques.json', 'utf8'));
 const F = 'Times New Roman';
 // **negrita** y `código` dentro del texto; [COMPLETAR…] y [VERIFICAR…] en rojo para encontrarlos
@@ -41,6 +41,15 @@ for (const b of J.bloques) {
   else if (b.t === 'h3') hijos.push(new Paragraph({ heading: HeadingLevel.HEADING_3, children: [new TextRun({ text: b.x, font: F })] }));
   else if (b.t === 'li') hijos.push(new Paragraph({ numbering: { reference: 'vinetas', level: 0 }, alignment: AlignmentType.JUSTIFIED, spacing: cuerpo, children: corridas(b.x) }));
   else if (b.t === 'ol') hijos.push(new Paragraph({ numbering: { reference: 'numeros', level: 0 }, alignment: AlignmentType.JUSTIFIED, spacing: cuerpo, children: corridas(b.x) }));
+  else if (b.t === 'leyenda') hijos.push(new Paragraph({ alignment: AlignmentType.LEFT, spacing: { line: 276, before: 240, after: 60 }, keepNext: true, children: corridas(b.x).map(r => r) }));
+  else if (b.t === 'tabla') {
+    const nc = b.filas[0].length, ancho = 9071, w = Math.floor(ancho / nc), anchos = Array(nc).fill(w); anchos[nc - 1] = ancho - w * (nc - 1);
+    const borde = { style: BorderStyle.SINGLE, size: 4, color: '808080' }, bordes = { top: borde, bottom: borde, left: borde, right: borde };
+    hijos.push(new Table({ width: { size: ancho, type: WidthType.DXA }, columnWidths: anchos,
+      rows: b.filas.map((f, i) => new TableRow({ tableHeader: i === 0, children: f.map((c, k) => new TableCell({ borders: bordes, width: { size: anchos[k], type: WidthType.DXA },
+        shading: i === 0 ? { fill: 'E7E6E6', type: ShadingType.CLEAR, color: 'auto' } : undefined, margins: { top: 40, bottom: 40, left: 60, right: 60 },
+        children: [new Paragraph({ alignment: AlignmentType.LEFT, spacing: { line: 240, before: 0, after: 0 }, children: [new TextRun({ text: c, font: F, size: 18, bold: i === 0 })] })] })) })) }));
+  }
   else if (b.t === 'ref') hijos.push(new Paragraph({ alignment: AlignmentType.LEFT, spacing: { line: 276, before: 80, after: 0 }, indent: { left: 567, hanging: 567 }, children: [new TextRun({ text: b.x, font: F, size: 22 })] }));
   else hijos.push(new Paragraph({ alignment: AlignmentType.JUSTIFIED, spacing: cuerpo, children: corridas(b.x) }));
 }

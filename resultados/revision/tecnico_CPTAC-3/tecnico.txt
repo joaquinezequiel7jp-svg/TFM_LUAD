@@ -1,0 +1,246 @@
+Revisión técnica del panel (script 9, partes i y ii): CPTAC-3, 215 pares; 2026-12-14 12:37
+Genes de los paneles: 50 (6 paneles); no encontrados en la matriz: ninguno
+
+P1. Variables técnicas alineadas con tumor/normal dentro de los pares: 15 de 20 [T1_P1_variables.tsv]:
+    familia                                                     representante     tipo pares_evaluables concordantes discordantes        q_min            origen
+     <char>                                                            <char>   <char>            <int>        <int>        <int>        <num>            <char>
+ 1:    G130                                  cases.0.samples.0.sample_ordinal   grupos              215           88          127 3.986200e-20 exploración (10b)
+ 2:    G136             bam.analysis.metadata.read_groups.0.flow_cell_barcode   grupos              215           24          191 1.556639e-08 exploración (10b)
+ 3:    G139                                        derivada.muestras_alicuota   grupos              215          162           53 1.859665e-06 exploración (10b)
+ 4:      C2                                           bam.average_insert_size continua              215            2          213 2.934913e-07 exploración (10b)
+ 5:      C3                                                     bam.file_size continua              215            0          215 7.183700e-08 exploración (10b)
+ 6:      C4                                             bam.pairs_on_diff_chr continua              215            0          215 1.820680e-04 exploración (10b)
+ 7:      C5                                      bam.proportion_base_mismatch continua              215            0          215 9.895969e-06 exploración (10b)
+ 8:      C6                                       bam.proportion_reads_mapped continua              215            0          215 1.408984e-09 exploración (10b)
+ 9:      C7                                                   bam.total_reads continua              215            0          215 8.161272e-03 exploración (10b)
+10:     C85                                  cases.0.samples.0.initial_weight continua              215           37          178 3.059422e-02 exploración (10b)
+11:     C87 cases.0.samples.0.portions.1.analytes.0.aliquots.0.aliquot_volume continua              110           25           85 3.573123e-14 exploración (10b)
+12:     C90              cases.0.samples.0.time_between_clamping_and_freezing continua              134           35           99 4.202808e-16 exploración (10b)
+13:     C91              cases.0.samples.0.time_between_excision_and_freezing continua              214           92          122 2.364938e-14 exploración (10b)
+14:     C93               bam.analysis.metadata.read_groups.0.sequencing_date continua              215           35          180 6.248911e-23 exploración (10b)
+15:     C94          bam.analysis.metadata.read_groups.0.size_selection_range continua              153            5          148 2.934913e-07 exploración (10b)
+
+P2–P4 por gen y variable alineada (BH por cohorte; marcado = P1 + P2 + P3) [T2_marcado.tsv]. Marcados y variación sin marcar:
+                   gene                                                     representante     tipo   p2_tumor_q  p2_normal_q    p3_efecto        p3_q       p4_peso p4_separa_sin_tecnica                       marcado
+                 <char>                                                            <char>   <char>        <num>        <num>        <num>       <num>         <num>                 <num>                        <char>
+  1: ENSG00000176920.13                                  cases.0.samples.0.sample_ordinal   grupos 4.713815e-01 1.840324e-02  0.519774517 0.836339501  4.189499e-02             1.0000000 variación técnica, sin marcar
+  2:  ENSG00000163815.6             bam.analysis.metadata.read_groups.0.flow_cell_barcode   grupos 8.630388e-02 3.257646e-15  0.468368237 0.835503582 -7.596861e-02             1.0000000 variación técnica, sin marcar
+  3: ENSG00000120156.22             bam.analysis.metadata.read_groups.0.flow_cell_barcode   grupos 1.506187e-01 1.096794e-04  0.446553229 0.731429049 -5.984061e-02             1.0000000 variación técnica, sin marcar
+  4: ENSG00000135604.10             bam.analysis.metadata.read_groups.0.flow_cell_barcode   grupos 4.760151e-01 1.677479e-03  0.587041885 0.524171854  1.062925e-01             1.0000000 variación técnica, sin marcar
+  5: ENSG00000175832.13             bam.analysis.metadata.read_groups.0.flow_cell_barcode   grupos 6.969522e-01 3.761037e-05  0.457460733 0.800173492 -4.043312e-02             1.0000000 variación técnica, sin marcar
+  6: ENSG00000157927.17             bam.analysis.metadata.read_groups.0.flow_cell_barcode   grupos 2.495006e-01 2.334281e-05  0.490183246 0.943564652 -1.792331e-02             0.9166667 variación técnica, sin marcar
+  7: ENSG00000107742.13             bam.analysis.metadata.read_groups.0.flow_cell_barcode   grupos 6.419749e-01 2.530006e-02  0.440881326 0.707800829 -9.963397e-02             0.9583333 variación técnica, sin marcar
+  8:  ENSG00000272620.2             bam.analysis.metadata.read_groups.0.flow_cell_barcode   grupos 4.980549e-01 4.077806e-02  0.394851658 0.436444251 -2.238221e-01             1.0000000 variación técnica, sin marcar
+  9: ENSG00000140600.17             bam.analysis.metadata.read_groups.0.flow_cell_barcode   grupos 2.685533e-01 2.696596e-02  0.448516579 0.740971471 -6.196184e-02             0.9583333 variación técnica, sin marcar
+ 10: ENSG00000186994.11             bam.analysis.metadata.read_groups.0.flow_cell_barcode   grupos 1.729470e-05 3.990248e-13  0.415575916 0.544074950 -1.067857e-01             1.0000000 variación técnica, sin marcar
+ 11:  ENSG00000281406.2             bam.analysis.metadata.read_groups.0.flow_cell_barcode   grupos 2.822723e-01 1.756402e-02  0.511343805 0.935785353  1.264645e-01             0.9583333 variación técnica, sin marcar
+ 12: ENSG00000145247.12             bam.analysis.metadata.read_groups.0.flow_cell_barcode   grupos 5.996854e-02 7.292536e-04  0.470113438 0.841501754 -3.213652e-02             1.0000000 variación técnica, sin marcar
+ 13: ENSG00000189129.14             bam.analysis.metadata.read_groups.0.flow_cell_barcode   grupos 7.085424e-01 4.125366e-06  0.406631763 0.481279811 -1.100433e-01             1.0000000 variación técnica, sin marcar
+ 14: ENSG00000131477.11             bam.analysis.metadata.read_groups.0.flow_cell_barcode   grupos 1.538888e-01 1.507373e-02  0.442408377 0.714138565 -7.813003e-02             1.0000000 variación técnica, sin marcar
+ 15: ENSG00000099953.10             bam.analysis.metadata.read_groups.0.flow_cell_barcode   grupos 7.420336e-01 4.740012e-02  0.520287958 0.885455886  7.723050e-02             1.0000000 variación técnica, sin marcar
+ 16:  ENSG00000163815.6                                           bam.average_insert_size continua 6.851249e-01 1.947103e-03 -0.015586426 0.918190360 -2.115922e-03             1.0000000 variación técnica, sin marcar
+ 17: ENSG00000183010.17                                           bam.average_insert_size continua 1.449582e-05 1.398623e-03  0.197319589 0.099738666  2.710882e-02             1.0000000 variación técnica, sin marcar
+ 18:  ENSG00000226252.1                                           bam.average_insert_size continua 2.427156e-01 1.281232e-03  0.138628387 0.316320685  1.750394e-02             1.0000000 variación técnica, sin marcar
+ 19: ENSG00000135604.10                                           bam.average_insert_size continua 4.527571e-03 1.305520e-01 -0.062243066 0.714720291 -7.767474e-03             1.0000000 variación técnica, sin marcar
+ 20: ENSG00000118785.14                                           bam.average_insert_size continua 6.724006e-03 6.048764e-01  0.171451894 0.187169481  2.786045e-02             0.9909091 variación técnica, sin marcar
+ 21: ENSG00000179913.11                                           bam.average_insert_size continua 3.241325e-05 2.546980e-01  0.315722330 0.001736139  5.780358e-02             1.0000000  posible clasificador técnico
+ 22: ENSG00000168477.19                                           bam.average_insert_size continua 7.881401e-03 2.556882e-01  0.197721687 0.099738666  3.676671e-02             1.0000000 variación técnica, sin marcar
+ 23: ENSG00000176920.13                                           bam.average_insert_size continua 2.815345e-02 7.702613e-01  0.206009372 0.085703430  3.863215e-02             0.9909091 variación técnica, sin marcar
+ 24:  ENSG00000272620.2                                           bam.average_insert_size continua 5.303226e-01 1.901260e-03 -0.030315526 0.852042591 -5.425988e-03             0.9909091 variación técnica, sin marcar
+ 25: ENSG00000186994.11                                           bam.average_insert_size continua 2.923627e-02 2.696351e-03 -0.014277495 0.926094762 -2.195484e-03             1.0000000 variación técnica, sin marcar
+ 26:  ENSG00000281406.2                                           bam.average_insert_size continua 6.542645e-05 3.767713e-01 -0.130555638 0.338465080 -3.099147e-02             0.9454545 variación técnica, sin marcar
+ 27:  ENSG00000262406.3                                           bam.average_insert_size continua 1.859957e-04 9.568569e-01  0.118388252 0.405649572  2.488695e-02             0.9727273 variación técnica, sin marcar
+ 28: ENSG00000145247.12                                           bam.average_insert_size continua 1.653583e-05 5.568706e-08  0.251451266 0.013511248  3.984506e-02             1.0000000  posible clasificador técnico
+ 29: ENSG00000189129.14                                           bam.average_insert_size continua 9.213526e-01 3.368070e-07 -0.096298224 0.519823686 -1.537663e-02             1.0000000 variación técnica, sin marcar
+ 30: ENSG00000099953.10                                           bam.average_insert_size continua 7.380009e-04 3.846036e-01  0.244662090 0.015676786  4.687017e-02             0.9909091  posible clasificador técnico
+ 31:  ENSG00000163815.6                                                     bam.file_size continua 8.669645e-01 3.220982e-03 -0.152982443 0.262047850 -1.543550e-02             1.0000000 variación técnica, sin marcar
+ 32: ENSG00000175832.13                                                     bam.file_size continua 9.179292e-01 4.161840e-03  0.106907919 0.461214623  1.719163e-02             0.9907407 variación técnica, sin marcar
+ 33: ENSG00000186994.11                                                     bam.file_size continua 2.366457e-01 2.707330e-02 -0.222712454 0.042048085 -2.074699e-02             1.0000000 variación técnica, sin marcar
+ 34:  ENSG00000281406.2                                                     bam.file_size continua 3.961813e-01 4.658262e-02  0.088410732 0.576779384  1.416514e-02             0.9629630 variación técnica, sin marcar
+ 35: ENSG00000189129.14                                                     bam.file_size continua 7.555905e-01 4.835544e-04 -0.014589823 0.924374671 -1.800758e-03             1.0000000 variación técnica, sin marcar
+ 36:  ENSG00000243566.7                                             bam.pairs_on_diff_chr continua 9.179292e-01 1.265626e-03  0.137366273 0.321996802  3.018057e-03             1.0000000 variación técnica, sin marcar
+ 37:  ENSG00000163815.6                                             bam.pairs_on_diff_chr continua 5.631112e-01 7.068715e-09  0.066856239 0.693585570  1.263092e-03             0.9907407 variación técnica, sin marcar
+ 38: ENSG00000183010.17                                             bam.pairs_on_diff_chr continua 8.667409e-03 9.072584e-01 -0.053577725 0.757775941 -1.248755e-03             1.0000000 variación técnica, sin marcar
+ 39: ENSG00000120156.22                                             bam.pairs_on_diff_chr continua 7.028672e-01 1.577351e-03  0.114832524 0.436175358  2.148751e-03             1.0000000 variación técnica, sin marcar
+ 40: ENSG00000175832.13                                             bam.pairs_on_diff_chr continua 5.354936e-01 5.398286e-04  0.052967954 0.763637879  1.632870e-03             0.9814815 variación técnica, sin marcar
+ 41: ENSG00000157927.17                                             bam.pairs_on_diff_chr continua 1.296758e-01 1.939121e-04  0.177300828 0.162056114  5.831671e-03             0.9814815 variación técnica, sin marcar
+ 42: ENSG00000107742.13                                             bam.pairs_on_diff_chr continua 8.544115e-01 6.354759e-03  0.113168635 0.445081189  2.534304e-03             0.9907407 variación técnica, sin marcar
+ 43: ENSG00000186994.11                                             bam.pairs_on_diff_chr continua 7.386345e-03 1.996408e-13  0.191951025 0.118401141  3.959536e-03             1.0000000 variación técnica, sin marcar
+ 44: ENSG00000189129.14                                             bam.pairs_on_diff_chr continua 8.469655e-01 4.232090e-05  0.163778406 0.223307212  3.735297e-03             1.0000000 variación técnica, sin marcar
+ 45: ENSG00000131477.11                                             bam.pairs_on_diff_chr continua 8.238702e-01 2.640134e-03  0.146250815 0.283000030  2.802391e-03             1.0000000 variación técnica, sin marcar
+ 46:  ENSG00000243566.7                                      bam.proportion_base_mismatch continua 1.407632e-01 3.060580e-02  0.157642058 0.241056448  1.605017e-02             1.0000000 variación técnica, sin marcar
+ 47:  ENSG00000163815.6                                      bam.proportion_base_mismatch continua 2.209182e-01 4.531045e-17  0.136636963 0.327187992  1.315926e-02             1.0000000 variación técnica, sin marcar
+ 48: ENSG00000022267.19                                      bam.proportion_base_mismatch continua 9.580938e-01 1.345497e-02  0.089618199 0.572050689  8.411230e-03             1.0000000 variación técnica, sin marcar
+ 49: ENSG00000150625.16                                      bam.proportion_base_mismatch continua 5.508090e-01 4.309529e-02  0.165197179 0.216730184  1.491641e-02             1.0000000 variación técnica, sin marcar
+ 50: ENSG00000136160.17                                      bam.proportion_base_mismatch continua 7.655404e-01 2.063088e-02  0.147307349 0.280514826  1.451082e-02             1.0000000 variación técnica, sin marcar
+ 51: ENSG00000120156.22                                      bam.proportion_base_mismatch continua 9.695011e-01 8.177119e-05  0.130647927 0.338465080  1.149877e-02             1.0000000 variación técnica, sin marcar
+ 52: ENSG00000175832.13                                      bam.proportion_base_mismatch continua 1.712654e-01 1.831124e-03 -0.133580864 0.333808317 -2.121820e-02             0.9907407 variación técnica, sin marcar
+ 53: ENSG00000176920.13                                      bam.proportion_base_mismatch continua 3.896193e-02 8.238702e-01 -0.087968799 0.576779384 -1.782525e-02             0.9907407 variación técnica, sin marcar
+ 54: ENSG00000169218.14                                      bam.proportion_base_mismatch continua 7.873003e-01 1.481513e-03  0.039863315 0.824579672  3.044697e-03             0.9907407 variación técnica, sin marcar
+ 55: ENSG00000107742.13                                      bam.proportion_base_mismatch continua 2.976219e-01 1.765464e-02 -0.017649545 0.914099949 -2.348523e-03             1.0000000 variación técnica, sin marcar
+ 56: ENSG00000186994.11                                      bam.proportion_base_mismatch continua 1.382779e-02 2.773127e-11  0.055434809 0.740971471  6.198780e-03             1.0000000 variación técnica, sin marcar
+ 57:  ENSG00000281406.2                                      bam.proportion_base_mismatch continua 6.221006e-01 1.676229e-03 -0.100790891 0.488075945 -2.033519e-02             0.9629630 variación técnica, sin marcar
+ 58: ENSG00000145247.12                                      bam.proportion_base_mismatch continua 4.235488e-03 7.588033e-04 -0.049665532 0.792865056 -8.192983e-03             1.0000000 variación técnica, sin marcar
+ 59: ENSG00000189129.14                                      bam.proportion_base_mismatch continua 5.537535e-01 2.132611e-05  0.139567485 0.316320685  1.799441e-02             1.0000000 variación técnica, sin marcar
+ 60: ENSG00000131477.11                                      bam.proportion_base_mismatch continua 6.037506e-01 2.059808e-03  0.158197493 0.241056448  1.558316e-02             1.0000000 variación técnica, sin marcar
+ 61: ENSG00000159307.19                                       bam.proportion_reads_mapped continua 2.427156e-01 1.783747e-03 -0.184308967 0.132795231 -1.585945e-02             1.0000000 variación técnica, sin marcar
+ 62: ENSG00000168477.19                                       bam.proportion_reads_mapped continua 5.152353e-02 3.289324e-02 -0.266679949 0.008049045 -2.828063e-02             1.0000000 variación técnica, sin marcar
+ 63: ENSG00000157927.17                                       bam.proportion_reads_mapped continua 4.195307e-01 2.530006e-02 -0.242909754 0.016220383 -2.965511e-02             0.9814815 variación técnica, sin marcar
+ 64:  ENSG00000163815.6                                                   bam.total_reads continua 7.935216e-01 3.209909e-02 -0.130666039 0.338465080 -7.615529e-03             1.0000000 variación técnica, sin marcar
+ 65: ENSG00000186994.11                                                   bam.total_reads continua 9.123737e-01 2.406376e-02 -0.160156005 0.241056448 -8.946549e-03             1.0000000 variación técnica, sin marcar
+ 66: ENSG00000168309.18 cases.0.samples.0.portions.1.analytes.0.aliquots.0.aliquot_volume continua 1.397734e-01 1.346816e-04 -0.006220030 0.975904093 -2.986169e-03             1.0000000 variación técnica, sin marcar
+ 67: ENSG00000135604.10 cases.0.samples.0.portions.1.analytes.0.aliquots.0.aliquot_volume continua 4.348300e-01 1.174910e-04  0.095207994 0.692349882  2.868645e-02             1.0000000 variación técnica, sin marcar
+ 68:  ENSG00000170373.8 cases.0.samples.0.portions.1.analytes.0.aliquots.0.aliquot_volume continua 4.134617e-02 9.213526e-01 -0.215442142 0.259934604 -1.684136e-01             0.9552239 variación técnica, sin marcar
+ 69: ENSG00000022267.19              cases.0.samples.0.time_between_clamping_and_freezing continua 2.689316e-02 3.767713e-01 -0.104570056 0.618321462 -3.129792e-02             1.0000000 variación técnica, sin marcar
+ 70: ENSG00000118785.14              cases.0.samples.0.time_between_clamping_and_freezing continua 2.923627e-02 2.200912e-01 -0.070998819 0.740971471 -2.916523e-02             1.0000000 variación técnica, sin marcar
+ 71: ENSG00000175832.13              cases.0.samples.0.time_between_clamping_and_freezing continua 5.988905e-01 2.179921e-02  0.077438736 0.720716391  3.085411e-02             0.9743590 variación técnica, sin marcar
+ 72:  ENSG00000163815.6              cases.0.samples.0.time_between_excision_and_freezing continua 5.098013e-01 2.355088e-02  0.118961834 0.404516839  0.000000e+00             0.9919355 variación técnica, sin marcar
+ 73: ENSG00000022267.19              cases.0.samples.0.time_between_excision_and_freezing continua 1.708028e-05 7.614413e-02  0.124560904 0.368586236  0.000000e+00             1.0000000 variación técnica, sin marcar
+ 74: ENSG00000183010.17              cases.0.samples.0.time_between_excision_and_freezing continua 9.689766e-05 2.653347e-01  0.058113926 0.731429049  0.000000e+00             1.0000000 variación técnica, sin marcar
+ 75: ENSG00000136160.17              cases.0.samples.0.time_between_excision_and_freezing continua 2.690144e-02 4.307238e-01  0.057010100 0.738496124  0.000000e+00             1.0000000 variación técnica, sin marcar
+ 76:  ENSG00000226252.1              cases.0.samples.0.time_between_excision_and_freezing continua 4.740012e-02 3.440284e-04 -0.028664293 0.856320507  0.000000e+00             1.0000000 variación técnica, sin marcar
+ 77: ENSG00000164035.10              cases.0.samples.0.time_between_excision_and_freezing continua 6.039190e-03 3.342331e-01  0.065976925 0.699294369  0.000000e+00             1.0000000 variación técnica, sin marcar
+ 78: ENSG00000165810.17              cases.0.samples.0.time_between_excision_and_freezing continua 8.667409e-03 1.606122e-01  0.054273559 0.751039045  0.000000e+00             1.0000000 variación técnica, sin marcar
+ 79: ENSG00000135604.10              cases.0.samples.0.time_between_excision_and_freezing continua 8.311619e-01 3.343094e-02 -0.058294912 0.731429049  0.000000e+00             1.0000000 variación técnica, sin marcar
+ 80: ENSG00000118785.14              cases.0.samples.0.time_between_excision_and_freezing continua 2.696596e-02 4.093073e-01  0.106361850 0.464794278  0.000000e+00             1.0000000 variación técnica, sin marcar
+ 81: ENSG00000168477.19              cases.0.samples.0.time_between_excision_and_freezing continua 4.197486e-03 9.959684e-01  0.086655429 0.585129165  0.000000e+00             0.9919355 variación técnica, sin marcar
+ 82: ENSG00000176920.13              cases.0.samples.0.time_between_excision_and_freezing continua 1.398623e-03 1.704831e-01 -0.041836015 0.814094654  0.000000e+00             0.9838710 variación técnica, sin marcar
+ 83: ENSG00000169218.14              cases.0.samples.0.time_between_excision_and_freezing continua 1.744526e-03 2.658340e-01  0.157429454 0.241056448  0.000000e+00             1.0000000 variación técnica, sin marcar
+ 84:  ENSG00000262406.3              cases.0.samples.0.time_between_excision_and_freezing continua 2.228434e-02 6.421022e-01  0.087810417 0.576779384  0.000000e+00             0.9838710 variación técnica, sin marcar
+ 85: ENSG00000189129.14              cases.0.samples.0.time_between_excision_and_freezing continua 2.061563e-02 6.140631e-01  0.128793301 0.346078356  0.000000e+00             1.0000000 variación técnica, sin marcar
+ 86:  ENSG00000261143.1              cases.0.samples.0.time_between_excision_and_freezing continua 3.220982e-03 1.529648e-01  0.138466804 0.316343958  0.000000e+00             1.0000000 variación técnica, sin marcar
+ 87:  ENSG00000243566.7               bam.analysis.metadata.read_groups.0.sequencing_date continua 8.390046e-02 1.035758e-03  0.007759665 0.958501524  7.648902e-08             1.0000000 variación técnica, sin marcar
+ 88:  ENSG00000163815.6               bam.analysis.metadata.read_groups.0.sequencing_date continua 2.923627e-02 7.126189e-25  0.197030225 0.099738666  1.318062e-06             0.9909091 variación técnica, sin marcar
+ 89: ENSG00000183010.17               bam.analysis.metadata.read_groups.0.sequencing_date continua 2.923627e-02 9.664056e-01  0.200919442 0.096412731  1.524960e-06             1.0000000 variación técnica, sin marcar
+ 90: ENSG00000120156.22               bam.analysis.metadata.read_groups.0.sequencing_date continua 6.538868e-01 1.517575e-05  0.100531766 0.488075945  6.053652e-07             1.0000000 variación técnica, sin marcar
+ 91: ENSG00000165810.17               bam.analysis.metadata.read_groups.0.sequencing_date continua 9.557388e-01 1.507373e-02  0.102974635 0.472488335  7.594983e-07             1.0000000 variación técnica, sin marcar
+ 92: ENSG00000175832.13               bam.analysis.metadata.read_groups.0.sequencing_date continua 6.627289e-01 7.068715e-09  0.157048910 0.241056448  1.459710e-06             0.9909091 variación técnica, sin marcar
+ 93: ENSG00000157927.17               bam.analysis.metadata.read_groups.0.sequencing_date continua 2.946247e-01 1.759378e-02  0.040394211 0.821376454  3.804301e-07             0.9636364 variación técnica, sin marcar
+ 94: ENSG00000107742.13               bam.analysis.metadata.read_groups.0.sequencing_date continua 9.276265e-01 4.725151e-03 -0.025216943 0.875638723 -1.237156e-07             0.9909091 variación técnica, sin marcar
+ 95: ENSG00000186994.11               bam.analysis.metadata.read_groups.0.sequencing_date continua 2.245557e-08 2.710012e-18  0.021408853 0.886656723  1.665573e-07             1.0000000 variación técnica, sin marcar
+ 96:  ENSG00000281406.2               bam.analysis.metadata.read_groups.0.sequencing_date continua 3.801983e-01 2.334281e-05  0.027425515 0.860364589  3.656024e-07             0.9363636 variación técnica, sin marcar
+ 97: ENSG00000145247.12               bam.analysis.metadata.read_groups.0.sequencing_date continua 6.531352e-02 1.146155e-06  0.067808828 0.692349882  5.953568e-07             1.0000000 variación técnica, sin marcar
+ 98: ENSG00000189129.14               bam.analysis.metadata.read_groups.0.sequencing_date continua 6.863286e-01 1.918055e-05  0.055282694 0.740971471  4.214600e-07             1.0000000 variación técnica, sin marcar
+ 99: ENSG00000131477.11               bam.analysis.metadata.read_groups.0.sequencing_date continua 9.041486e-01 1.858339e-02  0.060323419 0.726545495  4.093815e-07             1.0000000 variación técnica, sin marcar
+100:  ENSG00000163815.6          bam.analysis.metadata.read_groups.0.size_selection_range continua 4.106234e-01 1.557905e-04 -0.062648502 0.764618910 -5.108040e-03             1.0000000 variación técnica, sin marcar
+101: ENSG00000183010.17          bam.analysis.metadata.read_groups.0.size_selection_range continua 8.693407e-01 2.254338e-02 -0.070207823 0.731429049 -9.433140e-03             1.0000000 variación técnica, sin marcar
+102: ENSG00000186994.11          bam.analysis.metadata.read_groups.0.size_selection_range continua 9.302018e-01 2.098003e-03 -0.043971447 0.828886798 -5.186522e-03             1.0000000 variación técnica, sin marcar
+                   gene                                                     representante     tipo   p2_tumor_q  p2_normal_q    p3_efecto        p3_q       p4_peso p4_separa_sin_tecnica                       marcado
+                 <char>                                                            <char>   <char>        <num>        <num>        <num>       <num>         <num>                 <num>                        <char>
+Resumen: 750 pruebas gen x variable; 102 con P2; 7 con P3; 3 posibles clasificadores técnicos.
+
+(ii) Métricas técnicas: Spearman de d con Δ de la métrica (BH por cohorte sobre gen x métrica; 11 métricas). Informativo, sin marcar [T3_metricas.tsv]. Con q < 0,05:
+                  gene            metrica pares rho_d_delta            p rho_direccion         peso            q agranda
+                <char>             <char> <int>       <num>        <num>         <num>        <num>        <num>  <lgcl>
+ 1: ENSG00000145247.12      pct_asignadas   215   0.3550303 8.758876e-08     0.3550303  0.035222737 4.817382e-05    TRUE
+ 2: ENSG00000168477.19      pct_asignadas   215  -0.3295648 7.693381e-07     0.3295648  0.035981222 2.115680e-04    TRUE
+ 3: ENSG00000179913.11        pct_sin_gen   215  -0.3097636 3.657793e-06     0.3097636  0.092965785 6.272938e-04    TRUE
+ 4:  ENSG00000261143.1     pct_sin_mapear   215   0.3068391 4.562136e-06    -0.3068391 -0.022513757 6.272938e-04   FALSE
+ 5:  ENSG00000261143.1      pct_asignadas   215  -0.2990606 8.117180e-06     0.2990606  0.020990379 8.928898e-04    TRUE
+ 6: ENSG00000145247.12        pct_sin_gen   215  -0.2849042 2.221319e-05     0.2849042  0.078285818 1.527157e-03    TRUE
+ 7: ENSG00000186994.11     pct_sin_mapear   215   0.2876041 1.840844e-05    -0.2876041 -0.024809985 1.527157e-03   FALSE
+ 8: ENSG00000189129.14     pct_sin_mapear   215   0.2854150 2.144072e-05    -0.2854150 -0.026443303 1.527157e-03   FALSE
+ 9: ENSG00000157927.17     pct_sin_mapear   215   0.2758458 4.114338e-05    -0.2758458 -0.037370504 2.514317e-03   FALSE
+10: ENSG00000145247.12       pct_ambiguas   215   0.2715883 5.456585e-05     0.2715883  0.043256156 3.001122e-03    TRUE
+11: ENSG00000183287.14     pct_sin_mapear   215   0.2663696 7.664267e-05    -0.2663696 -0.025986086 3.832134e-03   FALSE
+12: ENSG00000183010.17        pct_sin_gen   215  -0.2626386 9.730111e-05     0.2626386  0.058149786 4.116585e-03    TRUE
+13: ENSG00000118785.14        pct_sin_gen   215  -0.2630503 9.478830e-05     0.2630503  0.074151442 4.116585e-03    TRUE
+14: ENSG00000168477.19     pct_sin_mapear   215   0.2578896 1.311711e-04    -0.2578896 -0.030330292 5.153152e-03   FALSE
+15: ENSG00000022267.19     pct_sin_mapear   215   0.2502282 2.098768e-04    -0.2502282 -0.020632715 7.695482e-03   FALSE
+16: ENSG00000179913.11      pct_asignadas   215   0.2475380 2.466881e-04     0.2475380  0.026598112 8.479904e-03    TRUE
+17: ENSG00000173227.14      pct_asignadas   215   0.2451955 2.835519e-04     0.2451955  0.042230534 8.664084e-03    TRUE
+18: ENSG00000099953.10      pct_asignadas   215   0.2459103 2.717923e-04     0.2459103  0.028825585 8.664084e-03    TRUE
+19: ENSG00000140297.13        pct_sin_gen   215  -0.2365198 4.694610e-04     0.2365198  0.109022832 1.342659e-02    TRUE
+20: ENSG00000168477.19        frac_hebra2   215  -0.2358316 4.882397e-04     0.2358316  0.034642080 1.342659e-02    TRUE
+21:  ENSG00000248551.1 lecturas_totales_M   215   0.2291700 7.095127e-04    -0.2291700 -0.012222927 1.858247e-02   FALSE
+22: ENSG00000176920.13        pct_sin_gen   215  -0.2260692 8.413148e-04     0.2260692  0.069030911 2.011840e-02    TRUE
+23: ENSG00000186994.11     pct_multimapeo   215   0.2267756 8.094464e-04    -0.2267756 -0.036814915 2.011840e-02   FALSE
+24: ENSG00000169218.14      pct_asignadas   215  -0.2249282 8.952440e-04     0.2249282  0.017658982 2.051601e-02    TRUE
+25: ENSG00000118785.14      pct_asignadas   215   0.2232522 9.802404e-04     0.2232522  0.021898857 2.073585e-02    TRUE
+26: ENSG00000135604.10        pct_sin_gen   215  -0.2234611 9.692560e-04    -0.2234611 -0.046216263 2.073585e-02   FALSE
+27:  ENSG00000261143.1        frac_hebra2   215  -0.2218479 1.057105e-03     0.2218479  0.020881806 2.153362e-02    TRUE
+28:  ENSG00000262406.3        pct_gen_top   215  -0.2193641 1.206747e-03    -0.2193641 -0.096777722 2.370396e-02   FALSE
+29: ENSG00000022267.19      pct_asignadas   215  -0.2182931 1.277079e-03     0.2182931  0.017018180 2.422045e-02    TRUE
+30: ENSG00000183010.17      pct_asignadas   215   0.2139293 1.604204e-03     0.2139293  0.016433217 2.778941e-02    TRUE
+31:  ENSG00000227051.7   genes_detectados   215   0.2149284 1.523185e-03    -0.2149284 -0.006771638 2.778941e-02   FALSE
+32: ENSG00000169218.14   genes_detectados   215   0.2137777 1.616838e-03    -0.2137777 -0.004816956 2.778941e-02   FALSE
+33: ENSG00000165810.17      pct_asignadas   215  -0.2073680 2.241799e-03     0.2073680  0.014738104 3.292675e-02    TRUE
+34: ENSG00000137648.19        pct_sin_gen   215  -0.2075382 2.222693e-03     0.2075382  0.069628888 3.292675e-02    TRUE
+35: ENSG00000169218.14     pct_sin_mapear   215   0.2090077 2.063844e-03    -0.2090077 -0.016299175 3.292675e-02   FALSE
+36: ENSG00000137648.19       pct_ambiguas   215   0.2070758 2.274939e-03     0.2070758  0.038094229 3.292675e-02    TRUE
+37: ENSG00000176920.13       pct_ambiguas   215   0.2071313 2.268606e-03     0.2071313  0.038722554 3.292675e-02    TRUE
+38: ENSG00000107742.13        pct_gen_top   215  -0.2088833 2.076876e-03     0.2088833  0.062364448 3.292675e-02    TRUE
+39: ENSG00000099953.10        pct_sin_gen   215  -0.2000531 3.218142e-03     0.2000531  0.063830289 4.140962e-02    TRUE
+40: ENSG00000168309.18     pct_sin_mapear   215   0.1990244 3.382722e-03    -0.1990244 -0.014985096 4.140962e-02   FALSE
+41: ENSG00000131477.11     pct_multimapeo   215   0.1989918 3.388060e-03    -0.1989918 -0.031196164 4.140962e-02   FALSE
+42: ENSG00000179913.11       pct_ambiguas   215   0.1990582 3.377194e-03     0.1990582  0.035635339 4.140962e-02    TRUE
+43: ENSG00000175832.13        frac_hebra2   215  -0.2013765 3.017093e-03    -0.2013765 -0.030425708 4.140962e-02   FALSE
+44: ENSG00000137648.19        frac_hebra2   215   0.2014840 3.001277e-03     0.2014840  0.032775961 4.140962e-02    TRUE
+45: ENSG00000169218.14 lecturas_totales_M   215   0.2000072 3.225325e-03    -0.2000072 -0.010570455 4.140962e-02   FALSE
+46: ENSG00000140297.13       pct_ambiguas   215   0.1982057 3.519086e-03     0.1982057  0.051674753 4.207603e-02    TRUE
+47: ENSG00000175832.13           pct_mito   215   0.1975887 3.625124e-03     0.1975887  0.047642553 4.242166e-02    TRUE
+48: ENSG00000137648.19      pct_asignadas   215   0.1967990 3.765041e-03     0.1967990  0.023234635 4.314110e-02    TRUE
+49: ENSG00000159307.19      pct_asignadas   215  -0.1955807 3.990483e-03     0.1955807  0.017132984 4.389531e-02    TRUE
+50:  ENSG00000262406.3      pct_asignadas   215   0.1959960 3.912291e-03     0.1959960  0.024877283 4.389531e-02    TRUE
+51:  ENSG00000281406.2           pct_mito   215   0.1942826 4.243997e-03     0.1942826  0.058341273 4.488843e-02    TRUE
+52: ENSG00000164266.11        pct_gen_top   215   0.1943768 4.225125e-03     0.1943768  0.158671704 4.488843e-02    TRUE
+53: ENSG00000131477.11     pct_sin_mapear   215   0.1920778 4.708026e-03    -0.1920778 -0.015081834 4.885687e-02   FALSE
+                  gene            metrica pares rho_d_delta            p rho_direccion         peso            q agranda
+                <char>             <char> <int>       <num>        <num>         <num>        <num>        <num>  <lgcl>
+
+Resumen por gen [T4_resumen_genes.tsv]:
+Clave <gene>
+                  gene                                        paneles encontrado pasa_filtro_cohorte mediana_d pares_que_separan variables_probadas p2_si p3_si marcado       variables_marcado metricas_asociadas metricas_agrandan
+                <char>                                         <char>     <lgcl>              <lgcl>     <num>             <num>              <int> <int> <int>  <lgcl>                  <char>              <int>             <int>
+ 1: ENSG00000022267.19                        rot_Seo; rot_TCGA; TCGA       TRUE                TRUE    -3.680             0.995                 15     3     0   FALSE                                          2                 1
+ 2: ENSG00000099953.10                                       rot_TCGA       TRUE                TRUE     4.600             0.991                 15     2     1    TRUE bam.average_insert_size                  2                 2
+ 3:  ENSG00000102683.8                                           TCGA       TRUE                TRUE    -2.368             0.991                 15     0     0   FALSE                                          0                 0
+ 4: ENSG00000105974.13                       rot_CPTAC; rot_TCGA; Seo       TRUE                TRUE    -3.475             0.991                 15     0     0   FALSE                                          0                 0
+ 5: ENSG00000107742.13                                            Seo       TRUE                TRUE    -2.783             0.991                 15     4     0   FALSE                                          1                 1
+ 6: ENSG00000111344.11                                            Seo       TRUE                TRUE     2.336             0.986                 15     0     0   FALSE                                          0                 0
+ 7: ENSG00000118322.14                                            Seo       TRUE                TRUE     2.844             0.981                 15     0     0   FALSE                                          0                 0
+ 8: ENSG00000118785.14                                            Seo       TRUE                TRUE     5.425             0.986                 15     3     0   FALSE                                          2                 2
+ 9: ENSG00000120156.22                                          CPTAC       TRUE                TRUE    -3.052             1.000                 15     4     0   FALSE                                          0                 0
+10: ENSG00000131477.11                                        rot_Seo       TRUE                TRUE    -2.536             1.000                 15     4     0   FALSE                                          2                 0
+11: ENSG00000135604.10                                  rot_TCGA; Seo       TRUE                TRUE    -2.303             1.000                 15     4     0   FALSE                                          1                 0
+12: ENSG00000136160.17                                          CPTAC       TRUE                TRUE    -3.257             1.000                 15     2     0   FALSE                                          0                 0
+13: ENSG00000137648.19                                            Seo       TRUE                TRUE     3.995             0.958                 15     0     1   FALSE                                          4                 4
+14: ENSG00000140297.13                                            Seo       TRUE                TRUE     3.194             0.958                 15     0     1   FALSE                                          2                 2
+15: ENSG00000140600.17                                  rot_TCGA; Seo       TRUE                TRUE    -2.282             0.995                 15     1     0   FALSE                                          0                 0
+16: ENSG00000145247.12                                            Seo       TRUE                TRUE     2.078             1.000                 15     4     1    TRUE bam.average_insert_size                  3                 3
+17: ENSG00000150625.16                CPTAC; rot_CPTAC; rot_TCGA; Seo       TRUE                TRUE    -3.888             1.000                 15     1     0   FALSE                                          0                 0
+18: ENSG00000157927.17                                            Seo       TRUE                TRUE    -1.680             0.972                 15     4     0   FALSE                                          1                 0
+19: ENSG00000158125.10                                            Seo       TRUE                TRUE     3.071             0.963                 15     0     0   FALSE                                          0                 0
+20: ENSG00000159307.19                                            Seo       TRUE                TRUE    -2.593             0.995                 15     1     0   FALSE                                          1                 1
+21: ENSG00000162367.11                                          CPTAC       TRUE                TRUE    -2.571             1.000                 15     0     0   FALSE                                          0                 0
+22: ENSG00000162849.16                                            Seo       TRUE                TRUE     2.793             0.995                 15     0     0   FALSE                                          0                 0
+23:  ENSG00000163815.6                                           TCGA       TRUE                TRUE    -3.351             0.995                 15     9     0   FALSE                                          0                 0
+24: ENSG00000164035.10                                          CPTAC       TRUE                TRUE    -2.588             1.000                 15     1     0   FALSE                                          0                 0
+25: ENSG00000164266.11                                            Seo       TRUE                TRUE     2.684             0.958                 15     0     0   FALSE                                          1                 1
+26: ENSG00000165810.17                                          CPTAC       TRUE                TRUE    -3.772             1.000                 15     2     0   FALSE                                          1                 1
+27: ENSG00000168309.18                                          CPTAC       TRUE                TRUE    -3.881             1.000                 15     1     0   FALSE                                          1                 0
+28: ENSG00000168477.19                                            Seo       TRUE                TRUE    -2.786             0.995                 15     3     0   FALSE                                          3                 2
+29: ENSG00000169218.14                                  rot_TCGA; Seo       TRUE                TRUE    -2.369             0.995                 15     2     0   FALSE                                          4                 1
+30:  ENSG00000170373.8                                            Seo       TRUE                TRUE     2.771             0.953                 15     1     0   FALSE                                          0                 0
+31: ENSG00000173227.14                                            Seo       TRUE                TRUE     2.962             0.986                 15     0     0   FALSE                                          1                 1
+32: ENSG00000175832.13                                            Seo       TRUE                TRUE     2.671             0.991                 15     6     0   FALSE                                          2                 1
+33: ENSG00000176697.20                                            Seo       TRUE                TRUE    -1.515             0.977                 15     0     0   FALSE                                          0                 0
+34: ENSG00000176920.13                                            Seo       TRUE                TRUE     2.426             0.986                 15     4     1   FALSE                                          2                 2
+35: ENSG00000179913.11                                            Seo       TRUE                TRUE     3.411             0.981                 15     1     1    TRUE bam.average_insert_size                  3                 3
+36:  ENSG00000179914.5                                            Seo       TRUE                TRUE    -1.454             0.902                 15     0     1   FALSE                                          0                 0
+37:  ENSG00000180440.4       CPTAC; rot_CPTAC; rot_Seo; rot_TCGA; Seo       TRUE                TRUE    -3.177             1.000                 15     0     0   FALSE                                          0                 0
+38: ENSG00000183010.17 CPTAC; rot_CPTAC; rot_Seo; rot_TCGA; Seo; TCGA       TRUE                TRUE     3.212             1.000                 15     5     0   FALSE                                          2                 2
+39: ENSG00000183287.14                                            Seo       TRUE                TRUE    -2.883             0.991                 15     0     0   FALSE                                          1                 0
+40: ENSG00000186994.11                                  rot_TCGA; Seo       TRUE                TRUE    -2.463             1.000                 15     8     0   FALSE                                          2                 0
+41: ENSG00000189129.14                                            Seo       TRUE                TRUE    -1.954             1.000                 15     7     0   FALSE                                          1                 0
+42: ENSG00000204305.14                                 CPTAC; rot_Seo       TRUE                TRUE    -4.869             1.000                 15     0     0   FALSE                                          0                 0
+43:  ENSG00000226252.1                                          CPTAC       TRUE                TRUE    -1.929             1.000                 15     2     0   FALSE                                          0                 0
+44:  ENSG00000227051.7                                            Seo       TRUE                TRUE    -2.219             0.991                 15     0     0   FALSE                                          1                 0
+45:  ENSG00000243566.7                 rot_CPTAC; rot_TCGA; Seo; TCGA       TRUE                TRUE    -3.422             1.000                 15     3     0   FALSE                                          0                 0
+46:  ENSG00000248551.1                                          CPTAC       TRUE                TRUE    -2.244             1.000                 15     0     0   FALSE                                          1                 0
+47:  ENSG00000261143.1                                       rot_TCGA       TRUE                TRUE    -3.885             1.000                 15     1     0   FALSE                                          3                 2
+48:  ENSG00000262406.3                                            Seo       TRUE                TRUE     3.453             0.981                 15     2     0   FALSE                                          2                 1
+49:  ENSG00000272620.2                                            Seo       TRUE                TRUE     3.612             0.972                 15     2     0   FALSE                                          0                 0
+50:  ENSG00000281406.2                                            Seo       TRUE                TRUE     2.181             0.949                 15     5     0   FALSE                                          1                 1
+                  gene                                        paneles encontrado pasa_filtro_cohorte mediana_d pares_que_separan variables_probadas p2_si p3_si marcado       variables_marcado metricas_asociadas metricas_agrandan
+                <char>                                         <char>     <lgcl>              <lgcl>     <num>             <num>              <int> <int> <int>  <lgcl>                  <char>              <int>             <int>

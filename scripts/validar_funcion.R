@@ -20,7 +20,9 @@
 #       con el mismo signo del NES (§15). Con --panel <tabla con columna gene> (R1_panel.tsv de una rotación): genes del panel
 #       en el leading edge de las rutas enriquecidas y ORA del panel (enricher, fondo = genes que pasan el filtro de cada
 #       cohorte, 15 a 500 genes, BH). Figuras (si fallan, se informa y sigue): mapa de enriquecimiento (pairwise_termsim +
-#       emapplot, 25 rutas), árbol (treeplot: agrupamiento de las rutas por genes compartidos, decidido el 13/12, antes de las 20:54) y gseaplot2 de las 3 rutas de mayor |NES| enriquecidas, por cohorte y colección.
+#       emapplot, 25 rutas), árbol (agrupamiento de las rutas por genes compartidos, decidido el 13/12 antes de las 20:54; dibujado con hclust de Ward
+#       sobre la similitud de pairwise_termsim desde las 23:58, porque treeplot no dejaba sacar las etiquetas; grupos en
+#       tablas/G5_arbol_<coleccion>_<cohorte>.tsv) y gseaplot2 de las 3 rutas de mayor |NES| enriquecidas, por cohorte y colección.
 #       Salidas en <salida>/gsea_<orden>/: gsea.txt; tablas/G1_<coleccion>_<cohorte>.tsv (tabla completa con tags, list_pct,
 #       signal y leading edge en símbolos), G2_coincidentes_<coleccion>.tsv, G3_panel_leading_edge.tsv,
 #       G4_ora_<coleccion>_<cohorte>.tsv; figuras/; sessionInfo_gsea.txt.
@@ -223,23 +225,26 @@ if (modo == "control") {
   aviso("Listo. Informe en %s", file.path(dc, "control_ranking.txt"))
 }
 
-# Árbol (13/12, arreglo aprobado "a)" a las 21:09): sin las etiquetas automáticas de cada grupo (se pisaban con los nombres de
-# las rutas) y sin los prefijos HALLMARK_/REACTOME_ en los nombres. Prueba primero la forma nueva de enrichplot
-# (cluster.params), después la vieja (nWords) y, si las dos fallan, dibuja el árbol original; el informe dice cuál quedó.
-dibujar_arbol <- function(gs, k, archivo, titulo) {
-  g2 <- gs; g2@result$Description <- sub("^(HALLMARK|REACTOME)_", "", g2@result$Description)
-  intentos <- list("sin etiquetas de grupo" = function() enrichplot::treeplot(g2, showCategory = k, cluster.params = list(label_words_n = 0)),
-                   "sin etiquetas de grupo (forma vieja)" = function() enrichplot::treeplot(g2, showCategory = k, nWords = 0),
-                   "con etiquetas de grupo (el arreglo falló)" = function() enrichplot::treeplot(g2, showCategory = k))
-  errores <- character()
-  for (nm in names(intentos)) {
-    r <- tryCatch({ png(archivo, width = 1800, height = 1400, res = 130)
-      print(intentos[[nm]]() + ggplot2::ggtitle(titulo)); dev.off(); "ok" },
-      error = function(e) { try(dev.off(), silent = TRUE); conditionMessage(e) })
-    if (r == "ok") return(if (length(errores)) sprintf("ok, %s [antes: %s]", nm, paste(errores, collapse = " | ")) else sprintf("ok, %s", nm))
-    errores <- c(errores, r)
-  }
-  paste(errores, collapse = " | ")
+# Árbol (13/12, decisión "a)" de las 23:58; reemplaza a treeplot, que en la versión instalada de enrichplot no acepta los
+# parámetros para sacar las etiquetas de grupo): agrupamiento jerárquico (hclust, Ward, "ward.D") sobre 1 - similitud entre
+# rutas de pairwise_termsim (Jaccard entre los leading edges), que es el mismo cálculo que hace treeplot por dentro; 5 grupos
+# (cutree) coloreados; sin prefijos HALLMARK_/REACTOME_. La asignación de cada ruta a su grupo se guarda en una tabla.
+dibujar_arbol <- function(gs, terminos, archivo, titulo, tabla) {
+  S <- as.matrix(gs@termsim); t_ok <- intersect(terminos, intersect(rownames(S), colnames(S)))
+  n <- length(t_ok); if (n < 2) return("menos de 2 rutas con similitud")
+  S <- S[t_ok, t_ok, drop = FALSE]; S[is.na(S)] <- t(S)[is.na(S)]; S[is.na(S)] <- 0; diag(S) <- 1
+  nombres <- sub("^(HALLMARK|REACTOME)_", "", t_ok); dimnames(S) <- list(nombres, nombres)
+  hc <- stats::hclust(stats::as.dist(1 - S), method = "ward.D")
+  k <- max(1, min(5, n - 1)); grupo <- stats::cutree(hc, k = k)
+  fwrite(data.table(ruta = t_ok, nombre = nombres, grupo = unname(grupo[nombres]), orden_en_el_arbol = match(nombres, hc$labels[hc$order])),
+         tabla, sep = "\t")
+  colores <- c("#1b9e77", "#d95f02", "#7570b3", "#e7298a", "#66a61e")
+  den <- stats::dendrapply(stats::as.dendrogram(hc), function(nd) {
+    if (stats::is.leaf(nd)) attr(nd, "nodePar") <- list(pch = NA, lab.col = colores[grupo[attr(nd, "label")]], lab.cex = 0.7); nd })
+  tryCatch({ png(archivo, width = 1800, height = max(900, 300 + 40 * n), res = 130); op <- par(mar = c(4, 1, 3, 24))
+    plot(den, horiz = TRUE, main = titulo, xlab = "Altura (Ward sobre 1 - similitud de Jaccard)", cex.main = 0.9)
+    par(op); dev.off(); sprintf("ok (hclust Ward, %d rutas, %d grupos)", n, k) },
+    error = function(e) { try(dev.off(), silent = TRUE); conditionMessage(e) })
 }
 # Calor panel x vía (13/12, mismo arreglo): solo las vías con algún gen de algún panel, sin dendrogramas, con el % escrito en
 # cada celda; la matriz dibujada se guarda como tabla para que se pueda ver por script.
@@ -333,8 +338,9 @@ if (modo == "gsea") {
             print(enrichplot::emapplot(gs, showCategory = min(25, nrow(enr))) + ggplot2::ggtitle(sprintf("%s, %s: mapa de enriquecimiento", co, cl)))
             dev.off(); "ok" }, error = function(e) { try(dev.off(), silent = TRUE); conditionMessage(e) })
           figs <- c(figs, sprintf("mapa %s %s: %s", cl, co, r))
-          r <- if (is.null(gs)) "sin similitud entre rutas (falló pairwise_termsim)" else dibujar_arbol(gs, min(30, nrow(enr)),
-                 file.path(dg, "figuras", sprintf("arbol_%s_%s.png", cl, co)), sprintf("%s, %s: árbol de rutas por genes compartidos", co, cl))
+          r <- if (is.null(gs)) "sin similitud entre rutas (falló pairwise_termsim)" else dibujar_arbol(gs, head(enr$Description[order(enr$p.adjust)], 30),
+                 file.path(dg, "figuras", sprintf("arbol_%s_%s.png", cl, co)), sprintf("%s, %s: árbol de rutas por genes compartidos", co, cl),
+                 file.path(dg, "tablas", sprintf("G5_arbol_%s_%s.tsv", cl, co)))
           figs <- c(figs, sprintf("árbol %s %s: %s", cl, co, r))
         }
         if (!is.null(panel)) {
@@ -527,7 +533,7 @@ if (modo == "vias") {
       Mt <- M[rowSums(M > 0) > 0, , drop = FALSE]
       fwrite(data.table(ruta = rownames(Mt), Mt), file.path(dv, "tablas", sprintf("P4_calor_%s_consenso.tsv", cl_p3)), sep = "\t")
       fig_calor <- tryCatch(dibujar_calor(M, file.path(dv, "figuras", sprintf("paneles_vias_%s_consenso.png", cl_p3)),
-                                          sprintf("%% de cada panel en el leading edge de consenso (%s; solo vías con genes de algún panel)", cl_p3)),
+                                          sprintf("%% del panel en el leading edge de consenso (%s)", cl_p3)),
                             error = function(e) { try(dev.off(), silent = TRUE); conditionMessage(e) })
     }
     o <- options(width = 10000)

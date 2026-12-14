@@ -10,7 +10,7 @@
 #   --gsea (13/12) con colecciones inventadas (SUBEN = 30 genes con efecto; AZAR = 30 sin efecto) y un panel de 10 genes con
 #   efecto: termina; SUBEN enriquecida hacia arriba y AZAR no; SUBEN coincidente; ORA del panel en SUBEN; panel en el leading
 #   edge de SUBEN (14). --vias (13/12): termina; SUBEN_PARTE (subconjunto de SUBEN) clasificada como específica contenida en SUBEN;
-#   P3 de dos paneles sin genes comunes en la misma vía: Jaccard de genes 0 y de vías >= 0,5; P1 con esperado al azar > 0 y p en (0, 1] (17); matriz del calor panel x vía sin vías en cero y con las dos columnas de paneles (18).
+#   P3 de dos paneles sin genes comunes en la misma vía: Jaccard de genes 0 y de vías >= 0,5; P1 con esperado al azar > 0 y p en (0, 1] (17); matriz del calor panel x vía sin vías en cero y con las dos columnas de paneles (18); árbol con hclust y tabla G5 (19).
 # Uso (desde TFM_LUAD): Rscript scripts/pruebas/probar_validar_funcion.R
 # =============================================================================
 suppressPackageStartupMessages(library(data.table))
@@ -92,4 +92,9 @@ comprobar("--vias: matriz del calor panel x vía sin vías en cero, con las colu
           nrow(p4) > 0 && all(c("uno", "dos") %in% names(p4)) && all(rowSums(p4[, .(uno, dos)] > 0) > 0) &&
             file.exists(file.path(dS, "gsea_limma", "vias", "figuras", "paneles_vias_Prueba_consenso.png")),
           if (nrow(p4)) capture.output(print(p4)) else "sin tabla")
+g5 <- tryCatch(fread(file.path(dS, "gsea_limma", "tablas", "G5_arbol_Prueba_A.tsv")), error = function(e) data.table())
+inf <- tryCatch(readLines(file.path(dS, "gsea_limma", "gsea.txt")), error = function(e) character())
+comprobar("--gsea: árbol dibujado con hclust (informe 'ok (hclust') y tabla de grupos con todas las rutas enriquecidas",
+          any(grepl("bol Prueba A: ok \\(hclust", inf)) && nrow(g5) >= 2 && all(!is.na(g5$grupo)),
+          c(grep("bol Prueba", inf, value = TRUE), nrow(g5)))
 cat(sprintf("\nResumen: %d OK, %d FALLA\n", n_ok, n_falla))

@@ -1,0 +1,43 @@
+Paneles por subgrupo (script 9, parte v; §13.5): TCGA-LUAD; 2026-12-14 13:41
+Panel = primeros 5 genes de la lista de S; 10 repeticiones al azar por variable; mínimo 10 pares por nivel.
+
+Jaccard entre los paneles de los dos niveles contra mitades al azar (p = proporción de mitades al azar con Jaccard <= el observado) [PS1_jaccard.tsv]:
+     variable    nivel_1 nivel_2 pares_1 pares_2     m jaccard_observado jaccard_azar_media jaccard_azar_min jaccard_azar_max repeticiones p_empirico                                   nota
+       <char>     <char>  <char>   <int>   <int> <int>             <num>              <num>            <num>            <num>        <int>      <num>                                 <char>
+1:       sexo     female    male      33      18    18                 0                  0                0                0           10          1                                       
+2: tabaquismo alguna vez   nunca      39       7    NA                NA                 NA               NA               NA            0         NA no se corre: < 10 pares en algún nivel
+3:    estadio          I   II-IV      28      22    22                 0                  0                0                0           10          1                                       
+
+Corridas de S por nivel [PS2_paneles.tsv]:
+   variable corrida     G segundos  error                                                                                          panel
+     <char>  <char> <int>    <num> <char>                                                                                         <char>
+1:     sexo  female  1421       33   <NA>  ENSG00000243566.7;ENSG00000198873.12;ENSG00000140600.17;ENSG00000176771.17;ENSG00000179133.15
+2:     sexo    male  1775       35   <NA> ENSG00000022267.19;ENSG00000159708.18;ENSG00000025423.11;ENSG00000175063.17;ENSG00000129195.16
+3:  estadio       I  1504       25   <NA>    ENSG00000238018.2;ENSG00000243566.7;ENSG00000114790.13;ENSG00000176771.17;ENSG00000244215.2
+4:  estadio   II-IV  2178       34   <NA>   ENSG00000123119.12;ENSG00000118526.7;ENSG00000022267.19;ENSG00000102760.13;ENSG00000241644.2
+
+Mitades al azar [PS3_nulo.tsv]:
+    variable repeticion jaccard segundos  error
+      <char>      <int>   <num>    <num> <char>
+ 1:     sexo          1       0       66       
+ 2:     sexo          2       0       54       
+ 3:     sexo          3       0       42       
+ 4:     sexo          4       0       52       
+ 5:     sexo          5       0      120       
+ 6:     sexo          6       0       98       
+ 7:     sexo          7       0      104       
+ 8:     sexo          8       0       91       
+ 9:     sexo          9       0       79       
+10:     sexo         10       0       72       
+11:  estadio          1       0       48       
+12:  estadio          2       0       58       
+13:  estadio          3       0       52       
+14:  estadio          4       0       54       
+15:  estadio          5       0       54       
+16:  estadio          6       0       58       
+17:  estadio          7       0       83       
+18:  estadio          8       0      102       
+19:  estadio          9       0      106       
+20:  estadio         10       0       86       
+    variable repeticion jaccard segundos  error
+      <char>      <int>   <num>    <num> <char>

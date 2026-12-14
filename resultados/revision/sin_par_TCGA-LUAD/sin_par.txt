@@ -1,0 +1,26 @@
+Tumores sin par (script 9, parte vi): prueba TCGA-LUAD; 2026-12-14 12:42
+414 tumores sin par; VST recalculada con los 51 pares y los sin par; centrado con el promedio de las muestras pareadas; IC por bootstrap por paciente (2000).
+
+Sensibilidad en los tumores sin par y control con los pares (comparar con R6 de la rotación) [SP2_metricas.tsv]:
+      version  clasificador    umbral tumores_sin_par sensibilidad_sin_par ic_inf ic_sup control_pares_auc control_pares_sensibilidad control_pares_especificidad
+       <char>        <char>     <num>           <int>                <num>  <num>  <num>             <num>                      <num>                       <num>
+1:  principal         ridge 0.7889778             414               0.9565 0.9348 0.9758                 1                     0.9804                           1
+2:  principal random_forest 0.8022127             414               0.9614 0.9420 0.9783                 1                     0.9608                           1
+3: secundaria         ridge 0.7889778             414               0.9565 0.9348 0.9758                 1                     0.9804                           1
+4: secundaria random_forest 0.8022127             414               0.9614 0.9420 0.9783                 1                     0.9608                           1
+
+R6 de la rotación (para comparar el control):
+       version  clasificador       metrica  valor ic_inf ic_sup
+        <char>        <char>        <char>  <num>  <num>  <num>
+ 1:  principal         ridge           auc 1.0000  1.000      1
+ 2:  principal         ridge  sensibilidad 0.9608  0.902      1
+ 3:  principal         ridge especificidad 1.0000  1.000      1
+ 4:  principal random_forest           auc 1.0000  1.000      1
+ 5:  principal random_forest  sensibilidad 0.9608  0.902      1
+ 6:  principal random_forest especificidad 1.0000  1.000      1
+ 7: secundaria         ridge           auc 1.0000  1.000      1
+ 8: secundaria         ridge  sensibilidad 0.9608  0.902      1
+ 9: secundaria         ridge especificidad 1.0000  1.000      1
+10: secundaria random_forest           auc 1.0000  1.000      1
+11: secundaria random_forest  sensibilidad 0.9608  0.902      1
+12: secundaria random_forest especificidad 1.0000  1.000      1
