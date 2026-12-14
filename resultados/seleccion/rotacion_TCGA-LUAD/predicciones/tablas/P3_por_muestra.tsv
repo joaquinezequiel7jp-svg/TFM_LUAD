@@ -1,0 +1,409 @@
+archivo	version	clasificador	cohorte	paciente	condicion	probabilidad	umbral	clase_predicha	error	estadio	sexo	tabaquismo	estadio_armonizado	tabaquismo_armonizado
+c5a1245e-f3c5-4f42-afd6-9b12f01a6445	principal	random_forest	TCGA-LUAD	TCGA-44-6778	tumor	0.74877619047619	0.802212698412698	normal	TRUE	Stage IA	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+69933ac8-e7a7-43b6-8231-2ecb35f88d52	principal	random_forest	TCGA-LUAD	TCGA-50-5931	tumor	0.799102380952381	0.802212698412698	normal	TRUE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+68b00cb6-4335-4c64-a3e0-0c29ed574480	principal	random_forest	TCGA-LUAD	TCGA-55-6972	tumor	0.89562380952381	0.802212698412698	tumor	FALSE	Stage IB	male	Current Smoker	I	alguna vez
+5601dc73-ba9b-4f53-95ef-5fc3de23640c	principal	random_forest	TCGA-LUAD	TCGA-44-5645	tumor	0.939153174603175	0.802212698412698	tumor	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+d1a18468-9c02-4d61-8e3e-43a6d23d402e	principal	random_forest	TCGA-LUAD	TCGA-38-4626	tumor	0.947756349206349	0.802212698412698	tumor	FALSE		female	Current Smoker		alguna vez
+f73807f5-edf8-4a4d-8550-048d9c5413e5	principal	random_forest	TCGA-LUAD	TCGA-44-3398	tumor	0.975847619047619	0.802212698412698	tumor	FALSE	Stage IA	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+0e9c2659-4131-4274-b0b4-3e191239f5f3	principal	random_forest	TCGA-LUAD	TCGA-50-6595	tumor	0.979453174603175	0.802212698412698	tumor	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+8148f34c-1ddd-454a-8761-8b76e97e8534	principal	random_forest	TCGA-LUAD	TCGA-50-5939	tumor	0.983886507936508	0.802212698412698	tumor	FALSE	Stage IB	male	Current Reformed Smoker for > 15 yrs	I	alguna vez
+736227d9-3cee-40ed-bdec-0e88968ef179	principal	random_forest	TCGA-LUAD	TCGA-44-6776	tumor	0.985019841269841	0.802212698412698	tumor	FALSE	Stage IA	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+242a2880-95da-453f-892d-fafd49a4865e	principal	random_forest	TCGA-LUAD	TCGA-38-4625	tumor	0.9966	0.802212698412698	tumor	FALSE	Stage IB	female	Current Smoker	I	alguna vez
+1876b908-e911-464f-be23-2b4eae0a43b6	principal	random_forest	TCGA-LUAD	TCGA-49-6744	tumor	0.996639682539683	0.802212698412698	tumor	FALSE	Stage IIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+08971a88-cb64-4030-93e5-08d77d2ed654	principal	random_forest	TCGA-LUAD	TCGA-38-4627	tumor	0.998	0.802212698412698	tumor	FALSE	Stage IIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+665a7af8-9c2d-4a31-9a22-da89fc7107b2	principal	random_forest	TCGA-LUAD	TCGA-38-4632	tumor	1	0.802212698412698	tumor	FALSE	Stage IV	male	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+eac5ebd0-d788-4908-8eb7-976d6b611667	principal	random_forest	TCGA-LUAD	TCGA-44-2655	tumor	1	0.802212698412698	tumor	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+93db566e-8ff9-45b0-afa2-0fbe82b8f580	principal	random_forest	TCGA-LUAD	TCGA-44-2657	tumor	1	0.802212698412698	tumor	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+c3e2e99a-537a-4263-a835-fef5ed2c3588	principal	random_forest	TCGA-LUAD	TCGA-44-2661	tumor	1	0.802212698412698	tumor	FALSE	Stage IA	female	Lifelong Non-Smoker	I	nunca
+2bf191f1-b880-427e-996c-0e75df13d738	principal	random_forest	TCGA-LUAD	TCGA-44-2662	tumor	1	0.802212698412698	tumor	FALSE	Stage IB	male	Current Reformed Smoker for > 15 yrs	I	alguna vez
+ba8aebd8-07de-46c0-a28f-b2408c36f07f	principal	random_forest	TCGA-LUAD	TCGA-44-2665	tumor	1	0.802212698412698	tumor	FALSE	Stage IIB	female	Lifelong Non-Smoker	II-IV	nunca
+f47927c5-e1e9-4152-9817-79aa6e64111a	principal	random_forest	TCGA-LUAD	TCGA-44-2668	tumor	1	0.802212698412698	tumor	FALSE	Stage IB	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+bbb70a6e-a91c-4c67-9ec0-b33185ab4f8d	principal	random_forest	TCGA-LUAD	TCGA-44-3396	tumor	1	0.802212698412698	tumor	FALSE	Stage IIIA	female	Current Smoker	II-IV	alguna vez
+895ca581-915e-4057-b66a-dc2d5213d7e4	principal	random_forest	TCGA-LUAD	TCGA-44-6145	tumor	1	0.802212698412698	tumor	FALSE	Stage IA	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+9a64a124-9787-4378-ba01-b79aa183f25f	principal	random_forest	TCGA-LUAD	TCGA-44-6147	tumor	1	0.802212698412698	tumor	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+5f4fa91b-489e-4ac9-b685-53952f77bd7a	principal	random_forest	TCGA-LUAD	TCGA-44-6777	tumor	1	0.802212698412698	tumor	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+2f2cc9dc-1d0a-4302-b674-02d56c259ff3	principal	random_forest	TCGA-LUAD	TCGA-49-4490	tumor	1	0.802212698412698	tumor	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+e20ecad8-f22d-4e2d-99af-bc1be98c5128	principal	random_forest	TCGA-LUAD	TCGA-49-4512	tumor	1	0.802212698412698	tumor	FALSE	Stage IIIA	female	Lifelong Non-Smoker	II-IV	nunca
+e9d3cac1-3a16-4e21-8fe8-a4944ce82cb8	principal	random_forest	TCGA-LUAD	TCGA-49-6743	tumor	1	0.802212698412698	tumor	FALSE	Stage IIIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+9db8b103-5f3a-439b-993c-14879744c30a	principal	random_forest	TCGA-LUAD	TCGA-49-6745	tumor	1	0.802212698412698	tumor	FALSE	Stage IIIA	male	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+5b99d571-43d2-4d26-9a3b-0a299a0ce048	principal	random_forest	TCGA-LUAD	TCGA-49-6761	tumor	1	0.802212698412698	tumor	FALSE	Stage IIIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+df504497-a30e-4a11-a62f-dcb46e741dfb	principal	random_forest	TCGA-LUAD	TCGA-50-5930	tumor	1	0.802212698412698	tumor	FALSE	Stage IIIA	male	Not Reported	II-IV	
+b080156e-0711-42f5-83c7-a34de25cbba9	principal	random_forest	TCGA-LUAD	TCGA-50-5932	tumor	1	0.802212698412698	tumor	FALSE	Stage IIB	male	Not Reported	II-IV	
+a412b415-0692-4adf-8447-067ad69913d7	principal	random_forest	TCGA-LUAD	TCGA-50-5933	tumor	1	0.802212698412698	tumor	FALSE	Stage IIIB	male	Not Reported	II-IV	
+d3d249ab-0483-4e9c-99f3-07afb5b6dabc	principal	random_forest	TCGA-LUAD	TCGA-50-5935	tumor	1	0.802212698412698	tumor	FALSE	Stage IA	female	Not Reported	I	
+883bbed6-0216-48c2-9694-5dba83ce65c7	principal	random_forest	TCGA-LUAD	TCGA-55-6968	tumor	1	0.802212698412698	tumor	FALSE	Stage IV	male	Current Smoker	II-IV	alguna vez
+45d4b468-9089-46fd-8b5e-ad80a5148abd	principal	random_forest	TCGA-LUAD	TCGA-55-6969	tumor	1	0.802212698412698	tumor	FALSE	Stage IB	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+9bf51961-c60a-43df-87eb-a64dae9e4e10	principal	random_forest	TCGA-LUAD	TCGA-55-6970	tumor	1	0.802212698412698	tumor	FALSE	Stage IIIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+d72c21fe-ff33-4f1e-a138-420968f1daf4	principal	random_forest	TCGA-LUAD	TCGA-55-6971	tumor	1	0.802212698412698	tumor	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+385d903b-bab4-4c2e-8334-3a304d1a56fa	principal	random_forest	TCGA-LUAD	TCGA-55-6975	tumor	1	0.802212698412698	tumor	FALSE	Stage IIB	male	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+deddc259-f962-468a-bfcf-60da1e695833	principal	random_forest	TCGA-LUAD	TCGA-55-6978	tumor	1	0.802212698412698	tumor	FALSE	Stage IIA	male	Lifelong Non-Smoker	II-IV	nunca
+4b11527c-fb98-4ad4-aaac-6f0c6c1d185c	principal	random_forest	TCGA-LUAD	TCGA-55-6980	tumor	1	0.802212698412698	tumor	FALSE	Stage IA	male	Lifelong Non-Smoker	I	nunca
+a777fb14-4498-4f32-bccb-1e8521567302	principal	random_forest	TCGA-LUAD	TCGA-55-6981	tumor	1	0.802212698412698	tumor	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+5c32fbb8-55ee-4bc9-a0db-d8ac0b04bdc4	principal	random_forest	TCGA-LUAD	TCGA-55-6982	tumor	1	0.802212698412698	tumor	FALSE	Stage IIB	female	Lifelong Non-Smoker	II-IV	nunca
+09296d1f-9877-438d-96d8-7b4cc52940dd	principal	random_forest	TCGA-LUAD	TCGA-55-6984	tumor	1	0.802212698412698	tumor	FALSE	Stage IIB	female	Not Reported	II-IV	
+40dba5d9-ce2e-483b-b4a7-19fbca8158e5	principal	random_forest	TCGA-LUAD	TCGA-55-6985	tumor	1	0.802212698412698	tumor	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+ad6ae9d2-c6f5-4686-9b3c-45ea130493f3	principal	random_forest	TCGA-LUAD	TCGA-55-6986	tumor	1	0.802212698412698	tumor	FALSE	Stage IB	female	Lifelong Non-Smoker	I	nunca
+afdf58d1-5814-4e78-a92e-26fbcc97da32	principal	random_forest	TCGA-LUAD	TCGA-91-6828	tumor	1	0.802212698412698	tumor	FALSE	Stage IA	male	Current Reformed Smoker for > 15 yrs	I	alguna vez
+ffec28dd-cc44-4057-bcc3-ccc0cd2331c2	principal	random_forest	TCGA-LUAD	TCGA-91-6829	tumor	1	0.802212698412698	tumor	FALSE	Stage IB	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+14d76abd-84f2-4875-8d03-5a27b4505715	principal	random_forest	TCGA-LUAD	TCGA-91-6831	tumor	1	0.802212698412698	tumor	FALSE	Stage IB	male	Current Smoker	I	alguna vez
+8e14dba9-6132-483c-892b-b244704fdc38	principal	random_forest	TCGA-LUAD	TCGA-91-6835	tumor	1	0.802212698412698	tumor	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+e7ae9253-4c2d-41bd-9d3a-c37e9841f479	principal	random_forest	TCGA-LUAD	TCGA-91-6836	tumor	1	0.802212698412698	tumor	FALSE	Stage IB	female	Current Smoker	I	alguna vez
+32046abb-8476-4e4f-8090-1ce003107490	principal	random_forest	TCGA-LUAD	TCGA-91-6847	tumor	1	0.802212698412698	tumor	FALSE	Stage IB	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+ad8bf3fe-2831-4c1c-81f9-c65e09b2d45e	principal	random_forest	TCGA-LUAD	TCGA-91-6849	tumor	1	0.802212698412698	tumor	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+661b6fed-d56a-452b-adaa-4b48ee9f4dbb	principal	random_forest	TCGA-LUAD	TCGA-38-4625	normal	0	0.802212698412698	normal	FALSE	Stage IB	female	Current Smoker	I	alguna vez
+d4778869-f3f2-481b-ab02-65a654128766	principal	random_forest	TCGA-LUAD	TCGA-44-2655	normal	0	0.802212698412698	normal	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+a4377fa6-f7e2-4289-ac2d-3cc87b6cc289	principal	random_forest	TCGA-LUAD	TCGA-44-2662	normal	0	0.802212698412698	normal	FALSE	Stage IB	male	Current Reformed Smoker for > 15 yrs	I	alguna vez
+f8cee5c6-bfd7-439d-8ba7-20ee2dfa5d68	principal	random_forest	TCGA-LUAD	TCGA-44-3396	normal	0	0.802212698412698	normal	FALSE	Stage IIIA	female	Current Smoker	II-IV	alguna vez
+df86c451-62c7-43bc-9b11-463181a5a98a	principal	random_forest	TCGA-LUAD	TCGA-44-5645	normal	0	0.802212698412698	normal	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+bd98b566-f179-4be8-8b4d-672149eedcba	principal	random_forest	TCGA-LUAD	TCGA-44-6145	normal	0	0.802212698412698	normal	FALSE	Stage IA	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+bdae198f-aedf-46cc-8156-c1ec37eac88f	principal	random_forest	TCGA-LUAD	TCGA-44-6147	normal	0	0.802212698412698	normal	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+a5c19494-731c-4519-b8a7-b7307aea2f9c	principal	random_forest	TCGA-LUAD	TCGA-44-6776	normal	0	0.802212698412698	normal	FALSE	Stage IA	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+c48eecc3-0099-4dd4-b319-f13ad65bdc7e	principal	random_forest	TCGA-LUAD	TCGA-49-6743	normal	0	0.802212698412698	normal	FALSE	Stage IIIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+ca8dc4e0-e8d2-4574-b3a0-74b058bd2b96	principal	random_forest	TCGA-LUAD	TCGA-49-6761	normal	0	0.802212698412698	normal	FALSE	Stage IIIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+94913b2f-256e-4487-90ed-2c9b3869ca6b	principal	random_forest	TCGA-LUAD	TCGA-50-5930	normal	0	0.802212698412698	normal	FALSE	Stage IIIA	male	Not Reported	II-IV	
+94613d97-0a68-4212-beef-3c97a0b363ef	principal	random_forest	TCGA-LUAD	TCGA-50-5931	normal	0	0.802212698412698	normal	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+a71c722c-3483-4910-926d-c79b6c9a4e7d	principal	random_forest	TCGA-LUAD	TCGA-50-5933	normal	0	0.802212698412698	normal	FALSE	Stage IIIB	male	Not Reported	II-IV	
+81152340-ffac-4122-8b21-bef3a474a18e	principal	random_forest	TCGA-LUAD	TCGA-50-5939	normal	0	0.802212698412698	normal	FALSE	Stage IB	male	Current Reformed Smoker for > 15 yrs	I	alguna vez
+89bdfb20-8991-4bc4-b112-6e9be096b566	principal	random_forest	TCGA-LUAD	TCGA-55-6970	normal	0	0.802212698412698	normal	FALSE	Stage IIIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+c36f84e5-8c59-46fe-af32-7f70684383b2	principal	random_forest	TCGA-LUAD	TCGA-55-6971	normal	0	0.802212698412698	normal	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+8dbb93bd-bf45-4148-acdb-6609d5c4a1e3	principal	random_forest	TCGA-LUAD	TCGA-55-6975	normal	0	0.802212698412698	normal	FALSE	Stage IIB	male	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+bbb426a9-806b-4417-a3cd-4dd1b0c87792	principal	random_forest	TCGA-LUAD	TCGA-55-6978	normal	0	0.802212698412698	normal	FALSE	Stage IIA	male	Lifelong Non-Smoker	II-IV	nunca
+a8252e2f-1dbd-4f3c-9e11-599a33d6fd24	principal	random_forest	TCGA-LUAD	TCGA-55-6980	normal	0	0.802212698412698	normal	FALSE	Stage IA	male	Lifelong Non-Smoker	I	nunca
+53b14fb6-9f29-412a-921b-49e270fa2039	principal	random_forest	TCGA-LUAD	TCGA-55-6984	normal	0	0.802212698412698	normal	FALSE	Stage IIB	female	Not Reported	II-IV	
+3f474548-c7b2-4d5e-9f8d-03c800a094fe	principal	random_forest	TCGA-LUAD	TCGA-55-6986	normal	0	0.802212698412698	normal	FALSE	Stage IB	female	Lifelong Non-Smoker	I	nunca
+2fe6f165-3396-4abd-a0cd-07968d826828	principal	random_forest	TCGA-LUAD	TCGA-91-6828	normal	0	0.802212698412698	normal	FALSE	Stage IA	male	Current Reformed Smoker for > 15 yrs	I	alguna vez
+9f01664c-19be-4841-afb4-297483d22ec8	principal	random_forest	TCGA-LUAD	TCGA-91-6847	normal	0	0.802212698412698	normal	FALSE	Stage IB	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+bb64143e-c48a-45c7-914b-4ec5bcea9e27	principal	random_forest	TCGA-LUAD	TCGA-91-6849	normal	0	0.802212698412698	normal	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+a4b8b2f2-6a56-4999-bd95-c2c8e4aa3bd0	principal	random_forest	TCGA-LUAD	TCGA-55-6972	normal	0.000472222222222222	0.802212698412698	normal	FALSE	Stage IB	male	Current Smoker	I	alguna vez
+f700b996-2ccf-4f59-9249-da7f087054ba	principal	random_forest	TCGA-LUAD	TCGA-50-6595	normal	0.002	0.802212698412698	normal	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+1a06f92b-21c5-4666-b666-8b9135a4482a	principal	random_forest	TCGA-LUAD	TCGA-55-6982	normal	0.00233333333333333	0.802212698412698	normal	FALSE	Stage IIB	female	Lifelong Non-Smoker	II-IV	nunca
+5d65e761-0cb3-4e52-b14f-79be5850dba4	principal	random_forest	TCGA-LUAD	TCGA-44-3398	normal	0.00295	0.802212698412698	normal	FALSE	Stage IA	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+aab3583f-37ca-4f2f-8428-aa8eda2c2274	principal	random_forest	TCGA-LUAD	TCGA-55-6981	normal	0.00388333333333333	0.802212698412698	normal	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+75473987-65e2-43eb-a5bb-04cb7a40c902	principal	random_forest	TCGA-LUAD	TCGA-50-5932	normal	0.004	0.802212698412698	normal	FALSE	Stage IIB	male	Not Reported	II-IV	
+9c7f6057-8225-4447-adb3-aed12aa974ad	principal	random_forest	TCGA-LUAD	TCGA-49-6744	normal	0.00411666666666667	0.802212698412698	normal	FALSE	Stage IIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+2d99f93c-797e-49a5-8892-a4e31e17b9c3	principal	random_forest	TCGA-LUAD	TCGA-44-6778	normal	0.00435	0.802212698412698	normal	FALSE	Stage IA	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+24079217-3899-4843-81fc-638293771d93	principal	random_forest	TCGA-LUAD	TCGA-49-6745	normal	0.00442460317460318	0.802212698412698	normal	FALSE	Stage IIIA	male	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+e1a4e922-876b-45d1-8fb6-5d39dbf6ff60	principal	random_forest	TCGA-LUAD	TCGA-91-6836	normal	0.0045484126984127	0.802212698412698	normal	FALSE	Stage IB	female	Current Smoker	I	alguna vez
+e39f6bf6-2206-45f2-a1c0-81fc1d858fd2	principal	random_forest	TCGA-LUAD	TCGA-44-2657	normal	0.00509126984126984	0.802212698412698	normal	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+a6298ad5-dd68-44f6-85cf-f1d2c7673aa3	principal	random_forest	TCGA-LUAD	TCGA-44-6777	normal	0.00588888888888889	0.802212698412698	normal	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+eac45bfd-6795-47a4-8d6b-5a7c8bc76cd1	principal	random_forest	TCGA-LUAD	TCGA-49-4490	normal	0.00737460317460318	0.802212698412698	normal	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+7671d2c4-d6da-46d5-8ef0-baab496456d2	principal	random_forest	TCGA-LUAD	TCGA-91-6831	normal	0.00755555555555556	0.802212698412698	normal	FALSE	Stage IB	male	Current Smoker	I	alguna vez
+2ff24c33-39c6-4171-af42-f54e4ee8b021	principal	random_forest	TCGA-LUAD	TCGA-50-5935	normal	0.00782460317460318	0.802212698412698	normal	FALSE	Stage IA	female	Not Reported	I	
+56e9a740-ee72-4c10-a90d-921034141b42	principal	random_forest	TCGA-LUAD	TCGA-44-2665	normal	0.00783571428571429	0.802212698412698	normal	FALSE	Stage IIB	female	Lifelong Non-Smoker	II-IV	nunca
+6c20a899-c806-46d0-b744-a26e53a9cb45	principal	random_forest	TCGA-LUAD	TCGA-55-6985	normal	0.0123666666666667	0.802212698412698	normal	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+09fb135f-1c19-45d6-ae31-a8c32a0e06bf	principal	random_forest	TCGA-LUAD	TCGA-49-4512	normal	0.0150468253968254	0.802212698412698	normal	FALSE	Stage IIIA	female	Lifelong Non-Smoker	II-IV	nunca
+9ad544f6-b684-4a97-8d05-f812267962bb	principal	random_forest	TCGA-LUAD	TCGA-55-6969	normal	0.016131746031746	0.802212698412698	normal	FALSE	Stage IB	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+5a37129a-9672-4fda-8576-e7de1db7b2c2	principal	random_forest	TCGA-LUAD	TCGA-38-4627	normal	0.0421301587301587	0.802212698412698	normal	FALSE	Stage IIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+e6e83fd4-2f80-44e1-8dce-588a37308dbb	principal	random_forest	TCGA-LUAD	TCGA-38-4626	normal	0.0548880952380952	0.802212698412698	normal	FALSE		female	Current Smoker		alguna vez
+359d07bf-89e3-49fd-8237-723ffb299cfb	principal	random_forest	TCGA-LUAD	TCGA-44-2661	normal	0.0613809523809524	0.802212698412698	normal	FALSE	Stage IA	female	Lifelong Non-Smoker	I	nunca
+29dd3ad7-f2c6-4abf-8e81-6734e4bd8a6a	principal	random_forest	TCGA-LUAD	TCGA-55-6968	normal	0.0662968253968254	0.802212698412698	normal	FALSE	Stage IV	male	Current Smoker	II-IV	alguna vez
+b6d704be-2e8f-40cc-9c09-ffde6be5c814	principal	random_forest	TCGA-LUAD	TCGA-91-6835	normal	0.133798412698413	0.802212698412698	normal	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+3f441cc8-98bd-4650-b5ad-19ae8542b666	principal	random_forest	TCGA-LUAD	TCGA-91-6829	normal	0.148761904761905	0.802212698412698	normal	FALSE	Stage IB	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+54a00dd0-503f-471f-88e4-8d6fcdcf8483	principal	random_forest	TCGA-LUAD	TCGA-38-4632	normal	0.200619841269841	0.802212698412698	normal	FALSE	Stage IV	male	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+55831884-c907-457d-bb2c-7c7b3f7c4cd1	principal	random_forest	TCGA-LUAD	TCGA-44-2668	normal	0.20596746031746	0.802212698412698	normal	FALSE	Stage IB	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+c5a1245e-f3c5-4f42-afd6-9b12f01a6445	principal	ridge	TCGA-LUAD	TCGA-44-6778	tumor	0.598920108055228	0.788977802319243	normal	TRUE	Stage IA	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+d1a18468-9c02-4d61-8e3e-43a6d23d402e	principal	ridge	TCGA-LUAD	TCGA-38-4626	tumor	0.787491840375333	0.788977802319243	normal	TRUE		female	Current Smoker		alguna vez
+eac5ebd0-d788-4908-8eb7-976d6b611667	principal	ridge	TCGA-LUAD	TCGA-44-2655	tumor	0.932473107756383	0.788977802319243	tumor	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+8148f34c-1ddd-454a-8761-8b76e97e8534	principal	ridge	TCGA-LUAD	TCGA-50-5939	tumor	0.944187958446493	0.788977802319243	tumor	FALSE	Stage IB	male	Current Reformed Smoker for > 15 yrs	I	alguna vez
+f73807f5-edf8-4a4d-8550-048d9c5413e5	principal	ridge	TCGA-LUAD	TCGA-44-3398	tumor	0.949308126781874	0.788977802319243	tumor	FALSE	Stage IA	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+d72c21fe-ff33-4f1e-a138-420968f1daf4	principal	ridge	TCGA-LUAD	TCGA-55-6971	tumor	0.956123473811278	0.788977802319243	tumor	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+5601dc73-ba9b-4f53-95ef-5fc3de23640c	principal	ridge	TCGA-LUAD	TCGA-44-5645	tumor	0.958100001999643	0.788977802319243	tumor	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+9bf51961-c60a-43df-87eb-a64dae9e4e10	principal	ridge	TCGA-LUAD	TCGA-55-6970	tumor	0.963531098443742	0.788977802319243	tumor	FALSE	Stage IIIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+ad6ae9d2-c6f5-4686-9b3c-45ea130493f3	principal	ridge	TCGA-LUAD	TCGA-55-6986	tumor	0.964714205156288	0.788977802319243	tumor	FALSE	Stage IB	female	Lifelong Non-Smoker	I	nunca
+9a64a124-9787-4378-ba01-b79aa183f25f	principal	ridge	TCGA-LUAD	TCGA-44-6147	tumor	0.975097425531222	0.788977802319243	tumor	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+afdf58d1-5814-4e78-a92e-26fbcc97da32	principal	ridge	TCGA-LUAD	TCGA-91-6828	tumor	0.976198340445604	0.788977802319243	tumor	FALSE	Stage IA	male	Current Reformed Smoker for > 15 yrs	I	alguna vez
+c3e2e99a-537a-4263-a835-fef5ed2c3588	principal	ridge	TCGA-LUAD	TCGA-44-2661	tumor	0.976632911542492	0.788977802319243	tumor	FALSE	Stage IA	female	Lifelong Non-Smoker	I	nunca
+93db566e-8ff9-45b0-afa2-0fbe82b8f580	principal	ridge	TCGA-LUAD	TCGA-44-2657	tumor	0.977812768646278	0.788977802319243	tumor	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+1876b908-e911-464f-be23-2b4eae0a43b6	principal	ridge	TCGA-LUAD	TCGA-49-6744	tumor	0.978714255611761	0.788977802319243	tumor	FALSE	Stage IIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+ad8bf3fe-2831-4c1c-81f9-c65e09b2d45e	principal	ridge	TCGA-LUAD	TCGA-91-6849	tumor	0.980061207999632	0.788977802319243	tumor	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+736227d9-3cee-40ed-bdec-0e88968ef179	principal	ridge	TCGA-LUAD	TCGA-44-6776	tumor	0.982167704419204	0.788977802319243	tumor	FALSE	Stage IA	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+8e14dba9-6132-483c-892b-b244704fdc38	principal	ridge	TCGA-LUAD	TCGA-91-6835	tumor	0.982186573357897	0.788977802319243	tumor	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+242a2880-95da-453f-892d-fafd49a4865e	principal	ridge	TCGA-LUAD	TCGA-38-4625	tumor	0.986115187365597	0.788977802319243	tumor	FALSE	Stage IB	female	Current Smoker	I	alguna vez
+9db8b103-5f3a-439b-993c-14879744c30a	principal	ridge	TCGA-LUAD	TCGA-49-6745	tumor	0.986500572253055	0.788977802319243	tumor	FALSE	Stage IIIA	male	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+0e9c2659-4131-4274-b0b4-3e191239f5f3	principal	ridge	TCGA-LUAD	TCGA-50-6595	tumor	0.988319981984993	0.788977802319243	tumor	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+df504497-a30e-4a11-a62f-dcb46e741dfb	principal	ridge	TCGA-LUAD	TCGA-50-5930	tumor	0.990365737892761	0.788977802319243	tumor	FALSE	Stage IIIA	male	Not Reported	II-IV	
+69933ac8-e7a7-43b6-8231-2ecb35f88d52	principal	ridge	TCGA-LUAD	TCGA-50-5931	tumor	0.990996526624776	0.788977802319243	tumor	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+deddc259-f962-468a-bfcf-60da1e695833	principal	ridge	TCGA-LUAD	TCGA-55-6978	tumor	0.991830356302969	0.788977802319243	tumor	FALSE	Stage IIA	male	Lifelong Non-Smoker	II-IV	nunca
+895ca581-915e-4057-b66a-dc2d5213d7e4	principal	ridge	TCGA-LUAD	TCGA-44-6145	tumor	0.991874367885975	0.788977802319243	tumor	FALSE	Stage IA	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+40dba5d9-ce2e-483b-b4a7-19fbca8158e5	principal	ridge	TCGA-LUAD	TCGA-55-6985	tumor	0.99252926108189	0.788977802319243	tumor	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+08971a88-cb64-4030-93e5-08d77d2ed654	principal	ridge	TCGA-LUAD	TCGA-38-4627	tumor	0.993138712594901	0.788977802319243	tumor	FALSE	Stage IIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+ffec28dd-cc44-4057-bcc3-ccc0cd2331c2	principal	ridge	TCGA-LUAD	TCGA-91-6829	tumor	0.994148125206851	0.788977802319243	tumor	FALSE	Stage IB	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+4b11527c-fb98-4ad4-aaac-6f0c6c1d185c	principal	ridge	TCGA-LUAD	TCGA-55-6980	tumor	0.994346745655982	0.788977802319243	tumor	FALSE	Stage IA	male	Lifelong Non-Smoker	I	nunca
+883bbed6-0216-48c2-9694-5dba83ce65c7	principal	ridge	TCGA-LUAD	TCGA-55-6968	tumor	0.994857783215894	0.788977802319243	tumor	FALSE	Stage IV	male	Current Smoker	II-IV	alguna vez
+b080156e-0711-42f5-83c7-a34de25cbba9	principal	ridge	TCGA-LUAD	TCGA-50-5932	tumor	0.995030300385068	0.788977802319243	tumor	FALSE	Stage IIB	male	Not Reported	II-IV	
+5f4fa91b-489e-4ac9-b685-53952f77bd7a	principal	ridge	TCGA-LUAD	TCGA-44-6777	tumor	0.995124116850415	0.788977802319243	tumor	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+f47927c5-e1e9-4152-9817-79aa6e64111a	principal	ridge	TCGA-LUAD	TCGA-44-2668	tumor	0.995256924273123	0.788977802319243	tumor	FALSE	Stage IB	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+385d903b-bab4-4c2e-8334-3a304d1a56fa	principal	ridge	TCGA-LUAD	TCGA-55-6975	tumor	0.995685431277586	0.788977802319243	tumor	FALSE	Stage IIB	male	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+bbb70a6e-a91c-4c67-9ec0-b33185ab4f8d	principal	ridge	TCGA-LUAD	TCGA-44-3396	tumor	0.996049504248767	0.788977802319243	tumor	FALSE	Stage IIIA	female	Current Smoker	II-IV	alguna vez
+5b99d571-43d2-4d26-9a3b-0a299a0ce048	principal	ridge	TCGA-LUAD	TCGA-49-6761	tumor	0.996050405065806	0.788977802319243	tumor	FALSE	Stage IIIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+d3d249ab-0483-4e9c-99f3-07afb5b6dabc	principal	ridge	TCGA-LUAD	TCGA-50-5935	tumor	0.996085248465357	0.788977802319243	tumor	FALSE	Stage IA	female	Not Reported	I	
+5c32fbb8-55ee-4bc9-a0db-d8ac0b04bdc4	principal	ridge	TCGA-LUAD	TCGA-55-6982	tumor	0.996597785284786	0.788977802319243	tumor	FALSE	Stage IIB	female	Lifelong Non-Smoker	II-IV	nunca
+2bf191f1-b880-427e-996c-0e75df13d738	principal	ridge	TCGA-LUAD	TCGA-44-2662	tumor	0.996624806389122	0.788977802319243	tumor	FALSE	Stage IB	male	Current Reformed Smoker for > 15 yrs	I	alguna vez
+09296d1f-9877-438d-96d8-7b4cc52940dd	principal	ridge	TCGA-LUAD	TCGA-55-6984	tumor	0.997070615557402	0.788977802319243	tumor	FALSE	Stage IIB	female	Not Reported	II-IV	
+a777fb14-4498-4f32-bccb-1e8521567302	principal	ridge	TCGA-LUAD	TCGA-55-6981	tumor	0.997294848677813	0.788977802319243	tumor	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+e9d3cac1-3a16-4e21-8fe8-a4944ce82cb8	principal	ridge	TCGA-LUAD	TCGA-49-6743	tumor	0.997595652150213	0.788977802319243	tumor	FALSE	Stage IIIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+68b00cb6-4335-4c64-a3e0-0c29ed574480	principal	ridge	TCGA-LUAD	TCGA-55-6972	tumor	0.997644109310852	0.788977802319243	tumor	FALSE	Stage IB	male	Current Smoker	I	alguna vez
+45d4b468-9089-46fd-8b5e-ad80a5148abd	principal	ridge	TCGA-LUAD	TCGA-55-6969	tumor	0.997670032288048	0.788977802319243	tumor	FALSE	Stage IB	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+e20ecad8-f22d-4e2d-99af-bc1be98c5128	principal	ridge	TCGA-LUAD	TCGA-49-4512	tumor	0.997804736637357	0.788977802319243	tumor	FALSE	Stage IIIA	female	Lifelong Non-Smoker	II-IV	nunca
+a412b415-0692-4adf-8447-067ad69913d7	principal	ridge	TCGA-LUAD	TCGA-50-5933	tumor	0.998111741696089	0.788977802319243	tumor	FALSE	Stage IIIB	male	Not Reported	II-IV	
+ba8aebd8-07de-46c0-a28f-b2408c36f07f	principal	ridge	TCGA-LUAD	TCGA-44-2665	tumor	0.998258180249111	0.788977802319243	tumor	FALSE	Stage IIB	female	Lifelong Non-Smoker	II-IV	nunca
+2f2cc9dc-1d0a-4302-b674-02d56c259ff3	principal	ridge	TCGA-LUAD	TCGA-49-4490	tumor	0.998428833901611	0.788977802319243	tumor	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+665a7af8-9c2d-4a31-9a22-da89fc7107b2	principal	ridge	TCGA-LUAD	TCGA-38-4632	tumor	0.998525674893212	0.788977802319243	tumor	FALSE	Stage IV	male	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+e7ae9253-4c2d-41bd-9d3a-c37e9841f479	principal	ridge	TCGA-LUAD	TCGA-91-6836	tumor	0.998542661920243	0.788977802319243	tumor	FALSE	Stage IB	female	Current Smoker	I	alguna vez
+14d76abd-84f2-4875-8d03-5a27b4505715	principal	ridge	TCGA-LUAD	TCGA-91-6831	tumor	0.99862542129336	0.788977802319243	tumor	FALSE	Stage IB	male	Current Smoker	I	alguna vez
+32046abb-8476-4e4f-8090-1ce003107490	principal	ridge	TCGA-LUAD	TCGA-91-6847	tumor	0.999551942745415	0.788977802319243	tumor	FALSE	Stage IB	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+94613d97-0a68-4212-beef-3c97a0b363ef	principal	ridge	TCGA-LUAD	TCGA-50-5931	normal	0.00196397423037436	0.788977802319243	normal	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+df86c451-62c7-43bc-9b11-463181a5a98a	principal	ridge	TCGA-LUAD	TCGA-44-5645	normal	0.00372954787326928	0.788977802319243	normal	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+75473987-65e2-43eb-a5bb-04cb7a40c902	principal	ridge	TCGA-LUAD	TCGA-50-5932	normal	0.00380066283274964	0.788977802319243	normal	FALSE	Stage IIB	male	Not Reported	II-IV	
+7671d2c4-d6da-46d5-8ef0-baab496456d2	principal	ridge	TCGA-LUAD	TCGA-91-6831	normal	0.00447220752634984	0.788977802319243	normal	FALSE	Stage IB	male	Current Smoker	I	alguna vez
+f700b996-2ccf-4f59-9249-da7f087054ba	principal	ridge	TCGA-LUAD	TCGA-50-6595	normal	0.00478973138683734	0.788977802319243	normal	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+5d65e761-0cb3-4e52-b14f-79be5850dba4	principal	ridge	TCGA-LUAD	TCGA-44-3398	normal	0.00495566687677168	0.788977802319243	normal	FALSE	Stage IA	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+d4778869-f3f2-481b-ab02-65a654128766	principal	ridge	TCGA-LUAD	TCGA-44-2655	normal	0.0050580610833576	0.788977802319243	normal	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+a8252e2f-1dbd-4f3c-9e11-599a33d6fd24	principal	ridge	TCGA-LUAD	TCGA-55-6980	normal	0.00535158341845326	0.788977802319243	normal	FALSE	Stage IA	male	Lifelong Non-Smoker	I	nunca
+eac45bfd-6795-47a4-8d6b-5a7c8bc76cd1	principal	ridge	TCGA-LUAD	TCGA-49-4490	normal	0.00539240801403056	0.788977802319243	normal	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+9f01664c-19be-4841-afb4-297483d22ec8	principal	ridge	TCGA-LUAD	TCGA-91-6847	normal	0.00580711155114511	0.788977802319243	normal	FALSE	Stage IB	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+53b14fb6-9f29-412a-921b-49e270fa2039	principal	ridge	TCGA-LUAD	TCGA-55-6984	normal	0.0061308829902984	0.788977802319243	normal	FALSE	Stage IIB	female	Not Reported	II-IV	
+a4377fa6-f7e2-4289-ac2d-3cc87b6cc289	principal	ridge	TCGA-LUAD	TCGA-44-2662	normal	0.0062833223266218	0.788977802319243	normal	FALSE	Stage IB	male	Current Reformed Smoker for > 15 yrs	I	alguna vez
+bb64143e-c48a-45c7-914b-4ec5bcea9e27	principal	ridge	TCGA-LUAD	TCGA-91-6849	normal	0.00680956689381979	0.788977802319243	normal	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+81152340-ffac-4122-8b21-bef3a474a18e	principal	ridge	TCGA-LUAD	TCGA-50-5939	normal	0.00692263733734511	0.788977802319243	normal	FALSE	Stage IB	male	Current Reformed Smoker for > 15 yrs	I	alguna vez
+3f474548-c7b2-4d5e-9f8d-03c800a094fe	principal	ridge	TCGA-LUAD	TCGA-55-6986	normal	0.00696039725385274	0.788977802319243	normal	FALSE	Stage IB	female	Lifelong Non-Smoker	I	nunca
+a5c19494-731c-4519-b8a7-b7307aea2f9c	principal	ridge	TCGA-LUAD	TCGA-44-6776	normal	0.00725156553135887	0.788977802319243	normal	FALSE	Stage IA	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+bbb426a9-806b-4417-a3cd-4dd1b0c87792	principal	ridge	TCGA-LUAD	TCGA-55-6978	normal	0.00739153215833445	0.788977802319243	normal	FALSE	Stage IIA	male	Lifelong Non-Smoker	II-IV	nunca
+a71c722c-3483-4910-926d-c79b6c9a4e7d	principal	ridge	TCGA-LUAD	TCGA-50-5933	normal	0.00786762185871574	0.788977802319243	normal	FALSE	Stage IIIB	male	Not Reported	II-IV	
+a4b8b2f2-6a56-4999-bd95-c2c8e4aa3bd0	principal	ridge	TCGA-LUAD	TCGA-55-6972	normal	0.00820351295989295	0.788977802319243	normal	FALSE	Stage IB	male	Current Smoker	I	alguna vez
+24079217-3899-4843-81fc-638293771d93	principal	ridge	TCGA-LUAD	TCGA-49-6745	normal	0.00885421058619013	0.788977802319243	normal	FALSE	Stage IIIA	male	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+94913b2f-256e-4487-90ed-2c9b3869ca6b	principal	ridge	TCGA-LUAD	TCGA-50-5930	normal	0.0105076209731759	0.788977802319243	normal	FALSE	Stage IIIA	male	Not Reported	II-IV	
+2fe6f165-3396-4abd-a0cd-07968d826828	principal	ridge	TCGA-LUAD	TCGA-91-6828	normal	0.0121517074572057	0.788977802319243	normal	FALSE	Stage IA	male	Current Reformed Smoker for > 15 yrs	I	alguna vez
+ca8dc4e0-e8d2-4574-b3a0-74b058bd2b96	principal	ridge	TCGA-LUAD	TCGA-49-6761	normal	0.0121838229309683	0.788977802319243	normal	FALSE	Stage IIIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+89bdfb20-8991-4bc4-b112-6e9be096b566	principal	ridge	TCGA-LUAD	TCGA-55-6970	normal	0.0132661384882637	0.788977802319243	normal	FALSE	Stage IIIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+2d99f93c-797e-49a5-8892-a4e31e17b9c3	principal	ridge	TCGA-LUAD	TCGA-44-6778	normal	0.0136401485456218	0.788977802319243	normal	FALSE	Stage IA	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+bd98b566-f179-4be8-8b4d-672149eedcba	principal	ridge	TCGA-LUAD	TCGA-44-6145	normal	0.0136710470509551	0.788977802319243	normal	FALSE	Stage IA	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+bdae198f-aedf-46cc-8156-c1ec37eac88f	principal	ridge	TCGA-LUAD	TCGA-44-6147	normal	0.0150051892590024	0.788977802319243	normal	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+c48eecc3-0099-4dd4-b319-f13ad65bdc7e	principal	ridge	TCGA-LUAD	TCGA-49-6743	normal	0.0152807723032067	0.788977802319243	normal	FALSE	Stage IIIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+1a06f92b-21c5-4666-b666-8b9135a4482a	principal	ridge	TCGA-LUAD	TCGA-55-6982	normal	0.0158478649118474	0.788977802319243	normal	FALSE	Stage IIB	female	Lifelong Non-Smoker	II-IV	nunca
+661b6fed-d56a-452b-adaa-4b48ee9f4dbb	principal	ridge	TCGA-LUAD	TCGA-38-4625	normal	0.0164194887745271	0.788977802319243	normal	FALSE	Stage IB	female	Current Smoker	I	alguna vez
+09fb135f-1c19-45d6-ae31-a8c32a0e06bf	principal	ridge	TCGA-LUAD	TCGA-49-4512	normal	0.0164706508316624	0.788977802319243	normal	FALSE	Stage IIIA	female	Lifelong Non-Smoker	II-IV	nunca
+c36f84e5-8c59-46fe-af32-7f70684383b2	principal	ridge	TCGA-LUAD	TCGA-55-6971	normal	0.0168171291414794	0.788977802319243	normal	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+2ff24c33-39c6-4171-af42-f54e4ee8b021	principal	ridge	TCGA-LUAD	TCGA-50-5935	normal	0.0168720160193492	0.788977802319243	normal	FALSE	Stage IA	female	Not Reported	I	
+aab3583f-37ca-4f2f-8428-aa8eda2c2274	principal	ridge	TCGA-LUAD	TCGA-55-6981	normal	0.0175935315297354	0.788977802319243	normal	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+f8cee5c6-bfd7-439d-8ba7-20ee2dfa5d68	principal	ridge	TCGA-LUAD	TCGA-44-3396	normal	0.0186518162748302	0.788977802319243	normal	FALSE	Stage IIIA	female	Current Smoker	II-IV	alguna vez
+9c7f6057-8225-4447-adb3-aed12aa974ad	principal	ridge	TCGA-LUAD	TCGA-49-6744	normal	0.0252097039067704	0.788977802319243	normal	FALSE	Stage IIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+e1a4e922-876b-45d1-8fb6-5d39dbf6ff60	principal	ridge	TCGA-LUAD	TCGA-91-6836	normal	0.0302843662343663	0.788977802319243	normal	FALSE	Stage IB	female	Current Smoker	I	alguna vez
+a6298ad5-dd68-44f6-85cf-f1d2c7673aa3	principal	ridge	TCGA-LUAD	TCGA-44-6777	normal	0.032555152718209	0.788977802319243	normal	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+359d07bf-89e3-49fd-8237-723ffb299cfb	principal	ridge	TCGA-LUAD	TCGA-44-2661	normal	0.0340419725107938	0.788977802319243	normal	FALSE	Stage IA	female	Lifelong Non-Smoker	I	nunca
+8dbb93bd-bf45-4148-acdb-6609d5c4a1e3	principal	ridge	TCGA-LUAD	TCGA-55-6975	normal	0.0347860640158751	0.788977802319243	normal	FALSE	Stage IIB	male	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+6c20a899-c806-46d0-b744-a26e53a9cb45	principal	ridge	TCGA-LUAD	TCGA-55-6985	normal	0.039889147449988	0.788977802319243	normal	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+56e9a740-ee72-4c10-a90d-921034141b42	principal	ridge	TCGA-LUAD	TCGA-44-2665	normal	0.0519820251977597	0.788977802319243	normal	FALSE	Stage IIB	female	Lifelong Non-Smoker	II-IV	nunca
+b6d704be-2e8f-40cc-9c09-ffde6be5c814	principal	ridge	TCGA-LUAD	TCGA-91-6835	normal	0.05267854976538	0.788977802319243	normal	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+5a37129a-9672-4fda-8576-e7de1db7b2c2	principal	ridge	TCGA-LUAD	TCGA-38-4627	normal	0.0544462617447571	0.788977802319243	normal	FALSE	Stage IIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+3f441cc8-98bd-4650-b5ad-19ae8542b666	principal	ridge	TCGA-LUAD	TCGA-91-6829	normal	0.0639968250039481	0.788977802319243	normal	FALSE	Stage IB	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+29dd3ad7-f2c6-4abf-8e81-6734e4bd8a6a	principal	ridge	TCGA-LUAD	TCGA-55-6968	normal	0.0667170788529768	0.788977802319243	normal	FALSE	Stage IV	male	Current Smoker	II-IV	alguna vez
+e39f6bf6-2206-45f2-a1c0-81fc1d858fd2	principal	ridge	TCGA-LUAD	TCGA-44-2657	normal	0.0688136153574203	0.788977802319243	normal	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+e6e83fd4-2f80-44e1-8dce-588a37308dbb	principal	ridge	TCGA-LUAD	TCGA-38-4626	normal	0.0715755327145361	0.788977802319243	normal	FALSE		female	Current Smoker		alguna vez
+9ad544f6-b684-4a97-8d05-f812267962bb	principal	ridge	TCGA-LUAD	TCGA-55-6969	normal	0.099795336207456	0.788977802319243	normal	FALSE	Stage IB	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+54a00dd0-503f-471f-88e4-8d6fcdcf8483	principal	ridge	TCGA-LUAD	TCGA-38-4632	normal	0.121082269165724	0.788977802319243	normal	FALSE	Stage IV	male	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+55831884-c907-457d-bb2c-7c7b3f7c4cd1	principal	ridge	TCGA-LUAD	TCGA-44-2668	normal	0.131528155155012	0.788977802319243	normal	FALSE	Stage IB	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+c5a1245e-f3c5-4f42-afd6-9b12f01a6445	secundaria	random_forest	TCGA-LUAD	TCGA-44-6778	tumor	0.74877619047619	0.802212698412698	normal	TRUE	Stage IA	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+69933ac8-e7a7-43b6-8231-2ecb35f88d52	secundaria	random_forest	TCGA-LUAD	TCGA-50-5931	tumor	0.799102380952381	0.802212698412698	normal	TRUE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+68b00cb6-4335-4c64-a3e0-0c29ed574480	secundaria	random_forest	TCGA-LUAD	TCGA-55-6972	tumor	0.89562380952381	0.802212698412698	tumor	FALSE	Stage IB	male	Current Smoker	I	alguna vez
+5601dc73-ba9b-4f53-95ef-5fc3de23640c	secundaria	random_forest	TCGA-LUAD	TCGA-44-5645	tumor	0.939153174603175	0.802212698412698	tumor	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+d1a18468-9c02-4d61-8e3e-43a6d23d402e	secundaria	random_forest	TCGA-LUAD	TCGA-38-4626	tumor	0.947756349206349	0.802212698412698	tumor	FALSE		female	Current Smoker		alguna vez
+f73807f5-edf8-4a4d-8550-048d9c5413e5	secundaria	random_forest	TCGA-LUAD	TCGA-44-3398	tumor	0.975847619047619	0.802212698412698	tumor	FALSE	Stage IA	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+0e9c2659-4131-4274-b0b4-3e191239f5f3	secundaria	random_forest	TCGA-LUAD	TCGA-50-6595	tumor	0.979453174603175	0.802212698412698	tumor	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+8148f34c-1ddd-454a-8761-8b76e97e8534	secundaria	random_forest	TCGA-LUAD	TCGA-50-5939	tumor	0.983886507936508	0.802212698412698	tumor	FALSE	Stage IB	male	Current Reformed Smoker for > 15 yrs	I	alguna vez
+736227d9-3cee-40ed-bdec-0e88968ef179	secundaria	random_forest	TCGA-LUAD	TCGA-44-6776	tumor	0.985019841269841	0.802212698412698	tumor	FALSE	Stage IA	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+242a2880-95da-453f-892d-fafd49a4865e	secundaria	random_forest	TCGA-LUAD	TCGA-38-4625	tumor	0.9966	0.802212698412698	tumor	FALSE	Stage IB	female	Current Smoker	I	alguna vez
+1876b908-e911-464f-be23-2b4eae0a43b6	secundaria	random_forest	TCGA-LUAD	TCGA-49-6744	tumor	0.996639682539683	0.802212698412698	tumor	FALSE	Stage IIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+08971a88-cb64-4030-93e5-08d77d2ed654	secundaria	random_forest	TCGA-LUAD	TCGA-38-4627	tumor	0.998	0.802212698412698	tumor	FALSE	Stage IIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+665a7af8-9c2d-4a31-9a22-da89fc7107b2	secundaria	random_forest	TCGA-LUAD	TCGA-38-4632	tumor	1	0.802212698412698	tumor	FALSE	Stage IV	male	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+eac5ebd0-d788-4908-8eb7-976d6b611667	secundaria	random_forest	TCGA-LUAD	TCGA-44-2655	tumor	1	0.802212698412698	tumor	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+93db566e-8ff9-45b0-afa2-0fbe82b8f580	secundaria	random_forest	TCGA-LUAD	TCGA-44-2657	tumor	1	0.802212698412698	tumor	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+c3e2e99a-537a-4263-a835-fef5ed2c3588	secundaria	random_forest	TCGA-LUAD	TCGA-44-2661	tumor	1	0.802212698412698	tumor	FALSE	Stage IA	female	Lifelong Non-Smoker	I	nunca
+2bf191f1-b880-427e-996c-0e75df13d738	secundaria	random_forest	TCGA-LUAD	TCGA-44-2662	tumor	1	0.802212698412698	tumor	FALSE	Stage IB	male	Current Reformed Smoker for > 15 yrs	I	alguna vez
+ba8aebd8-07de-46c0-a28f-b2408c36f07f	secundaria	random_forest	TCGA-LUAD	TCGA-44-2665	tumor	1	0.802212698412698	tumor	FALSE	Stage IIB	female	Lifelong Non-Smoker	II-IV	nunca
+f47927c5-e1e9-4152-9817-79aa6e64111a	secundaria	random_forest	TCGA-LUAD	TCGA-44-2668	tumor	1	0.802212698412698	tumor	FALSE	Stage IB	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+bbb70a6e-a91c-4c67-9ec0-b33185ab4f8d	secundaria	random_forest	TCGA-LUAD	TCGA-44-3396	tumor	1	0.802212698412698	tumor	FALSE	Stage IIIA	female	Current Smoker	II-IV	alguna vez
+895ca581-915e-4057-b66a-dc2d5213d7e4	secundaria	random_forest	TCGA-LUAD	TCGA-44-6145	tumor	1	0.802212698412698	tumor	FALSE	Stage IA	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+9a64a124-9787-4378-ba01-b79aa183f25f	secundaria	random_forest	TCGA-LUAD	TCGA-44-6147	tumor	1	0.802212698412698	tumor	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+5f4fa91b-489e-4ac9-b685-53952f77bd7a	secundaria	random_forest	TCGA-LUAD	TCGA-44-6777	tumor	1	0.802212698412698	tumor	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+2f2cc9dc-1d0a-4302-b674-02d56c259ff3	secundaria	random_forest	TCGA-LUAD	TCGA-49-4490	tumor	1	0.802212698412698	tumor	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+e20ecad8-f22d-4e2d-99af-bc1be98c5128	secundaria	random_forest	TCGA-LUAD	TCGA-49-4512	tumor	1	0.802212698412698	tumor	FALSE	Stage IIIA	female	Lifelong Non-Smoker	II-IV	nunca
+e9d3cac1-3a16-4e21-8fe8-a4944ce82cb8	secundaria	random_forest	TCGA-LUAD	TCGA-49-6743	tumor	1	0.802212698412698	tumor	FALSE	Stage IIIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+9db8b103-5f3a-439b-993c-14879744c30a	secundaria	random_forest	TCGA-LUAD	TCGA-49-6745	tumor	1	0.802212698412698	tumor	FALSE	Stage IIIA	male	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+5b99d571-43d2-4d26-9a3b-0a299a0ce048	secundaria	random_forest	TCGA-LUAD	TCGA-49-6761	tumor	1	0.802212698412698	tumor	FALSE	Stage IIIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+df504497-a30e-4a11-a62f-dcb46e741dfb	secundaria	random_forest	TCGA-LUAD	TCGA-50-5930	tumor	1	0.802212698412698	tumor	FALSE	Stage IIIA	male	Not Reported	II-IV	
+b080156e-0711-42f5-83c7-a34de25cbba9	secundaria	random_forest	TCGA-LUAD	TCGA-50-5932	tumor	1	0.802212698412698	tumor	FALSE	Stage IIB	male	Not Reported	II-IV	
+a412b415-0692-4adf-8447-067ad69913d7	secundaria	random_forest	TCGA-LUAD	TCGA-50-5933	tumor	1	0.802212698412698	tumor	FALSE	Stage IIIB	male	Not Reported	II-IV	
+d3d249ab-0483-4e9c-99f3-07afb5b6dabc	secundaria	random_forest	TCGA-LUAD	TCGA-50-5935	tumor	1	0.802212698412698	tumor	FALSE	Stage IA	female	Not Reported	I	
+883bbed6-0216-48c2-9694-5dba83ce65c7	secundaria	random_forest	TCGA-LUAD	TCGA-55-6968	tumor	1	0.802212698412698	tumor	FALSE	Stage IV	male	Current Smoker	II-IV	alguna vez
+45d4b468-9089-46fd-8b5e-ad80a5148abd	secundaria	random_forest	TCGA-LUAD	TCGA-55-6969	tumor	1	0.802212698412698	tumor	FALSE	Stage IB	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+9bf51961-c60a-43df-87eb-a64dae9e4e10	secundaria	random_forest	TCGA-LUAD	TCGA-55-6970	tumor	1	0.802212698412698	tumor	FALSE	Stage IIIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+d72c21fe-ff33-4f1e-a138-420968f1daf4	secundaria	random_forest	TCGA-LUAD	TCGA-55-6971	tumor	1	0.802212698412698	tumor	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+385d903b-bab4-4c2e-8334-3a304d1a56fa	secundaria	random_forest	TCGA-LUAD	TCGA-55-6975	tumor	1	0.802212698412698	tumor	FALSE	Stage IIB	male	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+deddc259-f962-468a-bfcf-60da1e695833	secundaria	random_forest	TCGA-LUAD	TCGA-55-6978	tumor	1	0.802212698412698	tumor	FALSE	Stage IIA	male	Lifelong Non-Smoker	II-IV	nunca
+4b11527c-fb98-4ad4-aaac-6f0c6c1d185c	secundaria	random_forest	TCGA-LUAD	TCGA-55-6980	tumor	1	0.802212698412698	tumor	FALSE	Stage IA	male	Lifelong Non-Smoker	I	nunca
+a777fb14-4498-4f32-bccb-1e8521567302	secundaria	random_forest	TCGA-LUAD	TCGA-55-6981	tumor	1	0.802212698412698	tumor	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+5c32fbb8-55ee-4bc9-a0db-d8ac0b04bdc4	secundaria	random_forest	TCGA-LUAD	TCGA-55-6982	tumor	1	0.802212698412698	tumor	FALSE	Stage IIB	female	Lifelong Non-Smoker	II-IV	nunca
+09296d1f-9877-438d-96d8-7b4cc52940dd	secundaria	random_forest	TCGA-LUAD	TCGA-55-6984	tumor	1	0.802212698412698	tumor	FALSE	Stage IIB	female	Not Reported	II-IV	
+40dba5d9-ce2e-483b-b4a7-19fbca8158e5	secundaria	random_forest	TCGA-LUAD	TCGA-55-6985	tumor	1	0.802212698412698	tumor	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+ad6ae9d2-c6f5-4686-9b3c-45ea130493f3	secundaria	random_forest	TCGA-LUAD	TCGA-55-6986	tumor	1	0.802212698412698	tumor	FALSE	Stage IB	female	Lifelong Non-Smoker	I	nunca
+afdf58d1-5814-4e78-a92e-26fbcc97da32	secundaria	random_forest	TCGA-LUAD	TCGA-91-6828	tumor	1	0.802212698412698	tumor	FALSE	Stage IA	male	Current Reformed Smoker for > 15 yrs	I	alguna vez
+ffec28dd-cc44-4057-bcc3-ccc0cd2331c2	secundaria	random_forest	TCGA-LUAD	TCGA-91-6829	tumor	1	0.802212698412698	tumor	FALSE	Stage IB	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+14d76abd-84f2-4875-8d03-5a27b4505715	secundaria	random_forest	TCGA-LUAD	TCGA-91-6831	tumor	1	0.802212698412698	tumor	FALSE	Stage IB	male	Current Smoker	I	alguna vez
+8e14dba9-6132-483c-892b-b244704fdc38	secundaria	random_forest	TCGA-LUAD	TCGA-91-6835	tumor	1	0.802212698412698	tumor	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+e7ae9253-4c2d-41bd-9d3a-c37e9841f479	secundaria	random_forest	TCGA-LUAD	TCGA-91-6836	tumor	1	0.802212698412698	tumor	FALSE	Stage IB	female	Current Smoker	I	alguna vez
+32046abb-8476-4e4f-8090-1ce003107490	secundaria	random_forest	TCGA-LUAD	TCGA-91-6847	tumor	1	0.802212698412698	tumor	FALSE	Stage IB	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+ad8bf3fe-2831-4c1c-81f9-c65e09b2d45e	secundaria	random_forest	TCGA-LUAD	TCGA-91-6849	tumor	1	0.802212698412698	tumor	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+661b6fed-d56a-452b-adaa-4b48ee9f4dbb	secundaria	random_forest	TCGA-LUAD	TCGA-38-4625	normal	0	0.802212698412698	normal	FALSE	Stage IB	female	Current Smoker	I	alguna vez
+d4778869-f3f2-481b-ab02-65a654128766	secundaria	random_forest	TCGA-LUAD	TCGA-44-2655	normal	0	0.802212698412698	normal	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+a4377fa6-f7e2-4289-ac2d-3cc87b6cc289	secundaria	random_forest	TCGA-LUAD	TCGA-44-2662	normal	0	0.802212698412698	normal	FALSE	Stage IB	male	Current Reformed Smoker for > 15 yrs	I	alguna vez
+f8cee5c6-bfd7-439d-8ba7-20ee2dfa5d68	secundaria	random_forest	TCGA-LUAD	TCGA-44-3396	normal	0	0.802212698412698	normal	FALSE	Stage IIIA	female	Current Smoker	II-IV	alguna vez
+df86c451-62c7-43bc-9b11-463181a5a98a	secundaria	random_forest	TCGA-LUAD	TCGA-44-5645	normal	0	0.802212698412698	normal	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+bd98b566-f179-4be8-8b4d-672149eedcba	secundaria	random_forest	TCGA-LUAD	TCGA-44-6145	normal	0	0.802212698412698	normal	FALSE	Stage IA	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+bdae198f-aedf-46cc-8156-c1ec37eac88f	secundaria	random_forest	TCGA-LUAD	TCGA-44-6147	normal	0	0.802212698412698	normal	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+a5c19494-731c-4519-b8a7-b7307aea2f9c	secundaria	random_forest	TCGA-LUAD	TCGA-44-6776	normal	0	0.802212698412698	normal	FALSE	Stage IA	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+c48eecc3-0099-4dd4-b319-f13ad65bdc7e	secundaria	random_forest	TCGA-LUAD	TCGA-49-6743	normal	0	0.802212698412698	normal	FALSE	Stage IIIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+ca8dc4e0-e8d2-4574-b3a0-74b058bd2b96	secundaria	random_forest	TCGA-LUAD	TCGA-49-6761	normal	0	0.802212698412698	normal	FALSE	Stage IIIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+94913b2f-256e-4487-90ed-2c9b3869ca6b	secundaria	random_forest	TCGA-LUAD	TCGA-50-5930	normal	0	0.802212698412698	normal	FALSE	Stage IIIA	male	Not Reported	II-IV	
+94613d97-0a68-4212-beef-3c97a0b363ef	secundaria	random_forest	TCGA-LUAD	TCGA-50-5931	normal	0	0.802212698412698	normal	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+a71c722c-3483-4910-926d-c79b6c9a4e7d	secundaria	random_forest	TCGA-LUAD	TCGA-50-5933	normal	0	0.802212698412698	normal	FALSE	Stage IIIB	male	Not Reported	II-IV	
+81152340-ffac-4122-8b21-bef3a474a18e	secundaria	random_forest	TCGA-LUAD	TCGA-50-5939	normal	0	0.802212698412698	normal	FALSE	Stage IB	male	Current Reformed Smoker for > 15 yrs	I	alguna vez
+89bdfb20-8991-4bc4-b112-6e9be096b566	secundaria	random_forest	TCGA-LUAD	TCGA-55-6970	normal	0	0.802212698412698	normal	FALSE	Stage IIIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+c36f84e5-8c59-46fe-af32-7f70684383b2	secundaria	random_forest	TCGA-LUAD	TCGA-55-6971	normal	0	0.802212698412698	normal	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+8dbb93bd-bf45-4148-acdb-6609d5c4a1e3	secundaria	random_forest	TCGA-LUAD	TCGA-55-6975	normal	0	0.802212698412698	normal	FALSE	Stage IIB	male	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+bbb426a9-806b-4417-a3cd-4dd1b0c87792	secundaria	random_forest	TCGA-LUAD	TCGA-55-6978	normal	0	0.802212698412698	normal	FALSE	Stage IIA	male	Lifelong Non-Smoker	II-IV	nunca
+a8252e2f-1dbd-4f3c-9e11-599a33d6fd24	secundaria	random_forest	TCGA-LUAD	TCGA-55-6980	normal	0	0.802212698412698	normal	FALSE	Stage IA	male	Lifelong Non-Smoker	I	nunca
+53b14fb6-9f29-412a-921b-49e270fa2039	secundaria	random_forest	TCGA-LUAD	TCGA-55-6984	normal	0	0.802212698412698	normal	FALSE	Stage IIB	female	Not Reported	II-IV	
+3f474548-c7b2-4d5e-9f8d-03c800a094fe	secundaria	random_forest	TCGA-LUAD	TCGA-55-6986	normal	0	0.802212698412698	normal	FALSE	Stage IB	female	Lifelong Non-Smoker	I	nunca
+2fe6f165-3396-4abd-a0cd-07968d826828	secundaria	random_forest	TCGA-LUAD	TCGA-91-6828	normal	0	0.802212698412698	normal	FALSE	Stage IA	male	Current Reformed Smoker for > 15 yrs	I	alguna vez
+9f01664c-19be-4841-afb4-297483d22ec8	secundaria	random_forest	TCGA-LUAD	TCGA-91-6847	normal	0	0.802212698412698	normal	FALSE	Stage IB	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+bb64143e-c48a-45c7-914b-4ec5bcea9e27	secundaria	random_forest	TCGA-LUAD	TCGA-91-6849	normal	0	0.802212698412698	normal	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+a4b8b2f2-6a56-4999-bd95-c2c8e4aa3bd0	secundaria	random_forest	TCGA-LUAD	TCGA-55-6972	normal	0.000472222222222222	0.802212698412698	normal	FALSE	Stage IB	male	Current Smoker	I	alguna vez
+f700b996-2ccf-4f59-9249-da7f087054ba	secundaria	random_forest	TCGA-LUAD	TCGA-50-6595	normal	0.002	0.802212698412698	normal	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+1a06f92b-21c5-4666-b666-8b9135a4482a	secundaria	random_forest	TCGA-LUAD	TCGA-55-6982	normal	0.00233333333333333	0.802212698412698	normal	FALSE	Stage IIB	female	Lifelong Non-Smoker	II-IV	nunca
+5d65e761-0cb3-4e52-b14f-79be5850dba4	secundaria	random_forest	TCGA-LUAD	TCGA-44-3398	normal	0.00295	0.802212698412698	normal	FALSE	Stage IA	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+aab3583f-37ca-4f2f-8428-aa8eda2c2274	secundaria	random_forest	TCGA-LUAD	TCGA-55-6981	normal	0.00388333333333333	0.802212698412698	normal	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+75473987-65e2-43eb-a5bb-04cb7a40c902	secundaria	random_forest	TCGA-LUAD	TCGA-50-5932	normal	0.004	0.802212698412698	normal	FALSE	Stage IIB	male	Not Reported	II-IV	
+9c7f6057-8225-4447-adb3-aed12aa974ad	secundaria	random_forest	TCGA-LUAD	TCGA-49-6744	normal	0.00411666666666667	0.802212698412698	normal	FALSE	Stage IIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+2d99f93c-797e-49a5-8892-a4e31e17b9c3	secundaria	random_forest	TCGA-LUAD	TCGA-44-6778	normal	0.00435	0.802212698412698	normal	FALSE	Stage IA	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+24079217-3899-4843-81fc-638293771d93	secundaria	random_forest	TCGA-LUAD	TCGA-49-6745	normal	0.00442460317460318	0.802212698412698	normal	FALSE	Stage IIIA	male	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+e1a4e922-876b-45d1-8fb6-5d39dbf6ff60	secundaria	random_forest	TCGA-LUAD	TCGA-91-6836	normal	0.0045484126984127	0.802212698412698	normal	FALSE	Stage IB	female	Current Smoker	I	alguna vez
+e39f6bf6-2206-45f2-a1c0-81fc1d858fd2	secundaria	random_forest	TCGA-LUAD	TCGA-44-2657	normal	0.00509126984126984	0.802212698412698	normal	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+a6298ad5-dd68-44f6-85cf-f1d2c7673aa3	secundaria	random_forest	TCGA-LUAD	TCGA-44-6777	normal	0.00588888888888889	0.802212698412698	normal	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+eac45bfd-6795-47a4-8d6b-5a7c8bc76cd1	secundaria	random_forest	TCGA-LUAD	TCGA-49-4490	normal	0.00737460317460318	0.802212698412698	normal	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+7671d2c4-d6da-46d5-8ef0-baab496456d2	secundaria	random_forest	TCGA-LUAD	TCGA-91-6831	normal	0.00755555555555556	0.802212698412698	normal	FALSE	Stage IB	male	Current Smoker	I	alguna vez
+2ff24c33-39c6-4171-af42-f54e4ee8b021	secundaria	random_forest	TCGA-LUAD	TCGA-50-5935	normal	0.00782460317460318	0.802212698412698	normal	FALSE	Stage IA	female	Not Reported	I	
+56e9a740-ee72-4c10-a90d-921034141b42	secundaria	random_forest	TCGA-LUAD	TCGA-44-2665	normal	0.00783571428571429	0.802212698412698	normal	FALSE	Stage IIB	female	Lifelong Non-Smoker	II-IV	nunca
+6c20a899-c806-46d0-b744-a26e53a9cb45	secundaria	random_forest	TCGA-LUAD	TCGA-55-6985	normal	0.0123666666666667	0.802212698412698	normal	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+09fb135f-1c19-45d6-ae31-a8c32a0e06bf	secundaria	random_forest	TCGA-LUAD	TCGA-49-4512	normal	0.0150468253968254	0.802212698412698	normal	FALSE	Stage IIIA	female	Lifelong Non-Smoker	II-IV	nunca
+9ad544f6-b684-4a97-8d05-f812267962bb	secundaria	random_forest	TCGA-LUAD	TCGA-55-6969	normal	0.016131746031746	0.802212698412698	normal	FALSE	Stage IB	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+5a37129a-9672-4fda-8576-e7de1db7b2c2	secundaria	random_forest	TCGA-LUAD	TCGA-38-4627	normal	0.0421301587301587	0.802212698412698	normal	FALSE	Stage IIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+e6e83fd4-2f80-44e1-8dce-588a37308dbb	secundaria	random_forest	TCGA-LUAD	TCGA-38-4626	normal	0.0548880952380952	0.802212698412698	normal	FALSE		female	Current Smoker		alguna vez
+359d07bf-89e3-49fd-8237-723ffb299cfb	secundaria	random_forest	TCGA-LUAD	TCGA-44-2661	normal	0.0613809523809524	0.802212698412698	normal	FALSE	Stage IA	female	Lifelong Non-Smoker	I	nunca
+29dd3ad7-f2c6-4abf-8e81-6734e4bd8a6a	secundaria	random_forest	TCGA-LUAD	TCGA-55-6968	normal	0.0662968253968254	0.802212698412698	normal	FALSE	Stage IV	male	Current Smoker	II-IV	alguna vez
+b6d704be-2e8f-40cc-9c09-ffde6be5c814	secundaria	random_forest	TCGA-LUAD	TCGA-91-6835	normal	0.133798412698413	0.802212698412698	normal	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+3f441cc8-98bd-4650-b5ad-19ae8542b666	secundaria	random_forest	TCGA-LUAD	TCGA-91-6829	normal	0.148761904761905	0.802212698412698	normal	FALSE	Stage IB	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+54a00dd0-503f-471f-88e4-8d6fcdcf8483	secundaria	random_forest	TCGA-LUAD	TCGA-38-4632	normal	0.200619841269841	0.802212698412698	normal	FALSE	Stage IV	male	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+55831884-c907-457d-bb2c-7c7b3f7c4cd1	secundaria	random_forest	TCGA-LUAD	TCGA-44-2668	normal	0.20596746031746	0.802212698412698	normal	FALSE	Stage IB	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+c5a1245e-f3c5-4f42-afd6-9b12f01a6445	secundaria	ridge	TCGA-LUAD	TCGA-44-6778	tumor	0.598920108055228	0.788977802319243	normal	TRUE	Stage IA	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+d1a18468-9c02-4d61-8e3e-43a6d23d402e	secundaria	ridge	TCGA-LUAD	TCGA-38-4626	tumor	0.787491840375333	0.788977802319243	normal	TRUE		female	Current Smoker		alguna vez
+eac5ebd0-d788-4908-8eb7-976d6b611667	secundaria	ridge	TCGA-LUAD	TCGA-44-2655	tumor	0.932473107756383	0.788977802319243	tumor	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+8148f34c-1ddd-454a-8761-8b76e97e8534	secundaria	ridge	TCGA-LUAD	TCGA-50-5939	tumor	0.944187958446493	0.788977802319243	tumor	FALSE	Stage IB	male	Current Reformed Smoker for > 15 yrs	I	alguna vez
+f73807f5-edf8-4a4d-8550-048d9c5413e5	secundaria	ridge	TCGA-LUAD	TCGA-44-3398	tumor	0.949308126781874	0.788977802319243	tumor	FALSE	Stage IA	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+d72c21fe-ff33-4f1e-a138-420968f1daf4	secundaria	ridge	TCGA-LUAD	TCGA-55-6971	tumor	0.956123473811278	0.788977802319243	tumor	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+5601dc73-ba9b-4f53-95ef-5fc3de23640c	secundaria	ridge	TCGA-LUAD	TCGA-44-5645	tumor	0.958100001999643	0.788977802319243	tumor	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+9bf51961-c60a-43df-87eb-a64dae9e4e10	secundaria	ridge	TCGA-LUAD	TCGA-55-6970	tumor	0.963531098443742	0.788977802319243	tumor	FALSE	Stage IIIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+ad6ae9d2-c6f5-4686-9b3c-45ea130493f3	secundaria	ridge	TCGA-LUAD	TCGA-55-6986	tumor	0.964714205156288	0.788977802319243	tumor	FALSE	Stage IB	female	Lifelong Non-Smoker	I	nunca
+9a64a124-9787-4378-ba01-b79aa183f25f	secundaria	ridge	TCGA-LUAD	TCGA-44-6147	tumor	0.975097425531222	0.788977802319243	tumor	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+afdf58d1-5814-4e78-a92e-26fbcc97da32	secundaria	ridge	TCGA-LUAD	TCGA-91-6828	tumor	0.976198340445604	0.788977802319243	tumor	FALSE	Stage IA	male	Current Reformed Smoker for > 15 yrs	I	alguna vez
+c3e2e99a-537a-4263-a835-fef5ed2c3588	secundaria	ridge	TCGA-LUAD	TCGA-44-2661	tumor	0.976632911542492	0.788977802319243	tumor	FALSE	Stage IA	female	Lifelong Non-Smoker	I	nunca
+93db566e-8ff9-45b0-afa2-0fbe82b8f580	secundaria	ridge	TCGA-LUAD	TCGA-44-2657	tumor	0.977812768646278	0.788977802319243	tumor	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+1876b908-e911-464f-be23-2b4eae0a43b6	secundaria	ridge	TCGA-LUAD	TCGA-49-6744	tumor	0.978714255611761	0.788977802319243	tumor	FALSE	Stage IIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+ad8bf3fe-2831-4c1c-81f9-c65e09b2d45e	secundaria	ridge	TCGA-LUAD	TCGA-91-6849	tumor	0.980061207999632	0.788977802319243	tumor	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+736227d9-3cee-40ed-bdec-0e88968ef179	secundaria	ridge	TCGA-LUAD	TCGA-44-6776	tumor	0.982167704419204	0.788977802319243	tumor	FALSE	Stage IA	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+8e14dba9-6132-483c-892b-b244704fdc38	secundaria	ridge	TCGA-LUAD	TCGA-91-6835	tumor	0.982186573357897	0.788977802319243	tumor	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+242a2880-95da-453f-892d-fafd49a4865e	secundaria	ridge	TCGA-LUAD	TCGA-38-4625	tumor	0.986115187365597	0.788977802319243	tumor	FALSE	Stage IB	female	Current Smoker	I	alguna vez
+9db8b103-5f3a-439b-993c-14879744c30a	secundaria	ridge	TCGA-LUAD	TCGA-49-6745	tumor	0.986500572253055	0.788977802319243	tumor	FALSE	Stage IIIA	male	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+0e9c2659-4131-4274-b0b4-3e191239f5f3	secundaria	ridge	TCGA-LUAD	TCGA-50-6595	tumor	0.988319981984993	0.788977802319243	tumor	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+df504497-a30e-4a11-a62f-dcb46e741dfb	secundaria	ridge	TCGA-LUAD	TCGA-50-5930	tumor	0.990365737892761	0.788977802319243	tumor	FALSE	Stage IIIA	male	Not Reported	II-IV	
+69933ac8-e7a7-43b6-8231-2ecb35f88d52	secundaria	ridge	TCGA-LUAD	TCGA-50-5931	tumor	0.990996526624776	0.788977802319243	tumor	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+deddc259-f962-468a-bfcf-60da1e695833	secundaria	ridge	TCGA-LUAD	TCGA-55-6978	tumor	0.991830356302969	0.788977802319243	tumor	FALSE	Stage IIA	male	Lifelong Non-Smoker	II-IV	nunca
+895ca581-915e-4057-b66a-dc2d5213d7e4	secundaria	ridge	TCGA-LUAD	TCGA-44-6145	tumor	0.991874367885975	0.788977802319243	tumor	FALSE	Stage IA	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+40dba5d9-ce2e-483b-b4a7-19fbca8158e5	secundaria	ridge	TCGA-LUAD	TCGA-55-6985	tumor	0.99252926108189	0.788977802319243	tumor	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+08971a88-cb64-4030-93e5-08d77d2ed654	secundaria	ridge	TCGA-LUAD	TCGA-38-4627	tumor	0.993138712594901	0.788977802319243	tumor	FALSE	Stage IIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+ffec28dd-cc44-4057-bcc3-ccc0cd2331c2	secundaria	ridge	TCGA-LUAD	TCGA-91-6829	tumor	0.994148125206851	0.788977802319243	tumor	FALSE	Stage IB	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+4b11527c-fb98-4ad4-aaac-6f0c6c1d185c	secundaria	ridge	TCGA-LUAD	TCGA-55-6980	tumor	0.994346745655982	0.788977802319243	tumor	FALSE	Stage IA	male	Lifelong Non-Smoker	I	nunca
+883bbed6-0216-48c2-9694-5dba83ce65c7	secundaria	ridge	TCGA-LUAD	TCGA-55-6968	tumor	0.994857783215894	0.788977802319243	tumor	FALSE	Stage IV	male	Current Smoker	II-IV	alguna vez
+b080156e-0711-42f5-83c7-a34de25cbba9	secundaria	ridge	TCGA-LUAD	TCGA-50-5932	tumor	0.995030300385068	0.788977802319243	tumor	FALSE	Stage IIB	male	Not Reported	II-IV	
+5f4fa91b-489e-4ac9-b685-53952f77bd7a	secundaria	ridge	TCGA-LUAD	TCGA-44-6777	tumor	0.995124116850415	0.788977802319243	tumor	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+f47927c5-e1e9-4152-9817-79aa6e64111a	secundaria	ridge	TCGA-LUAD	TCGA-44-2668	tumor	0.995256924273123	0.788977802319243	tumor	FALSE	Stage IB	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+385d903b-bab4-4c2e-8334-3a304d1a56fa	secundaria	ridge	TCGA-LUAD	TCGA-55-6975	tumor	0.995685431277586	0.788977802319243	tumor	FALSE	Stage IIB	male	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+bbb70a6e-a91c-4c67-9ec0-b33185ab4f8d	secundaria	ridge	TCGA-LUAD	TCGA-44-3396	tumor	0.996049504248767	0.788977802319243	tumor	FALSE	Stage IIIA	female	Current Smoker	II-IV	alguna vez
+5b99d571-43d2-4d26-9a3b-0a299a0ce048	secundaria	ridge	TCGA-LUAD	TCGA-49-6761	tumor	0.996050405065806	0.788977802319243	tumor	FALSE	Stage IIIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+d3d249ab-0483-4e9c-99f3-07afb5b6dabc	secundaria	ridge	TCGA-LUAD	TCGA-50-5935	tumor	0.996085248465357	0.788977802319243	tumor	FALSE	Stage IA	female	Not Reported	I	
+5c32fbb8-55ee-4bc9-a0db-d8ac0b04bdc4	secundaria	ridge	TCGA-LUAD	TCGA-55-6982	tumor	0.996597785284786	0.788977802319243	tumor	FALSE	Stage IIB	female	Lifelong Non-Smoker	II-IV	nunca
+2bf191f1-b880-427e-996c-0e75df13d738	secundaria	ridge	TCGA-LUAD	TCGA-44-2662	tumor	0.996624806389122	0.788977802319243	tumor	FALSE	Stage IB	male	Current Reformed Smoker for > 15 yrs	I	alguna vez
+09296d1f-9877-438d-96d8-7b4cc52940dd	secundaria	ridge	TCGA-LUAD	TCGA-55-6984	tumor	0.997070615557402	0.788977802319243	tumor	FALSE	Stage IIB	female	Not Reported	II-IV	
+a777fb14-4498-4f32-bccb-1e8521567302	secundaria	ridge	TCGA-LUAD	TCGA-55-6981	tumor	0.997294848677813	0.788977802319243	tumor	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+e9d3cac1-3a16-4e21-8fe8-a4944ce82cb8	secundaria	ridge	TCGA-LUAD	TCGA-49-6743	tumor	0.997595652150213	0.788977802319243	tumor	FALSE	Stage IIIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+68b00cb6-4335-4c64-a3e0-0c29ed574480	secundaria	ridge	TCGA-LUAD	TCGA-55-6972	tumor	0.997644109310852	0.788977802319243	tumor	FALSE	Stage IB	male	Current Smoker	I	alguna vez
+45d4b468-9089-46fd-8b5e-ad80a5148abd	secundaria	ridge	TCGA-LUAD	TCGA-55-6969	tumor	0.997670032288048	0.788977802319243	tumor	FALSE	Stage IB	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+e20ecad8-f22d-4e2d-99af-bc1be98c5128	secundaria	ridge	TCGA-LUAD	TCGA-49-4512	tumor	0.997804736637357	0.788977802319243	tumor	FALSE	Stage IIIA	female	Lifelong Non-Smoker	II-IV	nunca
+a412b415-0692-4adf-8447-067ad69913d7	secundaria	ridge	TCGA-LUAD	TCGA-50-5933	tumor	0.998111741696089	0.788977802319243	tumor	FALSE	Stage IIIB	male	Not Reported	II-IV	
+ba8aebd8-07de-46c0-a28f-b2408c36f07f	secundaria	ridge	TCGA-LUAD	TCGA-44-2665	tumor	0.998258180249111	0.788977802319243	tumor	FALSE	Stage IIB	female	Lifelong Non-Smoker	II-IV	nunca
+2f2cc9dc-1d0a-4302-b674-02d56c259ff3	secundaria	ridge	TCGA-LUAD	TCGA-49-4490	tumor	0.998428833901611	0.788977802319243	tumor	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+665a7af8-9c2d-4a31-9a22-da89fc7107b2	secundaria	ridge	TCGA-LUAD	TCGA-38-4632	tumor	0.998525674893212	0.788977802319243	tumor	FALSE	Stage IV	male	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+e7ae9253-4c2d-41bd-9d3a-c37e9841f479	secundaria	ridge	TCGA-LUAD	TCGA-91-6836	tumor	0.998542661920243	0.788977802319243	tumor	FALSE	Stage IB	female	Current Smoker	I	alguna vez
+14d76abd-84f2-4875-8d03-5a27b4505715	secundaria	ridge	TCGA-LUAD	TCGA-91-6831	tumor	0.99862542129336	0.788977802319243	tumor	FALSE	Stage IB	male	Current Smoker	I	alguna vez
+32046abb-8476-4e4f-8090-1ce003107490	secundaria	ridge	TCGA-LUAD	TCGA-91-6847	tumor	0.999551942745415	0.788977802319243	tumor	FALSE	Stage IB	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+94613d97-0a68-4212-beef-3c97a0b363ef	secundaria	ridge	TCGA-LUAD	TCGA-50-5931	normal	0.00196397423037436	0.788977802319243	normal	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+df86c451-62c7-43bc-9b11-463181a5a98a	secundaria	ridge	TCGA-LUAD	TCGA-44-5645	normal	0.00372954787326928	0.788977802319243	normal	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+75473987-65e2-43eb-a5bb-04cb7a40c902	secundaria	ridge	TCGA-LUAD	TCGA-50-5932	normal	0.00380066283274964	0.788977802319243	normal	FALSE	Stage IIB	male	Not Reported	II-IV	
+7671d2c4-d6da-46d5-8ef0-baab496456d2	secundaria	ridge	TCGA-LUAD	TCGA-91-6831	normal	0.00447220752634984	0.788977802319243	normal	FALSE	Stage IB	male	Current Smoker	I	alguna vez
+f700b996-2ccf-4f59-9249-da7f087054ba	secundaria	ridge	TCGA-LUAD	TCGA-50-6595	normal	0.00478973138683734	0.788977802319243	normal	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+5d65e761-0cb3-4e52-b14f-79be5850dba4	secundaria	ridge	TCGA-LUAD	TCGA-44-3398	normal	0.00495566687677168	0.788977802319243	normal	FALSE	Stage IA	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+d4778869-f3f2-481b-ab02-65a654128766	secundaria	ridge	TCGA-LUAD	TCGA-44-2655	normal	0.0050580610833576	0.788977802319243	normal	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+a8252e2f-1dbd-4f3c-9e11-599a33d6fd24	secundaria	ridge	TCGA-LUAD	TCGA-55-6980	normal	0.00535158341845326	0.788977802319243	normal	FALSE	Stage IA	male	Lifelong Non-Smoker	I	nunca
+eac45bfd-6795-47a4-8d6b-5a7c8bc76cd1	secundaria	ridge	TCGA-LUAD	TCGA-49-4490	normal	0.00539240801403056	0.788977802319243	normal	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+9f01664c-19be-4841-afb4-297483d22ec8	secundaria	ridge	TCGA-LUAD	TCGA-91-6847	normal	0.00580711155114511	0.788977802319243	normal	FALSE	Stage IB	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+53b14fb6-9f29-412a-921b-49e270fa2039	secundaria	ridge	TCGA-LUAD	TCGA-55-6984	normal	0.0061308829902984	0.788977802319243	normal	FALSE	Stage IIB	female	Not Reported	II-IV	
+a4377fa6-f7e2-4289-ac2d-3cc87b6cc289	secundaria	ridge	TCGA-LUAD	TCGA-44-2662	normal	0.0062833223266218	0.788977802319243	normal	FALSE	Stage IB	male	Current Reformed Smoker for > 15 yrs	I	alguna vez
+bb64143e-c48a-45c7-914b-4ec5bcea9e27	secundaria	ridge	TCGA-LUAD	TCGA-91-6849	normal	0.00680956689381979	0.788977802319243	normal	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+81152340-ffac-4122-8b21-bef3a474a18e	secundaria	ridge	TCGA-LUAD	TCGA-50-5939	normal	0.00692263733734511	0.788977802319243	normal	FALSE	Stage IB	male	Current Reformed Smoker for > 15 yrs	I	alguna vez
+3f474548-c7b2-4d5e-9f8d-03c800a094fe	secundaria	ridge	TCGA-LUAD	TCGA-55-6986	normal	0.00696039725385274	0.788977802319243	normal	FALSE	Stage IB	female	Lifelong Non-Smoker	I	nunca
+a5c19494-731c-4519-b8a7-b7307aea2f9c	secundaria	ridge	TCGA-LUAD	TCGA-44-6776	normal	0.00725156553135887	0.788977802319243	normal	FALSE	Stage IA	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+bbb426a9-806b-4417-a3cd-4dd1b0c87792	secundaria	ridge	TCGA-LUAD	TCGA-55-6978	normal	0.00739153215833445	0.788977802319243	normal	FALSE	Stage IIA	male	Lifelong Non-Smoker	II-IV	nunca
+a71c722c-3483-4910-926d-c79b6c9a4e7d	secundaria	ridge	TCGA-LUAD	TCGA-50-5933	normal	0.00786762185871574	0.788977802319243	normal	FALSE	Stage IIIB	male	Not Reported	II-IV	
+a4b8b2f2-6a56-4999-bd95-c2c8e4aa3bd0	secundaria	ridge	TCGA-LUAD	TCGA-55-6972	normal	0.00820351295989295	0.788977802319243	normal	FALSE	Stage IB	male	Current Smoker	I	alguna vez
+24079217-3899-4843-81fc-638293771d93	secundaria	ridge	TCGA-LUAD	TCGA-49-6745	normal	0.00885421058619013	0.788977802319243	normal	FALSE	Stage IIIA	male	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+94913b2f-256e-4487-90ed-2c9b3869ca6b	secundaria	ridge	TCGA-LUAD	TCGA-50-5930	normal	0.0105076209731759	0.788977802319243	normal	FALSE	Stage IIIA	male	Not Reported	II-IV	
+2fe6f165-3396-4abd-a0cd-07968d826828	secundaria	ridge	TCGA-LUAD	TCGA-91-6828	normal	0.0121517074572057	0.788977802319243	normal	FALSE	Stage IA	male	Current Reformed Smoker for > 15 yrs	I	alguna vez
+ca8dc4e0-e8d2-4574-b3a0-74b058bd2b96	secundaria	ridge	TCGA-LUAD	TCGA-49-6761	normal	0.0121838229309683	0.788977802319243	normal	FALSE	Stage IIIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+89bdfb20-8991-4bc4-b112-6e9be096b566	secundaria	ridge	TCGA-LUAD	TCGA-55-6970	normal	0.0132661384882637	0.788977802319243	normal	FALSE	Stage IIIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+2d99f93c-797e-49a5-8892-a4e31e17b9c3	secundaria	ridge	TCGA-LUAD	TCGA-44-6778	normal	0.0136401485456218	0.788977802319243	normal	FALSE	Stage IA	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+bd98b566-f179-4be8-8b4d-672149eedcba	secundaria	ridge	TCGA-LUAD	TCGA-44-6145	normal	0.0136710470509551	0.788977802319243	normal	FALSE	Stage IA	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+bdae198f-aedf-46cc-8156-c1ec37eac88f	secundaria	ridge	TCGA-LUAD	TCGA-44-6147	normal	0.0150051892590024	0.788977802319243	normal	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+c48eecc3-0099-4dd4-b319-f13ad65bdc7e	secundaria	ridge	TCGA-LUAD	TCGA-49-6743	normal	0.0152807723032067	0.788977802319243	normal	FALSE	Stage IIIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+1a06f92b-21c5-4666-b666-8b9135a4482a	secundaria	ridge	TCGA-LUAD	TCGA-55-6982	normal	0.0158478649118474	0.788977802319243	normal	FALSE	Stage IIB	female	Lifelong Non-Smoker	II-IV	nunca
+661b6fed-d56a-452b-adaa-4b48ee9f4dbb	secundaria	ridge	TCGA-LUAD	TCGA-38-4625	normal	0.0164194887745271	0.788977802319243	normal	FALSE	Stage IB	female	Current Smoker	I	alguna vez
+09fb135f-1c19-45d6-ae31-a8c32a0e06bf	secundaria	ridge	TCGA-LUAD	TCGA-49-4512	normal	0.0164706508316624	0.788977802319243	normal	FALSE	Stage IIIA	female	Lifelong Non-Smoker	II-IV	nunca
+c36f84e5-8c59-46fe-af32-7f70684383b2	secundaria	ridge	TCGA-LUAD	TCGA-55-6971	normal	0.0168171291414794	0.788977802319243	normal	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+2ff24c33-39c6-4171-af42-f54e4ee8b021	secundaria	ridge	TCGA-LUAD	TCGA-50-5935	normal	0.0168720160193492	0.788977802319243	normal	FALSE	Stage IA	female	Not Reported	I	
+aab3583f-37ca-4f2f-8428-aa8eda2c2274	secundaria	ridge	TCGA-LUAD	TCGA-55-6981	normal	0.0175935315297354	0.788977802319243	normal	FALSE	Stage IIIA	female	Current Reformed Smoker for > 15 yrs	II-IV	alguna vez
+f8cee5c6-bfd7-439d-8ba7-20ee2dfa5d68	secundaria	ridge	TCGA-LUAD	TCGA-44-3396	normal	0.0186518162748302	0.788977802319243	normal	FALSE	Stage IIIA	female	Current Smoker	II-IV	alguna vez
+9c7f6057-8225-4447-adb3-aed12aa974ad	secundaria	ridge	TCGA-LUAD	TCGA-49-6744	normal	0.0252097039067704	0.788977802319243	normal	FALSE	Stage IIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+e1a4e922-876b-45d1-8fb6-5d39dbf6ff60	secundaria	ridge	TCGA-LUAD	TCGA-91-6836	normal	0.0302843662343663	0.788977802319243	normal	FALSE	Stage IB	female	Current Smoker	I	alguna vez
+a6298ad5-dd68-44f6-85cf-f1d2c7673aa3	secundaria	ridge	TCGA-LUAD	TCGA-44-6777	normal	0.032555152718209	0.788977802319243	normal	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+359d07bf-89e3-49fd-8237-723ffb299cfb	secundaria	ridge	TCGA-LUAD	TCGA-44-2661	normal	0.0340419725107938	0.788977802319243	normal	FALSE	Stage IA	female	Lifelong Non-Smoker	I	nunca
+8dbb93bd-bf45-4148-acdb-6609d5c4a1e3	secundaria	ridge	TCGA-LUAD	TCGA-55-6975	normal	0.0347860640158751	0.788977802319243	normal	FALSE	Stage IIB	male	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+6c20a899-c806-46d0-b744-a26e53a9cb45	secundaria	ridge	TCGA-LUAD	TCGA-55-6985	normal	0.039889147449988	0.788977802319243	normal	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+56e9a740-ee72-4c10-a90d-921034141b42	secundaria	ridge	TCGA-LUAD	TCGA-44-2665	normal	0.0519820251977597	0.788977802319243	normal	FALSE	Stage IIB	female	Lifelong Non-Smoker	II-IV	nunca
+b6d704be-2e8f-40cc-9c09-ffde6be5c814	secundaria	ridge	TCGA-LUAD	TCGA-91-6835	normal	0.05267854976538	0.788977802319243	normal	FALSE	Stage IA	female	Current Reformed Smoker for > 15 yrs	I	alguna vez
+5a37129a-9672-4fda-8576-e7de1db7b2c2	secundaria	ridge	TCGA-LUAD	TCGA-38-4627	normal	0.0544462617447571	0.788977802319243	normal	FALSE	Stage IIA	female	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+3f441cc8-98bd-4650-b5ad-19ae8542b666	secundaria	ridge	TCGA-LUAD	TCGA-91-6829	normal	0.0639968250039481	0.788977802319243	normal	FALSE	Stage IB	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+29dd3ad7-f2c6-4abf-8e81-6734e4bd8a6a	secundaria	ridge	TCGA-LUAD	TCGA-55-6968	normal	0.0667170788529768	0.788977802319243	normal	FALSE	Stage IV	male	Current Smoker	II-IV	alguna vez
+e39f6bf6-2206-45f2-a1c0-81fc1d858fd2	secundaria	ridge	TCGA-LUAD	TCGA-44-2657	normal	0.0688136153574203	0.788977802319243	normal	FALSE	Stage IB	female	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+e6e83fd4-2f80-44e1-8dce-588a37308dbb	secundaria	ridge	TCGA-LUAD	TCGA-38-4626	normal	0.0715755327145361	0.788977802319243	normal	FALSE		female	Current Smoker		alguna vez
+9ad544f6-b684-4a97-8d05-f812267962bb	secundaria	ridge	TCGA-LUAD	TCGA-55-6969	normal	0.099795336207456	0.788977802319243	normal	FALSE	Stage IB	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez
+54a00dd0-503f-471f-88e4-8d6fcdcf8483	secundaria	ridge	TCGA-LUAD	TCGA-38-4632	normal	0.121082269165724	0.788977802319243	normal	FALSE	Stage IV	male	Current Reformed Smoker for < or = 15 yrs	II-IV	alguna vez
+55831884-c907-457d-bb2c-7c7b3f7c4cd1	secundaria	ridge	TCGA-LUAD	TCGA-44-2668	normal	0.131528155155012	0.788977802319243	normal	FALSE	Stage IB	male	Current Reformed Smoker for < or = 15 yrs	I	alguna vez

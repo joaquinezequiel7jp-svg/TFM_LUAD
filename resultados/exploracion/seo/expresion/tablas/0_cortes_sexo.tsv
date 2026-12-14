@@ -1,0 +1,4 @@
+cohorte	corte_xist	corte_y	origen	hueco_xist_normales	hueco_y_normales	dentro_hueco_normales
+TCGA-LUAD	5.95939357950752	8.50763496342876	automático (punto medio del hueco de los normales)	4.459 a 7.459	6.659 a 10.36	sí
+CPTAC-3	11.2894249589172	8.50175064361469	automático (punto medio del hueco de los normales)	9.024 a 13.55	5.788 a 11.22	sí
+Seo	7.20370560931118	9.21263477051347	automático (punto medio del hueco de los normales)	6.592 a 7.816	8.048 a 10.38	sí

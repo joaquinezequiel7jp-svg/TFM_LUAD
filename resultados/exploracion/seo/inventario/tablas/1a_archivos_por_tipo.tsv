@@ -1,0 +1,9 @@
+cohorte	tipo_muestra	archivos	pacientes	entra
+CPTAC-3	Primary Tumor	228	228	si
+CPTAC-3	Solid Tissue Normal	215	215	si
+CPTAC-3	Metastatic	3	2	no
+Seo	Primary Tumor	72	72	si
+Seo	Solid Tissue Normal	72	72	si
+TCGA-LUAD	Primary Tumor	496	475	si
+TCGA-LUAD	Solid Tissue Normal	54	54	si
+TCGA-LUAD	Recurrent Tumor	2	2	no

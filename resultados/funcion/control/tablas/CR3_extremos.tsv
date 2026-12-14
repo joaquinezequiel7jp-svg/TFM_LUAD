@@ -1,0 +1,7 @@
+cohorte	extremo	genes_por_extremo	en_comun	jaccard
+CPTAC-3	arriba	500	370	0.5873
+CPTAC-3	abajo	500	421	0.7271
+Seo	arriba	500	454	0.8315
+Seo	abajo	500	415	0.7094
+TCGA-LUAD	arriba	500	466	0.8727
+TCGA-LUAD	abajo	500	425	0.7391

@@ -1,0 +1,123 @@
+GSEA preranked (§15), orden = t moderado de limma-voom (decisión del 13/12), 2026-12-13 21:40
+Colecciones: msigdbr 26.1.1 (Homo sapiens): Hallmark (H) y Reactome (C2, CP:REACTOME). Rutas de 15 a 500 genes; BH; enriquecida = FDR < 0,05; semilla 20261207.
+
+Resumen por cohorte y colección:
+     cohorte coleccion rutas_probadas enriquecidas arriba_en_tumor abajo_en_tumor
+      <char>    <char>          <int>        <int>           <int>          <int>
+1: TCGA-LUAD  Hallmark             50           26              12             14
+2: TCGA-LUAD  Reactome           1108          487             389             98
+3:   CPTAC-3  Hallmark             50           23              12             11
+4:   CPTAC-3  Reactome           1116          534             434            100
+
+Rutas coincidentes (enriquecidas en las 2 cohortes con el mismo signo del NES) [tablas/G2_coincidentes_<coleccion>.tsv]:
+  Hallmark: 22
+                                    ID          direccion                            NES
+                                <char>             <char>                         <char>
+ 1:               HALLMARK_COAGULATION  abajo en el tumor TCGA-LUAD=-1.73; CPTAC-3=-1.53
+ 2:                HALLMARK_COMPLEMENT  abajo en el tumor TCGA-LUAD=-1.43; CPTAC-3=-1.65
+ 3:       HALLMARK_IL2_STAT5_SIGNALING  abajo en el tumor TCGA-LUAD=-1.37; CPTAC-3=-1.45
+ 4:   HALLMARK_IL6_JAK_STAT3_SIGNALING  abajo en el tumor TCGA-LUAD=-1.48; CPTAC-3=-1.74
+ 5:     HALLMARK_INFLAMMATORY_RESPONSE  abajo en el tumor TCGA-LUAD=-1.72; CPTAC-3=-2.06
+ 6:         HALLMARK_KRAS_SIGNALING_UP  abajo en el tumor TCGA-LUAD=-1.49; CPTAC-3=-1.65
+ 7:                HALLMARK_MYOGENESIS  abajo en el tumor TCGA-LUAD=-2.17; CPTAC-3=-2.09
+ 8:        HALLMARK_TGF_BETA_SIGNALING  abajo en el tumor TCGA-LUAD=-1.70; CPTAC-3=-1.86
+ 9:   HALLMARK_TNFA_SIGNALING_VIA_NFKB  abajo en el tumor TCGA-LUAD=-2.03; CPTAC-3=-2.62
+10:            HALLMARK_UV_RESPONSE_DN  abajo en el tumor TCGA-LUAD=-1.82; CPTAC-3=-1.98
+11:                HALLMARK_DNA_REPAIR arriba en el tumor   TCGA-LUAD=2.05; CPTAC-3=2.34
+12:               HALLMARK_E2F_TARGETS arriba en el tumor   TCGA-LUAD=3.31; CPTAC-3=3.16
+13:            HALLMARK_G2M_CHECKPOINT arriba en el tumor   TCGA-LUAD=3.11; CPTAC-3=2.87
+14:                HALLMARK_GLYCOLYSIS arriba en el tumor   TCGA-LUAD=2.58; CPTAC-3=2.77
+15:           HALLMARK_MITOTIC_SPINDLE arriba en el tumor   TCGA-LUAD=1.71; CPTAC-3=1.59
+16:          HALLMARK_MTORC1_SIGNALING arriba en el tumor   TCGA-LUAD=2.33; CPTAC-3=2.36
+17:            HALLMARK_MYC_TARGETS_V1 arriba en el tumor   TCGA-LUAD=3.10; CPTAC-3=2.92
+18:            HALLMARK_MYC_TARGETS_V2 arriba en el tumor   TCGA-LUAD=2.67; CPTAC-3=2.67
+19: HALLMARK_OXIDATIVE_PHOSPHORYLATION arriba en el tumor   TCGA-LUAD=1.74; CPTAC-3=2.12
+20:         HALLMARK_PROTEIN_SECRETION arriba en el tumor   TCGA-LUAD=1.42; CPTAC-3=1.55
+21:           HALLMARK_SPERMATOGENESIS arriba en el tumor   TCGA-LUAD=1.61; CPTAC-3=1.66
+22: HALLMARK_UNFOLDED_PROTEIN_RESPONSE arriba en el tumor   TCGA-LUAD=2.40; CPTAC-3=2.57
+                                    ID          direccion                            NES
+                                <char>             <char>                         <char>
+  Reactome: 441
+                                                ID          direccion                            NES
+                                            <char>             <char>                         <char>
+  1:       REACTOME_AMINE_LIGAND_BINDING_RECEPTORS  abajo en el tumor TCGA-LUAD=-1.88; CPTAC-3=-1.90
+  2:                   REACTOME_CARDIAC_CONDUCTION  abajo en el tumor TCGA-LUAD=-2.02; CPTAC-3=-2.28
+  3:                   REACTOME_CDC42_GTPASE_CYCLE  abajo en el tumor TCGA-LUAD=-1.48; CPTAC-3=-1.49
+  4:   REACTOME_CLASS_A_1_RHODOPSIN_LIKE_RECEPTORS  abajo en el tumor TCGA-LUAD=-1.93; CPTAC-3=-2.31
+  5:  REACTOME_CLASS_B_2_SECRETIN_FAMILY_RECEPTORS  abajo en el tumor TCGA-LUAD=-1.96; CPTAC-3=-1.89
+ ---                                                                                                
+437:     REACTOME_UB_SPECIFIC_PROCESSING_PROTEASES arriba en el tumor   TCGA-LUAD=1.81; CPTAC-3=2.17
+438:                      REACTOME_UCH_PROTEINASES arriba en el tumor   TCGA-LUAD=2.07; CPTAC-3=2.26
+439:        REACTOME_UNFOLDED_PROTEIN_RESPONSE_UPR arriba en el tumor   TCGA-LUAD=1.85; CPTAC-3=2.20
+440: REACTOME_VIF_MEDIATED_DEGRADATION_OF_APOBEC3G arriba en el tumor   TCGA-LUAD=2.33; CPTAC-3=2.27
+441:        REACTOME_VIRAL_MESSENGER_RNA_SYNTHESIS arriba en el tumor   TCGA-LUAD=2.32; CPTAC-3=2.33
+
+Rutas enriquecidas por cohorte:
+  TCGA-LUAD Hallmark: 10 enriquecidas de mayor |NES| [tablas/G1_*]:
+                                    ID setSize       NES     p.adjust  tags list_pct signal
+                                <char>   <int>     <num>        <num> <num>    <num>  <num>
+ 1:               HALLMARK_E2F_TARGETS     199  3.310404 9.063838e-42    74       23     58
+ 2:            HALLMARK_G2M_CHECKPOINT     197  3.110215 4.962463e-33    63       22     50
+ 3:            HALLMARK_MYC_TARGETS_V1     200  3.102784 3.094503e-32    66       23     52
+ 4:            HALLMARK_MYC_TARGETS_V2      56  2.665002 8.247081e-12    70       19     56
+ 5:                HALLMARK_GLYCOLYSIS     190  2.584088 2.353883e-17    56       26     42
+ 6: HALLMARK_UNFOLDED_PROTEIN_RESPONSE     113  2.398055 8.750496e-11    55       26     41
+ 7:          HALLMARK_MTORC1_SIGNALING     199  2.330019 7.909780e-13    48       22     38
+ 8:                HALLMARK_MYOGENESIS     173 -2.171840 3.916612e-09    32       14     27
+ 9:                HALLMARK_DNA_REPAIR     148  2.050778 1.284435e-07    43       23     33
+10:   HALLMARK_TNFA_SIGNALING_VIA_NFKB     198 -2.030843 6.058107e-08    43       26     33
+  TCGA-LUAD Reactome: 10 enriquecidas de mayor |NES| [tablas/G1_*]:
+                                                        ID setSize      NES     p.adjust  tags list_pct signal
+                                                    <char>   <int>    <num>        <num> <num>    <num>  <num>
+ 1:                  REACTOME_CD22_MEDIATED_BCR_REGULATION      61 3.202845 1.363748e-21    89       14     77
+ 2:                               REACTOME_FCGR_ACTIVATION      69 3.104268 2.642292e-20    81       14     70
+ 3:                        REACTOME_CELL_CYCLE_CHECKPOINTS     269 3.071941 6.141394e-36    58       23     46
+ 4:                              REACTOME_G2_M_CHECKPOINTS     136 3.009286 1.507647e-22    71       26     53
+ 5:         REACTOME_ROLE_OF_PHOSPHOLIPIDS_IN_PHAGOCYTOSIS      81 3.006286 5.083517e-19    70       14     61
+ 6: REACTOME_ROLE_OF_LAT2_NTAL_LAB_ON_CALCIUM_MOBILIZATION      70 2.980398 3.049629e-17    77       14     67
+ 7:                               REACTOME_DNA_REPLICATION     146 2.969293 2.169894e-23    70       26     52
+ 8:                REACTOME_SCAVENGING_OF_HEME_FROM_PLASMA      67 2.897835 5.683231e-15    82       16     69
+ 9:                              REACTOME_SYNTHESIS_OF_DNA     108 2.892499 2.188448e-18    69       24     52
+10:              REACTOME_CREATION_OF_C4_AND_C2_ACTIVATORS      68 2.890988 7.451689e-15    82       14     71
+  CPTAC-3 Hallmark: 10 enriquecidas de mayor |NES| [tablas/G1_*]:
+                                    ID setSize       NES     p.adjust  tags list_pct signal
+                                <char>   <int>     <num>        <num> <num>    <num>  <num>
+ 1:               HALLMARK_E2F_TARGETS     199  3.162138 1.565247e-34    78       28     57
+ 2:            HALLMARK_MYC_TARGETS_V1     200  2.924920 1.696720e-26    68       27     50
+ 3:            HALLMARK_G2M_CHECKPOINT     198  2.873471 3.963103e-25    61       25     46
+ 4:                HALLMARK_GLYCOLYSIS     193  2.773407 5.725236e-21    50       18     41
+ 5:            HALLMARK_MYC_TARGETS_V2      58  2.665982 2.938861e-10    78       26     58
+ 6:   HALLMARK_TNFA_SIGNALING_VIA_NFKB     199 -2.620633 3.522907e-16    50       25     38
+ 7: HALLMARK_UNFOLDED_PROTEIN_RESPONSE     112  2.570712 2.232917e-12    53       23     41
+ 8:          HALLMARK_MTORC1_SIGNALING     199  2.360809 5.404515e-13    53       27     39
+ 9:                HALLMARK_DNA_REPAIR     148  2.339081 2.042686e-10    57       29     41
+10: HALLMARK_OXIDATIVE_PHOSPHORYLATION     197  2.123181 5.747581e-10    53       32     36
+  CPTAC-3 Reactome: 10 enriquecidas de mayor |NES| [tablas/G1_*]:
+                                                                                ID setSize      NES     p.adjust  tags list_pct signal
+                                                                            <char>   <int>    <num>        <num> <num>    <num>  <num>
+ 1:                                                      REACTOME_G2_M_CHECKPOINTS     151 3.142003 1.473800e-28    61       17     51
+ 2:                                                       REACTOME_DNA_REPLICATION     173 3.127313 5.790619e-30    59       17     49
+ 3:                                                REACTOME_CELL_CYCLE_CHECKPOINTS     283 3.122645 1.132478e-38    52       17     44
+ 4:                                        REACTOME_DNA_REPLICATION_PRE_INITIATION     138 3.049116 4.881651e-24    59       17     50
+ 5:                                                           REACTOME_TRANSLATION     364 2.970043 1.132478e-38    60       27     44
+ 6:              REACTOME_ASSEMBLY_OF_THE_ORC_COMPLEX_AT_THE_ORIGIN_OF_REPLICATION      57 2.952270 9.288689e-16    70       16     59
+ 7:                                              REACTOME_HOMOLOGY_DIRECTED_REPAIR     133 2.944211 7.483079e-21    56       17     47
+ 8:                                  REACTOME_CONDENSATION_OF_PROPHASE_CHROMOSOMES      61 2.931902 2.256055e-15    69       16     58
+ 9: REACTOME_CHROMATIN_MODIFICATIONS_DURING_THE_MATERNAL_TO_ZYGOTIC_TRANSITION_MZT      57 2.930974 1.786303e-15    65       13     57
+10:                                          REACTOME_CD22_MEDIATED_BCR_REGULATION      60 2.900490 9.076923e-15    92       25     69
+
+Panel: no se dio --panel (sin leading edge del panel ni ORA).
+
+Figuras [figuras/]:
+  curvas Hallmark TCGA-LUAD: ok
+  mapa Hallmark TCGA-LUAD: ok
+  árbol Hallmark TCGA-LUAD: ok, con etiquetas de grupo (el arreglo falló) [antes: el argumento no fue usado (cluster.params = list(0)) | el argumento no fue usado (nWords = 0)]
+  curvas Reactome TCGA-LUAD: ok
+  mapa Reactome TCGA-LUAD: ok
+  árbol Reactome TCGA-LUAD: ok, con etiquetas de grupo (el arreglo falló) [antes: el argumento no fue usado (cluster.params = list(0)) | el argumento no fue usado (nWords = 0)]
+  curvas Hallmark CPTAC-3: ok
+  mapa Hallmark CPTAC-3: ok
+  árbol Hallmark CPTAC-3: ok, con etiquetas de grupo (el arreglo falló) [antes: el argumento no fue usado (cluster.params = list(0)) | el argumento no fue usado (nWords = 0)]
+  curvas Reactome CPTAC-3: ok
+  mapa Reactome CPTAC-3: ok
+  árbol Reactome CPTAC-3: ok, con etiquetas de grupo (el arreglo falló) [antes: el argumento no fue usado (cluster.params = list(0)) | el argumento no fue usado (nWords = 0)]

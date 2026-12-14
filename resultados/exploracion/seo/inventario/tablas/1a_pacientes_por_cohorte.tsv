@@ -1,0 +1,4 @@
+cohorte	pacientes	con_par	solo_tumor	solo_normal	con_archivos_repetidos
+TCGA-LUAD	476	53	422	1	11
+CPTAC-3	228	215	13	0	0
+Seo	72	72	0	0	0

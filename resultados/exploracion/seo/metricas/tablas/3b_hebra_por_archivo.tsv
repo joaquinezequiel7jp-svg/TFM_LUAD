@@ -1,0 +1,1143 @@
+cohorte	archivo	paciente	condicion	entra	pareado	frac_hebra2	clase_hebra	clase_mayoritaria	coincide
+TCGA-LUAD	ef337612-6a73-4c29-a8b0-85557cbeaff4	TCGA-05-4244	tumor	si	no	0.49817596103042	sin hebra	sin hebra	TRUE
+TCGA-LUAD	369058a0-4e50-43b3-b3e0-e2a7eafd5c76	TCGA-05-4245	tumor	si	no	0.946599427326964	con hebra (> 0,9)	sin hebra	FALSE
+TCGA-LUAD	320660cd-100a-4f5a-a604-4de3ced7f042	TCGA-05-4249	tumor	si	no	0.498357577174308	sin hebra	sin hebra	TRUE
+TCGA-LUAD	72db648d-0ff7-418b-b7bd-590eda282f74	TCGA-05-4250	tumor	si	no	0.498807577902527	sin hebra	sin hebra	TRUE
+TCGA-LUAD	f2d6b758-501e-447a-a3d0-f899e532ac84	TCGA-05-4382	tumor	si	no	0.499483137511234	sin hebra	sin hebra	TRUE
+TCGA-LUAD	b4de06a8-883b-4d02-afc6-d926c588c4ee	TCGA-05-4384	tumor	si	no	0.5011593787343	sin hebra	sin hebra	TRUE
+TCGA-LUAD	7d27e93b-f225-4b30-91b7-5b968d04d783	TCGA-05-4389	tumor	si	no	0.49947447081124	sin hebra	sin hebra	TRUE
+TCGA-LUAD	780617e8-6a28-4774-b1e6-3135e1932327	TCGA-05-4390	tumor	si	no	0.500336912457094	sin hebra	sin hebra	TRUE
+TCGA-LUAD	84f2b69e-86e5-4bf6-a11c-289b1971775f	TCGA-05-4395	tumor	si	no	0.498758532129476	sin hebra	sin hebra	TRUE
+TCGA-LUAD	5ddf8f4a-edd8-4b97-8d4d-76655d9018c5	TCGA-05-4396	tumor	si	no	0.500797323658156	sin hebra	sin hebra	TRUE
+TCGA-LUAD	ba3e1d1e-3193-4770-9c57-b4ff1502af38	TCGA-05-4397	tumor	si	no	0.50035673667714	sin hebra	sin hebra	TRUE
+TCGA-LUAD	a308da6a-7eec-4a96-8884-d6ea49637744	TCGA-05-4398	tumor	si	no	0.499693238434453	sin hebra	sin hebra	TRUE
+TCGA-LUAD	2e0c7cfb-2794-4c86-b43e-8215c39186d8	TCGA-05-4402	tumor	si	no	0.499520602345022	sin hebra	sin hebra	TRUE
+TCGA-LUAD	4981d1f3-2824-4cd0-81b8-e12a9727a248	TCGA-05-4403	tumor	si	no	0.499690627714236	sin hebra	sin hebra	TRUE
+TCGA-LUAD	9dffc7c0-da78-48a9-b438-a4886a45048e	TCGA-05-4405	tumor	si	no	0.501065026400173	sin hebra	sin hebra	TRUE
+TCGA-LUAD	38259364-ebcb-4f5f-8471-8ffe7e3267a7	TCGA-05-4410	tumor	si	no	0.50128742182739	sin hebra	sin hebra	TRUE
+TCGA-LUAD	892294a6-6b94-4284-bae3-9eb0bdc853f6	TCGA-05-4415	tumor	si	no	0.499898540680188	sin hebra	sin hebra	TRUE
+TCGA-LUAD	62560d5c-0cae-4fc7-820a-9c1236eb2c80	TCGA-05-4417	tumor	si	no	0.498369646222157	sin hebra	sin hebra	TRUE
+TCGA-LUAD	7429ab01-a223-4be3-9b41-99100ea06d99	TCGA-05-4418	tumor	si	no	0.501232444314418	sin hebra	sin hebra	TRUE
+TCGA-LUAD	65b91a69-f98e-49b5-8f87-667dd0aeafdf	TCGA-05-4420	tumor	si	no	0.499197556416836	sin hebra	sin hebra	TRUE
+TCGA-LUAD	60477322-5657-495a-8ce3-4f806acd3dcb	TCGA-05-4422	tumor	si	no	0.499917854697469	sin hebra	sin hebra	TRUE
+TCGA-LUAD	07a53d2a-ebf6-4517-880a-064bae5ee972	TCGA-05-4424	tumor	si	no	0.500112417044392	sin hebra	sin hebra	TRUE
+TCGA-LUAD	e6629c88-a050-41ed-afe7-e74255f4d3b1	TCGA-05-4425	tumor	si	no	0.499724456927199	sin hebra	sin hebra	TRUE
+TCGA-LUAD	f1b1d4ff-2556-44c0-80b0-1fd3b659c227	TCGA-05-4426	tumor	si	no	0.499243338940429	sin hebra	sin hebra	TRUE
+TCGA-LUAD	4297f902-2495-48fb-af36-31e61f727215	TCGA-05-4427	tumor	si	no	0.499672769410182	sin hebra	sin hebra	TRUE
+TCGA-LUAD	06d5f913-5f62-4200-8a51-26c8fa2052b4	TCGA-05-4430	tumor	si	no	0.499894013714707	sin hebra	sin hebra	TRUE
+TCGA-LUAD	2281a9d6-bd48-418a-9ad1-04b06a251e47	TCGA-05-4432	tumor	si	no	0.499259441352765	sin hebra	sin hebra	TRUE
+TCGA-LUAD	3aa81439-d4cc-41ef-9568-e6a11c8b1b52	TCGA-05-4433	tumor	si	no	0.498399215934921	sin hebra	sin hebra	TRUE
+TCGA-LUAD	25f44be3-2e4f-4121-ac23-21bd3866dbce	TCGA-05-4434	tumor	si	no	0.500209243232291	sin hebra	sin hebra	TRUE
+TCGA-LUAD	b0eade9b-2ce4-4ffd-9db3-56958b452af6	TCGA-05-5420	tumor	si	no	0.500548025692274	sin hebra	sin hebra	TRUE
+TCGA-LUAD	b0dc4a18-3099-46fc-a518-9e411c6c15f3	TCGA-05-5423	tumor	si	no	0.498821134007074	sin hebra	sin hebra	TRUE
+TCGA-LUAD	26ea6a31-ea33-4bb9-814f-c0840dafe69e	TCGA-05-5425	tumor	si	no	0.499893031869691	sin hebra	sin hebra	TRUE
+TCGA-LUAD	e17426a8-cf69-4ed4-b54e-cc33cbadf095	TCGA-05-5428	tumor	si	no	0.498341634645186	sin hebra	sin hebra	TRUE
+TCGA-LUAD	2a9f6775-bb04-4262-9eb2-d64a8e027010	TCGA-05-5429	tumor	si	no	0.499145371102834	sin hebra	sin hebra	TRUE
+TCGA-LUAD	20daa4af-7d88-42c8-9279-34372e687e5d	TCGA-05-5715	tumor	si	no	0.499946227913368	sin hebra	sin hebra	TRUE
+TCGA-LUAD	9726aa3d-8a66-4568-92e5-c092c05a9a5d	TCGA-35-3615	tumor	si	no	0.499583683599953	sin hebra	sin hebra	TRUE
+TCGA-LUAD	58dcd45a-714f-4a22-b367-813dd41829de	TCGA-35-4122	tumor	si	no	0.499027448965527	sin hebra	sin hebra	TRUE
+TCGA-LUAD	5a7bd024-3d92-4e64-86bd-b6eea34f6526	TCGA-35-4123	tumor	si	no	0.499081213586861	sin hebra	sin hebra	TRUE
+TCGA-LUAD	0052ae83-7ae5-470a-a125-5cd94a9fa9e9	TCGA-35-5375	tumor	si	no	0.498920649442533	sin hebra	sin hebra	TRUE
+TCGA-LUAD	661b6fed-d56a-452b-adaa-4b48ee9f4dbb	TCGA-38-4625	normal	si	si	0.498137231764806	sin hebra	sin hebra	TRUE
+TCGA-LUAD	242a2880-95da-453f-892d-fafd49a4865e	TCGA-38-4625	tumor	si	si	0.499097069221205	sin hebra	sin hebra	TRUE
+TCGA-LUAD	e6e83fd4-2f80-44e1-8dce-588a37308dbb	TCGA-38-4626	normal	si	si	0.498354426726218	sin hebra	sin hebra	TRUE
+TCGA-LUAD	d1a18468-9c02-4d61-8e3e-43a6d23d402e	TCGA-38-4626	tumor	si	si	0.499719058249444	sin hebra	sin hebra	TRUE
+TCGA-LUAD	5a37129a-9672-4fda-8576-e7de1db7b2c2	TCGA-38-4627	normal	si	si	0.498407253746898	sin hebra	sin hebra	TRUE
+TCGA-LUAD	08971a88-cb64-4030-93e5-08d77d2ed654	TCGA-38-4627	tumor	si	si	0.49954464956701	sin hebra	sin hebra	TRUE
+TCGA-LUAD	8cdb3ed5-5922-4833-b255-30d9322f8fe9	TCGA-38-4628	tumor	si	no	0.499638829222251	sin hebra	sin hebra	TRUE
+TCGA-LUAD	6855a406-c085-45c7-b789-981786f0c775	TCGA-38-4629	tumor	si	no	0.49979776711489	sin hebra	sin hebra	TRUE
+TCGA-LUAD	739b3fc4-0924-4d13-aecc-acc93cb9f486	TCGA-38-4630	tumor	si	no	0.500385958895026	sin hebra	sin hebra	TRUE
+TCGA-LUAD	cab5b00a-9cf2-4e1f-b2f3-93d27b73631e	TCGA-38-4631	tumor	si	no	0.499792932341066	sin hebra	sin hebra	TRUE
+TCGA-LUAD	54a00dd0-503f-471f-88e4-8d6fcdcf8483	TCGA-38-4632	normal	si	si	0.499534577972721	sin hebra	sin hebra	TRUE
+TCGA-LUAD	665a7af8-9c2d-4a31-9a22-da89fc7107b2	TCGA-38-4632	tumor	si	si	0.499299784456593	sin hebra	sin hebra	TRUE
+TCGA-LUAD	ace52699-f049-4a11-ab3d-ce3719c62e41	TCGA-38-6178	tumor	si	no	0.500018714411413	sin hebra	sin hebra	TRUE
+TCGA-LUAD	81d92351-c619-4585-9281-de33eaaabba4	TCGA-38-7271	tumor	si	no	0.500139104352464	sin hebra	sin hebra	TRUE
+TCGA-LUAD	d4778869-f3f2-481b-ab02-65a654128766	TCGA-44-2655	normal	si	si	0.49881899947477	sin hebra	sin hebra	TRUE
+TCGA-LUAD	eac5ebd0-d788-4908-8eb7-976d6b611667	TCGA-44-2655	tumor	si	si	0.499432781303453	sin hebra	sin hebra	TRUE
+TCGA-LUAD	201c0fbc-124c-4ef0-b767-393443a47892	TCGA-44-2656	tumor	si	no	0.948603511815411	con hebra (> 0,9)	sin hebra	FALSE
+TCGA-LUAD	77819b24-ea90-427b-8a99-c9a90417c903	TCGA-44-2656	tumor	si	no	0.500255032966753	sin hebra	sin hebra	TRUE
+TCGA-LUAD	c4bcc6b0-96a1-452b-9169-b4a16bcb9403	TCGA-44-2656	tumor	si	no	0.937907362023042	con hebra (> 0,9)	sin hebra	FALSE
+TCGA-LUAD	e39f6bf6-2206-45f2-a1c0-81fc1d858fd2	TCGA-44-2657	normal	si	si	0.500636371979835	sin hebra	sin hebra	TRUE
+TCGA-LUAD	93db566e-8ff9-45b0-afa2-0fbe82b8f580	TCGA-44-2657	tumor	si	si	0.500869554405083	sin hebra	sin hebra	TRUE
+TCGA-LUAD	dc8e99bb-f021-44e4-8c60-213405ee156a	TCGA-44-2659	tumor	si	no	0.499638663316826	sin hebra	sin hebra	TRUE
+TCGA-LUAD	359d07bf-89e3-49fd-8237-723ffb299cfb	TCGA-44-2661	normal	si	si	0.500727412625665	sin hebra	sin hebra	TRUE
+TCGA-LUAD	c3e2e99a-537a-4263-a835-fef5ed2c3588	TCGA-44-2661	tumor	si	si	0.49863854832308	sin hebra	sin hebra	TRUE
+TCGA-LUAD	a4377fa6-f7e2-4289-ac2d-3cc87b6cc289	TCGA-44-2662	normal	si	si	0.498495692513782	sin hebra	sin hebra	TRUE
+TCGA-LUAD	1ab1279d-7ccd-4450-8de8-9987bf6627dd	TCGA-44-2662	tumor	si	si	0.925674129989476	con hebra (> 0,9)	sin hebra	FALSE
+TCGA-LUAD	2bf191f1-b880-427e-996c-0e75df13d738	TCGA-44-2662	tumor	si	si	0.500798453601698	sin hebra	sin hebra	TRUE
+TCGA-LUAD	946692ad-ed52-4bd8-85ac-efe5178b15b4	TCGA-44-2662	tumor	si	si	0.948518138576645	con hebra (> 0,9)	sin hebra	FALSE
+TCGA-LUAD	56e9a740-ee72-4c10-a90d-921034141b42	TCGA-44-2665	normal	si	si	0.498541859818536	sin hebra	sin hebra	TRUE
+TCGA-LUAD	ba8aebd8-07de-46c0-a28f-b2408c36f07f	TCGA-44-2665	tumor	si	si	0.500470314697166	sin hebra	sin hebra	TRUE
+TCGA-LUAD	e8da0b02-8b75-4a85-b91a-6f8d1582a95c	TCGA-44-2665	tumor	si	si	0.951573949297781	con hebra (> 0,9)	sin hebra	FALSE
+TCGA-LUAD	fc732523-d387-4a1d-ab81-34e44e869bac	TCGA-44-2665	tumor	si	si	0.910186885088492	con hebra (> 0,9)	sin hebra	FALSE
+TCGA-LUAD	36c7d3a4-193f-49fd-b367-e7aacc4eebe2	TCGA-44-2666	tumor	si	no	0.949619387252406	con hebra (> 0,9)	sin hebra	FALSE
+TCGA-LUAD	52363b7b-f157-4fbe-8388-169b6152c9fe	TCGA-44-2666	tumor	si	no	0.500993806280138	sin hebra	sin hebra	TRUE
+TCGA-LUAD	f0890456-1013-4e8a-9132-f05e2a1be5f2	TCGA-44-2666	tumor	si	no	0.923860162217209	con hebra (> 0,9)	sin hebra	FALSE
+TCGA-LUAD	55831884-c907-457d-bb2c-7c7b3f7c4cd1	TCGA-44-2668	normal	si	si	0.499561385969473	sin hebra	sin hebra	TRUE
+TCGA-LUAD	3e6105ba-3a23-4ac6-bf0d-1193fb2e679e	TCGA-44-2668	tumor	si	si	0.933476411127739	con hebra (> 0,9)	sin hebra	FALSE
+TCGA-LUAD	5f2d965a-25df-4736-a675-efeb59341a04	TCGA-44-2668	tumor	si	si	0.950355279842545	con hebra (> 0,9)	sin hebra	FALSE
+TCGA-LUAD	f47927c5-e1e9-4152-9817-79aa6e64111a	TCGA-44-2668	tumor	si	si	0.500615407245107	sin hebra	sin hebra	TRUE
+TCGA-LUAD	f8cee5c6-bfd7-439d-8ba7-20ee2dfa5d68	TCGA-44-3396	normal	si	si	0.499292934558207	sin hebra	sin hebra	TRUE
+TCGA-LUAD	bbb70a6e-a91c-4c67-9ec0-b33185ab4f8d	TCGA-44-3396	tumor	si	si	0.499297988471667	sin hebra	sin hebra	TRUE
+TCGA-LUAD	5d65e761-0cb3-4e52-b14f-79be5850dba4	TCGA-44-3398	normal	si	si	0.498535387522051	sin hebra	sin hebra	TRUE
+TCGA-LUAD	f73807f5-edf8-4a4d-8550-048d9c5413e5	TCGA-44-3398	tumor	si	si	0.49873980182873	sin hebra	sin hebra	TRUE
+TCGA-LUAD	88885dc7-5edd-4fac-95f8-9586880078a8	TCGA-44-3917	tumor	si	no	0.918346901136087	con hebra (> 0,9)	sin hebra	FALSE
+TCGA-LUAD	b0b5b05d-f782-449d-94cf-8fd74a4bd30c	TCGA-44-3917	tumor	si	no	0.951047908507488	con hebra (> 0,9)	sin hebra	FALSE
+TCGA-LUAD	ac98f8d2-fdc4-4925-8fce-7e86d7b89dec	TCGA-44-3918	tumor	si	no	0.921890641903263	con hebra (> 0,9)	sin hebra	FALSE
+TCGA-LUAD	cc1174cd-f902-46f0-9e69-b285b2b1317c	TCGA-44-3918	tumor	si	no	0.498534079972299	sin hebra	sin hebra	TRUE
+TCGA-LUAD	cff4fca2-d0e1-4e90-9d3c-639f995fc9ed	TCGA-44-3918	tumor	si	no	0.94956083212097	con hebra (> 0,9)	sin hebra	FALSE
+TCGA-LUAD	55bbaa27-e618-48d6-bac3-80e9cfbcdf2c	TCGA-44-3919	tumor	si	no	0.49850017453103	sin hebra	sin hebra	TRUE
+TCGA-LUAD	1e2233cf-4391-433c-9ef0-c215056ad02e	TCGA-44-4112	tumor	si	no	0.49919012079087	sin hebra	sin hebra	TRUE
+TCGA-LUAD	978939fa-a27f-46ff-9120-7a43e3588b28	TCGA-44-4112	tumor	si	no	0.928383182626893	con hebra (> 0,9)	sin hebra	FALSE
+TCGA-LUAD	9af8b2eb-3dbb-4688-a5fd-15abc0460f57	TCGA-44-4112	tumor	si	no	0.952913063888877	con hebra (> 0,9)	sin hebra	FALSE
+TCGA-LUAD	db07bd22-cf7a-4504-9491-1bdeb1e14339	TCGA-44-5643	tumor	si	no	0.499886293615955	sin hebra	sin hebra	TRUE
+TCGA-LUAD	23ab7447-ba7a-4947-bacf-2c0b209b38cf	TCGA-44-5644	tumor	si	no	0.499256201822744	sin hebra	sin hebra	TRUE
+TCGA-LUAD	df86c451-62c7-43bc-9b11-463181a5a98a	TCGA-44-5645	normal	si	si	0.499758924169085	sin hebra	sin hebra	TRUE
+TCGA-LUAD	091d2c9e-a8cb-4212-a434-7c7d4fd75f7b	TCGA-44-5645	tumor	si	si	0.92142308123179	con hebra (> 0,9)	sin hebra	FALSE
+TCGA-LUAD	1c9ada61-d900-4498-9ef1-14a91212faf6	TCGA-44-5645	tumor	si	si	0.94881671306082	con hebra (> 0,9)	sin hebra	FALSE
+TCGA-LUAD	5601dc73-ba9b-4f53-95ef-5fc3de23640c	TCGA-44-5645	tumor	si	si	0.499357346240958	sin hebra	sin hebra	TRUE
+TCGA-LUAD	dc782ae2-13ec-4fcd-bae7-cafa8280d5ee	TCGA-44-6144	normal	si	no	0.501204285725838	sin hebra	sin hebra	TRUE
+TCGA-LUAD	bd98b566-f179-4be8-8b4d-672149eedcba	TCGA-44-6145	normal	si	si	0.498161676172606	sin hebra	sin hebra	TRUE
+TCGA-LUAD	895ca581-915e-4057-b66a-dc2d5213d7e4	TCGA-44-6145	tumor	si	si	0.499196147046276	sin hebra	sin hebra	TRUE
+TCGA-LUAD	bdae198f-aedf-46cc-8156-c1ec37eac88f	TCGA-44-6147	normal	si	si	0.499391707899009	sin hebra	sin hebra	TRUE
+TCGA-LUAD	3c9960fd-92f3-4bab-9771-933c95edc37f	TCGA-44-6147	tumor	si	si	0.948046163689776	con hebra (> 0,9)	sin hebra	FALSE
+TCGA-LUAD	9a64a124-9787-4378-ba01-b79aa183f25f	TCGA-44-6147	tumor	si	si	0.49972805569391	sin hebra	sin hebra	TRUE
+TCGA-LUAD	9a6d8661-241e-4a3e-a6fa-e2eb1962b758	TCGA-44-6147	tumor	si	si	0.875745018100909	sin clasificar	sin hebra	FALSE
+TCGA-LUAD	3cd897bd-893e-4497-b9a5-56141816cff4	TCGA-44-6774	tumor	si	no	0.501291701265332	sin hebra	sin hebra	TRUE
+TCGA-LUAD	b9610938-1f47-4556-ae92-794df8ae6401	TCGA-44-6775	tumor	si	no	0.929727618413559	con hebra (> 0,9)	sin hebra	FALSE
+TCGA-LUAD	bbea4239-0ce8-4540-8818-d73d076b3aa6	TCGA-44-6775	tumor	si	no	0.952207545426996	con hebra (> 0,9)	sin hebra	FALSE
+TCGA-LUAD	beb3712d-76e3-4c3a-becb-c94048ea8a7f	TCGA-44-6775	tumor	si	no	0.500876542045902	sin hebra	sin hebra	TRUE
+TCGA-LUAD	a5c19494-731c-4519-b8a7-b7307aea2f9c	TCGA-44-6776	normal	si	si	0.498744384253677	sin hebra	sin hebra	TRUE
+TCGA-LUAD	736227d9-3cee-40ed-bdec-0e88968ef179	TCGA-44-6776	tumor	si	si	0.500150504302629	sin hebra	sin hebra	TRUE
+TCGA-LUAD	a6298ad5-dd68-44f6-85cf-f1d2c7673aa3	TCGA-44-6777	normal	si	si	0.500263953938269	sin hebra	sin hebra	TRUE
+TCGA-LUAD	5f4fa91b-489e-4ac9-b685-53952f77bd7a	TCGA-44-6777	tumor	si	si	0.499792510155082	sin hebra	sin hebra	TRUE
+TCGA-LUAD	2d99f93c-797e-49a5-8892-a4e31e17b9c3	TCGA-44-6778	normal	si	si	0.500642154123828	sin hebra	sin hebra	TRUE
+TCGA-LUAD	c5a1245e-f3c5-4f42-afd6-9b12f01a6445	TCGA-44-6778	tumor	si	si	0.500041882904579	sin hebra	sin hebra	TRUE
+TCGA-LUAD	254bed99-398d-4c34-a804-67516d257e70	TCGA-44-6779	tumor	si	no	0.498708172333902	sin hebra	sin hebra	TRUE
+TCGA-LUAD	0737eb23-c066-4522-8f5c-dbb4b3b516b0	TCGA-44-7659	tumor	si	no	0.497778331413105	sin hebra	sin hebra	TRUE
+TCGA-LUAD	d52fa71c-9f59-407e-8481-d0ac47ba88b2	TCGA-44-7660	tumor	si	no	0.499613121758378	sin hebra	sin hebra	TRUE
+TCGA-LUAD	906a6a3f-91ce-4433-9a0d-e010a61782f0	TCGA-44-7661	tumor	si	no	0.500109783282929	sin hebra	sin hebra	TRUE
+TCGA-LUAD	ea47f0f6-aad1-4149-afb6-2026f64935f5	TCGA-44-7662	tumor	si	no	0.498153366030354	sin hebra	sin hebra	TRUE
+TCGA-LUAD	89bf9c33-c1b4-4786-821f-802cf36eed43	TCGA-44-7667	tumor	si	no	0.498976810539912	sin hebra	sin hebra	TRUE
+TCGA-LUAD	9ffe8343-d98f-4c5f-b29a-cbcbdac0c008	TCGA-44-7669	tumor	si	no	0.500081979837651	sin hebra	sin hebra	TRUE
+TCGA-LUAD	c69e8ef1-57a7-439a-9b05-66f14b019322	TCGA-44-7670	tumor	si	no	0.499614022200418	sin hebra	sin hebra	TRUE
+TCGA-LUAD	1a4c524e-8e75-436e-8ccf-cce6ae3d6eb3	TCGA-44-7671	tumor	si	no	0.499652907788335	sin hebra	sin hebra	TRUE
+TCGA-LUAD	475fdbbb-3d3a-4d56-8d0e-34dfb8cb6346	TCGA-44-7672	tumor	si	no	0.498493148451703	sin hebra	sin hebra	TRUE
+TCGA-LUAD	e6543906-a4e3-447c-8040-310979304204	TCGA-44-8117	tumor	si	no	0.500112829741012	sin hebra	sin hebra	TRUE
+TCGA-LUAD	e585878b-98af-4e3f-b03c-6b5a4e7a202c	TCGA-44-8119	tumor	si	no	0.499382451796414	sin hebra	sin hebra	TRUE
+TCGA-LUAD	78d70b30-8812-4802-bca7-f1b8135b9cbd	TCGA-44-8120	tumor	si	no	0.499471576595954	sin hebra	sin hebra	TRUE
+TCGA-LUAD	850bb68e-cea7-4d66-b044-24dbef74e255	TCGA-44-A479	tumor	si	no	0.481703757079358	sin hebra	sin hebra	TRUE
+TCGA-LUAD	2bbe47a1-f055-43e7-94d3-06aafb5af6e8	TCGA-44-A47A	tumor	si	no	0.498538307269072	sin hebra	sin hebra	TRUE
+TCGA-LUAD	ca34be5f-799c-4df4-af91-ec8a9e958d6c	TCGA-44-A47B	tumor	si	no	0.482673010311969	sin hebra	sin hebra	TRUE
+TCGA-LUAD	38ec487d-0a4a-4287-9c14-4bfdb959b402	TCGA-44-A47G	tumor	si	no	0.472772097850664	sin hebra	sin hebra	TRUE
+TCGA-LUAD	de18a680-86a5-4319-a332-42227d490aa5	TCGA-44-A4SS	tumor	si	no	0.499172026497357	sin hebra	sin hebra	TRUE
+TCGA-LUAD	5caf3127-967f-4d07-b49d-7126728e2048	TCGA-44-A4SU	tumor	si	no	0.498552508451305	sin hebra	sin hebra	TRUE
+TCGA-LUAD	313f5ae9-bbea-41d6-82d5-9242b2610d91	TCGA-49-4486	tumor	si	no	0.499612707419569	sin hebra	sin hebra	TRUE
+TCGA-LUAD	42be8d70-f8a0-49ea-94a9-58e320337843	TCGA-49-4487	tumor	si	no	0.499778699358832	sin hebra	sin hebra	TRUE
+TCGA-LUAD	e824e07e-86cd-43eb-8f36-c60f36194f3c	TCGA-49-4488	tumor	si	no	0.499812997014274	sin hebra	sin hebra	TRUE
+TCGA-LUAD	eac45bfd-6795-47a4-8d6b-5a7c8bc76cd1	TCGA-49-4490	normal	si	si	0.499409507927424	sin hebra	sin hebra	TRUE
+TCGA-LUAD	2f2cc9dc-1d0a-4302-b674-02d56c259ff3	TCGA-49-4490	tumor	si	si	0.498458073998876	sin hebra	sin hebra	TRUE
+TCGA-LUAD	3c0ce8a7-a730-4f1a-9e03-335b3e36849b	TCGA-49-4494	tumor	si	no	0.499035363381389	sin hebra	sin hebra	TRUE
+TCGA-LUAD	8b55c916-963b-41d6-b7ce-7e8ccf958c80	TCGA-49-4501	tumor	si	no	0.499866374111074	sin hebra	sin hebra	TRUE
+TCGA-LUAD	b91d8293-6331-4f76-98f0-335ebce83539	TCGA-49-4505	tumor	si	no	0.497935801330531	sin hebra	sin hebra	TRUE
+TCGA-LUAD	614afd6a-05ff-4914-896c-3ac4280e510d	TCGA-49-4506	tumor	si	no	0.498124551974661	sin hebra	sin hebra	TRUE
+TCGA-LUAD	43b8c3f7-2d0b-4020-807d-b7386825ecc0	TCGA-49-4507	tumor	si	no	0.499126810138268	sin hebra	sin hebra	TRUE
+TCGA-LUAD	951f2356-17f4-4f4f-a8ec-855c7e93dce1	TCGA-49-4510	tumor	si	no	0.498478192873013	sin hebra	sin hebra	TRUE
+TCGA-LUAD	09fb135f-1c19-45d6-ae31-a8c32a0e06bf	TCGA-49-4512	normal	si	si	0.498385018283894	sin hebra	sin hebra	TRUE
+TCGA-LUAD	e20ecad8-f22d-4e2d-99af-bc1be98c5128	TCGA-49-4512	tumor	si	si	0.498556645593417	sin hebra	sin hebra	TRUE
+TCGA-LUAD	85c794c1-3fd0-4a10-a613-9db7eff3c78f	TCGA-49-4514	tumor	si	no	0.497663143912817	sin hebra	sin hebra	TRUE
+TCGA-LUAD	c48eecc3-0099-4dd4-b319-f13ad65bdc7e	TCGA-49-6743	normal	si	si	0.500333738910524	sin hebra	sin hebra	TRUE
+TCGA-LUAD	e9d3cac1-3a16-4e21-8fe8-a4944ce82cb8	TCGA-49-6743	tumor	si	si	0.499781996109805	sin hebra	sin hebra	TRUE
+TCGA-LUAD	9c7f6057-8225-4447-adb3-aed12aa974ad	TCGA-49-6744	normal	si	si	0.499417423568142	sin hebra	sin hebra	TRUE
+TCGA-LUAD	1876b908-e911-464f-be23-2b4eae0a43b6	TCGA-49-6744	tumor	si	si	0.499397481980173	sin hebra	sin hebra	TRUE
+TCGA-LUAD	24079217-3899-4843-81fc-638293771d93	TCGA-49-6745	normal	si	si	0.499238334071113	sin hebra	sin hebra	TRUE
+TCGA-LUAD	9db8b103-5f3a-439b-993c-14879744c30a	TCGA-49-6745	tumor	si	si	0.499802377452885	sin hebra	sin hebra	TRUE
+TCGA-LUAD	ca8dc4e0-e8d2-4574-b3a0-74b058bd2b96	TCGA-49-6761	normal	si	si	0.499425058627825	sin hebra	sin hebra	TRUE
+TCGA-LUAD	5b99d571-43d2-4d26-9a3b-0a299a0ce048	TCGA-49-6761	tumor	si	si	0.499022085306953	sin hebra	sin hebra	TRUE
+TCGA-LUAD	38cc1ced-6874-4aed-ab73-8c6344564cd6	TCGA-49-6767	tumor	si	no	0.499467140357234	sin hebra	sin hebra	TRUE
+TCGA-LUAD	d05a80fc-d08a-47df-b7cd-0172b9977d46	TCGA-49-AAQV	tumor	si	no	0.499519468389857	sin hebra	sin hebra	TRUE
+TCGA-LUAD	cc640c34-516e-4cd8-a32c-d6f9b856696d	TCGA-49-AAR0	tumor	si	no	0.499017372239964	sin hebra	sin hebra	TRUE
+TCGA-LUAD	842cb3d6-6ca5-4924-a7bb-98720352b548	TCGA-49-AAR3	tumor	si	no	0.499602098024826	sin hebra	sin hebra	TRUE
+TCGA-LUAD	3ceb828a-3612-46e8-89c5-397cb20e5356	TCGA-49-AAR4	tumor	si	no	0.498950324306709	sin hebra	sin hebra	TRUE
+TCGA-LUAD	1bcb7da3-a08e-4f9d-a960-fe7bdfe4222c	TCGA-49-AAR9	tumor	si	no	0.499207043783224	sin hebra	sin hebra	TRUE
+TCGA-LUAD	4089d037-ab25-47a6-be68-19742473cbc6	TCGA-49-AARE	tumor	si	no	0.49869050974926	sin hebra	sin hebra	TRUE
+TCGA-LUAD	119e7a6c-7fd1-4a2d-bfdc-35cb13d39414	TCGA-49-AARN	tumor	si	no	0.499099465488245	sin hebra	sin hebra	TRUE
+TCGA-LUAD	3ca2ec6c-4134-4595-9c5e-68c886d3aa1c	TCGA-49-AARO	tumor	si	no	0.498594477180313	sin hebra	sin hebra	TRUE
+TCGA-LUAD	82a68e91-48cc-400b-8520-4abcbff1a163	TCGA-49-AARQ	tumor	si	no	0.497518615996478	sin hebra	sin hebra	TRUE
+TCGA-LUAD	05fa4573-6ca5-40dc-a48b-ec847b7c58ad	TCGA-49-AARR	tumor	si	no	0.500077550998439	sin hebra	sin hebra	TRUE
+TCGA-LUAD	dcff773b-20f4-4c90-9a3f-78ef2e0f484e	TCGA-4B-A93V	tumor	si	no	0.500027676537535	sin hebra	sin hebra	TRUE
+TCGA-LUAD	db61f20e-e44a-4992-a9f6-b54fc2dedfb6	TCGA-50-5044	tumor	si	no	0.498972849426439	sin hebra	sin hebra	TRUE
+TCGA-LUAD	e4bb1f41-bf42-43f3-aba5-98f3a02a7e03	TCGA-50-5045	tumor	si	no	0.500152543053775	sin hebra	sin hebra	TRUE
+TCGA-LUAD	3361d7bc-344b-44b2-97bd-ac0dc79b221f	TCGA-50-5049	tumor	si	no	0.499499446322943	sin hebra	sin hebra	TRUE
+TCGA-LUAD	929473bf-434c-438e-b16c-c34bfb0b98ea	TCGA-50-5051	tumor	si	no	0.500234896274721	sin hebra	sin hebra	TRUE
+TCGA-LUAD	fdcad604-c1b4-40ff-a652-3c1e5fe5f9a1	TCGA-50-5055	tumor	si	no	0.499870182143653	sin hebra	sin hebra	TRUE
+TCGA-LUAD	347db78b-ddfc-46ed-9fe4-0ca52ac432ef	TCGA-50-5066	otro	no	no	0.499329130092545	sin hebra	sin hebra	TRUE
+TCGA-LUAD	cb6a3198-2662-4150-bee9-51b692968209	TCGA-50-5066	tumor	si	no	0.499720079296215	sin hebra	sin hebra	TRUE
+TCGA-LUAD	6d4fc521-df92-4d04-8118-d363ac31bfa8	TCGA-50-5068	tumor	si	no	0.498862204401999	sin hebra	sin hebra	TRUE
+TCGA-LUAD	148c1368-6302-4daf-b389-2c92f5da0529	TCGA-50-5072	tumor	si	no	0.500969392743322	sin hebra	sin hebra	TRUE
+TCGA-LUAD	94913b2f-256e-4487-90ed-2c9b3869ca6b	TCGA-50-5930	normal	si	si	0.499529379718328	sin hebra	sin hebra	TRUE
+TCGA-LUAD	df504497-a30e-4a11-a62f-dcb46e741dfb	TCGA-50-5930	tumor	si	si	0.499520042823438	sin hebra	sin hebra	TRUE
+TCGA-LUAD	94613d97-0a68-4212-beef-3c97a0b363ef	TCGA-50-5931	normal	si	si	0.498985853131235	sin hebra	sin hebra	TRUE
+TCGA-LUAD	69933ac8-e7a7-43b6-8231-2ecb35f88d52	TCGA-50-5931	tumor	si	si	0.499549722587519	sin hebra	sin hebra	TRUE
+TCGA-LUAD	75473987-65e2-43eb-a5bb-04cb7a40c902	TCGA-50-5932	normal	si	si	0.499650934444738	sin hebra	sin hebra	TRUE
+TCGA-LUAD	b080156e-0711-42f5-83c7-a34de25cbba9	TCGA-50-5932	tumor	si	si	0.499767719509794	sin hebra	sin hebra	TRUE
+TCGA-LUAD	a71c722c-3483-4910-926d-c79b6c9a4e7d	TCGA-50-5933	normal	si	si	0.499815598437244	sin hebra	sin hebra	TRUE
+TCGA-LUAD	a412b415-0692-4adf-8447-067ad69913d7	TCGA-50-5933	tumor	si	si	0.499296693923513	sin hebra	sin hebra	TRUE
+TCGA-LUAD	2ff24c33-39c6-4171-af42-f54e4ee8b021	TCGA-50-5935	normal	si	si	0.499996649760315	sin hebra	sin hebra	TRUE
+TCGA-LUAD	d3d249ab-0483-4e9c-99f3-07afb5b6dabc	TCGA-50-5935	tumor	si	si	0.499744280347585	sin hebra	sin hebra	TRUE
+TCGA-LUAD	81152340-ffac-4122-8b21-bef3a474a18e	TCGA-50-5939	normal	si	si	0.500470387167044	sin hebra	sin hebra	TRUE
+TCGA-LUAD	8148f34c-1ddd-454a-8761-8b76e97e8534	TCGA-50-5939	tumor	si	si	0.500842592959801	sin hebra	sin hebra	TRUE
+TCGA-LUAD	27450388-ffc7-4812-b5b4-9819b0a74a0b	TCGA-50-5941	tumor	si	no	0.499713972512514	sin hebra	sin hebra	TRUE
+TCGA-LUAD	361e4878-4535-499d-9987-7295a078bbee	TCGA-50-5942	tumor	si	no	0.500935426733213	sin hebra	sin hebra	TRUE
+TCGA-LUAD	eb29ba2f-e237-403c-ab72-a5dfae705b05	TCGA-50-5946	otro	no	no	0.502213113005895	sin hebra	sin hebra	TRUE
+TCGA-LUAD	caa4bc15-6e54-4d5e-9d91-c25e800b71b9	TCGA-50-5946	tumor	si	no	0.500283083108438	sin hebra	sin hebra	TRUE
+TCGA-LUAD	8e510682-b05c-4792-a149-d713db6d082d	TCGA-50-6590	tumor	si	no	0.501061507392253	sin hebra	sin hebra	TRUE
+TCGA-LUAD	41e96482-bc24-4a1a-8ef2-8ef4d525ad40	TCGA-50-6591	tumor	si	no	0.500148785316054	sin hebra	sin hebra	TRUE
+TCGA-LUAD	371fd35f-eb3c-4346-8197-8ecf4c9ce220	TCGA-50-6592	tumor	si	no	0.499671410411721	sin hebra	sin hebra	TRUE
+TCGA-LUAD	ce886e9b-2167-486f-8d8a-d4fec39d86c9	TCGA-50-6593	tumor	si	no	0.498469513884966	sin hebra	sin hebra	TRUE
+TCGA-LUAD	f7c8bdd7-48f6-4ecd-a4ae-78ffcb2fb28d	TCGA-50-6594	tumor	si	no	0.499157900129092	sin hebra	sin hebra	TRUE
+TCGA-LUAD	f700b996-2ccf-4f59-9249-da7f087054ba	TCGA-50-6595	normal	si	si	0.498410251822989	sin hebra	sin hebra	TRUE
+TCGA-LUAD	0e9c2659-4131-4274-b0b4-3e191239f5f3	TCGA-50-6595	tumor	si	si	0.498711147927289	sin hebra	sin hebra	TRUE
+TCGA-LUAD	f6582ef5-5f6d-41d7-850a-614257c9e3b2	TCGA-50-6597	tumor	si	no	0.498266636313718	sin hebra	sin hebra	TRUE
+TCGA-LUAD	404b3699-4707-49aa-b0d2-a0999bbd48e6	TCGA-50-6673	tumor	si	no	0.498821638799336	sin hebra	sin hebra	TRUE
+TCGA-LUAD	e173308d-ac80-4c15-9b0e-e5cb09321a56	TCGA-50-7109	tumor	si	no	0.498433008853321	sin hebra	sin hebra	TRUE
+TCGA-LUAD	12c95903-cae1-4f9f-97c7-05ab05f4fd7f	TCGA-50-8457	tumor	si	no	0.501612369396996	sin hebra	sin hebra	TRUE
+TCGA-LUAD	3d6cb261-d0c4-4e98-8918-d7d678cb97ae	TCGA-50-8460	tumor	si	no	0.501276253207944	sin hebra	sin hebra	TRUE
+TCGA-LUAD	1120d776-47df-4f72-862e-427d3c44dd43	TCGA-53-7624	tumor	si	no	0.499485650612952	sin hebra	sin hebra	TRUE
+TCGA-LUAD	f8670621-43a9-491c-81b7-8999ca9975a7	TCGA-53-7626	tumor	si	no	0.49905615762434	sin hebra	sin hebra	TRUE
+TCGA-LUAD	9835daf0-92cc-4237-838d-b122a15aa1f1	TCGA-53-7813	tumor	si	no	0.501864642029712	sin hebra	sin hebra	TRUE
+TCGA-LUAD	b9ac77d6-9a1b-443d-8ef5-e8ef2e3008dd	TCGA-55-1592	tumor	si	no	0.500240378452898	sin hebra	sin hebra	TRUE
+TCGA-LUAD	9ffe0bdc-838e-4715-8fd3-31f032c8f46e	TCGA-55-1594	tumor	si	no	0.499538952310732	sin hebra	sin hebra	TRUE
+TCGA-LUAD	aabb1f03-8a4e-4d38-b09e-d9b56b5b921c	TCGA-55-1595	tumor	si	no	0.499988501224367	sin hebra	sin hebra	TRUE
+TCGA-LUAD	e6b0ab3e-2b95-4803-91f8-cfa385fe0386	TCGA-55-1596	tumor	si	no	0.500211975163824	sin hebra	sin hebra	TRUE
+TCGA-LUAD	7a3f27a9-476d-43e2-abb8-db402f80dfcf	TCGA-55-5899	tumor	si	no	0.500154842175807	sin hebra	sin hebra	TRUE
+TCGA-LUAD	cb93a89c-f291-4042-a988-0fb1b392e4d7	TCGA-55-6543	tumor	si	no	0.499640120627279	sin hebra	sin hebra	TRUE
+TCGA-LUAD	40e350a6-fda3-43ff-9405-bda7a7c534ae	TCGA-55-6642	tumor	si	no	0.50072208111776	sin hebra	sin hebra	TRUE
+TCGA-LUAD	dba9c344-546c-49db-91df-abd25ae4b0cc	TCGA-55-6712	tumor	si	no	0.499209017221799	sin hebra	sin hebra	TRUE
+TCGA-LUAD	29dd3ad7-f2c6-4abf-8e81-6734e4bd8a6a	TCGA-55-6968	normal	si	si	0.500132998616082	sin hebra	sin hebra	TRUE
+TCGA-LUAD	883bbed6-0216-48c2-9694-5dba83ce65c7	TCGA-55-6968	tumor	si	si	0.499082254435788	sin hebra	sin hebra	TRUE
+TCGA-LUAD	9ad544f6-b684-4a97-8d05-f812267962bb	TCGA-55-6969	normal	si	si	0.499613253822513	sin hebra	sin hebra	TRUE
+TCGA-LUAD	45d4b468-9089-46fd-8b5e-ad80a5148abd	TCGA-55-6969	tumor	si	si	0.499036799213603	sin hebra	sin hebra	TRUE
+TCGA-LUAD	89bdfb20-8991-4bc4-b112-6e9be096b566	TCGA-55-6970	normal	si	si	0.497293826394443	sin hebra	sin hebra	TRUE
+TCGA-LUAD	9bf51961-c60a-43df-87eb-a64dae9e4e10	TCGA-55-6970	tumor	si	si	0.498181967123466	sin hebra	sin hebra	TRUE
+TCGA-LUAD	c36f84e5-8c59-46fe-af32-7f70684383b2	TCGA-55-6971	normal	si	si	0.498752642020106	sin hebra	sin hebra	TRUE
+TCGA-LUAD	d72c21fe-ff33-4f1e-a138-420968f1daf4	TCGA-55-6971	tumor	si	si	0.500964246264852	sin hebra	sin hebra	TRUE
+TCGA-LUAD	a4b8b2f2-6a56-4999-bd95-c2c8e4aa3bd0	TCGA-55-6972	normal	si	si	0.499259900860129	sin hebra	sin hebra	TRUE
+TCGA-LUAD	68b00cb6-4335-4c64-a3e0-0c29ed574480	TCGA-55-6972	tumor	si	si	0.499908248801778	sin hebra	sin hebra	TRUE
+TCGA-LUAD	8dbb93bd-bf45-4148-acdb-6609d5c4a1e3	TCGA-55-6975	normal	si	si	0.499471897818807	sin hebra	sin hebra	TRUE
+TCGA-LUAD	385d903b-bab4-4c2e-8334-3a304d1a56fa	TCGA-55-6975	tumor	si	si	0.498599859076362	sin hebra	sin hebra	TRUE
+TCGA-LUAD	bbb426a9-806b-4417-a3cd-4dd1b0c87792	TCGA-55-6978	normal	si	si	0.49973464740546	sin hebra	sin hebra	TRUE
+TCGA-LUAD	deddc259-f962-468a-bfcf-60da1e695833	TCGA-55-6978	tumor	si	si	0.497720703704551	sin hebra	sin hebra	TRUE
+TCGA-LUAD	3ce6800e-9df0-45a7-9e18-7e141911e4e9	TCGA-55-6979	normal	si	si	0.498367835166393	sin hebra	sin hebra	TRUE
+TCGA-LUAD	765f26d4-120a-459d-90c7-74a8532b407c	TCGA-55-6979	tumor	si	si	0.499241263036041	sin hebra	sin hebra	TRUE
+TCGA-LUAD	a8252e2f-1dbd-4f3c-9e11-599a33d6fd24	TCGA-55-6980	normal	si	si	0.499474497052621	sin hebra	sin hebra	TRUE
+TCGA-LUAD	4b11527c-fb98-4ad4-aaac-6f0c6c1d185c	TCGA-55-6980	tumor	si	si	0.499339225543456	sin hebra	sin hebra	TRUE
+TCGA-LUAD	aab3583f-37ca-4f2f-8428-aa8eda2c2274	TCGA-55-6981	normal	si	si	0.499296501991796	sin hebra	sin hebra	TRUE
+TCGA-LUAD	a777fb14-4498-4f32-bccb-1e8521567302	TCGA-55-6981	tumor	si	si	0.499863386029905	sin hebra	sin hebra	TRUE
+TCGA-LUAD	1a06f92b-21c5-4666-b666-8b9135a4482a	TCGA-55-6982	normal	si	si	0.498041468004439	sin hebra	sin hebra	TRUE
+TCGA-LUAD	5c32fbb8-55ee-4bc9-a0db-d8ac0b04bdc4	TCGA-55-6982	tumor	si	si	0.499872300179798	sin hebra	sin hebra	TRUE
+TCGA-LUAD	53b14fb6-9f29-412a-921b-49e270fa2039	TCGA-55-6984	normal	si	si	0.498014239301236	sin hebra	sin hebra	TRUE
+TCGA-LUAD	09296d1f-9877-438d-96d8-7b4cc52940dd	TCGA-55-6984	tumor	si	si	0.499576185226901	sin hebra	sin hebra	TRUE
+TCGA-LUAD	6c20a899-c806-46d0-b744-a26e53a9cb45	TCGA-55-6985	normal	si	si	0.496749174040364	sin hebra	sin hebra	TRUE
+TCGA-LUAD	40dba5d9-ce2e-483b-b4a7-19fbca8158e5	TCGA-55-6985	tumor	si	si	0.499598898800518	sin hebra	sin hebra	TRUE
+TCGA-LUAD	3f474548-c7b2-4d5e-9f8d-03c800a094fe	TCGA-55-6986	normal	si	si	0.498147175983757	sin hebra	sin hebra	TRUE
+TCGA-LUAD	ad6ae9d2-c6f5-4686-9b3c-45ea130493f3	TCGA-55-6986	tumor	si	si	0.499677156409055	sin hebra	sin hebra	TRUE
+TCGA-LUAD	1860869f-ecb5-43ae-9714-328ff5748c2a	TCGA-55-6987	tumor	si	no	0.49742546849852	sin hebra	sin hebra	TRUE
+TCGA-LUAD	47fc2fd2-84ce-49e2-8481-407d7a639042	TCGA-55-7227	tumor	si	no	0.498764907994803	sin hebra	sin hebra	TRUE
+TCGA-LUAD	7f67633b-3eba-4891-94aa-b3e38f6927ae	TCGA-55-7281	tumor	si	no	0.498983766808892	sin hebra	sin hebra	TRUE
+TCGA-LUAD	cce2b6af-bff9-4ad0-805d-b32aa6fae985	TCGA-55-7283	tumor	si	no	0.4987624314403	sin hebra	sin hebra	TRUE
+TCGA-LUAD	75719c78-9935-40e0-bd30-1f8eec34badf	TCGA-55-7284	tumor	si	no	0.499889221511159	sin hebra	sin hebra	TRUE
+TCGA-LUAD	334cc9fa-3e9b-4462-b84d-dc595e89d537	TCGA-55-7570	tumor	si	no	0.498948542783038	sin hebra	sin hebra	TRUE
+TCGA-LUAD	4f00f94a-f0db-4840-a230-3bc9866bc184	TCGA-55-7573	tumor	si	no	0.499182498234402	sin hebra	sin hebra	TRUE
+TCGA-LUAD	d3986831-ba2a-4a25-8eb0-b074cbd7edac	TCGA-55-7574	tumor	si	no	0.498595037142179	sin hebra	sin hebra	TRUE
+TCGA-LUAD	458042ad-bec8-4433-80da-70f517a440f7	TCGA-55-7576	tumor	si	no	0.497946496401176	sin hebra	sin hebra	TRUE
+TCGA-LUAD	69e97c5b-4c8a-4710-a0f6-48ebfd917f5a	TCGA-55-7724	tumor	si	no	0.500737378752282	sin hebra	sin hebra	TRUE
+TCGA-LUAD	6ac6539b-76a3-4b1c-8da3-6d621308454a	TCGA-55-7725	tumor	si	no	0.50094338067529	sin hebra	sin hebra	TRUE
+TCGA-LUAD	9711a58c-08fc-428f-93a1-3d3db7df213e	TCGA-55-7726	tumor	si	no	0.502357548566277	sin hebra	sin hebra	TRUE
+TCGA-LUAD	3563bce2-6547-4081-883e-1e7e498c83be	TCGA-55-7727	tumor	si	no	0.50203473804745	sin hebra	sin hebra	TRUE
+TCGA-LUAD	5ecf82a3-8658-4a64-a14c-fc5d1d6f56f8	TCGA-55-7815	tumor	si	no	0.500556869703922	sin hebra	sin hebra	TRUE
+TCGA-LUAD	215f38d1-a17c-4189-97f6-ae20361b0f3f	TCGA-55-7816	tumor	si	no	0.499023208321063	sin hebra	sin hebra	TRUE
+TCGA-LUAD	ae037177-0902-4c94-8e3c-632e240d3945	TCGA-55-7903	tumor	si	no	0.49974849215699	sin hebra	sin hebra	TRUE
+TCGA-LUAD	94d8b11e-0198-4f40-987a-44691b3b03fa	TCGA-55-7907	tumor	si	no	0.499038829985322	sin hebra	sin hebra	TRUE
+TCGA-LUAD	b5b3c685-304f-4279-904a-c86c18f61576	TCGA-55-7910	tumor	si	no	0.499052680692593	sin hebra	sin hebra	TRUE
+TCGA-LUAD	eeacf4ac-09cf-41a8-8066-c38a173e61b4	TCGA-55-7911	tumor	si	no	0.499847984523303	sin hebra	sin hebra	TRUE
+TCGA-LUAD	a0fce6cc-a525-4970-82b7-8512bb0708b3	TCGA-55-7913	tumor	si	no	0.500152147218608	sin hebra	sin hebra	TRUE
+TCGA-LUAD	2e5071ce-d8cf-46e5-9cc0-91353f0d643c	TCGA-55-7914	tumor	si	no	0.500703621314647	sin hebra	sin hebra	TRUE
+TCGA-LUAD	69a379e5-c8ba-43ed-b267-bad111c851fb	TCGA-55-7994	tumor	si	no	0.498953844630803	sin hebra	sin hebra	TRUE
+TCGA-LUAD	754343b4-f9f5-478a-a076-2791b8857c3e	TCGA-55-7995	tumor	si	no	0.499412182738941	sin hebra	sin hebra	TRUE
+TCGA-LUAD	74b6cce1-6a5b-4f86-8f41-d842106bfe8f	TCGA-55-8085	tumor	si	no	0.499374572522446	sin hebra	sin hebra	TRUE
+TCGA-LUAD	a4c14abb-5b10-41df-9da5-39f1ee194b7c	TCGA-55-8087	tumor	si	no	0.499770606300635	sin hebra	sin hebra	TRUE
+TCGA-LUAD	8af996d7-2c5e-4d17-b1a5-8751f4784eba	TCGA-55-8089	tumor	si	no	0.501417405983227	sin hebra	sin hebra	TRUE
+TCGA-LUAD	2f6e63bb-17bd-4b53-8666-45c7159aa1f4	TCGA-55-8090	tumor	si	no	0.49995700632386	sin hebra	sin hebra	TRUE
+TCGA-LUAD	3e752bb7-c91d-46f8-ba39-a40e26357b4d	TCGA-55-8091	tumor	si	no	0.499389012010806	sin hebra	sin hebra	TRUE
+TCGA-LUAD	133bfadb-ed2e-4b10-a5bf-46d31ade6dd4	TCGA-55-8092	tumor	si	no	0.501011036919459	sin hebra	sin hebra	TRUE
+TCGA-LUAD	51ec5a15-11e8-435a-a3e0-2a99690309b9	TCGA-55-8094	tumor	si	no	0.498018493034768	sin hebra	sin hebra	TRUE
+TCGA-LUAD	18be89fe-3383-45a2-9c0e-b1246e88c82d	TCGA-55-8096	tumor	si	no	0.500178074889259	sin hebra	sin hebra	TRUE
+TCGA-LUAD	87b1a89f-591c-4d6b-929d-2eae2951740e	TCGA-55-8097	tumor	si	no	0.49945955970155	sin hebra	sin hebra	TRUE
+TCGA-LUAD	c96036a1-2f21-47fc-a5ea-54389bf26502	TCGA-55-8203	tumor	si	no	0.500757633431416	sin hebra	sin hebra	TRUE
+TCGA-LUAD	76ac1fee-bf40-463f-a4d8-cb9affe0e7c5	TCGA-55-8204	tumor	si	no	0.50141444740079	sin hebra	sin hebra	TRUE
+TCGA-LUAD	c79162f6-be6e-46b1-aca7-438423fed6c3	TCGA-55-8205	tumor	si	no	0.499031400067804	sin hebra	sin hebra	TRUE
+TCGA-LUAD	901c6ff1-19bf-48d8-894d-766f1995a916	TCGA-55-8206	tumor	si	no	0.499954383311515	sin hebra	sin hebra	TRUE
+TCGA-LUAD	87b32d0a-6e9c-466d-a563-688142d3df95	TCGA-55-8208	tumor	si	no	0.498807814054533	sin hebra	sin hebra	TRUE
+TCGA-LUAD	2a7831f2-aa57-4e6f-92b3-0a7a727d5637	TCGA-55-8299	tumor	si	no	0.501158188235627	sin hebra	sin hebra	TRUE
+TCGA-LUAD	5fa5664e-daf5-4082-8d39-703a5d650e43	TCGA-55-8301	tumor	si	no	0.500892920583762	sin hebra	sin hebra	TRUE
+TCGA-LUAD	b5df8e57-5822-4192-a4a4-398d11e9d968	TCGA-55-8302	tumor	si	no	0.50040491060546	sin hebra	sin hebra	TRUE
+TCGA-LUAD	f8d97584-0c4f-4bb1-b4a7-77d87aabc852	TCGA-55-8505	tumor	si	no	0.498436537416099	sin hebra	sin hebra	TRUE
+TCGA-LUAD	f51ce896-53bf-4f3b-ac5f-a499b84a7add	TCGA-55-8506	tumor	si	no	0.498802773713132	sin hebra	sin hebra	TRUE
+TCGA-LUAD	3976128b-36ba-4bf0-8121-867e89aba2c9	TCGA-55-8507	tumor	si	no	0.498482964087016	sin hebra	sin hebra	TRUE
+TCGA-LUAD	da428df4-37ee-43d6-9090-7b94d67968e9	TCGA-55-8510	tumor	si	no	0.498059194963873	sin hebra	sin hebra	TRUE
+TCGA-LUAD	4b2e6f07-59e6-47c0-85ea-1e73f3354a01	TCGA-55-8511	tumor	si	no	0.499664678127166	sin hebra	sin hebra	TRUE
+TCGA-LUAD	c7ee3fa6-4a2f-4824-a098-91ce6c1223c3	TCGA-55-8512	tumor	si	no	0.498435322435948	sin hebra	sin hebra	TRUE
+TCGA-LUAD	44964e02-9283-4a48-a9e4-006a75d4120e	TCGA-55-8514	tumor	si	no	0.498330564349139	sin hebra	sin hebra	TRUE
+TCGA-LUAD	d2436cea-20c9-4c32-98d3-61eb445865be	TCGA-55-8614	tumor	si	no	0.498948028775437	sin hebra	sin hebra	TRUE
+TCGA-LUAD	4c2a4d47-67dd-4c12-8f3b-1c55eb6fd00e	TCGA-55-8615	tumor	si	no	0.49842065633879	sin hebra	sin hebra	TRUE
+TCGA-LUAD	927beddd-e0e7-4695-b744-79f27519389e	TCGA-55-8616	tumor	si	no	0.498109184905436	sin hebra	sin hebra	TRUE
+TCGA-LUAD	0c212a58-9a27-4850-bb22-540502e893dc	TCGA-55-8620	tumor	si	no	0.499110247367282	sin hebra	sin hebra	TRUE
+TCGA-LUAD	8b26e78c-f162-48fc-8c1b-9628baa3ca62	TCGA-55-8621	tumor	si	no	0.499670588820469	sin hebra	sin hebra	TRUE
+TCGA-LUAD	b06a3383-3a16-4f91-91c4-71cad60dae4b	TCGA-55-A48X	tumor	si	no	0.4981972128843	sin hebra	sin hebra	TRUE
+TCGA-LUAD	8d308359-6f2a-4c2a-a2e7-b1a3b8d79de9	TCGA-55-A48Y	tumor	si	no	0.480027192155056	sin hebra	sin hebra	TRUE
+TCGA-LUAD	bae11f13-84a4-4fe3-b9e4-9d48b74896af	TCGA-55-A48Z	tumor	si	no	0.498208978242448	sin hebra	sin hebra	TRUE
+TCGA-LUAD	864c2830-c699-433c-bcba-20f0c692854a	TCGA-55-A490	tumor	si	no	0.495515459201985	sin hebra	sin hebra	TRUE
+TCGA-LUAD	987832ae-aab4-430f-abc1-8783736fbe69	TCGA-55-A491	tumor	si	no	0.498176929286484	sin hebra	sin hebra	TRUE
+TCGA-LUAD	0ece8b9b-d1c3-4f03-b70d-6bc06c6f52ce	TCGA-55-A492	tumor	si	no	0.473655041115195	sin hebra	sin hebra	TRUE
+TCGA-LUAD	af2c7fc6-003d-4c41-bba5-95a005699a57	TCGA-55-A493	tumor	si	no	0.498252450929066	sin hebra	sin hebra	TRUE
+TCGA-LUAD	4c37a5fe-812f-42ac-aa56-259b31df6894	TCGA-55-A494	tumor	si	no	0.499160000569004	sin hebra	sin hebra	TRUE
+TCGA-LUAD	023a34d9-c000-4053-b695-5b984b4a6fc1	TCGA-55-A4DF	tumor	si	no	0.485446104200205	sin hebra	sin hebra	TRUE
+TCGA-LUAD	3baa9c28-dfb3-4ec3-9e3c-1d2f1421b00f	TCGA-55-A4DG	tumor	si	no	0.477748508716799	sin hebra	sin hebra	TRUE
+TCGA-LUAD	aca8bace-37c5-4ec0-958c-13907ae97d1f	TCGA-55-A57B	tumor	si	no	0.499079286712804	sin hebra	sin hebra	TRUE
+TCGA-LUAD	7f827e47-e374-4c0e-8fec-b53018bfad03	TCGA-62-8394	tumor	si	no	0.50044042396009	sin hebra	sin hebra	TRUE
+TCGA-LUAD	37fe51a0-c056-492e-b0c5-eb0502d73416	TCGA-62-8395	tumor	si	no	0.500550081650845	sin hebra	sin hebra	TRUE
+TCGA-LUAD	bca264e4-3883-409f-ad4e-f56f81c7c93e	TCGA-62-8397	tumor	si	no	0.500355851709202	sin hebra	sin hebra	TRUE
+TCGA-LUAD	76cc364e-8214-4a17-8083-9ea80e74c400	TCGA-62-8398	tumor	si	no	0.500596721802429	sin hebra	sin hebra	TRUE
+TCGA-LUAD	cc481383-4ebf-410c-8dd7-ef0b117bd035	TCGA-62-8399	tumor	si	no	0.500890334091529	sin hebra	sin hebra	TRUE
+TCGA-LUAD	ab24be1b-969c-48f2-bc98-8b89bc719b4c	TCGA-62-8402	tumor	si	no	0.499007925287695	sin hebra	sin hebra	TRUE
+TCGA-LUAD	63a884f4-0d20-4cb5-b485-72e066b6490f	TCGA-62-A46O	tumor	si	no	0.486353280222823	sin hebra	sin hebra	TRUE
+TCGA-LUAD	0869efb9-b167-45af-8b2c-67433e39baad	TCGA-62-A46P	tumor	si	no	0.474865458845905	sin hebra	sin hebra	TRUE
+TCGA-LUAD	12272d02-341e-43a2-aa23-7232a8dde730	TCGA-62-A46R	tumor	si	no	0.487175998339621	sin hebra	sin hebra	TRUE
+TCGA-LUAD	85feefbe-6aad-430b-a882-c71e4a5d1e07	TCGA-62-A46S	tumor	si	no	0.482590655222552	sin hebra	sin hebra	TRUE
+TCGA-LUAD	fb60fc57-836c-42e1-bc96-042b82d1a878	TCGA-62-A46U	tumor	si	no	0.477413320996015	sin hebra	sin hebra	TRUE
+TCGA-LUAD	fd52d8a9-e044-4f17-861a-9780752b20ee	TCGA-62-A46V	tumor	si	no	0.478650291494523	sin hebra	sin hebra	TRUE
+TCGA-LUAD	b45e937f-da60-4259-8fa2-e64ee4fdbe95	TCGA-62-A46Y	tumor	si	no	0.474381949973589	sin hebra	sin hebra	TRUE
+TCGA-LUAD	03680aea-84a2-4775-bb9c-24f8c5907247	TCGA-62-A471	tumor	si	no	0.497860555358906	sin hebra	sin hebra	TRUE
+TCGA-LUAD	7666bfbe-6803-4b5d-b3b4-e9069fc4bea5	TCGA-62-A472	tumor	si	no	0.482527128172884	sin hebra	sin hebra	TRUE
+TCGA-LUAD	a62db40f-4e4f-496c-84ed-ab9500b89757	TCGA-64-1676	tumor	si	no	0.499458690629437	sin hebra	sin hebra	TRUE
+TCGA-LUAD	49453e81-56b8-43b7-b56f-6195038a1142	TCGA-64-1677	tumor	si	no	0.49952744700724	sin hebra	sin hebra	TRUE
+TCGA-LUAD	82e982fc-138a-48f8-8127-fb20caa019a2	TCGA-64-1678	tumor	si	no	0.499235214680132	sin hebra	sin hebra	TRUE
+TCGA-LUAD	503df94c-0048-4f7b-b957-3f8304be73f0	TCGA-64-1679	tumor	si	no	0.499653120620358	sin hebra	sin hebra	TRUE
+TCGA-LUAD	505bfb1f-dc96-4f7e-ba2c-8e20eb0e1f6c	TCGA-64-1680	tumor	si	no	0.499907860464244	sin hebra	sin hebra	TRUE
+TCGA-LUAD	306febc7-f9b2-493a-9520-b9700d0f3e47	TCGA-64-1681	tumor	si	no	0.499815956904671	sin hebra	sin hebra	TRUE
+TCGA-LUAD	db9bab18-a465-445f-a4fd-dc90faa1da6d	TCGA-64-5774	tumor	si	no	0.500182117119109	sin hebra	sin hebra	TRUE
+TCGA-LUAD	c140ee8e-c45f-47fb-b214-c3c8cdde972e	TCGA-64-5775	tumor	si	no	0.499055242502062	sin hebra	sin hebra	TRUE
+TCGA-LUAD	cb061496-b611-48bb-9484-c6ca07f9951e	TCGA-64-5778	tumor	si	no	0.498833143221794	sin hebra	sin hebra	TRUE
+TCGA-LUAD	dfc3bc40-b667-4f75-a932-4074c0b0c408	TCGA-64-5781	tumor	si	no	0.498764774581246	sin hebra	sin hebra	TRUE
+TCGA-LUAD	21285d92-3596-4a82-91ae-a99e22479a3c	TCGA-64-5815	tumor	si	no	0.500174748251334	sin hebra	sin hebra	TRUE
+TCGA-LUAD	67543f50-3821-4723-842d-3924b9a32142	TCGA-67-3770	tumor	si	no	0.499578425995278	sin hebra	sin hebra	TRUE
+TCGA-LUAD	29bb005f-53d0-44e6-8626-d6bbe0dba8be	TCGA-67-3771	tumor	si	no	0.50097359304507	sin hebra	sin hebra	TRUE
+TCGA-LUAD	58b3d72d-6cff-4c5c-9317-13d88cd17b79	TCGA-67-3772	tumor	si	no	0.500118653221132	sin hebra	sin hebra	TRUE
+TCGA-LUAD	269a7c8d-f4d6-4f1a-a85b-874934f214b9	TCGA-67-3773	tumor	si	no	0.499822418149932	sin hebra	sin hebra	TRUE
+TCGA-LUAD	d00354a6-0cdd-42c0-8d0c-1f87f4fdc843	TCGA-67-3774	tumor	si	no	0.50098016584854	sin hebra	sin hebra	TRUE
+TCGA-LUAD	77b2c8e8-d630-4b66-be6e-db594df4e0ec	TCGA-67-4679	tumor	si	no	0.500203262353943	sin hebra	sin hebra	TRUE
+TCGA-LUAD	edfdd711-4764-43a7-9948-4320dc17b2b1	TCGA-67-6215	tumor	si	no	0.500437670516654	sin hebra	sin hebra	TRUE
+TCGA-LUAD	a5407526-9c45-427b-abcc-65d6e1f87158	TCGA-67-6216	tumor	si	no	0.498930438771874	sin hebra	sin hebra	TRUE
+TCGA-LUAD	7a26df49-5d12-4dc2-b686-07e015a415b0	TCGA-67-6217	tumor	si	no	0.500257518103131	sin hebra	sin hebra	TRUE
+TCGA-LUAD	d21e7461-c76d-4ae7-be02-313c3c34118d	TCGA-69-7760	tumor	si	no	0.497728259408229	sin hebra	sin hebra	TRUE
+TCGA-LUAD	09f9f414-db5b-4b54-9e8e-234bf9d7c678	TCGA-69-7764	tumor	si	no	0.502044528181613	sin hebra	sin hebra	TRUE
+TCGA-LUAD	0905662e-ae14-4807-94ef-69db108fa2ee	TCGA-69-7765	tumor	si	no	0.500276027754944	sin hebra	sin hebra	TRUE
+TCGA-LUAD	577f10d0-c9a2-47c3-aa2f-b1bd5bd86d90	TCGA-69-7973	tumor	si	no	0.499119191367381	sin hebra	sin hebra	TRUE
+TCGA-LUAD	87d1edd3-df03-4046-a888-86baa85639b6	TCGA-69-7974	tumor	si	no	0.499712214765316	sin hebra	sin hebra	TRUE
+TCGA-LUAD	466db517-921b-47e8-b249-b4c9bd714bfd	TCGA-69-7978	tumor	si	no	0.49949613251753	sin hebra	sin hebra	TRUE
+TCGA-LUAD	15998b11-5041-4e2d-94d9-cf714c796c13	TCGA-69-8253	tumor	si	no	0.501997973817786	sin hebra	sin hebra	TRUE
+TCGA-LUAD	e0ff7e04-078a-46a4-ac8c-8a287c1d608e	TCGA-69-8254	tumor	si	no	0.501677737551719	sin hebra	sin hebra	TRUE
+TCGA-LUAD	157223aa-aab5-4522-8ff2-8104ea3561d9	TCGA-69-8255	tumor	si	no	0.500953698150167	sin hebra	sin hebra	TRUE
+TCGA-LUAD	36432508-6673-489b-aefe-d172b83abac2	TCGA-69-A59K	tumor	si	no	0.496679693230161	sin hebra	sin hebra	TRUE
+TCGA-LUAD	1f911a28-0d7a-4f57-b358-cc6277b2008b	TCGA-71-6725	tumor	si	no	0.498103182038683	sin hebra	sin hebra	TRUE
+TCGA-LUAD	d23c89e5-b295-40b7-a5e8-ee1d4a584dd4	TCGA-71-8520	tumor	si	no	0.498650355638864	sin hebra	sin hebra	TRUE
+TCGA-LUAD	c568fdc8-6942-44ff-a9d9-3f7a03fdc62a	TCGA-73-4658	tumor	si	no	0.498486385847092	sin hebra	sin hebra	TRUE
+TCGA-LUAD	6d0c282d-43d7-44fb-94e6-25771385e326	TCGA-73-4659	tumor	si	no	0.500022973435289	sin hebra	sin hebra	TRUE
+TCGA-LUAD	38bc7dc7-3a4f-4fd9-ad6d-306dc8a3b7f6	TCGA-73-4662	tumor	si	no	0.500454777746197	sin hebra	sin hebra	TRUE
+TCGA-LUAD	7b3f1e0a-2d0a-40a6-9ccd-deb403fd2f16	TCGA-73-4666	tumor	si	no	0.500415599729955	sin hebra	sin hebra	TRUE
+TCGA-LUAD	f4288244-7a1c-4a61-98f6-6c1a06ccde2d	TCGA-73-4670	tumor	si	no	0.499328404355362	sin hebra	sin hebra	TRUE
+TCGA-LUAD	a60f0ff5-6f4c-43a1-8dda-10b882880bfc	TCGA-73-4675	tumor	si	no	0.498796983156628	sin hebra	sin hebra	TRUE
+TCGA-LUAD	e4988cad-67b9-41a6-9640-2226d6b7424a	TCGA-73-4676	normal	si	si	0.49849561227513	sin hebra	sin hebra	TRUE
+TCGA-LUAD	4320b770-69f3-4dd2-afea-8b7f7cdf44c2	TCGA-73-4676	tumor	si	si	0.497878175479787	sin hebra	sin hebra	TRUE
+TCGA-LUAD	efc4983d-f573-4996-bf5c-5aaa1aafd730	TCGA-73-4677	tumor	si	no	0.500535853251854	sin hebra	sin hebra	TRUE
+TCGA-LUAD	7181e057-0ec7-410b-b0fe-ff8de3d14d98	TCGA-73-7498	tumor	si	no	0.4996586289925	sin hebra	sin hebra	TRUE
+TCGA-LUAD	cba15984-128b-4bd9-8202-14afbf1f74b2	TCGA-73-7499	tumor	si	no	0.499082331874315	sin hebra	sin hebra	TRUE
+TCGA-LUAD	13f74ba9-96c5-4074-9589-3ce0e183c0e9	TCGA-75-5122	tumor	si	no	0.499157368924465	sin hebra	sin hebra	TRUE
+TCGA-LUAD	f93cc1fb-b3d9-4b1e-94bf-54e40b505b34	TCGA-75-5125	tumor	si	no	0.500600954859656	sin hebra	sin hebra	TRUE
+TCGA-LUAD	e1638627-67cc-44f9-9a79-6748968a06af	TCGA-75-5126	tumor	si	no	0.500795848308658	sin hebra	sin hebra	TRUE
+TCGA-LUAD	62cdda72-a90e-49e7-9423-24540d696049	TCGA-75-5146	tumor	si	no	0.499822133209446	sin hebra	sin hebra	TRUE
+TCGA-LUAD	a912206f-60e9-4564-9d84-db9c3ee75343	TCGA-75-5147	tumor	si	no	0.499999674784102	sin hebra	sin hebra	TRUE
+TCGA-LUAD	64101504-305f-4c62-bc27-40493e3c9575	TCGA-75-6203	tumor	si	no	0.501560743270761	sin hebra	sin hebra	TRUE
+TCGA-LUAD	cde8569f-d0a0-4f05-a86e-0f9d84361faf	TCGA-75-6205	tumor	si	no	0.499400402830043	sin hebra	sin hebra	TRUE
+TCGA-LUAD	9123a775-d686-49ab-90e7-0dc572c2fcaf	TCGA-75-6206	tumor	si	no	0.500427443474504	sin hebra	sin hebra	TRUE
+TCGA-LUAD	576ad342-ce70-4c3c-b69d-8f1f5c4cd358	TCGA-75-6207	tumor	si	no	0.499346999237466	sin hebra	sin hebra	TRUE
+TCGA-LUAD	667a9066-debb-4f43-94f7-3277e66d8991	TCGA-75-6211	tumor	si	no	0.498286424487512	sin hebra	sin hebra	TRUE
+TCGA-LUAD	ef2621f5-ec61-42ee-879f-9d7615372a5e	TCGA-75-6214	tumor	si	no	0.498513039217239	sin hebra	sin hebra	TRUE
+TCGA-LUAD	0766019a-c9b7-4224-973e-f1cfa16082ac	TCGA-75-7025	tumor	si	no	0.49765420376948	sin hebra	sin hebra	TRUE
+TCGA-LUAD	b7b898c7-f63f-43d3-864a-406e842db2fe	TCGA-75-7027	tumor	si	no	0.498703988151299	sin hebra	sin hebra	TRUE
+TCGA-LUAD	89785c02-2345-4fa3-b73b-4d9da706c972	TCGA-75-7030	tumor	si	no	0.499731180342794	sin hebra	sin hebra	TRUE
+TCGA-LUAD	bb69e798-8c83-4c12-b622-3155e1972e6f	TCGA-75-7031	tumor	si	no	0.500400181132337	sin hebra	sin hebra	TRUE
+TCGA-LUAD	231aa983-3ef3-476b-bdb3-bab9d66f71e6	TCGA-78-7143	tumor	si	no	0.499588470652166	sin hebra	sin hebra	TRUE
+TCGA-LUAD	50966d1a-3934-4fb5-9fc4-71f399cf5105	TCGA-78-7145	tumor	si	no	0.498860506811878	sin hebra	sin hebra	TRUE
+TCGA-LUAD	df03bdab-42a9-4467-a767-b584bb60e926	TCGA-78-7146	tumor	si	no	0.499386445417172	sin hebra	sin hebra	TRUE
+TCGA-LUAD	4dbd91d6-8d7b-4e6d-9dc1-3347c3f3996d	TCGA-78-7147	tumor	si	no	0.498477497300589	sin hebra	sin hebra	TRUE
+TCGA-LUAD	443ccb95-79d0-47ea-9915-18d5bc10eac4	TCGA-78-7148	tumor	si	no	0.498707495492414	sin hebra	sin hebra	TRUE
+TCGA-LUAD	c2accf79-6461-4082-b201-c6f881dc6ea2	TCGA-78-7149	tumor	si	no	0.497519299524852	sin hebra	sin hebra	TRUE
+TCGA-LUAD	8a518a19-2c85-42ec-b027-47139aa442d4	TCGA-78-7150	tumor	si	no	0.499703592599593	sin hebra	sin hebra	TRUE
+TCGA-LUAD	bec02792-06e1-4789-871d-b5b4a5989786	TCGA-78-7152	tumor	si	no	0.500262791183012	sin hebra	sin hebra	TRUE
+TCGA-LUAD	c2371da5-868b-4788-91ec-c9d4bd8d8085	TCGA-78-7153	tumor	si	no	0.498076858203469	sin hebra	sin hebra	TRUE
+TCGA-LUAD	6c66987a-38f6-4125-8ac1-aa55921fcc26	TCGA-78-7154	tumor	si	no	0.499157370375158	sin hebra	sin hebra	TRUE
+TCGA-LUAD	d7439e19-2ab4-4209-9628-16e6ae6bc11e	TCGA-78-7155	tumor	si	no	0.497775806476899	sin hebra	sin hebra	TRUE
+TCGA-LUAD	129f7ee5-6342-4a24-9317-d52462ce6a70	TCGA-78-7156	tumor	si	no	0.497605141501993	sin hebra	sin hebra	TRUE
+TCGA-LUAD	1d7b2b60-11d7-4803-8c7f-45fc6ce45a25	TCGA-78-7158	tumor	si	no	0.499550213392684	sin hebra	sin hebra	TRUE
+TCGA-LUAD	e0d8cd2d-967f-4b04-afa9-3aca54bcaf5d	TCGA-78-7159	tumor	si	no	0.497363517290457	sin hebra	sin hebra	TRUE
+TCGA-LUAD	aaa72a07-5214-4145-9fb5-99c22b7c248a	TCGA-78-7160	tumor	si	no	0.498053662450609	sin hebra	sin hebra	TRUE
+TCGA-LUAD	a35c257e-f8b8-4d58-8ecb-92b1b0bc59f3	TCGA-78-7161	tumor	si	no	0.498274733238763	sin hebra	sin hebra	TRUE
+TCGA-LUAD	5edfb99b-ef38-4f97-a59b-efea8738442c	TCGA-78-7162	tumor	si	no	0.498150637960178	sin hebra	sin hebra	TRUE
+TCGA-LUAD	669ce970-42a3-4797-bf9c-0de40a021bbf	TCGA-78-7163	tumor	si	no	0.498735883412763	sin hebra	sin hebra	TRUE
+TCGA-LUAD	41f852c7-01e8-46b3-8082-da2e00a4ef9d	TCGA-78-7166	tumor	si	no	0.498067436849548	sin hebra	sin hebra	TRUE
+TCGA-LUAD	4bd86df0-6768-4741-8d01-51fe34dd57fd	TCGA-78-7167	tumor	si	no	0.500072357263046	sin hebra	sin hebra	TRUE
+TCGA-LUAD	1098101e-1770-4055-ae41-d6c15e1c7b90	TCGA-78-7220	tumor	si	no	0.498870507800505	sin hebra	sin hebra	TRUE
+TCGA-LUAD	ad636e79-be59-4821-8303-7d2e7389b22f	TCGA-78-7535	tumor	si	no	0.497798422140814	sin hebra	sin hebra	TRUE
+TCGA-LUAD	7cf36ebf-b16e-49ac-bcc4-b127b1f2a3da	TCGA-78-7536	tumor	si	no	0.497607758326074	sin hebra	sin hebra	TRUE
+TCGA-LUAD	25857230-7253-4929-a790-90815194b213	TCGA-78-7537	tumor	si	no	0.499790699697394	sin hebra	sin hebra	TRUE
+TCGA-LUAD	27884724-a2c0-4b3e-921a-54e5f8bf1faa	TCGA-78-7539	tumor	si	no	0.498247481141636	sin hebra	sin hebra	TRUE
+TCGA-LUAD	477d7181-e081-4577-ac06-e508b1239989	TCGA-78-7540	tumor	si	no	0.498604627092176	sin hebra	sin hebra	TRUE
+TCGA-LUAD	72d9c332-92e3-4f9c-899d-1de9969b1bd6	TCGA-78-7542	tumor	si	no	0.500350177578999	sin hebra	sin hebra	TRUE
+TCGA-LUAD	0f01f50f-495a-455d-986d-28c65e345a80	TCGA-78-7633	tumor	si	no	0.498599752816916	sin hebra	sin hebra	TRUE
+TCGA-LUAD	169b5555-f64c-4bbd-9c07-af0c42ddb6aa	TCGA-78-8640	tumor	si	no	0.498477363418242	sin hebra	sin hebra	TRUE
+TCGA-LUAD	ab3c7d7c-7ad0-4f26-9991-ddd288598936	TCGA-78-8648	tumor	si	no	0.499311279108737	sin hebra	sin hebra	TRUE
+TCGA-LUAD	9940e2a8-6a68-4482-a1bc-2a6edb7d52cd	TCGA-78-8655	tumor	si	no	0.498587010587459	sin hebra	sin hebra	TRUE
+TCGA-LUAD	c97d6c2a-9866-4893-8cff-ee747c4a4550	TCGA-78-8660	tumor	si	no	0.498670810207672	sin hebra	sin hebra	TRUE
+TCGA-LUAD	06a639d9-ade5-4cbb-91b0-a41449ce4f49	TCGA-78-8662	tumor	si	no	0.498641166941998	sin hebra	sin hebra	TRUE
+TCGA-LUAD	ac9d6b6d-37e9-44ca-9f70-0e6351c39341	TCGA-80-5607	tumor	si	no	0.499375248852614	sin hebra	sin hebra	TRUE
+TCGA-LUAD	5695292b-7c39-4ee6-94e8-987f4a456635	TCGA-80-5608	tumor	si	no	0.499633509542723	sin hebra	sin hebra	TRUE
+TCGA-LUAD	1d8df3eb-b059-47f7-b3fa-f4eb3f568423	TCGA-80-5611	tumor	si	no	0.499473636779929	sin hebra	sin hebra	TRUE
+TCGA-LUAD	de0b900f-151a-4173-a070-3ec31ec05aed	TCGA-83-5908	tumor	si	no	0.500402405331293	sin hebra	sin hebra	TRUE
+TCGA-LUAD	a135a2b4-bc6a-4dd6-baa9-f08ab2d4971a	TCGA-86-6562	tumor	si	no	0.500418380171356	sin hebra	sin hebra	TRUE
+TCGA-LUAD	24fa0c9f-c679-486d-846a-66fbc8d30b0a	TCGA-86-6851	tumor	si	no	0.50111056687262	sin hebra	sin hebra	TRUE
+TCGA-LUAD	66e79734-9053-4f61-9a32-bee376f5dab0	TCGA-86-7701	tumor	si	no	0.499930787863835	sin hebra	sin hebra	TRUE
+TCGA-LUAD	8b071bf3-0d85-4aba-aa46-d0800dcc8640	TCGA-86-7711	tumor	si	no	0.500060087746939	sin hebra	sin hebra	TRUE
+TCGA-LUAD	db0caa6a-e863-4dad-a911-0c69127be9df	TCGA-86-7713	tumor	si	no	0.497264775225394	sin hebra	sin hebra	TRUE
+TCGA-LUAD	4f59681b-3811-4569-aa50-ed031f7e370a	TCGA-86-7714	tumor	si	no	0.499317625364126	sin hebra	sin hebra	TRUE
+TCGA-LUAD	8be349eb-2407-4f51-809a-ceb5542e0cf1	TCGA-86-7953	tumor	si	no	0.498571563386696	sin hebra	sin hebra	TRUE
+TCGA-LUAD	cb59cd67-2756-45e1-80c7-67ad6d6823d4	TCGA-86-7954	tumor	si	no	0.499415444856461	sin hebra	sin hebra	TRUE
+TCGA-LUAD	97541ffe-94e7-4130-9bac-65528de8d6f5	TCGA-86-7955	tumor	si	no	0.499295077528061	sin hebra	sin hebra	TRUE
+TCGA-LUAD	9bdba133-a1e0-4482-add2-af6493ebdbe5	TCGA-86-8055	tumor	si	no	0.500273702878072	sin hebra	sin hebra	TRUE
+TCGA-LUAD	990303de-eff3-4418-b305-9bf63236826f	TCGA-86-8056	tumor	si	no	0.499317666791449	sin hebra	sin hebra	TRUE
+TCGA-LUAD	08d83462-5fcb-40c6-9d44-dbc42faa4df6	TCGA-86-8073	tumor	si	no	0.499436959617413	sin hebra	sin hebra	TRUE
+TCGA-LUAD	64c35a37-5b92-4e2e-831d-9bbe50401dd5	TCGA-86-8074	tumor	si	no	0.5002455329993	sin hebra	sin hebra	TRUE
+TCGA-LUAD	51054c11-8e2f-4f52-bdaf-ebb515508a28	TCGA-86-8075	tumor	si	no	0.499854477394576	sin hebra	sin hebra	TRUE
+TCGA-LUAD	dd6ec250-8d4d-4129-9664-7451c1760f4b	TCGA-86-8076	tumor	si	no	0.499488437065868	sin hebra	sin hebra	TRUE
+TCGA-LUAD	5dd8168d-fe35-4a32-8520-1deaef953b10	TCGA-86-8279	tumor	si	no	0.500115474400089	sin hebra	sin hebra	TRUE
+TCGA-LUAD	afa5c7c4-02f8-4417-873c-378937f5fbbb	TCGA-86-8280	tumor	si	no	0.500425873712105	sin hebra	sin hebra	TRUE
+TCGA-LUAD	bbbd3cd5-cfd3-418b-ab3a-243de430a5e1	TCGA-86-8281	tumor	si	no	0.501253931402549	sin hebra	sin hebra	TRUE
+TCGA-LUAD	5ecec8fc-845f-43cf-82c3-73dea85cc53c	TCGA-86-8358	tumor	si	no	0.498596529256284	sin hebra	sin hebra	TRUE
+TCGA-LUAD	bae501f3-c0ba-4646-8027-0623869176f4	TCGA-86-8359	tumor	si	no	0.500010968642647	sin hebra	sin hebra	TRUE
+TCGA-LUAD	71ac888b-0acc-4cfd-a21a-4c9ff8d06bf9	TCGA-86-8585	tumor	si	no	0.498285523204853	sin hebra	sin hebra	TRUE
+TCGA-LUAD	7f9624e7-0e7b-4a2b-8413-1737f0f7c1d0	TCGA-86-8668	tumor	si	no	0.498987609587854	sin hebra	sin hebra	TRUE
+TCGA-LUAD	508c6166-6095-4133-a42a-79d75b0c0e31	TCGA-86-8669	tumor	si	no	0.499663846569586	sin hebra	sin hebra	TRUE
+TCGA-LUAD	58390e08-43b2-4517-b57c-ff899594e55a	TCGA-86-8671	tumor	si	no	0.49893586288286	sin hebra	sin hebra	TRUE
+TCGA-LUAD	3362c701-3af3-4947-983a-6039b67d1526	TCGA-86-8672	tumor	si	no	0.498563993321515	sin hebra	sin hebra	TRUE
+TCGA-LUAD	ece9f585-2710-4e10-b292-c5fbf588eda9	TCGA-86-8673	tumor	si	no	0.498332787789511	sin hebra	sin hebra	TRUE
+TCGA-LUAD	3604ee2d-3fdc-40fa-95ab-a3f420334ac5	TCGA-86-8674	tumor	si	no	0.498459424896292	sin hebra	sin hebra	TRUE
+TCGA-LUAD	52d91ece-345c-4c5d-800a-121955b93c66	TCGA-86-A456	tumor	si	no	0.481385461611049	sin hebra	sin hebra	TRUE
+TCGA-LUAD	15a57d06-841c-473e-b89e-389f1df3504a	TCGA-86-A4D0	tumor	si	no	0.484410725307126	sin hebra	sin hebra	TRUE
+TCGA-LUAD	2c81c69f-e08a-4586-b3f9-33d4af417d1f	TCGA-86-A4JF	tumor	si	no	0.498178512275142	sin hebra	sin hebra	TRUE
+TCGA-LUAD	0c09a94d-8885-49fb-91c1-aa0ebf52386a	TCGA-86-A4P7	tumor	si	no	0.498671782786203	sin hebra	sin hebra	TRUE
+TCGA-LUAD	1c5de7db-7e05-4289-ace6-b59b6e2392e7	TCGA-86-A4P8	tumor	si	no	0.498129933122103	sin hebra	sin hebra	TRUE
+TCGA-LUAD	2fe6f165-3396-4abd-a0cd-07968d826828	TCGA-91-6828	normal	si	si	0.501006181217299	sin hebra	sin hebra	TRUE
+TCGA-LUAD	afdf58d1-5814-4e78-a92e-26fbcc97da32	TCGA-91-6828	tumor	si	si	0.501205895338593	sin hebra	sin hebra	TRUE
+TCGA-LUAD	3f441cc8-98bd-4650-b5ad-19ae8542b666	TCGA-91-6829	normal	si	si	0.500056709190585	sin hebra	sin hebra	TRUE
+TCGA-LUAD	ffec28dd-cc44-4057-bcc3-ccc0cd2331c2	TCGA-91-6829	tumor	si	si	0.500469391820186	sin hebra	sin hebra	TRUE
+TCGA-LUAD	472406b3-cc1a-407e-bf38-a79046cfa952	TCGA-91-6830	tumor	si	no	0.497980950419456	sin hebra	sin hebra	TRUE
+TCGA-LUAD	7671d2c4-d6da-46d5-8ef0-baab496456d2	TCGA-91-6831	normal	si	si	0.498359383019733	sin hebra	sin hebra	TRUE
+TCGA-LUAD	14d76abd-84f2-4875-8d03-5a27b4505715	TCGA-91-6831	tumor	si	si	0.50083451773359	sin hebra	sin hebra	TRUE
+TCGA-LUAD	b6d704be-2e8f-40cc-9c09-ffde6be5c814	TCGA-91-6835	normal	si	si	0.498231934699653	sin hebra	sin hebra	TRUE
+TCGA-LUAD	8e14dba9-6132-483c-892b-b244704fdc38	TCGA-91-6835	tumor	si	si	0.499345858216187	sin hebra	sin hebra	TRUE
+TCGA-LUAD	e1a4e922-876b-45d1-8fb6-5d39dbf6ff60	TCGA-91-6836	normal	si	si	0.499215919158471	sin hebra	sin hebra	TRUE
+TCGA-LUAD	e7ae9253-4c2d-41bd-9d3a-c37e9841f479	TCGA-91-6836	tumor	si	si	0.499185917811666	sin hebra	sin hebra	TRUE
+TCGA-LUAD	94861d8a-3b40-4334-9fb5-c9df71a1e1da	TCGA-91-6840	tumor	si	no	0.499584610951895	sin hebra	sin hebra	TRUE
+TCGA-LUAD	9f01664c-19be-4841-afb4-297483d22ec8	TCGA-91-6847	normal	si	si	0.499444113547928	sin hebra	sin hebra	TRUE
+TCGA-LUAD	32046abb-8476-4e4f-8090-1ce003107490	TCGA-91-6847	tumor	si	si	0.496859120439019	sin hebra	sin hebra	TRUE
+TCGA-LUAD	3d08a99f-46c1-4e06-a042-521a54ebbe1e	TCGA-91-6848	tumor	si	no	0.500876008558099	sin hebra	sin hebra	TRUE
+TCGA-LUAD	bb64143e-c48a-45c7-914b-4ec5bcea9e27	TCGA-91-6849	normal	si	si	0.49982384913202	sin hebra	sin hebra	TRUE
+TCGA-LUAD	ad8bf3fe-2831-4c1c-81f9-c65e09b2d45e	TCGA-91-6849	tumor	si	si	0.498401060165475	sin hebra	sin hebra	TRUE
+TCGA-LUAD	a4ed7fd8-e220-46e6-90f7-3b208dbf4e05	TCGA-91-7771	tumor	si	no	0.499145631067961	sin hebra	sin hebra	TRUE
+TCGA-LUAD	12f5eaa4-9f64-4465-bfa6-3d9307e9f980	TCGA-91-8496	tumor	si	no	0.498751551248071	sin hebra	sin hebra	TRUE
+TCGA-LUAD	65f85615-96a2-4b3c-ac05-ab67d0bf9e99	TCGA-91-8497	tumor	si	no	0.499180348966703	sin hebra	sin hebra	TRUE
+TCGA-LUAD	249b6388-cdcd-477a-9461-cf0e41146230	TCGA-91-8499	tumor	si	no	0.498781640743369	sin hebra	sin hebra	TRUE
+TCGA-LUAD	32876f27-f304-4be0-8881-f9842a9fbb67	TCGA-91-A4BC	tumor	si	no	0.497979634683035	sin hebra	sin hebra	TRUE
+TCGA-LUAD	1529d8e6-10d2-4e7c-bfb1-66820434c835	TCGA-91-A4BD	tumor	si	no	0.485831416244228	sin hebra	sin hebra	TRUE
+TCGA-LUAD	45fe5e83-1e4a-4e0a-ac03-62ef32a90e77	TCGA-93-7347	tumor	si	no	0.499465415647835	sin hebra	sin hebra	TRUE
+TCGA-LUAD	bfecde55-3ed3-4977-899b-d7c22b6df15b	TCGA-93-7348	tumor	si	no	0.498378678184717	sin hebra	sin hebra	TRUE
+TCGA-LUAD	d86a1079-2f10-4c42-9b6a-14498715c4ad	TCGA-93-8067	tumor	si	no	0.502162236673468	sin hebra	sin hebra	TRUE
+TCGA-LUAD	2ab0f01f-2f66-4489-9de7-2a0d61b6ea04	TCGA-93-A4JO	tumor	si	no	0.497950077841872	sin hebra	sin hebra	TRUE
+TCGA-LUAD	de82c428-0b33-48e0-a337-42ac0a434a24	TCGA-93-A4JP	tumor	si	no	0.497778539094354	sin hebra	sin hebra	TRUE
+TCGA-LUAD	8fadb6d4-de92-4301-9b6e-7dd857fec978	TCGA-95-7039	tumor	si	no	0.49937672451018	sin hebra	sin hebra	TRUE
+TCGA-LUAD	d3f1b81f-37ce-47b6-b98d-8530076007c7	TCGA-95-7043	tumor	si	no	0.498100138377333	sin hebra	sin hebra	TRUE
+TCGA-LUAD	d2000aa0-a3c5-4155-8995-80ec5f4436e2	TCGA-95-7562	tumor	si	no	0.499530160113143	sin hebra	sin hebra	TRUE
+TCGA-LUAD	b5b25f89-cd67-44e5-89bd-be2bc1def4d8	TCGA-95-7567	tumor	si	no	0.499481841234748	sin hebra	sin hebra	TRUE
+TCGA-LUAD	a14f02d4-6d07-409d-af7a-5d5f23640ad6	TCGA-95-7944	tumor	si	no	0.498615076775086	sin hebra	sin hebra	TRUE
+TCGA-LUAD	8a898b7d-6f1b-4d2a-9f5d-0751ced1d7bf	TCGA-95-7947	tumor	si	no	0.498687269546031	sin hebra	sin hebra	TRUE
+TCGA-LUAD	218eb2f2-24b1-4e41-9071-26ed97a2edc1	TCGA-95-7948	tumor	si	no	0.499466571802342	sin hebra	sin hebra	TRUE
+TCGA-LUAD	b7006975-82c2-4fcc-855d-5ef024ef3d4f	TCGA-95-8494	tumor	si	no	0.499084162339299	sin hebra	sin hebra	TRUE
+TCGA-LUAD	b6c69243-9731-4578-b037-ac997cbdc7dc	TCGA-95-A4VK	tumor	si	no	0.497715567073827	sin hebra	sin hebra	TRUE
+TCGA-LUAD	d84121c5-5421-43a4-825a-40f357ecc97b	TCGA-95-A4VN	tumor	si	no	0.498140806402377	sin hebra	sin hebra	TRUE
+TCGA-LUAD	7f70c9bb-a18a-45e8-8177-34145a6c0dc9	TCGA-97-7547	tumor	si	no	0.499398805555773	sin hebra	sin hebra	TRUE
+TCGA-LUAD	932ccb56-ad41-40a0-9ab3-21f490c60af5	TCGA-97-7552	tumor	si	no	0.498913747524553	sin hebra	sin hebra	TRUE
+TCGA-LUAD	8a2d17e2-4ec1-42b6-8825-6d80ffe4b916	TCGA-97-7553	tumor	si	no	0.499041575627109	sin hebra	sin hebra	TRUE
+TCGA-LUAD	f19a1a66-ddc9-4567-80db-d009bb455b25	TCGA-97-7554	tumor	si	no	0.500788055589751	sin hebra	sin hebra	TRUE
+TCGA-LUAD	86757083-5e47-423f-91e3-5f2ad6779b27	TCGA-97-7938	tumor	si	no	0.499525012594219	sin hebra	sin hebra	TRUE
+TCGA-LUAD	de38d138-723c-4256-98f4-2788f7cf1e87	TCGA-97-8171	tumor	si	no	0.500767957857114	sin hebra	sin hebra	TRUE
+TCGA-LUAD	16dc015e-0f5b-4278-a0cb-9ae30a280161	TCGA-97-8174	tumor	si	no	0.500648073791625	sin hebra	sin hebra	TRUE
+TCGA-LUAD	6525f4e0-ba79-4576-89b3-df0ab6e45309	TCGA-97-8175	tumor	si	no	0.499577259229527	sin hebra	sin hebra	TRUE
+TCGA-LUAD	0e6fc8f1-34ca-4f3b-9d71-5a867e5efb07	TCGA-97-8177	tumor	si	no	0.500465969821751	sin hebra	sin hebra	TRUE
+TCGA-LUAD	63f5b69e-2307-4be6-98e4-b0f57b6394d0	TCGA-97-8552	tumor	si	no	0.498429953321164	sin hebra	sin hebra	TRUE
+TCGA-LUAD	0f37f5ba-3582-4c61-8c70-bf9b0ede6e71	TCGA-97-A4LX	tumor	si	no	0.499218125740474	sin hebra	sin hebra	TRUE
+TCGA-LUAD	4e27513c-172b-4d19-a397-ade6df353e6c	TCGA-97-A4M0	tumor	si	no	0.498834788868249	sin hebra	sin hebra	TRUE
+TCGA-LUAD	b53ceb0c-a338-46e2-a0e6-224dec5ea807	TCGA-97-A4M1	tumor	si	no	0.497686336249297	sin hebra	sin hebra	TRUE
+TCGA-LUAD	270a13b3-158c-4251-8c6a-5bc5275e0ebb	TCGA-97-A4M2	tumor	si	no	0.497642182835136	sin hebra	sin hebra	TRUE
+TCGA-LUAD	92b4ef29-b45a-4ec4-9251-8d6fb32cde90	TCGA-97-A4M3	tumor	si	no	0.498401628707288	sin hebra	sin hebra	TRUE
+TCGA-LUAD	f90939c7-6e24-4aa5-8c34-c1fc1b79e485	TCGA-97-A4M5	tumor	si	no	0.499113744001483	sin hebra	sin hebra	TRUE
+TCGA-LUAD	975121d2-ba5d-4b2c-bd50-278311c7144a	TCGA-97-A4M6	tumor	si	no	0.497090179217848	sin hebra	sin hebra	TRUE
+TCGA-LUAD	656fd74d-49d8-40a5-8eb9-dac0fbe4ea2d	TCGA-97-A4M7	tumor	si	no	0.498396281423804	sin hebra	sin hebra	TRUE
+TCGA-LUAD	9f0a9ce9-6258-4a82-84c1-dc017a7eb760	TCGA-99-7458	tumor	si	no	0.496901945946956	sin hebra	sin hebra	TRUE
+TCGA-LUAD	515aa64c-316b-497e-b877-7ab0c89a58bd	TCGA-99-8025	tumor	si	no	0.498666605921247	sin hebra	sin hebra	TRUE
+TCGA-LUAD	490ee22a-f171-4f7f-9d49-835afe7388c1	TCGA-99-8028	tumor	si	no	0.499557142240111	sin hebra	sin hebra	TRUE
+TCGA-LUAD	e98c7df6-1a65-41a0-9182-c752c89eafc7	TCGA-99-8032	tumor	si	no	0.500489607643261	sin hebra	sin hebra	TRUE
+TCGA-LUAD	22cae278-eb88-4685-9ff7-667e53b50a34	TCGA-99-8033	tumor	si	no	0.499421103948866	sin hebra	sin hebra	TRUE
+TCGA-LUAD	30e51b69-6778-4125-bb18-86694d42a6e9	TCGA-99-AA5R	tumor	si	no	0.498587559967694	sin hebra	sin hebra	TRUE
+TCGA-LUAD	19bb0296-340e-4594-9a87-4134b15c7187	TCGA-J2-8192	tumor	si	no	0.499794203209456	sin hebra	sin hebra	TRUE
+TCGA-LUAD	d88c062b-3c19-46e9-92b8-b80f6c3eef56	TCGA-J2-8194	tumor	si	no	0.499260107346822	sin hebra	sin hebra	TRUE
+TCGA-LUAD	911a72ec-dcb3-4454-8f22-7bd4f9d29b21	TCGA-J2-A4AD	tumor	si	no	0.48489861496979	sin hebra	sin hebra	TRUE
+TCGA-LUAD	f2dbb2df-c98b-42d1-9fad-9708bc42fa03	TCGA-J2-A4AE	tumor	si	no	0.482683746417698	sin hebra	sin hebra	TRUE
+TCGA-LUAD	bd820f5e-c8fd-4af5-b81c-2c51715cd759	TCGA-J2-A4AG	tumor	si	no	0.481169495593808	sin hebra	sin hebra	TRUE
+TCGA-LUAD	de26de4a-c738-4a8b-a44a-0eab208c0db2	TCGA-L4-A4E5	tumor	si	no	0.498435968780248	sin hebra	sin hebra	TRUE
+TCGA-LUAD	7bc6d1c2-7d78-4b67-9c0d-8a836047f721	TCGA-L4-A4E6	tumor	si	no	0.481530144549251	sin hebra	sin hebra	TRUE
+TCGA-LUAD	9796354a-6ac6-466b-a82b-f1e9785bc447	TCGA-L9-A443	tumor	si	no	0.486658574958413	sin hebra	sin hebra	TRUE
+TCGA-LUAD	9bd26335-dd71-4821-b7d1-a4e24430fbb3	TCGA-L9-A444	tumor	si	no	0.499840877552675	sin hebra	sin hebra	TRUE
+TCGA-LUAD	0765d9e8-0fec-46bc-832a-89945435d5b1	TCGA-L9-A50W	tumor	si	no	0.499796484795147	sin hebra	sin hebra	TRUE
+TCGA-LUAD	04778fc1-a821-4029-a383-d88e711f3bee	TCGA-L9-A5IP	tumor	si	no	0.500257896670022	sin hebra	sin hebra	TRUE
+TCGA-LUAD	51847dea-489f-4df9-84f8-26a6f2579620	TCGA-L9-A743	tumor	si	no	0.499032594556059	sin hebra	sin hebra	TRUE
+TCGA-LUAD	a9e3a464-50ea-49a0-9482-1513ed167bf4	TCGA-L9-A7SV	tumor	si	no	0.498243729788851	sin hebra	sin hebra	TRUE
+TCGA-LUAD	8be16a1a-383f-4365-b1e5-139b1625e3ce	TCGA-L9-A8F4	tumor	si	no	0.499530499571282	sin hebra	sin hebra	TRUE
+TCGA-LUAD	5ef157e9-bb3d-4214-a946-f5bc2bbf74b6	TCGA-MN-A4N1	tumor	si	no	0.498996354402165	sin hebra	sin hebra	TRUE
+TCGA-LUAD	7abd9747-a947-4b15-b51c-c82cda9f065c	TCGA-MN-A4N4	tumor	si	no	0.497534502292213	sin hebra	sin hebra	TRUE
+TCGA-LUAD	b6a0d742-e7bc-4d67-8014-675e62f1ddd0	TCGA-MN-A4N5	tumor	si	no	0.498691947306744	sin hebra	sin hebra	TRUE
+TCGA-LUAD	968c4aa2-2bcd-4823-b7fa-fbedc41ddb25	TCGA-MP-A4SV	tumor	si	no	0.498980014209348	sin hebra	sin hebra	TRUE
+TCGA-LUAD	555bdfe8-80bb-46db-80f1-421038f5c2b4	TCGA-MP-A4SW	tumor	si	no	0.498697504390666	sin hebra	sin hebra	TRUE
+TCGA-LUAD	6b6751a5-2dad-4bb4-bfae-b2239770fad8	TCGA-MP-A4SY	tumor	si	no	0.497719245644708	sin hebra	sin hebra	TRUE
+TCGA-LUAD	0344d3bb-8bb2-459e-bc1f-ba31c7470d08	TCGA-MP-A4T4	tumor	si	no	0.497126642958994	sin hebra	sin hebra	TRUE
+TCGA-LUAD	48d5fe32-37ca-4717-af64-1343a3561849	TCGA-MP-A4T6	tumor	si	no	0.497356205217757	sin hebra	sin hebra	TRUE
+TCGA-LUAD	d54e9279-578f-40cd-8e55-fbd7af5279dd	TCGA-MP-A4T7	tumor	si	no	0.498695094376518	sin hebra	sin hebra	TRUE
+TCGA-LUAD	c343f781-c1df-4349-aab3-f159329a11da	TCGA-MP-A4T8	tumor	si	no	0.498565435497538	sin hebra	sin hebra	TRUE
+TCGA-LUAD	8ddad1cb-d2ab-4fbf-865e-f134fcce0194	TCGA-MP-A4T9	tumor	si	no	0.497621528019234	sin hebra	sin hebra	TRUE
+TCGA-LUAD	692a5c89-8f1a-4e23-a490-b092c6bb37c5	TCGA-MP-A4TA	tumor	si	no	0.498452233366476	sin hebra	sin hebra	TRUE
+TCGA-LUAD	2fa40914-d149-4f67-aa78-64723258314f	TCGA-MP-A4TC	tumor	si	no	0.498199473240802	sin hebra	sin hebra	TRUE
+TCGA-LUAD	df452e00-a7e9-4045-83fb-623885a542d4	TCGA-MP-A4TD	tumor	si	no	0.496597838981148	sin hebra	sin hebra	TRUE
+TCGA-LUAD	d8334fd5-d042-48b4-95f5-4d5e3c5166e9	TCGA-MP-A4TE	tumor	si	no	0.498388596235689	sin hebra	sin hebra	TRUE
+TCGA-LUAD	ed3bcbbc-0f04-415f-a083-e34cefa9e310	TCGA-MP-A4TF	tumor	si	no	0.497621433498898	sin hebra	sin hebra	TRUE
+TCGA-LUAD	9ee64463-e09f-4983-b83d-a6a5481cab9a	TCGA-MP-A4TH	tumor	si	no	0.49754562623752	sin hebra	sin hebra	TRUE
+TCGA-LUAD	775f63d2-d752-4d68-abc1-129fce5c3301	TCGA-MP-A4TI	tumor	si	no	0.497647571544072	sin hebra	sin hebra	TRUE
+TCGA-LUAD	7a59e84b-2d4a-4148-966d-7eadeb61ef38	TCGA-MP-A4TK	tumor	si	no	0.498118657195094	sin hebra	sin hebra	TRUE
+TCGA-LUAD	648b0d02-f264-4d88-9997-baed8f000a60	TCGA-MP-A5C7	tumor	si	no	0.49639522346253	sin hebra	sin hebra	TRUE
+TCGA-LUAD	46a5c6c0-f460-4036-b3e6-eea9ec82ea14	TCGA-NJ-A4YF	tumor	si	no	0.494865685118295	sin hebra	sin hebra	TRUE
+TCGA-LUAD	3973bbdc-bc07-4deb-955b-3c40e88a68be	TCGA-NJ-A4YG	tumor	si	no	0.49898482379777	sin hebra	sin hebra	TRUE
+TCGA-LUAD	e3339500-9481-4a24-a3b8-65b86dabc920	TCGA-NJ-A4YP	tumor	si	no	0.496279850546314	sin hebra	sin hebra	TRUE
+TCGA-LUAD	140633c2-a8e9-4a2d-a044-082cd099ff98	TCGA-NJ-A4YQ	tumor	si	no	0.497348594209492	sin hebra	sin hebra	TRUE
+TCGA-LUAD	db5e9553-ca85-4dcd-9229-2ac1ba208d52	TCGA-NJ-A55R	tumor	si	no	0.496591516853202	sin hebra	sin hebra	TRUE
+TCGA-LUAD	3c421a7f-8bde-4b4b-90e5-cf0ea11274ab	TCGA-NJ-A7XG	tumor	si	no	0.499485180235167	sin hebra	sin hebra	TRUE
+TCGA-LUAD	7a176670-7636-4329-951b-c118b816cfca	TCGA-O1-A52J	tumor	si	no	0.49775141981971	sin hebra	sin hebra	TRUE
+TCGA-LUAD	deb2d529-5ea7-4a41-be07-f9239d7ac759	TCGA-S2-AA1A	tumor	si	no	0.499340879119962	sin hebra	sin hebra	TRUE
+CPTAC-3	58b434ee-4ef7-45ca-a100-84f43a514697	11LU013	tumor	si	no	0.939947581122315	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	5dff30b4-5d48-45ca-aafd-3b11a76d2914	11LU016	tumor	si	no	0.939952330976256	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	2b901220-d318-414e-b34d-6f247ad79246	11LU022	tumor	si	no	0.940849136424803	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	4022fdbb-5c17-49e8-8587-c09ffbc45c10	11LU035	tumor	si	no	0.939898610994417	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	24f70d4c-3861-489b-83b7-7a75fad38d67	C243909	otro	no	no	0.94630946768665	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	a21e6d1b-1190-4f59-8d39-26bbb692a39b	C243909	otro	no	no	0.940493381977451	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	88b0c54b-9b7e-430d-891c-b792e7446b8f	C266664	otro	no	no	0.944926868275047	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	41209599-ca50-49ca-a05d-cee29fc9ce4b	C3L-00001	normal	si	si	0.936232986411698	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	aaadbaed-bcf5-4d30-a2de-09552d3d83f0	C3L-00001	tumor	si	si	0.944408149041796	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	909579cf-e93f-4202-9d1b-f36415efe6e6	C3L-00009	normal	si	si	0.93638571422859	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	e264fe2f-c01e-420d-9f5f-d3974eb19905	C3L-00009	tumor	si	si	0.940708804031399	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	e94ee4c0-43bb-4fee-aced-1fe6e9b1408f	C3L-00080	normal	si	si	0.937218318324827	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	7b3963c1-3057-44f3-983b-328a1b703920	C3L-00080	tumor	si	si	0.9318642928086	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	7c42870e-d318-452a-8e9f-84029160a77a	C3L-00083	normal	si	si	0.938990991522498	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	2ecee597-08e6-485c-b4d6-ee270893c7c5	C3L-00083	tumor	si	si	0.936471418020272	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	be391b79-f680-4e14-aac4-aabb43ed161a	C3L-00093	normal	si	si	0.932006749270502	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	3c4db535-fa15-467d-93b5-af35b952f867	C3L-00093	tumor	si	si	0.939677960766298	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	92930b46-8ef9-4d4b-8506-dae7b3247b93	C3L-00094	normal	si	si	0.934728925282455	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	167b35b1-7858-4b23-8b87-17c660b5d658	C3L-00094	tumor	si	si	0.941739614158876	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	07d08b91-1a87-4b2c-830d-8eb3b8a27578	C3L-00095	normal	si	si	0.940364485148741	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	14ada415-4959-4b08-9761-c182d55362aa	C3L-00095	tumor	si	si	0.943787553203514	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	801324b1-85a5-4d83-9846-01df05b9008a	C3L-00140	normal	si	si	0.937636858169222	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	c09e676b-3aad-4b33-8e0a-d5cd646ab13a	C3L-00140	tumor	si	si	0.942216264341242	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	698fc65d-aa7a-4928-8956-154a23651685	C3L-00144	normal	si	si	0.938382364269445	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	816760da-fff8-4002-84b8-2c19415d0375	C3L-00144	tumor	si	si	0.941578463102639	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	ca609db4-8e75-426a-920e-20ab0ee39afb	C3L-00263	normal	si	si	0.936946572484242	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	e0d7e186-9697-453d-8a01-f03ad1478f50	C3L-00263	tumor	si	si	0.942665319152459	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	ec95a8df-d3f9-432d-af86-d5be5b697634	C3L-00279	normal	si	si	0.9380837008172	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	758326f2-5795-4ec9-b53c-13554623d810	C3L-00279	tumor	si	si	0.941281530312575	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	461d2735-82c4-4472-b963-e1488840492b	C3L-00368	normal	si	si	0.935836944850351	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	5eacf248-c77f-45ee-b6df-a58e990b457c	C3L-00368	tumor	si	si	0.938460865586708	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	98cc11cb-ed82-4949-b96f-1898ba42d899	C3L-00412	normal	si	si	0.940895556736737	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	4f693c4f-7981-46a6-9201-0b031ce5769c	C3L-00412	tumor	si	si	0.942469003684034	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	980e00ad-de82-4793-a9d4-42c77d2a34c8	C3L-00422	normal	si	si	0.937317366340131	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	dd7b14a4-9c21-4b52-b094-296340a246f1	C3L-00422	tumor	si	si	0.940203735699135	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	a9c747d1-1d2e-46f9-be7f-03208ea9f720	C3L-00444	normal	si	si	0.935323486833363	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	b069556c-1463-4d65-8872-99bdad31fef3	C3L-00444	tumor	si	si	0.934984997930459	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	15672a8a-cdae-4d16-8909-7107b96e2503	C3L-00446	normal	si	si	0.932517997910986	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	40390549-49db-467f-be6d-6dea152d6b21	C3L-00446	tumor	si	si	0.936154001769838	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	69918f28-2eda-43d2-83a6-024e6c047cc4	C3L-00510	normal	si	si	0.93651034728253	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	fbb2671a-ad73-4a1f-99ab-2b20e81dca34	C3L-00510	tumor	si	si	0.931758497705145	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	5a8f132f-2cbf-4564-8af3-658ebf569539	C3L-00604	normal	si	si	0.932369046576687	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	87cff156-904f-4b52-940f-95d0b3e6bbc6	C3L-00604	tumor	si	si	0.938293595263502	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	60f587b1-cb1f-4777-b077-1f4d5bb58d73	C3L-00893	normal	si	si	0.937747117785098	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	89b8721f-9143-4ef5-9982-80c5fb6ae76b	C3L-00893	tumor	si	si	0.932527562723422	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	6b84bfcd-e302-41db-9128-b8e4f075a282	C3L-00913	normal	si	si	0.939505343650307	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	f8940207-13e2-4eea-bd8e-0f3658c29593	C3L-00913	tumor	si	si	0.941600828335981	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	77c3a1cd-7152-47d3-87d8-e265822357e0	C3L-00973	normal	si	si	0.936155641080377	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	f78da146-b549-4d3b-89ca-b86bc6ce8b82	C3L-00973	tumor	si	si	0.936926361973379	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	6c2750fe-530d-44a5-9a21-839ba75d985e	C3L-01330	normal	si	si	0.935017684726677	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	4fb72adf-dc84-4945-850a-2d2e585bdf24	C3L-01330	tumor	si	si	0.935577435957815	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	dbd7099f-ea3e-4b29-a7b3-dfeca0aa2970	C3L-01632	normal	si	si	0.935627239010996	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	c5387f8c-51d6-4647-b268-4c8c74311194	C3L-01632	tumor	si	si	0.943126646075672	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	eed41597-add8-49cc-b109-73c30b675732	C3L-01682	normal	si	si	0.934739257610334	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	6bbda49d-46ff-4656-8be4-6f834f94af10	C3L-01682	tumor	si	si	0.938704632056013	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	f907c91a-afdf-41b1-862c-20bfe7787a74	C3L-01683	normal	si	si	0.936757296221099	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	829f28aa-772e-409f-9563-16a5cfd939a7	C3L-01683	tumor	si	si	0.939586419033727	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	c5626b68-8a34-4308-a39b-7e6ca1627d92	C3L-01862	tumor	si	no	0.940079463271945	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	fa25b1ba-336b-48fa-88e7-7282c29afb41	C3L-01889	normal	si	si	0.936205698436609	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	5aab8bf3-ba86-47a0-ae03-d1f35cd5fa22	C3L-01889	tumor	si	si	0.935024036689787	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	a0cbda0a-a314-4f38-bae5-4fd15a793c28	C3L-01890	normal	si	si	0.937108935097223	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	a2c1c32c-81e4-4ac9-9571-e96e259dcdf4	C3L-01890	tumor	si	si	0.93901323186566	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	f687d68c-dba0-4e48-8eb9-eeeeee937b2b	C3L-01924	normal	si	si	0.939826798169635	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	c976274c-090e-45b1-a40e-852c616a47be	C3L-01924	tumor	si	si	0.940799894535206	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	d300b7ba-9731-4726-9445-aa3e7b799cb0	C3L-02129	tumor	si	no	0.933585019176991	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	b3b68b70-9ef3-44be-bda0-b82912dcebf0	C3L-02165	normal	si	si	0.942498188203112	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	3e4d61ca-e874-4efe-9037-9276da982a88	C3L-02165	tumor	si	si	0.940787509439452	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	99a40d7c-6b6d-497f-b684-a2afc967196c	C3L-02169	normal	si	si	0.940672942593993	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	5eba9df8-a54a-46fc-ac89-d433c381d1f3	C3L-02169	tumor	si	si	0.937632544905001	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	518dabee-5f9f-4e28-b734-562c41f9615e	C3L-02219	normal	si	si	0.937641636272536	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	11f764d3-db26-4569-acf4-87fe91bfe1ce	C3L-02219	tumor	si	si	0.932782997678406	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	d81df0fa-def8-4ad8-9266-86745a1842ab	C3L-02345	normal	si	si	0.935364714115523	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	5f9b0a2a-cc1c-464f-8c4e-534475e98fe5	C3L-02345	tumor	si	si	0.942468496578142	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	a0215319-1bc5-4fc8-a146-e888b27b2ca3	C3L-02348	normal	si	si	0.935429539054489	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	50ab8fbe-e572-40c5-86d3-d0134b2c074a	C3L-02348	tumor	si	si	0.939917729747263	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	7213c904-a65f-4061-8f3a-1357bb8c1d4d	C3L-02350	normal	si	si	0.936232343166697	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	afe08253-b95c-48c8-a856-85e65603ae30	C3L-02350	tumor	si	si	0.937309946607713	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	7f1cdd17-6947-4bc2-8899-d06a94444c56	C3L-02365	normal	si	si	0.93615524527991	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	1f96573a-6a07-4a78-b846-4907724c8fc0	C3L-02365	tumor	si	si	0.937072831200173	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	569f33e2-428f-446a-aa55-8623f04b7bba	C3L-02508	normal	si	si	0.934535870896627	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	fb8b1e66-d3f1-4ddd-b076-e2a5efdcc2a8	C3L-02508	tumor	si	si	0.942839677955429	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	b492b42a-5124-4328-a6f0-19a2b78676b7	C3L-02513	normal	si	si	0.924807647143011	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	28c4e11e-05cc-476b-9c17-97854f8f0533	C3L-02513	tumor	si	si	0.927587223834333	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	c715a19e-edf5-4b70-b331-b784ad341a09	C3L-02515	normal	si	si	0.93458124919916	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	bff0e827-2b15-4f7d-9571-2b795659e825	C3L-02515	tumor	si	si	0.927188751495002	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	cb8130d5-6988-493e-bd1b-37b7e03f7743	C3L-02549	normal	si	si	0.935739216517395	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	d43f4bcc-2938-41ec-8f14-75fcafa49fcb	C3L-02549	tumor	si	si	0.941717763281893	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	c217e89e-52e0-42ae-ab72-eaec3d7b50d8	C3L-02559	normal	si	si	0.934163245446458	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	58761a85-042b-49fc-a684-6eab1b757a3c	C3L-02559	tumor	si	si	0.936918105734516	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	a061111c-cfa6-4e75-bfc9-fcea2e6c6129	C3L-02560	normal	si	si	0.933815241345384	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	293a5014-c866-487b-acf7-55a7637180ff	C3L-02560	tumor	si	si	0.938916117012891	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	e482a7c1-5986-47f8-bd3e-813a227b9358	C3L-02601	normal	si	si	0.937515867709183	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	a1874e1c-908b-407c-bcbd-0c968c488a83	C3L-02601	tumor	si	si	0.938359008315985	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	73a00576-e79f-4f6d-8d9d-de23f7cc2897	C3L-02616	normal	si	si	0.934984214697215	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	fdfac8d6-035f-451b-b96d-2cc010c7e015	C3L-02616	tumor	si	si	0.935955081020864	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	65339348-c64d-4fad-8caa-e14c99c4857b	C3L-02643	normal	si	si	0.93214245869375	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	edb03f98-bd9c-4665-8259-b0214175f4fa	C3L-02643	tumor	si	si	0.920467515396973	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	aa683415-2871-474b-9af2-0963845aae80	C3L-02654	normal	si	si	0.927204388216433	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	757349fd-229e-47d1-a4d3-a586e91d980f	C3L-02654	tumor	si	si	0.93754087976247	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	21d21f1c-9490-4470-9e69-a6e4b629ce94	C3L-02661	normal	si	si	0.939239732212095	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	2e0043c2-09d6-4499-b464-81db2ee4bbc7	C3L-02661	tumor	si	si	0.941534649614022	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	1006301d-69cd-4578-9417-326dfd8ecd54	C3L-02834	normal	si	si	0.936357524567195	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	d726e02e-9579-4ee3-b689-e14e1a647015	C3L-02834	tumor	si	si	0.936324016536812	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	264541dd-c1b2-4d04-8553-aed23aafa546	C3L-02893	normal	si	si	0.924794809406075	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	510a2758-d63e-4d74-9de7-c8b164e2881a	C3L-02893	tumor	si	si	0.93056073276501	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	28c5e16f-0a55-4b87-a494-0c73b527bec5	C3L-02954	normal	si	si	0.925227169746707	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	4ac2b293-a3c3-4441-b669-02a24518cab7	C3L-02954	tumor	si	si	0.930249613570495	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	4cc67048-d7c5-45ad-be7e-2c1d7d472b81	C3L-02957	normal	si	si	0.937221138689061	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	a4a86eca-8562-45bb-be5a-d878d9a6e42d	C3L-02957	tumor	si	si	0.940228901820915	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	7dac2a14-4be7-4101-a8ea-70080d788548	C3L-02958	normal	si	si	0.932397959983338	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	93a0a10c-0eca-4b90-929b-7174ba14575e	C3L-02958	tumor	si	si	0.926474550259228	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	69e5ad60-4e16-4426-be6e-b82e326a7e94	C3L-02961	normal	si	si	0.927310522552461	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	f85f94dd-1e5c-48b5-b619-ce49362c6b46	C3L-02961	tumor	si	si	0.91857011367098	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	e8930982-0895-4d21-ae92-f5180dae0aa8	C3L-02967	normal	si	si	0.925734496725245	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	de8cf4d4-6709-4803-a22e-d0a500ebba1a	C3L-02967	tumor	si	si	0.926053615218579	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	cdc9d3d0-c9d6-4406-baa6-0b67d2f7b25c	C3L-03262	normal	si	si	0.934366302128719	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	8ea9cd2a-457e-422b-a1b3-5623661a6743	C3L-03262	tumor	si	si	0.935291813542083	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	a00852ef-b522-4960-8cbd-23589b22b4e5	C3L-03268	normal	si	si	0.927237890392656	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	fce1878d-f4b5-4871-ab44-737ce64fdd7c	C3L-03268	tumor	si	si	0.933103443530784	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	a9ab3d43-9750-4700-a999-ad9a035394e7	C3L-03271	normal	si	si	0.926776526048944	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	7baba012-b5c0-4438-85c2-25911ba10f31	C3L-03271	tumor	si	si	0.928048586689246	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	1223318d-76d9-4ba5-8553-ffebb5b8afac	C3L-03462	normal	si	si	0.929409440759538	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	a8b91eb0-957c-4c56-b46b-e4a6766ed098	C3L-03462	tumor	si	si	0.928517421261642	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	287a49c3-5971-4e4a-a7e3-334607818d9d	C3L-03463	normal	si	si	0.928756212252741	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	5bdc82d6-7854-4cc8-83da-10979c9ede05	C3L-03463	tumor	si	si	0.921119053720281	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	8173a955-2e7f-4e1a-af97-90552297b251	C3L-03642	normal	si	si	0.912251405941842	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	685ee5a5-2110-4756-a17b-aaf1b57c44ca	C3L-03642	tumor	si	si	0.925008256033517	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	e086e4ae-af80-4565-858c-d8eb31f8ebc0	C3L-03679	normal	si	si	0.925224676529744	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	5b67aca3-b93e-4b81-8e0c-9fde02203a35	C3L-03679	tumor	si	si	0.924542686458014	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	be74716a-ebe1-449c-b2ac-5766d2be1bb8	C3L-03717	normal	si	si	0.929619828528105	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	cfe75958-4a6a-4313-99e3-c5ae7c73e492	C3L-03717	tumor	si	si	0.931176610658756	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	c592bbab-8971-4aae-bb44-5484a5803e3d	C3L-03721	normal	si	si	0.931869543514356	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	5ee6778b-691d-4d5c-b338-92c9758c7591	C3L-03721	tumor	si	si	0.935654169604333	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	5ee8c1db-8fd4-4242-9e60-5651cce2059d	C3L-03726	normal	si	si	0.93240532446015	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	55302918-9446-4762-8889-d3be50bb54d0	C3L-03726	tumor	si	si	0.928924798447054	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	ea7375d5-dc6c-4d71-ab75-0a7dccf7ff87	C3L-03969	normal	si	si	0.929233359959141	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	d1cd32d0-a9d5-4225-86a5-9309e42a2ef1	C3L-03969	tumor	si	si	0.931011159222365	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	202e122e-1750-459f-b2ec-45c9b638962b	C3L-03976	normal	si	si	0.925821214627457	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	962d4645-cd98-44d9-b13c-f4d49d4b7144	C3L-03976	tumor	si	si	0.933963919228309	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	25b60a06-ff75-4ede-bec2-1e580bd69f65	C3L-03984	normal	si	si	0.937694214057976	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	32264529-2588-4efa-a7f4-91fbbfba423b	C3L-03984	tumor	si	si	0.939976114299148	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	57ede4c4-ac47-4caf-8168-ab4a2db28a3f	C3L-03985	normal	si	si	0.927380237688417	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	10b7ef4e-f3e3-42f0-8a12-b2dfe25b7277	C3L-03985	tumor	si	si	0.940712258538246	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	fd6f4cd7-77d2-483b-b002-94353f821b20	C3L-04031	normal	si	si	0.91767307152343	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	3e75759e-9e29-4904-b02e-30fef3bf106a	C3L-04031	tumor	si	si	0.930137126673335	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	85af2402-d1a0-418f-a2c7-053cb6af85d6	C3L-04033	normal	si	si	0.928978010399937	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	756a1731-8c8d-4d96-8e22-3f382275a48b	C3L-04033	tumor	si	si	0.933585628488379	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	d238616f-43ee-49dd-b163-c69de02373c4	C3L-04037	normal	si	si	0.927156437429848	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	a581261d-3adf-4299-b867-8bf4a590a643	C3L-04037	tumor	si	si	0.934409451555934	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	0e9a8104-cb3b-440d-bcd9-62bac649e01e	C3L-04040	tumor	si	no	0.92990370775098	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	7ada7c8e-2a15-49a8-973c-4b4283ddf1b5	C3L-04365	normal	si	si	0.92212918282559	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	f3ea3593-5777-42b2-b4b6-561151817fde	C3L-04365	tumor	si	si	0.934153066574322	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	3a02e0fa-959e-45a0-b2f9-16892fe4cadd	C3L-04757	normal	si	si	0.9281089231228	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	c9457e47-710c-47e8-b081-6baf7089c8cc	C3L-04757	tumor	si	si	0.942009872587151	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	07cafd86-ced7-4bfb-9ff0-9151e1634e55	C3L-04759	normal	si	si	0.92764356954245	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	64e6bbab-b624-4a47-ba2e-16e41f9de8fd	C3L-04759	tumor	si	si	0.934288839948601	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	38b11bba-e93d-465b-b04a-927e48341ff0	C3N-00167	normal	si	si	0.938672750356992	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	b79b0145-e672-450d-a973-28c698f3fa03	C3N-00167	tumor	si	si	0.936790459123137	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	4051c6ce-d244-4254-9af6-a5fce0897910	C3N-00169	normal	si	si	0.938181544373094	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	f5c5e4f8-c470-4220-b7e5-e86fd731e26c	C3N-00169	tumor	si	si	0.939975598206934	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	de2e401e-5b58-4218-b5f9-0ea3e9588a32	C3N-00175	normal	si	si	0.935308300303141	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	61761914-373e-406f-8bd9-c4c77ca0a782	C3N-00175	tumor	si	si	0.934673783536912	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	d14d518a-9e75-4093-a70a-38599224f11e	C3N-00180	normal	si	si	0.938145107127153	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	8f9a13f8-f9c3-43dc-8822-10b5695868d1	C3N-00180	tumor	si	si	0.933608301652325	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	17b7477c-2a62-431a-894a-315affd44480	C3N-00199	normal	si	si	0.939138624260275	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	9f148e41-6dcf-4832-a229-8783b5e9f747	C3N-00199	tumor	si	si	0.939363483554923	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	e55901c0-2f5f-4a47-bd42-4c79f3474686	C3N-00203	normal	si	si	0.938156873173067	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	98d0455d-27b5-4167-aa6b-07c95ae08fe9	C3N-00203	tumor	si	si	0.937039049430988	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	d32dd299-7751-4f63-bab9-ab012f200f8e	C3N-00217	normal	si	si	0.934333214037649	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	b7940add-4e68-48fb-8e01-d7ac73fa29fb	C3N-00217	tumor	si	si	0.936260683568379	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	c4dc4ed3-27da-4ef5-9648-7e8332a222cd	C3N-00223	normal	si	si	0.929646796954893	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	5784de09-99fb-4ced-8639-7bf2890a8ae2	C3N-00223	tumor	si	si	0.937208268727566	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	78d49977-db67-48c8-aaa9-f8b17e9a8052	C3N-00293	normal	si	si	0.931641920606972	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	104467e9-4e35-4123-ab36-98a03517901f	C3N-00293	tumor	si	si	0.933862468505182	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	ecf70659-be5e-4c15-b9f2-f90839e22117	C3N-00294	tumor	si	no	0.940932064953299	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	ba91dd6e-9fb6-4f80-b2d4-c42ce61551dc	C3N-00433	normal	si	si	0.93596489311908	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	42d4ea43-9f0b-4cc1-b1a5-63f55aaef35a	C3N-00433	tumor	si	si	0.935455519067293	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	ad9e9cb3-e564-4902-a227-40336769913f	C3N-00545	normal	si	si	0.93759712257431	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	82c310bb-80f3-4c8c-a971-6fa3f4080946	C3N-00545	tumor	si	si	0.940834240944517	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	78f62a65-6ba7-4bd8-a579-31960b85dcdc	C3N-00546	normal	si	si	0.934015123096045	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	ac0cce4d-b7b5-4d6d-a04d-ce9c785ad124	C3N-00546	tumor	si	si	0.933966301345037	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	c809613c-fffb-4553-834d-c6f24cd06e91	C3N-00547	normal	si	si	0.939728193999576	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	d90f74ef-a9d3-4e68-b4d4-17dddd822391	C3N-00547	tumor	si	si	0.938312390815635	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	29505a06-ca86-41bb-93f8-12286214dfa7	C3N-00549	normal	si	si	0.93746272273367	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	4ba554d4-16f2-4454-ae7e-269a86c71b65	C3N-00549	tumor	si	si	0.92971366916579	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	9ef441b6-e35e-4c66-834b-b161349ad728	C3N-00550	normal	si	si	0.934127294669606	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	0f88742e-ebfe-4d72-9720-5b5db9057b79	C3N-00550	tumor	si	si	0.937911516076005	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	9c32afd1-685d-446a-9901-12b547462653	C3N-00551	normal	si	si	0.933445467636964	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	1bfed5a5-107e-4cde-a6fd-367ab7dd87ca	C3N-00551	tumor	si	si	0.939901269973521	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	e2a4cf03-0b12-477c-b292-c238627c3071	C3N-00552	normal	si	si	0.931190290321595	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	191dca25-e199-4d68-9123-2bd9bfa832de	C3N-00552	tumor	si	si	0.938305080833817	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	d7dc4bcc-d03e-4f5c-9dba-16f7741c96c6	C3N-00556	normal	si	si	0.936664065173695	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	5aa5951f-7d96-4fef-b437-e234153ab0a7	C3N-00556	tumor	si	si	0.941040809997907	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	1ed34c15-bae4-4693-a5a5-f501ca07e8fb	C3N-00559	normal	si	si	0.933270521156885	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	62b65fcd-a4ec-4248-bacc-a624ec45690c	C3N-00559	tumor	si	si	0.931133975969841	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	6fb30a99-d0bc-4e2d-93b5-e2f070610ca0	C3N-00560	normal	si	si	0.935456633126602	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	19c3cbe3-33ce-4a3c-ad27-6466f373f78b	C3N-00560	tumor	si	si	0.938342597921292	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	27457554-63c2-4bff-bbe0-ecf64451ea54	C3N-00572	normal	si	si	0.936689560047718	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	1a2c05e5-adb0-4022-b459-5d6555d1ddcc	C3N-00572	tumor	si	si	0.943406021047983	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	c4ea2a5b-8945-49c1-aeb5-b4b4c95cb340	C3N-00574	normal	si	si	0.936450961512939	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	8637197e-fd2b-48de-a99b-83be756da985	C3N-00574	tumor	si	si	0.94129965551872	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	8e6340fd-6154-4a0b-9eef-3934dd6ec18e	C3N-00578	normal	si	si	0.934105912633565	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	6a1f7666-0c06-4d06-bfe9-5e3a4979a17f	C3N-00578	tumor	si	si	0.943622604591888	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	3845affd-b07d-4008-8e48-e93d0ca31a4f	C3N-00579	normal	si	si	0.931012955832453	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	87db2f51-5565-4904-a158-08180ce0da83	C3N-00579	tumor	si	si	0.937075231036838	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	878053b9-af35-40a0-9f6d-f844ac7354c4	C3N-00580	normal	si	si	0.938331486677973	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	af120bf7-ea0a-4b04-a1ee-e9355b80262d	C3N-00580	tumor	si	si	0.939737898655904	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	1d71bc23-f5b5-4920-8cd4-4f9ad54f2096	C3N-00704	normal	si	si	0.937033887463421	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	26feb4a7-002a-46de-81ba-40b18afe2cfc	C3N-00704	tumor	si	si	0.936856964475735	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	460ca4cf-a28a-4126-a8d5-4ebf4188ca0f	C3N-00737	normal	si	si	0.940855427193352	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	9ed88957-0991-432d-956a-5317efbbc5b5	C3N-00737	tumor	si	si	0.940850227384248	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	86bad1b0-ea08-4810-a99b-cd4af9411e3a	C3N-00738	normal	si	si	0.937535452218489	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	1b991c2f-bd69-402e-a872-448fb8ef130c	C3N-00738	tumor	si	si	0.939796183614697	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	e481f431-2b44-453a-864c-b733b9059142	C3N-00959	normal	si	si	0.935837324161955	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	56bc47f8-58d6-4431-9d86-35b8b64b8025	C3N-00959	tumor	si	si	0.939629869115515	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	87a57282-169a-4061-9d04-1dc66df154ec	C3N-01016	normal	si	si	0.93877764005825	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	4f445830-077b-4d1c-b696-02e8e2be2400	C3N-01016	tumor	si	si	0.940727519034601	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	f89a0aca-3481-435d-8638-5aa61df552f0	C3N-01019	normal	si	si	0.937512924896435	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	efa0220c-08fa-4846-920a-f57eaad5492d	C3N-01019	tumor	si	si	0.939525323855493	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	9e7b35cc-ffff-4699-8cc6-d13217071e79	C3N-01021	normal	si	si	0.936269783226971	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	0341f229-a7c4-4a40-803a-ec2af78b8fa9	C3N-01021	tumor	si	si	0.935713698376874	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	b6d8969c-37ee-4479-bab2-c9dd2bd192f0	C3N-01022	normal	si	si	0.938906130428052	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	4aee42fb-000e-4fec-975f-69d8462fe73f	C3N-01022	tumor	si	si	0.940169313139567	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	6de6d0cc-90f0-412d-80e6-c50f047d921f	C3N-01023	normal	si	si	0.939096408988453	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	76edf649-9ae5-41e6-ac2c-197fb5fc9760	C3N-01023	tumor	si	si	0.941143532820076	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	39a794b8-bfd6-45de-af7e-19d7830c3bf2	C3N-01024	normal	si	si	0.933326745530725	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	093527d0-4b50-4ae4-8a69-eecc671262f8	C3N-01024	tumor	si	si	0.937324163685649	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	f44487c3-b3df-43f9-8f8b-e5c80ee517f8	C3N-01030	normal	si	si	0.935932553343002	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	f3bd393f-b26a-4a09-8b00-521a0438b5bf	C3N-01030	tumor	si	si	0.940148885213492	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	71e5c335-671e-4101-bf25-435022857498	C3N-01071	normal	si	si	0.938410577874176	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	6cb5b5a4-3ef8-4707-9a75-c1fe5f0fb24d	C3N-01071	tumor	si	si	0.93741127660521	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	8ed36a07-ee11-4057-8f67-1587b9ca4843	C3N-01072	normal	si	si	0.936000298243613	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	aa9fd930-9f53-43f6-b2bb-a57e9c0d3655	C3N-01072	tumor	si	si	0.937932095864868	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	a211dc51-cd6f-45be-b05d-d3f6c678c9ef	C3N-01074	tumor	si	no	0.941479890442831	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	83cc7259-bd8e-4821-90de-7daf02238659	C3N-01405	normal	si	si	0.941370164519275	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	070c3a23-71f2-4601-a566-d16545ee9766	C3N-01405	tumor	si	si	0.936883081404967	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	2f38a7d6-b3a8-4877-996c-039117fd5a41	C3N-01408	normal	si	si	0.936706103414074	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	0791f456-b9b0-456d-ae7b-52534bfb485f	C3N-01408	tumor	si	si	0.937681520527838	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	bbeb2346-45be-4b52-be1d-23a8eca6580b	C3N-01409	normal	si	si	0.936961328543099	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	ed9269ff-344c-48dc-8460-141913b5dc12	C3N-01409	tumor	si	si	0.933122960463081	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	9b4dd478-c6bd-4935-b5a7-a2a7637aa187	C3N-01410	normal	si	si	0.937582475253385	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	f29098fb-3dff-425b-a03a-a202233886b5	C3N-01410	tumor	si	si	0.941286254483516	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	e9a3e1f9-4819-4c53-98b9-831e957513fd	C3N-01413	normal	si	si	0.93736745497733	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	0f33de26-bdfd-4ae1-9b84-e28665056eb0	C3N-01413	tumor	si	si	0.936272667631155	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	6c99a071-64a7-407e-837f-8b38a1a63c13	C3N-01414	normal	si	si	0.937061804039097	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	6250fcd1-8327-4906-bdff-4d2c3d37e2b7	C3N-01414	tumor	si	si	0.941972953083404	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	b3db4bd6-3c19-45a1-9b12-30fdfbf0b4a7	C3N-01415	normal	si	si	0.937277532571994	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	cd0c8753-65b2-41c7-bbda-d4fa8b2a8beb	C3N-01415	tumor	si	si	0.941085874273048	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	4a5e443f-a039-4046-804f-6fbff3af03e7	C3N-01416	normal	si	si	0.934282345024963	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	bb6289cf-4cb3-43ee-816e-1eab7d5749d9	C3N-01416	tumor	si	si	0.937978634767514	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	3740b99b-4991-459e-9a8c-1af5ad4e498c	C3N-01417	normal	si	si	0.938288728184801	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	cc438ab3-8c6b-493a-ae84-f1b10ffa5bd1	C3N-01417	tumor	si	si	0.935248025498672	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	594b0f6e-9661-46b6-bd57-3a38ccad74ec	C3N-01419	normal	si	si	0.941098700946803	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	635fa3ba-a336-4625-ab17-d57574283299	C3N-01419	tumor	si	si	0.936504258508028	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	32e0a1ca-0cd8-4893-b3fe-5cd3a0260c8c	C3N-01488	normal	si	si	0.939193692903108	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	ab4e14a2-8830-4d2d-b81d-67af9ee25451	C3N-01488	tumor	si	si	0.935850863775963	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	bd22d4ba-a576-42a6-9fa2-a50657db7c14	C3N-01489	normal	si	si	0.938223620918868	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	0ba182bb-6f71-4648-bca3-26185d3d08eb	C3N-01489	tumor	si	si	0.940640009746072	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	88e6d17d-9a82-44b6-8977-135ed0b1af1e	C3N-01799	normal	si	si	0.937065350027862	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	ca9a3e89-ba7b-40b0-a09b-925576b464c1	C3N-01799	tumor	si	si	0.933763475240153	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	e3381c94-214e-4eee-aabd-51a53c542385	C3N-01823	normal	si	si	0.934916887549265	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	a66efdb1-9ff7-4f65-8ac3-b00ed4dc9135	C3N-01823	tumor	si	si	0.93436719642378	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	dbee7893-9842-4819-b49b-8204b459a238	C3N-01842	tumor	si	no	0.936384906203004	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	3fda6937-0bd4-46ae-a47e-5c64518ee1ff	C3N-02000	normal	si	si	0.934076886039028	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	2b70be3a-c6f2-4933-be0e-31e77d8b8228	C3N-02000	tumor	si	si	0.937411591465575	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	bbb88d05-30d4-4619-b3c0-8d2e6b6f295a	C3N-02002	normal	si	si	0.935390644607589	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	cacccf03-d9f8-47ff-b7c8-101b1407d0bf	C3N-02002	tumor	si	si	0.935957390491762	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	9813c84d-7180-478a-9a30-a7ed1c966597	C3N-02003	normal	si	si	0.93501721883315	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	955d8650-e251-40a0-90f1-342881ab6570	C3N-02003	tumor	si	si	0.941524535797714	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	3a61cbbd-b80d-4c10-8658-27eabda8b2ca	C3N-02067	normal	si	si	0.936269200812223	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	bbb945fe-c351-499b-85a8-a3a78f5e7632	C3N-02067	tumor	si	si	0.937943718744184	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	1b4213b1-729a-4776-9ef0-ba6dc15ce96b	C3N-02087	normal	si	si	0.936828941786228	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	662efb10-1e34-43d3-a50f-9b57238bf3ef	C3N-02087	tumor	si	si	0.939651041600667	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	a7f3a08f-e829-45f8-b993-be2039e41132	C3N-02088	normal	si	si	0.934717787062513	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	0885869c-6a39-4824-92b5-1a7ecdb1a3bc	C3N-02088	tumor	si	si	0.942114092071969	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	ee5ca582-7eab-4a61-bc40-6cf4af390004	C3N-02089	normal	si	si	0.938450589492205	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	293f46b4-2e39-43a8-a6de-949fe057ac59	C3N-02089	tumor	si	si	0.937421449807463	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	64806ca9-b937-4ba4-958d-74ed9cac33b8	C3N-02090	normal	si	si	0.935988701035334	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	d9cbfa52-2481-420e-b5c9-5b8991d40d15	C3N-02090	tumor	si	si	0.937903864790075	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	6267fc41-baaf-4e1e-ac39-cae1929901b2	C3N-02141	normal	si	si	0.935017192964804	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	ccdf1c6a-adad-4070-82d7-749e69cbd813	C3N-02141	tumor	si	si	0.938941379907126	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	c95b7f17-919c-4e56-85d8-d1c89bfa35a9	C3N-02142	normal	si	si	0.940586685590927	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	ebaa5ec4-0c6e-4689-8c1f-6f5f89249151	C3N-02142	tumor	si	si	0.939608530635566	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	d0435f97-4052-4900-988b-cd5c94e5867d	C3N-02143	normal	si	si	0.934657107409796	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	4558d507-e05a-4cff-8ce1-edb5b416e211	C3N-02143	tumor	si	si	0.930948699121349	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	8760865b-d1be-487a-9590-6e9ad5af3ab7	C3N-02144	normal	si	si	0.940029524810915	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	3c0c8a3f-a064-4086-9f5d-e67336b1e15b	C3N-02144	tumor	si	si	0.941847088908596	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	0e7e0fdc-d14b-438f-a73e-8b3985f75e9c	C3N-02145	normal	si	si	0.939966563465058	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	61dc31d4-aebb-4094-adf8-7577a9f1f2ed	C3N-02145	tumor	si	si	0.938243187377815	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	dc1dbee7-11ac-495e-930c-d64402f29fb5	C3N-02146	normal	si	si	0.937085551001118	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	8fb54c33-b0f2-46b3-ba95-7d5dc6298fd2	C3N-02146	tumor	si	si	0.934758271827872	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	4b3d6048-0800-4f17-a30a-2374a82ea1d9	C3N-02149	normal	si	si	0.938506963219744	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	59966166-4dd0-4d21-9362-800fbd51f358	C3N-02149	tumor	si	si	0.941662600417159	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	4b5499c4-6607-4e29-92b7-4db1c4411fa9	C3N-02150	normal	si	si	0.940326722377636	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	1bfb643b-d236-4a90-98b8-8a23a9931d36	C3N-02150	tumor	si	si	0.942387083533391	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	a0516e5a-dc8d-490f-9755-d571b737252c	C3N-02152	normal	si	si	0.938815599811106	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	e32598ff-15b1-4d5e-9475-1590650d2ba0	C3N-02152	tumor	si	si	0.939359640140097	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	23c1d327-8b24-428d-8859-c255227f252f	C3N-02153	normal	si	si	0.937495892163153	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	59d541c5-beca-4fe5-a846-0ffc65187583	C3N-02153	tumor	si	si	0.937229839654586	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	6493fd64-b27b-446d-9107-277021a596c1	C3N-02155	normal	si	si	0.938428191286098	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	bf23dc5b-88dc-4af3-93a8-7765f865cf67	C3N-02155	tumor	si	si	0.939367644641363	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	73595ad9-e781-4866-be91-cff0bd8356e3	C3N-02158	normal	si	si	0.937802836419945	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	67935f35-b7e3-43a5-bc79-db1b858f333f	C3N-02158	tumor	si	si	0.936830059625653	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	62a31fe9-37df-432f-be85-8bd0f2c9437d	C3N-02192	normal	si	si	0.934959501933435	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	f1093c10-734b-4358-831f-bdd48fef8a2d	C3N-02192	tumor	si	si	0.935891115959536	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	a262af4b-61f1-4e5f-a6f1-8c5e73cfd39d	C3N-02193	normal	si	si	0.933477020663966	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	d125ce7a-78b2-4f74-9bb6-839aef0fd945	C3N-02193	tumor	si	si	0.928454582242198	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	217b199d-2b74-463b-b6f0-2dbb75a304d0	C3N-02230	normal	si	si	0.936606771445974	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	2f5caac4-af8a-485f-bba8-de1de089e82d	C3N-02230	tumor	si	si	0.938528347135843	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	81ce2839-2899-47b4-bad9-86973d660c37	C3N-02234	normal	si	si	0.933818759710228	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	0d9e4a3d-2b2d-4090-a9d4-9343a75d2150	C3N-02234	tumor	si	si	0.940941312013893	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	69179b4c-05fe-4b34-adfc-4d0fa1d3c7c3	C3N-02237	normal	si	si	0.938668149986349	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	d5e29a6c-176f-4bea-9f51-8fc8d2e6ca38	C3N-02237	tumor	si	si	0.940981679697739	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	a14c2b94-c493-46b9-9080-c96ab25dcfb9	C3N-02240	normal	si	si	0.935702606109564	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	cf0113c5-995e-4a61-8b63-0f3e3947017b	C3N-02240	tumor	si	si	0.9431941506831	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	d9b57a2a-537d-4782-a5cd-828cbc89c455	C3N-02242	normal	si	si	0.93529656829989	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	2b0c6ae3-7e59-4b22-87a5-09d6461a0b12	C3N-02242	tumor	si	si	0.940430398130284	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	c9904df2-278e-4a70-b2e7-203d31aee6a4	C3N-02281	normal	si	si	0.939382216827537	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	67ae97ce-21c6-43aa-bbfe-f6020d3ef254	C3N-02281	tumor	si	si	0.939192959358213	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	4838ce1a-c601-45d9-b71f-f0c7e2fd6f2a	C3N-02290	normal	si	si	0.934565745845841	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	a65787d0-c4f9-4b3f-8a4a-34b9ec275f83	C3N-02290	tumor	si	si	0.942082325438012	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	089f5565-a97e-4c9b-9836-32813af15086	C3N-02379	normal	si	si	0.932321511815494	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	d4b66d23-77bf-4651-8edf-322d0ad45890	C3N-02379	tumor	si	si	0.937759924335154	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	2e6b934e-48c8-4087-aa2c-e926badee25f	C3N-02380	normal	si	si	0.935571705338769	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	a25de5d7-73b8-4e5c-871e-3a1da6c64eaa	C3N-02380	tumor	si	si	0.934211763901568	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	e0ddf105-4c89-4e8f-959e-b7c27edd2fed	C3N-02421	normal	si	si	0.93319502251771	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	857fbc73-c2db-4bf4-8a93-55a8ecf3d5ef	C3N-02421	tumor	si	si	0.941198825918548	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	b0ecfe37-573a-4633-9eb3-eaa73de01ade	C3N-02422	tumor	si	no	0.938677777596877	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	84ba64ac-dac6-48db-9192-bd3c5d6ea5d2	C3N-02423	normal	si	si	0.930288456011188	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	5279f3a9-c7c7-4f32-97ce-7877466d0774	C3N-02423	tumor	si	si	0.94152197625842	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	7ab3854b-f05e-4741-81c4-7a5df8dcc6c5	C3N-02424	normal	si	si	0.936067375359057	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	afcfd650-5a30-4fb7-b513-15acdf8d1a78	C3N-02424	tumor	si	si	0.943962669859212	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	f4e560d7-8bfa-4514-9b33-2795aab5ce0d	C3N-02433	normal	si	si	0.93523608828732	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	d8dc1b1d-0335-47bc-907e-463dd645cd5e	C3N-02433	tumor	si	si	0.939814607275079	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	1ea2f6d0-bd58-4339-b1ad-ae86865970ba	C3N-02451	normal	si	si	0.935728659192458	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	e9f19a31-6ca2-4d51-a3f7-804dec4d4b41	C3N-02451	tumor	si	si	0.927392275404104	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	ce1d0041-393b-4e0c-ab83-1f9aaf0a5856	C3N-02529	normal	si	si	0.933602547533079	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	fced4614-06ad-4417-af23-01afc0fd955a	C3N-02529	tumor	si	si	0.939048640928317	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	ae37b289-893c-436f-b896-f3ab0c18ba7e	C3N-02572	normal	si	si	0.935759832467779	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	b1060112-48fb-4c0d-a941-e43d58acc73e	C3N-02572	tumor	si	si	0.93519551976135	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	affd7574-977c-4b12-a5a3-ecc4b652e1c1	C3N-02582	normal	si	si	0.93386692723557	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	51b7ec1d-cba8-4b05-8864-c4afe16bd746	C3N-02582	tumor	si	si	0.939260738627889	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	eeea1378-531a-4440-98d3-29cfc74ff6cf	C3N-02586	normal	si	si	0.92914735668939	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	91540fee-797a-4354-8cc4-9b7514f3cbc6	C3N-02586	tumor	si	si	0.937465214767844	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	8b59c6a9-b3c7-4ba7-ada5-b70b697421df	C3N-02587	normal	si	si	0.932429351645074	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	bc30bab8-b9ed-47cc-8770-a46bb253bb9c	C3N-02587	tumor	si	si	0.942957256476296	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	b835c7c5-837b-4fdc-adf2-f9c8129cef80	C3N-02588	normal	si	si	0.932918515885518	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	07045ec7-37fd-470e-879d-4da910844120	C3N-02588	tumor	si	si	0.940855572577444	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	b404b23e-e198-4e14-baa3-94436bb5f092	C3N-02672	normal	si	si	0.935796414176897	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	391f5d20-0adc-4c44-ac1f-c03abd5eb350	C3N-02672	tumor	si	si	0.940103061746661	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	f3f4afe4-9af3-4034-9605-d3a649583916	C3N-02715	normal	si	si	0.932543833016451	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	c1f94292-cee6-4499-bced-568e4a96bbd6	C3N-02715	tumor	si	si	0.939573023004614	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	4d9abbb0-abe1-4c05-b531-d884e890555b	C3N-02718	normal	si	si	0.935953793805639	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	3c5605f5-6c56-404f-918d-72852e4f19a2	C3N-02718	tumor	si	si	0.945027977591927	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	c307cc29-dcc4-4065-bcbc-bcce3c87526d	C3N-02721	normal	si	si	0.938191650733275	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	17546ba3-9a3f-4b0a-8283-35d55c492679	C3N-02721	tumor	si	si	0.94125350745063	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	94844fdc-504a-4431-a9e5-9397ba154bfc	C3N-02728	normal	si	si	0.935916643167313	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	994c115a-a579-42c1-b416-4636bf0eeb3a	C3N-02728	tumor	si	si	0.928557660234838	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	d66f6844-e0fe-4b1a-bbec-2f4e889eb46e	C3N-02729	normal	si	si	0.933524550653258	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	94248ac5-2e1f-4c1e-a7ea-3341dea0ef31	C3N-02729	tumor	si	si	0.934079607630505	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	ffc619ed-9dc5-4364-9384-46c9a7fee273	C3N-02757	normal	si	si	0.938879069884023	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	839c3a51-62cc-4e38-9ed8-94c70148e113	C3N-02757	tumor	si	si	0.937763398509365	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	9faf5d67-3e98-425a-87d8-9f33e7ea7181	C3N-02758	normal	si	si	0.933503354483083	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	ee8c3f00-4dc6-449f-bebb-4520063d276d	C3N-02758	tumor	si	si	0.931369650855355	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	624dbe76-d5ec-410f-ab2e-d8c81bc3b93d	C3N-02764	normal	si	si	0.937433665007332	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	9ee45ef3-822a-42b7-897a-27bf414cf046	C3N-02764	tumor	si	si	0.936317219340494	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	07ecb69b-ba00-430c-bbc6-66cc711d7888	C3N-02828	normal	si	si	0.91613753433079	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	9529e541-f035-4274-885f-f530af1d87d0	C3N-02828	tumor	si	si	0.931598724834847	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	0db6b930-2cc9-459e-a62a-c7bd2d4c1895	C3N-02916	normal	si	si	0.931679592179239	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	ff184d74-848e-4a36-b52a-f1304f0996bc	C3N-02916	tumor	si	si	0.9316570090091	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	36c3a3fc-0c9c-4919-b16a-9a46f27bfacd	C3N-02919	normal	si	si	0.938051505195116	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	a9668f17-f4fa-41bb-8b79-45efbac6a7d4	C3N-02919	tumor	si	si	0.939787435456258	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	a900a6d8-fca8-4bba-8fc8-eb711fa2fde5	C3N-02920	normal	si	si	0.93568282931759	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	3c219b92-a81b-4af7-aeb6-043fdfd56fd5	C3N-02920	tumor	si	si	0.933807994687813	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	53a8a9b3-6820-4e55-b99b-b1b2faa80708	C3N-02922	normal	si	si	0.938443212729273	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	44b7898f-4a1a-4e16-b6df-3d92525b026e	C3N-02922	tumor	si	si	0.928532300295005	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	d06d516e-25f1-4812-9e38-31b675b86417	C3N-02923	normal	si	si	0.940589530368263	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	54c93d2a-ae0d-4a69-968c-29b6af2943a0	C3N-02923	tumor	si	si	0.942807175176637	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	7979a151-4110-456d-911a-3c0bc7aa7d79	C3N-02926	normal	si	si	0.934395239211473	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	69a48472-8e90-430f-b976-c729e44997f3	C3N-02926	tumor	si	si	0.934645400169888	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	3fc2b15c-81d6-4bba-b7c1-d8aa0d225da2	C3N-02928	normal	si	si	0.93348427771393	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	129c1f60-ef76-4564-83e8-cc5ce3d4eb16	C3N-02928	tumor	si	si	0.927929660316201	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	533b91d0-207e-426d-9b2f-124c2d8c07cf	C3N-02929	normal	si	si	0.934653884549421	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	a420acdf-146c-4661-8240-c35ee437c770	C3N-02929	tumor	si	si	0.935284967600424	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	278662ce-36ed-4461-a09d-25600fefdf7f	C3N-02948	normal	si	si	0.937709778840857	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	1af8fb08-9f78-4db3-92f5-ee4df320c12e	C3N-02948	tumor	si	si	0.93301711355594	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	4177e87d-f965-4f57-b759-8c1797d80332	C3N-02950	normal	si	si	0.937482052294514	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	259c5564-2ad3-4639-9f1f-62206dfbdb54	C3N-02950	tumor	si	si	0.926997889432763	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	d25009ca-6473-4322-b44d-840547c775a0	C3N-02973	normal	si	si	0.941251735578331	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	802c880b-9aa2-4bc8-bf7e-4e9a19bd6950	C3N-02973	tumor	si	si	0.931799189635659	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	f530328f-bab1-494c-b18d-a1ef73ff76c0	C3N-03038	normal	si	si	0.93323467375152	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	3caddfd8-aed3-4ab9-9670-35b553d384a2	C3N-03038	tumor	si	si	0.9235716282817	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	9e0be69d-4237-4fcb-a91d-8d74eea96c5f	C3N-03052	normal	si	si	0.938447165963176	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	d7b8c0a6-cae0-4097-ba02-abe04f545dc1	C3N-03052	tumor	si	si	0.938078746940622	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	895075e9-d51f-4849-938a-b73ae7f4e11a	C3N-03054	normal	si	si	0.933837437852013	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	2c07cc77-ae2d-4dca-90f9-2cf894990b5d	C3N-03054	tumor	si	si	0.938297594590814	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	15c2c11b-42b9-43f0-a954-b1133a34fcad	C3N-03057	tumor	si	no	0.93548586560012	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	612fb672-f06e-4cb2-a306-958b161406fb	C3N-03063	normal	si	si	0.935264873383227	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	0215d9f8-36a8-438a-abb3-eb96c5a087ac	C3N-03063	tumor	si	si	0.938370711725911	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	bdb285cd-8684-4997-84a4-6ec58457817e	C3N-03073	normal	si	si	0.93449484254862	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	f96d26e0-6498-43e3-a76f-42c2896660e0	C3N-03073	tumor	si	si	0.926442120741306	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	9aedb407-0084-49c6-8379-92e6aa07339e	C3N-03074	normal	si	si	0.93171138812646	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	f6853b8a-5bb5-4e1e-aefb-021ecbe0efac	C3N-03074	tumor	si	si	0.930001055087105	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	fa2f8caa-a515-4c1f-8730-515e5ac38602	C3N-03080	normal	si	si	0.932426813956372	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	e39fd502-0038-4dd5-b81c-16e887553fe0	C3N-03080	tumor	si	si	0.929927284923854	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	71bbb99c-19ce-419d-87d6-bd333c1aecf7	C3N-03202	normal	si	si	0.934608486707713	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	fefb2a51-9eff-464a-bb88-99b886e31698	C3N-03202	tumor	si	si	0.92612583812313	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	af8d3207-6d11-435c-a131-e831244dc49c	C3N-03205	normal	si	si	0.934570813184719	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	354da9d5-831b-42ab-9169-1517608c9dc5	C3N-03205	tumor	si	si	0.940903977347767	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	4ba995f4-ea4e-423d-a6b9-98fd0fc35efa	C3N-03210	normal	si	si	0.935522341693774	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	51dabe2f-bc16-4157-8e09-507bd1050085	C3N-03210	tumor	si	si	0.926626932418759	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	2b896698-3b2a-4c84-9f48-50f01841164e	C3N-03212	normal	si	si	0.934810751927144	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	8c65c400-660d-4037-8af0-e1c0f5aa92d7	C3N-03212	tumor	si	si	0.936212269402222	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	0ab50cf8-9530-4c83-830a-0e39bb0d83e2	C3N-03222	normal	si	si	0.938810204570979	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	a3ce1d58-ad64-4049-94b4-7b4008bf9e17	C3N-03222	tumor	si	si	0.940718507184845	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	b723b4bd-16fe-4a05-8474-c5663a5b7fc7	C3N-03225	tumor	si	no	0.934088475961906	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	e2615354-9984-472b-9fd9-2b91270fb648	C3N-03233	normal	si	si	0.933151512605715	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	4086a57b-e41a-40fe-b2ba-8f337c00438f	C3N-03233	tumor	si	si	0.938339463705346	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	3df475d2-59f5-4a21-8b13-cc73e41fa2af	C3N-03238	normal	si	si	0.936772079565048	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	7f9d07b6-f233-4056-a0d7-54c42ebfa75b	C3N-03238	tumor	si	si	0.942502662382333	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	355ece37-104b-43d1-a5e4-62cbed5ac0a4	C3N-03420	normal	si	si	0.932350576932595	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	f8b49a96-1e72-4867-8c50-befc1db61a55	C3N-03420	tumor	si	si	0.925367007277977	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	a5a27069-4b2b-4156-85a1-2c5cf7e4ce70	C3N-03764	normal	si	si	0.938289005956664	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	9f4a87cf-4651-4ce8-ab4e-316ed6d96379	C3N-03764	tumor	si	si	0.901802177066399	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	af8e6a65-3486-4062-a6b9-b95874d8068e	C3N-03765	normal	si	si	0.925141059532489	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	c6d7291b-7639-40a0-9740-a01bbfc99055	C3N-03765	tumor	si	si	0.926222405168329	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	6978a122-c928-43a6-8fdc-ff5c6a8526df	C3N-03890	normal	si	si	0.92452441569935	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	26ed770e-bb71-464d-a723-5f7920a2bca3	C3N-03890	tumor	si	si	0.932923992875607	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	0dfb6a3d-fa81-4d2b-b734-a2f443280c03	C3N-03911	normal	si	si	0.927190063233813	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	0ab4a1bc-c9e6-4ab0-9582-4b364cd029db	C3N-03911	tumor	si	si	0.926051291004367	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	8186e514-ae06-478e-9ade-c751fe5dd139	C3N-03921	normal	si	si	0.921144982812068	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	993c1382-21ba-493c-ae6c-8f6d3b029ab2	C3N-03921	tumor	si	si	0.930868932673168	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	fcbd3365-3acc-440b-8333-67676fd2e270	C3N-03929	normal	si	si	0.926781178462909	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	512d6df8-7801-4c3e-a914-5c16ac7d03f4	C3N-03929	tumor	si	si	0.932220772257295	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	04822974-f030-4f26-9f67-f8bf28a54154	C3N-04157	normal	si	si	0.923256395577986	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	0a7d4db5-4dd8-4eb7-9798-afb3c0a7ebd7	C3N-04157	tumor	si	si	0.94415057820007	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	a826079b-78ec-4816-a95d-d45ab15a88f4	C3N-04168	normal	si	si	0.902196415653424	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	0601750d-110f-451b-8989-fc4925156de3	C3N-04168	tumor	si	si	0.939989636268472	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	cc519e25-6cb3-403d-b5b9-e28916501815	C3N-04173	normal	si	si	0.933953866024957	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	b2eb36bf-b0c6-460f-add9-deac1ab51b08	C3N-04173	tumor	si	si	0.922610273538083	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	9bbb1218-271e-4685-bc4b-40b98dd1a256	C3N-04176	normal	si	si	0.911373952114437	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	0f8d9955-f171-43ba-96d2-0050ae93644c	C3N-04176	tumor	si	si	0.92158444797367	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	934cfa64-a8c4-4d48-a722-b0182e7cf54c	C3N-04180	normal	si	si	0.933095802550181	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	91ee8fd1-4e0d-4d24-ae90-255e50761426	C3N-04180	tumor	si	si	0.925489718352254	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	a2d6e664-198e-4f3e-96b9-7fac36bc1d5a	C3N-04382	normal	si	si	0.933059423463033	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+CPTAC-3	e8dcd3bc-674e-4e3d-bc11-21ed5914b6b5	C3N-04382	tumor	si	si	0.933021645256928	con hebra (> 0,9)	con hebra (> 0,9)	TRUE
+Seo	ERR164550	LC_C1	tumor	si	si	0.500701747580704	sin hebra	sin hebra	TRUE
+Seo	ERR164473	LC_C1	normal	si	si	0.499192680874404	sin hebra	sin hebra	TRUE
+Seo	ERR164551	LC_C2	tumor	si	si	0.500932087607821	sin hebra	sin hebra	TRUE
+Seo	ERR164474	LC_C2	normal	si	si	0.501194405818047	sin hebra	sin hebra	TRUE
+Seo	ERR164552	LC_C3	tumor	si	si	0.501220423938988	sin hebra	sin hebra	TRUE
+Seo	ERR164475	LC_C3	normal	si	si	0.500616571274816	sin hebra	sin hebra	TRUE
+Seo	ERR164554	LC_C5	tumor	si	si	0.501625954672914	sin hebra	sin hebra	TRUE
+Seo	ERR164476	LC_C5	normal	si	si	0.500595480222929	sin hebra	sin hebra	TRUE
+Seo	ERR164556	LC_C7	tumor	si	si	0.50079366944644	sin hebra	sin hebra	TRUE
+Seo	ERR164477	LC_C7	normal	si	si	0.501543319067547	sin hebra	sin hebra	TRUE
+Seo	ERR164558	LC_C9	tumor	si	si	0.500962414136266	sin hebra	sin hebra	TRUE
+Seo	ERR164478	LC_C9	normal	si	si	0.501134766410892	sin hebra	sin hebra	TRUE
+Seo	ERR164559	LC_C10	tumor	si	si	0.502857316383799	sin hebra	sin hebra	TRUE
+Seo	ERR164479	LC_C10	normal	si	si	0.500755733609361	sin hebra	sin hebra	TRUE
+Seo	ERR164560	LC_C11	tumor	si	si	0.49981909902459	sin hebra	sin hebra	TRUE
+Seo	ERR164480	LC_C11	normal	si	si	0.499774542217112	sin hebra	sin hebra	TRUE
+Seo	ERR164561	LC_C12	tumor	si	si	0.498732317325936	sin hebra	sin hebra	TRUE
+Seo	ERR164481	LC_C12	normal	si	si	0.500894292298147	sin hebra	sin hebra	TRUE
+Seo	ERR164563	LC_C14	tumor	si	si	0.5018478255273	sin hebra	sin hebra	TRUE
+Seo	ERR164482	LC_C14	normal	si	si	0.500794697726688	sin hebra	sin hebra	TRUE
+Seo	ERR164565	LC_C16	tumor	si	si	0.501809650541746	sin hebra	sin hebra	TRUE
+Seo	ERR164483	LC_C16	normal	si	si	0.501137697907016	sin hebra	sin hebra	TRUE
+Seo	ERR164566	LC_C17	tumor	si	si	0.501661317574125	sin hebra	sin hebra	TRUE
+Seo	ERR164484	LC_C17	normal	si	si	0.500787430631757	sin hebra	sin hebra	TRUE
+Seo	ERR164567	LC_C18	tumor	si	si	0.501702428570199	sin hebra	sin hebra	TRUE
+Seo	ERR164485	LC_C18	normal	si	si	0.500787218226128	sin hebra	sin hebra	TRUE
+Seo	ERR164568	LC_C19	tumor	si	si	0.502448692975336	sin hebra	sin hebra	TRUE
+Seo	ERR164486	LC_C19	normal	si	si	0.501415939318763	sin hebra	sin hebra	TRUE
+Seo	ERR164569	LC_C20	tumor	si	si	0.502649934773415	sin hebra	sin hebra	TRUE
+Seo	ERR164487	LC_C20	normal	si	si	0.501893638564504	sin hebra	sin hebra	TRUE
+Seo	ERR164570	LC_C21	tumor	si	si	0.502125847536744	sin hebra	sin hebra	TRUE
+Seo	ERR164488	LC_C21	normal	si	si	0.501009226408623	sin hebra	sin hebra	TRUE
+Seo	ERR164571	LC_C22	tumor	si	si	0.502181667150501	sin hebra	sin hebra	TRUE
+Seo	ERR164489	LC_C22	normal	si	si	0.500741563462904	sin hebra	sin hebra	TRUE
+Seo	ERR164573	LC_C24	tumor	si	si	0.50197395477298	sin hebra	sin hebra	TRUE
+Seo	ERR164490	LC_C24	normal	si	si	0.500934219070234	sin hebra	sin hebra	TRUE
+Seo	ERR164574	LC_C25	tumor	si	si	0.502641047775875	sin hebra	sin hebra	TRUE
+Seo	ERR164491	LC_C25	normal	si	si	0.501419462634055	sin hebra	sin hebra	TRUE
+Seo	ERR164577	LC_C28	tumor	si	si	0.504727649628044	sin hebra	sin hebra	TRUE
+Seo	ERR164492	LC_C28	normal	si	si	0.500709730848253	sin hebra	sin hebra	TRUE
+Seo	ERR164578	LC_C29	tumor	si	si	0.503314514122584	sin hebra	sin hebra	TRUE
+Seo	ERR164493	LC_C29	normal	si	si	0.501710214809286	sin hebra	sin hebra	TRUE
+Seo	ERR164579	LC_C30	tumor	si	si	0.502720663616782	sin hebra	sin hebra	TRUE
+Seo	ERR164494	LC_C30	normal	si	si	0.501362446809636	sin hebra	sin hebra	TRUE
+Seo	ERR164580	LC_C31	tumor	si	si	0.501925418094121	sin hebra	sin hebra	TRUE
+Seo	ERR164495	LC_C31	normal	si	si	0.500714713347589	sin hebra	sin hebra	TRUE
+Seo	ERR164582	LC_C33	tumor	si	si	0.503103194095291	sin hebra	sin hebra	TRUE
+Seo	ERR164496	LC_C33	normal	si	si	0.499854862717661	sin hebra	sin hebra	TRUE
+Seo	ERR164583	LC_C34	tumor	si	si	0.502433215994269	sin hebra	sin hebra	TRUE
+Seo	ERR164497	LC_C34	normal	si	si	0.50054617632453	sin hebra	sin hebra	TRUE
+Seo	ERR164584	LC_C35	tumor	si	si	0.503269007282987	sin hebra	sin hebra	TRUE
+Seo	ERR164498	LC_C35	normal	si	si	0.500735074495203	sin hebra	sin hebra	TRUE
+Seo	ERR164585	LC_C36	tumor	si	si	0.502459276689721	sin hebra	sin hebra	TRUE
+Seo	ERR164499	LC_C36	normal	si	si	0.500724931178612	sin hebra	sin hebra	TRUE
+Seo	ERR164586	LC_S6	tumor	si	si	0.50151037209679	sin hebra	sin hebra	TRUE
+Seo	ERR164505	LC_S6	normal	si	si	0.500301290104307	sin hebra	sin hebra	TRUE
+Seo	ERR164588	LC_S8	tumor	si	si	0.500767510976118	sin hebra	sin hebra	TRUE
+Seo	ERR164506	LC_S8	normal	si	si	0.501285397322552	sin hebra	sin hebra	TRUE
+Seo	ERR164589	LC_S9	tumor	si	si	0.49952760903596	sin hebra	sin hebra	TRUE
+Seo	ERR164507	LC_S9	normal	si	si	0.500414887944599	sin hebra	sin hebra	TRUE
+Seo	ERR164590	LC_S10	tumor	si	si	0.498872667898481	sin hebra	sin hebra	TRUE
+Seo	ERR164508	LC_S10	normal	si	si	0.501220854638719	sin hebra	sin hebra	TRUE
+Seo	ERR164591	LC_S11	tumor	si	si	0.500455432362203	sin hebra	sin hebra	TRUE
+Seo	ERR164509	LC_S11	normal	si	si	0.500933885423962	sin hebra	sin hebra	TRUE
+Seo	ERR164593	LC_S13	tumor	si	si	0.500205883468334	sin hebra	sin hebra	TRUE
+Seo	ERR164510	LC_S13	normal	si	si	0.500416056559815	sin hebra	sin hebra	TRUE
+Seo	ERR164594	LC_S14	tumor	si	si	0.500558193666825	sin hebra	sin hebra	TRUE
+Seo	ERR164511	LC_S14	normal	si	si	0.500849922588178	sin hebra	sin hebra	TRUE
+Seo	ERR164595	LC_S15	tumor	si	si	0.502459835659773	sin hebra	sin hebra	TRUE
+Seo	ERR164512	LC_S15	normal	si	si	0.50016317583712	sin hebra	sin hebra	TRUE
+Seo	ERR164596	LC_S16	tumor	si	si	0.502518631315596	sin hebra	sin hebra	TRUE
+Seo	ERR164513	LC_S16	normal	si	si	0.500358957757859	sin hebra	sin hebra	TRUE
+Seo	ERR164598	LC_S17	tumor	si	si	0.503052362892451	sin hebra	sin hebra	TRUE
+Seo	ERR164514	LC_S17	normal	si	si	0.500402881230326	sin hebra	sin hebra	TRUE
+Seo	ERR164600	LC_S18	tumor	si	si	0.502912569970433	sin hebra	sin hebra	TRUE
+Seo	ERR164515	LC_S18	normal	si	si	0.500388111357886	sin hebra	sin hebra	TRUE
+Seo	ERR164601	LC_S19	tumor	si	si	0.502082247319734	sin hebra	sin hebra	TRUE
+Seo	ERR164516	LC_S19	normal	si	si	0.500755444465035	sin hebra	sin hebra	TRUE
+Seo	ERR164602	LC_S20	tumor	si	si	0.500160312192635	sin hebra	sin hebra	TRUE
+Seo	ERR164517	LC_S20	normal	si	si	0.500914802454058	sin hebra	sin hebra	TRUE
+Seo	ERR164603	LC_S21	tumor	si	si	0.498139507800533	sin hebra	sin hebra	TRUE
+Seo	ERR164518	LC_S21	normal	si	si	0.500502612383373	sin hebra	sin hebra	TRUE
+Seo	ERR164604	LC_S22	tumor	si	si	0.497525802407909	sin hebra	sin hebra	TRUE
+Seo	ERR164519	LC_S22	normal	si	si	0.500374704212072	sin hebra	sin hebra	TRUE
+Seo	ERR164605	LC_S23	tumor	si	si	0.501954930093003	sin hebra	sin hebra	TRUE
+Seo	ERR164520	LC_S23	normal	si	si	0.498759362640434	sin hebra	sin hebra	TRUE
+Seo	ERR164606	LC_S24	tumor	si	si	0.499776180241317	sin hebra	sin hebra	TRUE
+Seo	ERR164521	LC_S24	normal	si	si	0.500012225558025	sin hebra	sin hebra	TRUE
+Seo	ERR164607	LC_S25	tumor	si	si	0.499591391614619	sin hebra	sin hebra	TRUE
+Seo	ERR164522	LC_S25	normal	si	si	0.500301023442099	sin hebra	sin hebra	TRUE
+Seo	ERR164608	LC_S26	tumor	si	si	0.500042517099639	sin hebra	sin hebra	TRUE
+Seo	ERR164523	LC_S26	normal	si	si	0.50085440268709	sin hebra	sin hebra	TRUE
+Seo	ERR164609	LC_S27	tumor	si	si	0.501051680918465	sin hebra	sin hebra	TRUE
+Seo	ERR164524	LC_S27	normal	si	si	0.500176621632111	sin hebra	sin hebra	TRUE
+Seo	ERR164610	LC_S28	tumor	si	si	0.500502999736365	sin hebra	sin hebra	TRUE
+Seo	ERR164525	LC_S28	normal	si	si	0.500652584848355	sin hebra	sin hebra	TRUE
+Seo	ERR164611	LC_S29	tumor	si	si	0.500194915526267	sin hebra	sin hebra	TRUE
+Seo	ERR164526	LC_S29	normal	si	si	0.499721645037718	sin hebra	sin hebra	TRUE
+Seo	ERR164612	LC_S30	tumor	si	si	0.500112185290471	sin hebra	sin hebra	TRUE
+Seo	ERR164527	LC_S30	normal	si	si	0.499799715797282	sin hebra	sin hebra	TRUE
+Seo	ERR164613	LC_S31	tumor	si	si	0.50018691464375	sin hebra	sin hebra	TRUE
+Seo	ERR164528	LC_S31	normal	si	si	0.501013656013881	sin hebra	sin hebra	TRUE
+Seo	ERR164614	LC_S32	tumor	si	si	0.500998313486009	sin hebra	sin hebra	TRUE
+Seo	ERR164529	LC_S32	normal	si	si	0.500913456798128	sin hebra	sin hebra	TRUE
+Seo	ERR164615	LC_S33	tumor	si	si	0.500621289239271	sin hebra	sin hebra	TRUE
+Seo	ERR164530	LC_S33	normal	si	si	0.500188651196479	sin hebra	sin hebra	TRUE
+Seo	ERR164616	LC_S34	tumor	si	si	0.500296647412425	sin hebra	sin hebra	TRUE
+Seo	ERR164531	LC_S34	normal	si	si	0.500817323970848	sin hebra	sin hebra	TRUE
+Seo	ERR164617	LC_S35	tumor	si	si	0.500961169667507	sin hebra	sin hebra	TRUE
+Seo	ERR164532	LC_S35	normal	si	si	0.500749876854802	sin hebra	sin hebra	TRUE
+Seo	ERR164618	LC_S36	tumor	si	si	0.501388663745678	sin hebra	sin hebra	TRUE
+Seo	ERR164533	LC_S36	normal	si	si	0.501638684665707	sin hebra	sin hebra	TRUE
+Seo	ERR164619	LC_S37	tumor	si	si	0.501168988989093	sin hebra	sin hebra	TRUE
+Seo	ERR164534	LC_S37	normal	si	si	0.500282597485782	sin hebra	sin hebra	TRUE
+Seo	ERR164620	LC_S38	tumor	si	si	0.499411674165073	sin hebra	sin hebra	TRUE
+Seo	ERR164535	LC_S38	normal	si	si	0.499085007691123	sin hebra	sin hebra	TRUE
+Seo	ERR164621	LC_S39	tumor	si	si	0.499648377649917	sin hebra	sin hebra	TRUE
+Seo	ERR164536	LC_S39	normal	si	si	0.500562809559738	sin hebra	sin hebra	TRUE
+Seo	ERR164622	LC_S40	tumor	si	si	0.500331778224828	sin hebra	sin hebra	TRUE
+Seo	ERR164537	LC_S40	normal	si	si	0.500869121560761	sin hebra	sin hebra	TRUE
+Seo	ERR164623	LC_S41	tumor	si	si	0.500410771747826	sin hebra	sin hebra	TRUE
+Seo	ERR164538	LC_S41	normal	si	si	0.50124058633058	sin hebra	sin hebra	TRUE
+Seo	ERR164624	LC_S42	tumor	si	si	0.499877643904675	sin hebra	sin hebra	TRUE
+Seo	ERR164539	LC_S42	normal	si	si	0.500457869842792	sin hebra	sin hebra	TRUE
+Seo	ERR164625	LC_S43	tumor	si	si	0.499881088229235	sin hebra	sin hebra	TRUE
+Seo	ERR164540	LC_S43	normal	si	si	0.50012996501917	sin hebra	sin hebra	TRUE
+Seo	ERR164626	LC_S44	tumor	si	si	0.500391113950474	sin hebra	sin hebra	TRUE
+Seo	ERR164541	LC_S44	normal	si	si	0.501291983942532	sin hebra	sin hebra	TRUE
+Seo	ERR164627	LC_S45	tumor	si	si	0.500458101425461	sin hebra	sin hebra	TRUE
+Seo	ERR164542	LC_S45	normal	si	si	0.500357306859988	sin hebra	sin hebra	TRUE
+Seo	ERR164628	LC_S46	tumor	si	si	0.50055191020391	sin hebra	sin hebra	TRUE
+Seo	ERR164543	LC_S46	normal	si	si	0.501172633499598	sin hebra	sin hebra	TRUE
+Seo	ERR164629	LC_S47	tumor	si	si	0.500064138570835	sin hebra	sin hebra	TRUE
+Seo	ERR164544	LC_S47	normal	si	si	0.500403052067851	sin hebra	sin hebra	TRUE
+Seo	ERR164630	LC_S48	tumor	si	si	0.500420163355042	sin hebra	sin hebra	TRUE
+Seo	ERR164545	LC_S48	normal	si	si	0.500379353522486	sin hebra	sin hebra	TRUE
+Seo	ERR164631	LC_S49	tumor	si	si	0.500917199021023	sin hebra	sin hebra	TRUE
+Seo	ERR164546	LC_S49	normal	si	si	0.498834929153001	sin hebra	sin hebra	TRUE
+Seo	ERR164632	LC_S50	tumor	si	si	0.500907834448414	sin hebra	sin hebra	TRUE
+Seo	ERR164547	LC_S50	normal	si	si	0.499857346934624	sin hebra	sin hebra	TRUE
+Seo	ERR164633	LC_S51	tumor	si	si	0.500385924878405	sin hebra	sin hebra	TRUE
+Seo	ERR164548	LC_S51	normal	si	si	0.500764493416882	sin hebra	sin hebra	TRUE
+Seo	ERR164634	LC_S52	tumor	si	si	0.499833419529622	sin hebra	sin hebra	TRUE
+Seo	ERR164549	LC_S52	normal	si	si	0.500586895267407	sin hebra	sin hebra	TRUE

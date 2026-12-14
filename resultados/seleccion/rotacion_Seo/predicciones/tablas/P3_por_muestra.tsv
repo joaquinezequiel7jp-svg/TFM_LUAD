@@ -1,0 +1,569 @@
+archivo	version	clasificador	cohorte	paciente	condicion	probabilidad	umbral	clase_predicha	error	serie	estadio	sexo	tabaquismo	estadio_armonizado	tabaquismo_armonizado
+ERR164615	principal	random_forest	Seo	LC_S33	tumor	0	0.896235714285714	normal	TRUE	S	1A	female	never smoker	I	nunca
+ERR164634	principal	random_forest	Seo	LC_S52	tumor	0.211471428571429	0.896235714285714	normal	TRUE	S	1A	female	smoker	I	alguna vez
+ERR164588	principal	random_forest	Seo	LC_S8	tumor	0.225278571428572	0.896235714285714	normal	TRUE	S	1A	female	never smoker	I	nunca
+ERR164629	principal	random_forest	Seo	LC_S47	tumor	0.357715873015873	0.896235714285714	normal	TRUE	S	3B	female	never smoker	II-IV	nunca
+ERR164580	principal	random_forest	Seo	LC_C31	tumor	0.488970634920635	0.896235714285714	normal	TRUE	C	1A	female	never smoker	I	nunca
+ERR164554	principal	random_forest	Seo	LC_C5	tumor	0.524572222222222	0.896235714285714	normal	TRUE	C	3A	male		II-IV	
+ERR164586	principal	random_forest	Seo	LC_S6	tumor	0.661711111111111	0.896235714285714	normal	TRUE	S	1A	male	smoker	I	alguna vez
+ERR164604	principal	random_forest	Seo	LC_S22	tumor	0.700815873015873	0.896235714285714	normal	TRUE	S	1B	female	never smoker	I	nunca
+ERR164551	principal	random_forest	Seo	LC_C2	tumor	0.765425396825397	0.896235714285714	normal	TRUE	C	2B	male	current smoker	II-IV	alguna vez
+ERR164600	principal	random_forest	Seo	LC_S18	tumor	0.783514285714286	0.896235714285714	normal	TRUE	S	3A	male	smoker	II-IV	alguna vez
+ERR164565	principal	random_forest	Seo	LC_C16	tumor	0.837980952380953	0.896235714285714	normal	TRUE	C	1A	female	never smoker	I	nunca
+ERR164570	principal	random_forest	Seo	LC_C21	tumor	0.848394444444445	0.896235714285714	normal	TRUE	C	1B	male	smoker	I	alguna vez
+ERR164612	principal	random_forest	Seo	LC_S30	tumor	0.855425396825397	0.896235714285714	normal	TRUE	S	1B	female	never smoker	I	nunca
+ERR164593	principal	random_forest	Seo	LC_S13	tumor	0.855620634920635	0.896235714285714	normal	TRUE	S	1B	male	smoker	I	alguna vez
+ERR164552	principal	random_forest	Seo	LC_C3	tumor	0.860077777777778	0.896235714285714	normal	TRUE	C	1A	female	never smoker	I	nunca
+ERR164596	principal	random_forest	Seo	LC_S16	tumor	0.954018253968254	0.896235714285714	tumor	FALSE	S	1A	female	never smoker	I	nunca
+ERR164573	principal	random_forest	Seo	LC_C24	tumor	0.980342857142857	0.896235714285714	tumor	FALSE	C	1A	female	never smoker	I	nunca
+ERR164632	principal	random_forest	Seo	LC_S50	tumor	0.981592063492064	0.896235714285714	tumor	FALSE	S	1B	female	never smoker	I	nunca
+ERR164626	principal	random_forest	Seo	LC_S44	tumor	0.982836507936508	0.896235714285714	tumor	FALSE	S	1A	female	never smoker	I	nunca
+ERR164579	principal	random_forest	Seo	LC_C30	tumor	0.989592857142857	0.896235714285714	tumor	FALSE	C	1A	female	never smoker	I	nunca
+ERR164578	principal	random_forest	Seo	LC_C29	tumor	0.993964285714286	0.896235714285714	tumor	FALSE	C	4	female	never smoker	II-IV	nunca
+ERR164560	principal	random_forest	Seo	LC_C11	tumor	0.996	0.896235714285714	tumor	FALSE	C	1A	female	never smoker	I	nunca
+ERR164583	principal	random_forest	Seo	LC_C34	tumor	0.996	0.896235714285714	tumor	FALSE	C	1B	male	smoker	I	alguna vez
+ERR164617	principal	random_forest	Seo	LC_S35	tumor	0.998	0.896235714285714	tumor	FALSE	S	4	male	smoker	II-IV	alguna vez
+ERR164625	principal	random_forest	Seo	LC_S43	tumor	0.99825	0.896235714285714	tumor	FALSE	S	1B	female	never smoker	I	nunca
+ERR164568	principal	random_forest	Seo	LC_C19	tumor	0.998914285714286	0.896235714285714	tumor	FALSE	C	4	female	never smoker	II-IV	nunca
+ERR164550	principal	random_forest	Seo	LC_C1	tumor	1	0.896235714285714	tumor	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164559	principal	random_forest	Seo	LC_C10	tumor	1	0.896235714285714	tumor	FALSE	C	2A	female	never smoker	II-IV	nunca
+ERR164561	principal	random_forest	Seo	LC_C12	tumor	1	0.896235714285714	tumor	FALSE	C	1B	male		I	
+ERR164563	principal	random_forest	Seo	LC_C14	tumor	1	0.896235714285714	tumor	FALSE	C	3A	female	current smoker	II-IV	alguna vez
+ERR164566	principal	random_forest	Seo	LC_C17	tumor	1	0.896235714285714	tumor	FALSE	C	1A	female	never smoker	I	nunca
+ERR164567	principal	random_forest	Seo	LC_C18	tumor	1	0.896235714285714	tumor	FALSE	C	1B	female	smoker	I	alguna vez
+ERR164569	principal	random_forest	Seo	LC_C20	tumor	1	0.896235714285714	tumor	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164571	principal	random_forest	Seo	LC_C22	tumor	1	0.896235714285714	tumor	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164574	principal	random_forest	Seo	LC_C25	tumor	1	0.896235714285714	tumor	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164577	principal	random_forest	Seo	LC_C28	tumor	1	0.896235714285714	tumor	FALSE	C		female	never smoker		nunca
+ERR164582	principal	random_forest	Seo	LC_C33	tumor	1	0.896235714285714	tumor	FALSE	C		male			
+ERR164584	principal	random_forest	Seo	LC_C35	tumor	1	0.896235714285714	tumor	FALSE	C	2A	male	current smoker	II-IV	alguna vez
+ERR164585	principal	random_forest	Seo	LC_C36	tumor	1	0.896235714285714	tumor	FALSE	C	1A	female	never smoker	I	nunca
+ERR164556	principal	random_forest	Seo	LC_C7	tumor	1	0.896235714285714	tumor	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164558	principal	random_forest	Seo	LC_C9	tumor	1	0.896235714285714	tumor	FALSE	C	1B	male	smoker	I	alguna vez
+ERR164590	principal	random_forest	Seo	LC_S10	tumor	1	0.896235714285714	tumor	FALSE	S	4	male	smoker	II-IV	alguna vez
+ERR164591	principal	random_forest	Seo	LC_S11	tumor	1	0.896235714285714	tumor	FALSE	S	1B	male	smoker	I	alguna vez
+ERR164594	principal	random_forest	Seo	LC_S14	tumor	1	0.896235714285714	tumor	FALSE	S	1B	male	smoker	I	alguna vez
+ERR164595	principal	random_forest	Seo	LC_S15	tumor	1	0.896235714285714	tumor	FALSE	S	1B	male	current smoker	I	alguna vez
+ERR164598	principal	random_forest	Seo	LC_S17	tumor	1	0.896235714285714	tumor	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164601	principal	random_forest	Seo	LC_S19	tumor	1	0.896235714285714	tumor	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164602	principal	random_forest	Seo	LC_S20	tumor	1	0.896235714285714	tumor	FALSE	S	1B	male	smoker	I	alguna vez
+ERR164603	principal	random_forest	Seo	LC_S21	tumor	1	0.896235714285714	tumor	FALSE	S	1A	male	current smoker	I	alguna vez
+ERR164605	principal	random_forest	Seo	LC_S23	tumor	1	0.896235714285714	tumor	FALSE	S	1B	female	never smoker	I	nunca
+ERR164606	principal	random_forest	Seo	LC_S24	tumor	1	0.896235714285714	tumor	FALSE	S	2A	female	never smoker	II-IV	nunca
+ERR164607	principal	random_forest	Seo	LC_S25	tumor	1	0.896235714285714	tumor	FALSE	S	3A	male	smoker	II-IV	alguna vez
+ERR164608	principal	random_forest	Seo	LC_S26	tumor	1	0.896235714285714	tumor	FALSE	S	1B	female	never smoker	I	nunca
+ERR164609	principal	random_forest	Seo	LC_S27	tumor	1	0.896235714285714	tumor	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164610	principal	random_forest	Seo	LC_S28	tumor	1	0.896235714285714	tumor	FALSE	S	1B	male	never smoker	I	nunca
+ERR164611	principal	random_forest	Seo	LC_S29	tumor	1	0.896235714285714	tumor	FALSE	S	3A	male	current smoker	II-IV	alguna vez
+ERR164613	principal	random_forest	Seo	LC_S31	tumor	1	0.896235714285714	tumor	FALSE	S	2B	male	smoker	II-IV	alguna vez
+ERR164614	principal	random_forest	Seo	LC_S32	tumor	1	0.896235714285714	tumor	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164616	principal	random_forest	Seo	LC_S34	tumor	1	0.896235714285714	tumor	FALSE	S	1B	female	never smoker	I	nunca
+ERR164618	principal	random_forest	Seo	LC_S36	tumor	1	0.896235714285714	tumor	FALSE	S	1B	female	never smoker	I	nunca
+ERR164619	principal	random_forest	Seo	LC_S37	tumor	1	0.896235714285714	tumor	FALSE	S	2B	male	smoker	II-IV	alguna vez
+ERR164620	principal	random_forest	Seo	LC_S38	tumor	1	0.896235714285714	tumor	FALSE	S	3A	male	current smoker	II-IV	alguna vez
+ERR164622	principal	random_forest	Seo	LC_S40	tumor	1	0.896235714285714	tumor	FALSE	S	2B	male	current smoker	II-IV	alguna vez
+ERR164623	principal	random_forest	Seo	LC_S41	tumor	1	0.896235714285714	tumor	FALSE	S	3A	female	smoker	II-IV	alguna vez
+ERR164624	principal	random_forest	Seo	LC_S42	tumor	1	0.896235714285714	tumor	FALSE	S	3B	female	never smoker	II-IV	nunca
+ERR164627	principal	random_forest	Seo	LC_S45	tumor	1	0.896235714285714	tumor	FALSE	S	1A	male	never smoker	I	nunca
+ERR164628	principal	random_forest	Seo	LC_S46	tumor	1	0.896235714285714	tumor	FALSE	S	1B	male	never smoker	I	nunca
+ERR164630	principal	random_forest	Seo	LC_S48	tumor	1	0.896235714285714	tumor	FALSE	S	1B	female	never smoker	I	nunca
+ERR164631	principal	random_forest	Seo	LC_S49	tumor	1	0.896235714285714	tumor	FALSE	S	1A	female	never smoker	I	nunca
+ERR164633	principal	random_forest	Seo	LC_S51	tumor	1	0.896235714285714	tumor	FALSE	S	2A	male	current smoker	II-IV	alguna vez
+ERR164589	principal	random_forest	Seo	LC_S9	tumor	1	0.896235714285714	tumor	FALSE	S	2B	male	smoker	II-IV	alguna vez
+ERR164473	principal	random_forest	Seo	LC_C1	normal	0	0.896235714285714	normal	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164479	principal	random_forest	Seo	LC_C10	normal	0	0.896235714285714	normal	FALSE	C	2A	female	never smoker	II-IV	nunca
+ERR164480	principal	random_forest	Seo	LC_C11	normal	0	0.896235714285714	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164481	principal	random_forest	Seo	LC_C12	normal	0	0.896235714285714	normal	FALSE	C	1B	male		I	
+ERR164482	principal	random_forest	Seo	LC_C14	normal	0	0.896235714285714	normal	FALSE	C	3A	female	current smoker	II-IV	alguna vez
+ERR164483	principal	random_forest	Seo	LC_C16	normal	0	0.896235714285714	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164484	principal	random_forest	Seo	LC_C17	normal	0	0.896235714285714	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164485	principal	random_forest	Seo	LC_C18	normal	0	0.896235714285714	normal	FALSE	C	1B	female	smoker	I	alguna vez
+ERR164486	principal	random_forest	Seo	LC_C19	normal	0	0.896235714285714	normal	FALSE	C	4	female	never smoker	II-IV	nunca
+ERR164487	principal	random_forest	Seo	LC_C20	normal	0	0.896235714285714	normal	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164488	principal	random_forest	Seo	LC_C21	normal	0	0.896235714285714	normal	FALSE	C	1B	male	smoker	I	alguna vez
+ERR164490	principal	random_forest	Seo	LC_C24	normal	0	0.896235714285714	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164491	principal	random_forest	Seo	LC_C25	normal	0	0.896235714285714	normal	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164492	principal	random_forest	Seo	LC_C28	normal	0	0.896235714285714	normal	FALSE	C		female	never smoker		nunca
+ERR164493	principal	random_forest	Seo	LC_C29	normal	0	0.896235714285714	normal	FALSE	C	4	female	never smoker	II-IV	nunca
+ERR164475	principal	random_forest	Seo	LC_C3	normal	0	0.896235714285714	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164494	principal	random_forest	Seo	LC_C30	normal	0	0.896235714285714	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164495	principal	random_forest	Seo	LC_C31	normal	0	0.896235714285714	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164496	principal	random_forest	Seo	LC_C33	normal	0	0.896235714285714	normal	FALSE	C		male			
+ERR164497	principal	random_forest	Seo	LC_C34	normal	0	0.896235714285714	normal	FALSE	C	1B	male	smoker	I	alguna vez
+ERR164499	principal	random_forest	Seo	LC_C36	normal	0	0.896235714285714	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164476	principal	random_forest	Seo	LC_C5	normal	0	0.896235714285714	normal	FALSE	C	3A	male		II-IV	
+ERR164508	principal	random_forest	Seo	LC_S10	normal	0	0.896235714285714	normal	FALSE	S	4	male	smoker	II-IV	alguna vez
+ERR164510	principal	random_forest	Seo	LC_S13	normal	0	0.896235714285714	normal	FALSE	S	1B	male	smoker	I	alguna vez
+ERR164512	principal	random_forest	Seo	LC_S15	normal	0	0.896235714285714	normal	FALSE	S	1B	male	current smoker	I	alguna vez
+ERR164513	principal	random_forest	Seo	LC_S16	normal	0	0.896235714285714	normal	FALSE	S	1A	female	never smoker	I	nunca
+ERR164514	principal	random_forest	Seo	LC_S17	normal	0	0.896235714285714	normal	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164516	principal	random_forest	Seo	LC_S19	normal	0	0.896235714285714	normal	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164517	principal	random_forest	Seo	LC_S20	normal	0	0.896235714285714	normal	FALSE	S	1B	male	smoker	I	alguna vez
+ERR164525	principal	random_forest	Seo	LC_S28	normal	0	0.896235714285714	normal	FALSE	S	1B	male	never smoker	I	nunca
+ERR164531	principal	random_forest	Seo	LC_S34	normal	0	0.896235714285714	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164537	principal	random_forest	Seo	LC_S40	normal	0	0.896235714285714	normal	FALSE	S	2B	male	current smoker	II-IV	alguna vez
+ERR164541	principal	random_forest	Seo	LC_S44	normal	0	0.896235714285714	normal	FALSE	S	1A	female	never smoker	I	nunca
+ERR164542	principal	random_forest	Seo	LC_S45	normal	0	0.896235714285714	normal	FALSE	S	1A	male	never smoker	I	nunca
+ERR164545	principal	random_forest	Seo	LC_S48	normal	0	0.896235714285714	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164546	principal	random_forest	Seo	LC_S49	normal	0	0.896235714285714	normal	FALSE	S	1A	female	never smoker	I	nunca
+ERR164549	principal	random_forest	Seo	LC_S52	normal	0	0.896235714285714	normal	FALSE	S	1A	female	smoker	I	alguna vez
+ERR164505	principal	random_forest	Seo	LC_S6	normal	0	0.896235714285714	normal	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164519	principal	random_forest	Seo	LC_S22	normal	2e-04	0.896235714285714	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164520	principal	random_forest	Seo	LC_S23	normal	2e-04	0.896235714285714	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164522	principal	random_forest	Seo	LC_S25	normal	2e-04	0.896235714285714	normal	FALSE	S	3A	male	smoker	II-IV	alguna vez
+ERR164548	principal	random_forest	Seo	LC_S51	normal	2e-04	0.896235714285714	normal	FALSE	S	2A	male	current smoker	II-IV	alguna vez
+ERR164539	principal	random_forest	Seo	LC_S42	normal	0.000666666666666667	0.896235714285714	normal	FALSE	S	3B	female	never smoker	II-IV	nunca
+ERR164547	principal	random_forest	Seo	LC_S50	normal	0.002	0.896235714285714	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164489	principal	random_forest	Seo	LC_C22	normal	0.00391507936507937	0.896235714285714	normal	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164529	principal	random_forest	Seo	LC_S32	normal	0.00391507936507937	0.896235714285714	normal	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164543	principal	random_forest	Seo	LC_S46	normal	0.00391507936507937	0.896235714285714	normal	FALSE	S	1B	male	never smoker	I	nunca
+ERR164478	principal	random_forest	Seo	LC_C9	normal	0.00730476190476191	0.896235714285714	normal	FALSE	C	1B	male	smoker	I	alguna vez
+ERR164544	principal	random_forest	Seo	LC_S47	normal	0.00761507936507937	0.896235714285714	normal	FALSE	S	3B	female	never smoker	II-IV	nunca
+ERR164521	principal	random_forest	Seo	LC_S24	normal	0.00769365079365079	0.896235714285714	normal	FALSE	S	2A	female	never smoker	II-IV	nunca
+ERR164524	principal	random_forest	Seo	LC_S27	normal	0.012047619047619	0.896235714285714	normal	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164528	principal	random_forest	Seo	LC_S31	normal	0.013581746031746	0.896235714285714	normal	FALSE	S	2B	male	smoker	II-IV	alguna vez
+ERR164532	principal	random_forest	Seo	LC_S35	normal	0.0137047619047619	0.896235714285714	normal	FALSE	S	4	male	smoker	II-IV	alguna vez
+ERR164515	principal	random_forest	Seo	LC_S18	normal	0.0150365079365079	0.896235714285714	normal	FALSE	S	3A	male	smoker	II-IV	alguna vez
+ERR164474	principal	random_forest	Seo	LC_C2	normal	0.0197047619047619	0.896235714285714	normal	FALSE	C	2B	male	current smoker	II-IV	alguna vez
+ERR164527	principal	random_forest	Seo	LC_S30	normal	0.0197230158730159	0.896235714285714	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164518	principal	random_forest	Seo	LC_S21	normal	0.0220087301587302	0.896235714285714	normal	FALSE	S	1A	male	current smoker	I	alguna vez
+ERR164506	principal	random_forest	Seo	LC_S8	normal	0.0288015873015873	0.896235714285714	normal	FALSE	S	1A	female	never smoker	I	nunca
+ERR164540	principal	random_forest	Seo	LC_S43	normal	0.0414	0.896235714285714	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164526	principal	random_forest	Seo	LC_S29	normal	0.0670531746031746	0.896235714285714	normal	FALSE	S	3A	male	current smoker	II-IV	alguna vez
+ERR164507	principal	random_forest	Seo	LC_S9	normal	0.0752603174603175	0.896235714285714	normal	FALSE	S	2B	male	smoker	II-IV	alguna vez
+ERR164498	principal	random_forest	Seo	LC_C35	normal	0.122353968253968	0.896235714285714	normal	FALSE	C	2A	male	current smoker	II-IV	alguna vez
+ERR164534	principal	random_forest	Seo	LC_S37	normal	0.184980158730159	0.896235714285714	normal	FALSE	S	2B	male	smoker	II-IV	alguna vez
+ERR164538	principal	random_forest	Seo	LC_S41	normal	0.19962380952381	0.896235714285714	normal	FALSE	S	3A	female	smoker	II-IV	alguna vez
+ERR164509	principal	random_forest	Seo	LC_S11	normal	0.335565873015873	0.896235714285714	normal	FALSE	S	1B	male	smoker	I	alguna vez
+ERR164535	principal	random_forest	Seo	LC_S38	normal	0.358053174603175	0.896235714285714	normal	FALSE	S	3A	male	current smoker	II-IV	alguna vez
+ERR164530	principal	random_forest	Seo	LC_S33	normal	0.432894444444444	0.896235714285714	normal	FALSE	S	1A	female	never smoker	I	nunca
+ERR164477	principal	random_forest	Seo	LC_C7	normal	0.469163492063492	0.896235714285714	normal	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164511	principal	random_forest	Seo	LC_S14	normal	0.502931746031746	0.896235714285714	normal	FALSE	S	1B	male	smoker	I	alguna vez
+ERR164533	principal	random_forest	Seo	LC_S36	normal	0.644633333333334	0.896235714285714	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164523	principal	random_forest	Seo	LC_S26	normal	0.756548412698413	0.896235714285714	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164615	principal	ridge	Seo	LC_S33	tumor	0.0431301145585766	0.788930396663082	normal	TRUE	S	1A	female	never smoker	I	nunca
+ERR164634	principal	ridge	Seo	LC_S52	tumor	0.271831038985984	0.788930396663082	normal	TRUE	S	1A	female	smoker	I	alguna vez
+ERR164588	principal	ridge	Seo	LC_S8	tumor	0.348020944851087	0.788930396663082	normal	TRUE	S	1A	female	never smoker	I	nunca
+ERR164629	principal	ridge	Seo	LC_S47	tumor	0.359769522310561	0.788930396663082	normal	TRUE	S	3B	female	never smoker	II-IV	nunca
+ERR164580	principal	ridge	Seo	LC_C31	tumor	0.36714776989009	0.788930396663082	normal	TRUE	C	1A	female	never smoker	I	nunca
+ERR164604	principal	ridge	Seo	LC_S22	tumor	0.464373112975932	0.788930396663082	normal	TRUE	S	1B	female	never smoker	I	nunca
+ERR164554	principal	ridge	Seo	LC_C5	tumor	0.531503060740086	0.788930396663082	normal	TRUE	C	3A	male		II-IV	
+ERR164612	principal	ridge	Seo	LC_S30	tumor	0.57376717653268	0.788930396663082	normal	TRUE	S	1B	female	never smoker	I	nunca
+ERR164552	principal	ridge	Seo	LC_C3	tumor	0.614113494220672	0.788930396663082	normal	TRUE	C	1A	female	never smoker	I	nunca
+ERR164600	principal	ridge	Seo	LC_S18	tumor	0.620158950738441	0.788930396663082	normal	TRUE	S	3A	male	smoker	II-IV	alguna vez
+ERR164586	principal	ridge	Seo	LC_S6	tumor	0.620475402868451	0.788930396663082	normal	TRUE	S	1A	male	smoker	I	alguna vez
+ERR164626	principal	ridge	Seo	LC_S44	tumor	0.660076077139178	0.788930396663082	normal	TRUE	S	1A	female	never smoker	I	nunca
+ERR164579	principal	ridge	Seo	LC_C30	tumor	0.692046323269515	0.788930396663082	normal	TRUE	C	1A	female	never smoker	I	nunca
+ERR164632	principal	ridge	Seo	LC_S50	tumor	0.734238778220184	0.788930396663082	normal	TRUE	S	1B	female	never smoker	I	nunca
+ERR164593	principal	ridge	Seo	LC_S13	tumor	0.752496924591994	0.788930396663082	normal	TRUE	S	1B	male	smoker	I	alguna vez
+ERR164573	principal	ridge	Seo	LC_C24	tumor	0.761470321187276	0.788930396663082	normal	TRUE	C	1A	female	never smoker	I	nunca
+ERR164596	principal	ridge	Seo	LC_S16	tumor	0.814003539775272	0.788930396663082	tumor	FALSE	S	1A	female	never smoker	I	nunca
+ERR164551	principal	ridge	Seo	LC_C2	tumor	0.814245510803579	0.788930396663082	tumor	FALSE	C	2B	male	current smoker	II-IV	alguna vez
+ERR164565	principal	ridge	Seo	LC_C16	tumor	0.828530930524959	0.788930396663082	tumor	FALSE	C	1A	female	never smoker	I	nunca
+ERR164566	principal	ridge	Seo	LC_C17	tumor	0.840820792294514	0.788930396663082	tumor	FALSE	C	1A	female	never smoker	I	nunca
+ERR164594	principal	ridge	Seo	LC_S14	tumor	0.878377626540523	0.788930396663082	tumor	FALSE	S	1B	male	smoker	I	alguna vez
+ERR164560	principal	ridge	Seo	LC_C11	tumor	0.883061099629731	0.788930396663082	tumor	FALSE	C	1A	female	never smoker	I	nunca
+ERR164568	principal	ridge	Seo	LC_C19	tumor	0.885451116588966	0.788930396663082	tumor	FALSE	C	4	female	never smoker	II-IV	nunca
+ERR164574	principal	ridge	Seo	LC_C25	tumor	0.886922962290878	0.788930396663082	tumor	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164561	principal	ridge	Seo	LC_C12	tumor	0.908426785625095	0.788930396663082	tumor	FALSE	C	1B	male		I	
+ERR164595	principal	ridge	Seo	LC_S15	tumor	0.91827796018761	0.788930396663082	tumor	FALSE	S	1B	male	current smoker	I	alguna vez
+ERR164578	principal	ridge	Seo	LC_C29	tumor	0.922455327722647	0.788930396663082	tumor	FALSE	C	4	female	never smoker	II-IV	nunca
+ERR164614	principal	ridge	Seo	LC_S32	tumor	0.928956500195852	0.788930396663082	tumor	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164608	principal	ridge	Seo	LC_S26	tumor	0.934222615181966	0.788930396663082	tumor	FALSE	S	1B	female	never smoker	I	nunca
+ERR164577	principal	ridge	Seo	LC_C28	tumor	0.935653899692258	0.788930396663082	tumor	FALSE	C		female	never smoker		nunca
+ERR164630	principal	ridge	Seo	LC_S48	tumor	0.937858785417852	0.788930396663082	tumor	FALSE	S	1B	female	never smoker	I	nunca
+ERR164618	principal	ridge	Seo	LC_S36	tumor	0.941993074976062	0.788930396663082	tumor	FALSE	S	1B	female	never smoker	I	nunca
+ERR164563	principal	ridge	Seo	LC_C14	tumor	0.943522253639776	0.788930396663082	tumor	FALSE	C	3A	female	current smoker	II-IV	alguna vez
+ERR164625	principal	ridge	Seo	LC_S43	tumor	0.943572294179691	0.788930396663082	tumor	FALSE	S	1B	female	never smoker	I	nunca
+ERR164616	principal	ridge	Seo	LC_S34	tumor	0.946685564562388	0.788930396663082	tumor	FALSE	S	1B	female	never smoker	I	nunca
+ERR164619	principal	ridge	Seo	LC_S37	tumor	0.949764090157198	0.788930396663082	tumor	FALSE	S	2B	male	smoker	II-IV	alguna vez
+ERR164609	principal	ridge	Seo	LC_S27	tumor	0.959540381726667	0.788930396663082	tumor	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164631	principal	ridge	Seo	LC_S49	tumor	0.960066775777902	0.788930396663082	tumor	FALSE	S	1A	female	never smoker	I	nunca
+ERR164556	principal	ridge	Seo	LC_C7	tumor	0.962346717431151	0.788930396663082	tumor	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164601	principal	ridge	Seo	LC_S19	tumor	0.96431167126261	0.788930396663082	tumor	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164606	principal	ridge	Seo	LC_S24	tumor	0.965882987183428	0.788930396663082	tumor	FALSE	S	2A	female	never smoker	II-IV	nunca
+ERR164603	principal	ridge	Seo	LC_S21	tumor	0.966794682634895	0.788930396663082	tumor	FALSE	S	1A	male	current smoker	I	alguna vez
+ERR164583	principal	ridge	Seo	LC_C34	tumor	0.968204188063922	0.788930396663082	tumor	FALSE	C	1B	male	smoker	I	alguna vez
+ERR164605	principal	ridge	Seo	LC_S23	tumor	0.968819080855202	0.788930396663082	tumor	FALSE	S	1B	female	never smoker	I	nunca
+ERR164569	principal	ridge	Seo	LC_C20	tumor	0.969502167039938	0.788930396663082	tumor	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164610	principal	ridge	Seo	LC_S28	tumor	0.973223903341863	0.788930396663082	tumor	FALSE	S	1B	male	never smoker	I	nunca
+ERR164602	principal	ridge	Seo	LC_S20	tumor	0.975439897125316	0.788930396663082	tumor	FALSE	S	1B	male	smoker	I	alguna vez
+ERR164607	principal	ridge	Seo	LC_S25	tumor	0.976871737110413	0.788930396663082	tumor	FALSE	S	3A	male	smoker	II-IV	alguna vez
+ERR164584	principal	ridge	Seo	LC_C35	tumor	0.977260669008235	0.788930396663082	tumor	FALSE	C	2A	male	current smoker	II-IV	alguna vez
+ERR164627	principal	ridge	Seo	LC_S45	tumor	0.980403746190122	0.788930396663082	tumor	FALSE	S	1A	male	never smoker	I	nunca
+ERR164623	principal	ridge	Seo	LC_S41	tumor	0.982166006378269	0.788930396663082	tumor	FALSE	S	3A	female	smoker	II-IV	alguna vez
+ERR164571	principal	ridge	Seo	LC_C22	tumor	0.983731924235178	0.788930396663082	tumor	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164550	principal	ridge	Seo	LC_C1	tumor	0.983917295622802	0.788930396663082	tumor	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164582	principal	ridge	Seo	LC_C33	tumor	0.983934184882848	0.788930396663082	tumor	FALSE	C		male			
+ERR164617	principal	ridge	Seo	LC_S35	tumor	0.984382307566268	0.788930396663082	tumor	FALSE	S	4	male	smoker	II-IV	alguna vez
+ERR164570	principal	ridge	Seo	LC_C21	tumor	0.984600512066325	0.788930396663082	tumor	FALSE	C	1B	male	smoker	I	alguna vez
+ERR164558	principal	ridge	Seo	LC_C9	tumor	0.985003816425857	0.788930396663082	tumor	FALSE	C	1B	male	smoker	I	alguna vez
+ERR164624	principal	ridge	Seo	LC_S42	tumor	0.986694532230489	0.788930396663082	tumor	FALSE	S	3B	female	never smoker	II-IV	nunca
+ERR164559	principal	ridge	Seo	LC_C10	tumor	0.986973846352275	0.788930396663082	tumor	FALSE	C	2A	female	never smoker	II-IV	nunca
+ERR164611	principal	ridge	Seo	LC_S29	tumor	0.988538138057358	0.788930396663082	tumor	FALSE	S	3A	male	current smoker	II-IV	alguna vez
+ERR164590	principal	ridge	Seo	LC_S10	tumor	0.989353715150201	0.788930396663082	tumor	FALSE	S	4	male	smoker	II-IV	alguna vez
+ERR164598	principal	ridge	Seo	LC_S17	tumor	0.989972780762839	0.788930396663082	tumor	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164589	principal	ridge	Seo	LC_S9	tumor	0.990754627297976	0.788930396663082	tumor	FALSE	S	2B	male	smoker	II-IV	alguna vez
+ERR164628	principal	ridge	Seo	LC_S46	tumor	0.991384159635118	0.788930396663082	tumor	FALSE	S	1B	male	never smoker	I	nunca
+ERR164585	principal	ridge	Seo	LC_C36	tumor	0.991743849866418	0.788930396663082	tumor	FALSE	C	1A	female	never smoker	I	nunca
+ERR164633	principal	ridge	Seo	LC_S51	tumor	0.993536550911735	0.788930396663082	tumor	FALSE	S	2A	male	current smoker	II-IV	alguna vez
+ERR164622	principal	ridge	Seo	LC_S40	tumor	0.994328846138836	0.788930396663082	tumor	FALSE	S	2B	male	current smoker	II-IV	alguna vez
+ERR164613	principal	ridge	Seo	LC_S31	tumor	0.994667160215069	0.788930396663082	tumor	FALSE	S	2B	male	smoker	II-IV	alguna vez
+ERR164567	principal	ridge	Seo	LC_C18	tumor	0.996287361672385	0.788930396663082	tumor	FALSE	C	1B	female	smoker	I	alguna vez
+ERR164620	principal	ridge	Seo	LC_S38	tumor	0.996415260343087	0.788930396663082	tumor	FALSE	S	3A	male	current smoker	II-IV	alguna vez
+ERR164591	principal	ridge	Seo	LC_S11	tumor	0.997673045779497	0.788930396663082	tumor	FALSE	S	1B	male	smoker	I	alguna vez
+ERR164505	principal	ridge	Seo	LC_S6	normal	0.013673927561277	0.788930396663082	normal	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164513	principal	ridge	Seo	LC_S16	normal	0.0172550118222637	0.788930396663082	normal	FALSE	S	1A	female	never smoker	I	nunca
+ERR164484	principal	ridge	Seo	LC_C17	normal	0.021523766719487	0.788930396663082	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164490	principal	ridge	Seo	LC_C24	normal	0.0218544741830673	0.788930396663082	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164480	principal	ridge	Seo	LC_C11	normal	0.0229753258786988	0.788930396663082	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164495	principal	ridge	Seo	LC_C31	normal	0.0250702309677647	0.788930396663082	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164517	principal	ridge	Seo	LC_S20	normal	0.0282186478263868	0.788930396663082	normal	FALSE	S	1B	male	smoker	I	alguna vez
+ERR164546	principal	ridge	Seo	LC_S49	normal	0.0284849497334448	0.788930396663082	normal	FALSE	S	1A	female	never smoker	I	nunca
+ERR164531	principal	ridge	Seo	LC_S34	normal	0.0292607509799898	0.788930396663082	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164532	principal	ridge	Seo	LC_S35	normal	0.029595526082718	0.788930396663082	normal	FALSE	S	4	male	smoker	II-IV	alguna vez
+ERR164514	principal	ridge	Seo	LC_S17	normal	0.0310867994548248	0.788930396663082	normal	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164475	principal	ridge	Seo	LC_C3	normal	0.0320543621362995	0.788930396663082	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164488	principal	ridge	Seo	LC_C21	normal	0.0339872892581742	0.788930396663082	normal	FALSE	C	1B	male	smoker	I	alguna vez
+ERR164522	principal	ridge	Seo	LC_S25	normal	0.0348023212326918	0.788930396663082	normal	FALSE	S	3A	male	smoker	II-IV	alguna vez
+ERR164527	principal	ridge	Seo	LC_S30	normal	0.035216684564827	0.788930396663082	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164483	principal	ridge	Seo	LC_C16	normal	0.0382347737987703	0.788930396663082	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164489	principal	ridge	Seo	LC_C22	normal	0.0402390854618953	0.788930396663082	normal	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164481	principal	ridge	Seo	LC_C12	normal	0.0456884340902255	0.788930396663082	normal	FALSE	C	1B	male		I	
+ERR164549	principal	ridge	Seo	LC_S52	normal	0.0460525235868348	0.788930396663082	normal	FALSE	S	1A	female	smoker	I	alguna vez
+ERR164541	principal	ridge	Seo	LC_S44	normal	0.0463215699617098	0.788930396663082	normal	FALSE	S	1A	female	never smoker	I	nunca
+ERR164545	principal	ridge	Seo	LC_S48	normal	0.0464055431694478	0.788930396663082	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164494	principal	ridge	Seo	LC_C30	normal	0.0469969219969752	0.788930396663082	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164544	principal	ridge	Seo	LC_S47	normal	0.0481089268198187	0.788930396663082	normal	FALSE	S	3B	female	never smoker	II-IV	nunca
+ERR164512	principal	ridge	Seo	LC_S15	normal	0.0494866479923082	0.788930396663082	normal	FALSE	S	1B	male	current smoker	I	alguna vez
+ERR164499	principal	ridge	Seo	LC_C36	normal	0.0511727068873846	0.788930396663082	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164496	principal	ridge	Seo	LC_C33	normal	0.0530301820155292	0.788930396663082	normal	FALSE	C		male			
+ERR164486	principal	ridge	Seo	LC_C19	normal	0.054746378681605	0.788930396663082	normal	FALSE	C	4	female	never smoker	II-IV	nunca
+ERR164485	principal	ridge	Seo	LC_C18	normal	0.0557995415494707	0.788930396663082	normal	FALSE	C	1B	female	smoker	I	alguna vez
+ERR164519	principal	ridge	Seo	LC_S22	normal	0.0575336888298168	0.788930396663082	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164548	principal	ridge	Seo	LC_S51	normal	0.0586591982162653	0.788930396663082	normal	FALSE	S	2A	male	current smoker	II-IV	alguna vez
+ERR164492	principal	ridge	Seo	LC_C28	normal	0.058934961671389	0.788930396663082	normal	FALSE	C		female	never smoker		nunca
+ERR164491	principal	ridge	Seo	LC_C25	normal	0.0625980356115547	0.788930396663082	normal	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164487	principal	ridge	Seo	LC_C20	normal	0.0635145767506695	0.788930396663082	normal	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164510	principal	ridge	Seo	LC_S13	normal	0.0689023321748141	0.788930396663082	normal	FALSE	S	1B	male	smoker	I	alguna vez
+ERR164473	principal	ridge	Seo	LC_C1	normal	0.0699425225908055	0.788930396663082	normal	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164537	principal	ridge	Seo	LC_S40	normal	0.0703921677876255	0.788930396663082	normal	FALSE	S	2B	male	current smoker	II-IV	alguna vez
+ERR164529	principal	ridge	Seo	LC_S32	normal	0.0707660900013431	0.788930396663082	normal	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164479	principal	ridge	Seo	LC_C10	normal	0.073992748154965	0.788930396663082	normal	FALSE	C	2A	female	never smoker	II-IV	nunca
+ERR164520	principal	ridge	Seo	LC_S23	normal	0.0750508081523434	0.788930396663082	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164543	principal	ridge	Seo	LC_S46	normal	0.0764777184051293	0.788930396663082	normal	FALSE	S	1B	male	never smoker	I	nunca
+ERR164525	principal	ridge	Seo	LC_S28	normal	0.0799754365233432	0.788930396663082	normal	FALSE	S	1B	male	never smoker	I	nunca
+ERR164493	principal	ridge	Seo	LC_C29	normal	0.0850512228225251	0.788930396663082	normal	FALSE	C	4	female	never smoker	II-IV	nunca
+ERR164516	principal	ridge	Seo	LC_S19	normal	0.0868616050747329	0.788930396663082	normal	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164540	principal	ridge	Seo	LC_S43	normal	0.0881710929704423	0.788930396663082	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164542	principal	ridge	Seo	LC_S45	normal	0.0894298158134252	0.788930396663082	normal	FALSE	S	1A	male	never smoker	I	nunca
+ERR164508	principal	ridge	Seo	LC_S10	normal	0.0898386417940071	0.788930396663082	normal	FALSE	S	4	male	smoker	II-IV	alguna vez
+ERR164476	principal	ridge	Seo	LC_C5	normal	0.0906206781195642	0.788930396663082	normal	FALSE	C	3A	male		II-IV	
+ERR164515	principal	ridge	Seo	LC_S18	normal	0.0911284843767896	0.788930396663082	normal	FALSE	S	3A	male	smoker	II-IV	alguna vez
+ERR164474	principal	ridge	Seo	LC_C2	normal	0.0948892745857212	0.788930396663082	normal	FALSE	C	2B	male	current smoker	II-IV	alguna vez
+ERR164539	principal	ridge	Seo	LC_S42	normal	0.0968917415672352	0.788930396663082	normal	FALSE	S	3B	female	never smoker	II-IV	nunca
+ERR164528	principal	ridge	Seo	LC_S31	normal	0.0973196937073527	0.788930396663082	normal	FALSE	S	2B	male	smoker	II-IV	alguna vez
+ERR164482	principal	ridge	Seo	LC_C14	normal	0.100792864079387	0.788930396663082	normal	FALSE	C	3A	female	current smoker	II-IV	alguna vez
+ERR164521	principal	ridge	Seo	LC_S24	normal	0.104030637579906	0.788930396663082	normal	FALSE	S	2A	female	never smoker	II-IV	nunca
+ERR164518	principal	ridge	Seo	LC_S21	normal	0.108439711828172	0.788930396663082	normal	FALSE	S	1A	male	current smoker	I	alguna vez
+ERR164524	principal	ridge	Seo	LC_S27	normal	0.111263920011816	0.788930396663082	normal	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164478	principal	ridge	Seo	LC_C9	normal	0.116063709353458	0.788930396663082	normal	FALSE	C	1B	male	smoker	I	alguna vez
+ERR164507	principal	ridge	Seo	LC_S9	normal	0.148887571543974	0.788930396663082	normal	FALSE	S	2B	male	smoker	II-IV	alguna vez
+ERR164497	principal	ridge	Seo	LC_C34	normal	0.16690890609903	0.788930396663082	normal	FALSE	C	1B	male	smoker	I	alguna vez
+ERR164506	principal	ridge	Seo	LC_S8	normal	0.1689316461113	0.788930396663082	normal	FALSE	S	1A	female	never smoker	I	nunca
+ERR164547	principal	ridge	Seo	LC_S50	normal	0.173637192570377	0.788930396663082	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164526	principal	ridge	Seo	LC_S29	normal	0.183909876349236	0.788930396663082	normal	FALSE	S	3A	male	current smoker	II-IV	alguna vez
+ERR164534	principal	ridge	Seo	LC_S37	normal	0.190328880524477	0.788930396663082	normal	FALSE	S	2B	male	smoker	II-IV	alguna vez
+ERR164535	principal	ridge	Seo	LC_S38	normal	0.259144491034428	0.788930396663082	normal	FALSE	S	3A	male	current smoker	II-IV	alguna vez
+ERR164498	principal	ridge	Seo	LC_C35	normal	0.274801892946461	0.788930396663082	normal	FALSE	C	2A	male	current smoker	II-IV	alguna vez
+ERR164477	principal	ridge	Seo	LC_C7	normal	0.305317935982718	0.788930396663082	normal	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164511	principal	ridge	Seo	LC_S14	normal	0.329355460182351	0.788930396663082	normal	FALSE	S	1B	male	smoker	I	alguna vez
+ERR164509	principal	ridge	Seo	LC_S11	normal	0.346928113437488	0.788930396663082	normal	FALSE	S	1B	male	smoker	I	alguna vez
+ERR164538	principal	ridge	Seo	LC_S41	normal	0.356840545907563	0.788930396663082	normal	FALSE	S	3A	female	smoker	II-IV	alguna vez
+ERR164530	principal	ridge	Seo	LC_S33	normal	0.360890598664451	0.788930396663082	normal	FALSE	S	1A	female	never smoker	I	nunca
+ERR164533	principal	ridge	Seo	LC_S36	normal	0.62678344618907	0.788930396663082	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164523	principal	ridge	Seo	LC_S26	normal	0.627922326241886	0.788930396663082	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164615	secundaria	random_forest	Seo	LC_S33	tumor	0	0.896235714285714	normal	TRUE	S	1A	female	never smoker	I	nunca
+ERR164634	secundaria	random_forest	Seo	LC_S52	tumor	0.211471428571429	0.896235714285714	normal	TRUE	S	1A	female	smoker	I	alguna vez
+ERR164588	secundaria	random_forest	Seo	LC_S8	tumor	0.225278571428572	0.896235714285714	normal	TRUE	S	1A	female	never smoker	I	nunca
+ERR164629	secundaria	random_forest	Seo	LC_S47	tumor	0.357715873015873	0.896235714285714	normal	TRUE	S	3B	female	never smoker	II-IV	nunca
+ERR164580	secundaria	random_forest	Seo	LC_C31	tumor	0.488970634920635	0.896235714285714	normal	TRUE	C	1A	female	never smoker	I	nunca
+ERR164554	secundaria	random_forest	Seo	LC_C5	tumor	0.524572222222222	0.896235714285714	normal	TRUE	C	3A	male		II-IV	
+ERR164586	secundaria	random_forest	Seo	LC_S6	tumor	0.661711111111111	0.896235714285714	normal	TRUE	S	1A	male	smoker	I	alguna vez
+ERR164604	secundaria	random_forest	Seo	LC_S22	tumor	0.700815873015873	0.896235714285714	normal	TRUE	S	1B	female	never smoker	I	nunca
+ERR164551	secundaria	random_forest	Seo	LC_C2	tumor	0.765425396825397	0.896235714285714	normal	TRUE	C	2B	male	current smoker	II-IV	alguna vez
+ERR164600	secundaria	random_forest	Seo	LC_S18	tumor	0.783514285714286	0.896235714285714	normal	TRUE	S	3A	male	smoker	II-IV	alguna vez
+ERR164565	secundaria	random_forest	Seo	LC_C16	tumor	0.837980952380953	0.896235714285714	normal	TRUE	C	1A	female	never smoker	I	nunca
+ERR164570	secundaria	random_forest	Seo	LC_C21	tumor	0.848394444444445	0.896235714285714	normal	TRUE	C	1B	male	smoker	I	alguna vez
+ERR164612	secundaria	random_forest	Seo	LC_S30	tumor	0.855425396825397	0.896235714285714	normal	TRUE	S	1B	female	never smoker	I	nunca
+ERR164593	secundaria	random_forest	Seo	LC_S13	tumor	0.855620634920635	0.896235714285714	normal	TRUE	S	1B	male	smoker	I	alguna vez
+ERR164552	secundaria	random_forest	Seo	LC_C3	tumor	0.860077777777778	0.896235714285714	normal	TRUE	C	1A	female	never smoker	I	nunca
+ERR164596	secundaria	random_forest	Seo	LC_S16	tumor	0.954018253968254	0.896235714285714	tumor	FALSE	S	1A	female	never smoker	I	nunca
+ERR164573	secundaria	random_forest	Seo	LC_C24	tumor	0.980342857142857	0.896235714285714	tumor	FALSE	C	1A	female	never smoker	I	nunca
+ERR164632	secundaria	random_forest	Seo	LC_S50	tumor	0.981592063492064	0.896235714285714	tumor	FALSE	S	1B	female	never smoker	I	nunca
+ERR164626	secundaria	random_forest	Seo	LC_S44	tumor	0.982836507936508	0.896235714285714	tumor	FALSE	S	1A	female	never smoker	I	nunca
+ERR164579	secundaria	random_forest	Seo	LC_C30	tumor	0.989592857142857	0.896235714285714	tumor	FALSE	C	1A	female	never smoker	I	nunca
+ERR164578	secundaria	random_forest	Seo	LC_C29	tumor	0.993964285714286	0.896235714285714	tumor	FALSE	C	4	female	never smoker	II-IV	nunca
+ERR164560	secundaria	random_forest	Seo	LC_C11	tumor	0.996	0.896235714285714	tumor	FALSE	C	1A	female	never smoker	I	nunca
+ERR164583	secundaria	random_forest	Seo	LC_C34	tumor	0.996	0.896235714285714	tumor	FALSE	C	1B	male	smoker	I	alguna vez
+ERR164617	secundaria	random_forest	Seo	LC_S35	tumor	0.998	0.896235714285714	tumor	FALSE	S	4	male	smoker	II-IV	alguna vez
+ERR164625	secundaria	random_forest	Seo	LC_S43	tumor	0.99825	0.896235714285714	tumor	FALSE	S	1B	female	never smoker	I	nunca
+ERR164568	secundaria	random_forest	Seo	LC_C19	tumor	0.998914285714286	0.896235714285714	tumor	FALSE	C	4	female	never smoker	II-IV	nunca
+ERR164550	secundaria	random_forest	Seo	LC_C1	tumor	1	0.896235714285714	tumor	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164559	secundaria	random_forest	Seo	LC_C10	tumor	1	0.896235714285714	tumor	FALSE	C	2A	female	never smoker	II-IV	nunca
+ERR164561	secundaria	random_forest	Seo	LC_C12	tumor	1	0.896235714285714	tumor	FALSE	C	1B	male		I	
+ERR164563	secundaria	random_forest	Seo	LC_C14	tumor	1	0.896235714285714	tumor	FALSE	C	3A	female	current smoker	II-IV	alguna vez
+ERR164566	secundaria	random_forest	Seo	LC_C17	tumor	1	0.896235714285714	tumor	FALSE	C	1A	female	never smoker	I	nunca
+ERR164567	secundaria	random_forest	Seo	LC_C18	tumor	1	0.896235714285714	tumor	FALSE	C	1B	female	smoker	I	alguna vez
+ERR164569	secundaria	random_forest	Seo	LC_C20	tumor	1	0.896235714285714	tumor	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164571	secundaria	random_forest	Seo	LC_C22	tumor	1	0.896235714285714	tumor	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164574	secundaria	random_forest	Seo	LC_C25	tumor	1	0.896235714285714	tumor	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164577	secundaria	random_forest	Seo	LC_C28	tumor	1	0.896235714285714	tumor	FALSE	C		female	never smoker		nunca
+ERR164582	secundaria	random_forest	Seo	LC_C33	tumor	1	0.896235714285714	tumor	FALSE	C		male			
+ERR164584	secundaria	random_forest	Seo	LC_C35	tumor	1	0.896235714285714	tumor	FALSE	C	2A	male	current smoker	II-IV	alguna vez
+ERR164585	secundaria	random_forest	Seo	LC_C36	tumor	1	0.896235714285714	tumor	FALSE	C	1A	female	never smoker	I	nunca
+ERR164556	secundaria	random_forest	Seo	LC_C7	tumor	1	0.896235714285714	tumor	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164558	secundaria	random_forest	Seo	LC_C9	tumor	1	0.896235714285714	tumor	FALSE	C	1B	male	smoker	I	alguna vez
+ERR164590	secundaria	random_forest	Seo	LC_S10	tumor	1	0.896235714285714	tumor	FALSE	S	4	male	smoker	II-IV	alguna vez
+ERR164591	secundaria	random_forest	Seo	LC_S11	tumor	1	0.896235714285714	tumor	FALSE	S	1B	male	smoker	I	alguna vez
+ERR164594	secundaria	random_forest	Seo	LC_S14	tumor	1	0.896235714285714	tumor	FALSE	S	1B	male	smoker	I	alguna vez
+ERR164595	secundaria	random_forest	Seo	LC_S15	tumor	1	0.896235714285714	tumor	FALSE	S	1B	male	current smoker	I	alguna vez
+ERR164598	secundaria	random_forest	Seo	LC_S17	tumor	1	0.896235714285714	tumor	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164601	secundaria	random_forest	Seo	LC_S19	tumor	1	0.896235714285714	tumor	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164602	secundaria	random_forest	Seo	LC_S20	tumor	1	0.896235714285714	tumor	FALSE	S	1B	male	smoker	I	alguna vez
+ERR164603	secundaria	random_forest	Seo	LC_S21	tumor	1	0.896235714285714	tumor	FALSE	S	1A	male	current smoker	I	alguna vez
+ERR164605	secundaria	random_forest	Seo	LC_S23	tumor	1	0.896235714285714	tumor	FALSE	S	1B	female	never smoker	I	nunca
+ERR164606	secundaria	random_forest	Seo	LC_S24	tumor	1	0.896235714285714	tumor	FALSE	S	2A	female	never smoker	II-IV	nunca
+ERR164607	secundaria	random_forest	Seo	LC_S25	tumor	1	0.896235714285714	tumor	FALSE	S	3A	male	smoker	II-IV	alguna vez
+ERR164608	secundaria	random_forest	Seo	LC_S26	tumor	1	0.896235714285714	tumor	FALSE	S	1B	female	never smoker	I	nunca
+ERR164609	secundaria	random_forest	Seo	LC_S27	tumor	1	0.896235714285714	tumor	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164610	secundaria	random_forest	Seo	LC_S28	tumor	1	0.896235714285714	tumor	FALSE	S	1B	male	never smoker	I	nunca
+ERR164611	secundaria	random_forest	Seo	LC_S29	tumor	1	0.896235714285714	tumor	FALSE	S	3A	male	current smoker	II-IV	alguna vez
+ERR164613	secundaria	random_forest	Seo	LC_S31	tumor	1	0.896235714285714	tumor	FALSE	S	2B	male	smoker	II-IV	alguna vez
+ERR164614	secundaria	random_forest	Seo	LC_S32	tumor	1	0.896235714285714	tumor	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164616	secundaria	random_forest	Seo	LC_S34	tumor	1	0.896235714285714	tumor	FALSE	S	1B	female	never smoker	I	nunca
+ERR164618	secundaria	random_forest	Seo	LC_S36	tumor	1	0.896235714285714	tumor	FALSE	S	1B	female	never smoker	I	nunca
+ERR164619	secundaria	random_forest	Seo	LC_S37	tumor	1	0.896235714285714	tumor	FALSE	S	2B	male	smoker	II-IV	alguna vez
+ERR164620	secundaria	random_forest	Seo	LC_S38	tumor	1	0.896235714285714	tumor	FALSE	S	3A	male	current smoker	II-IV	alguna vez
+ERR164622	secundaria	random_forest	Seo	LC_S40	tumor	1	0.896235714285714	tumor	FALSE	S	2B	male	current smoker	II-IV	alguna vez
+ERR164623	secundaria	random_forest	Seo	LC_S41	tumor	1	0.896235714285714	tumor	FALSE	S	3A	female	smoker	II-IV	alguna vez
+ERR164624	secundaria	random_forest	Seo	LC_S42	tumor	1	0.896235714285714	tumor	FALSE	S	3B	female	never smoker	II-IV	nunca
+ERR164627	secundaria	random_forest	Seo	LC_S45	tumor	1	0.896235714285714	tumor	FALSE	S	1A	male	never smoker	I	nunca
+ERR164628	secundaria	random_forest	Seo	LC_S46	tumor	1	0.896235714285714	tumor	FALSE	S	1B	male	never smoker	I	nunca
+ERR164630	secundaria	random_forest	Seo	LC_S48	tumor	1	0.896235714285714	tumor	FALSE	S	1B	female	never smoker	I	nunca
+ERR164631	secundaria	random_forest	Seo	LC_S49	tumor	1	0.896235714285714	tumor	FALSE	S	1A	female	never smoker	I	nunca
+ERR164633	secundaria	random_forest	Seo	LC_S51	tumor	1	0.896235714285714	tumor	FALSE	S	2A	male	current smoker	II-IV	alguna vez
+ERR164589	secundaria	random_forest	Seo	LC_S9	tumor	1	0.896235714285714	tumor	FALSE	S	2B	male	smoker	II-IV	alguna vez
+ERR164473	secundaria	random_forest	Seo	LC_C1	normal	0	0.896235714285714	normal	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164479	secundaria	random_forest	Seo	LC_C10	normal	0	0.896235714285714	normal	FALSE	C	2A	female	never smoker	II-IV	nunca
+ERR164480	secundaria	random_forest	Seo	LC_C11	normal	0	0.896235714285714	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164481	secundaria	random_forest	Seo	LC_C12	normal	0	0.896235714285714	normal	FALSE	C	1B	male		I	
+ERR164482	secundaria	random_forest	Seo	LC_C14	normal	0	0.896235714285714	normal	FALSE	C	3A	female	current smoker	II-IV	alguna vez
+ERR164483	secundaria	random_forest	Seo	LC_C16	normal	0	0.896235714285714	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164484	secundaria	random_forest	Seo	LC_C17	normal	0	0.896235714285714	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164485	secundaria	random_forest	Seo	LC_C18	normal	0	0.896235714285714	normal	FALSE	C	1B	female	smoker	I	alguna vez
+ERR164486	secundaria	random_forest	Seo	LC_C19	normal	0	0.896235714285714	normal	FALSE	C	4	female	never smoker	II-IV	nunca
+ERR164487	secundaria	random_forest	Seo	LC_C20	normal	0	0.896235714285714	normal	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164488	secundaria	random_forest	Seo	LC_C21	normal	0	0.896235714285714	normal	FALSE	C	1B	male	smoker	I	alguna vez
+ERR164490	secundaria	random_forest	Seo	LC_C24	normal	0	0.896235714285714	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164491	secundaria	random_forest	Seo	LC_C25	normal	0	0.896235714285714	normal	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164492	secundaria	random_forest	Seo	LC_C28	normal	0	0.896235714285714	normal	FALSE	C		female	never smoker		nunca
+ERR164493	secundaria	random_forest	Seo	LC_C29	normal	0	0.896235714285714	normal	FALSE	C	4	female	never smoker	II-IV	nunca
+ERR164475	secundaria	random_forest	Seo	LC_C3	normal	0	0.896235714285714	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164494	secundaria	random_forest	Seo	LC_C30	normal	0	0.896235714285714	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164495	secundaria	random_forest	Seo	LC_C31	normal	0	0.896235714285714	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164496	secundaria	random_forest	Seo	LC_C33	normal	0	0.896235714285714	normal	FALSE	C		male			
+ERR164497	secundaria	random_forest	Seo	LC_C34	normal	0	0.896235714285714	normal	FALSE	C	1B	male	smoker	I	alguna vez
+ERR164499	secundaria	random_forest	Seo	LC_C36	normal	0	0.896235714285714	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164476	secundaria	random_forest	Seo	LC_C5	normal	0	0.896235714285714	normal	FALSE	C	3A	male		II-IV	
+ERR164508	secundaria	random_forest	Seo	LC_S10	normal	0	0.896235714285714	normal	FALSE	S	4	male	smoker	II-IV	alguna vez
+ERR164510	secundaria	random_forest	Seo	LC_S13	normal	0	0.896235714285714	normal	FALSE	S	1B	male	smoker	I	alguna vez
+ERR164512	secundaria	random_forest	Seo	LC_S15	normal	0	0.896235714285714	normal	FALSE	S	1B	male	current smoker	I	alguna vez
+ERR164513	secundaria	random_forest	Seo	LC_S16	normal	0	0.896235714285714	normal	FALSE	S	1A	female	never smoker	I	nunca
+ERR164514	secundaria	random_forest	Seo	LC_S17	normal	0	0.896235714285714	normal	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164516	secundaria	random_forest	Seo	LC_S19	normal	0	0.896235714285714	normal	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164517	secundaria	random_forest	Seo	LC_S20	normal	0	0.896235714285714	normal	FALSE	S	1B	male	smoker	I	alguna vez
+ERR164525	secundaria	random_forest	Seo	LC_S28	normal	0	0.896235714285714	normal	FALSE	S	1B	male	never smoker	I	nunca
+ERR164531	secundaria	random_forest	Seo	LC_S34	normal	0	0.896235714285714	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164537	secundaria	random_forest	Seo	LC_S40	normal	0	0.896235714285714	normal	FALSE	S	2B	male	current smoker	II-IV	alguna vez
+ERR164541	secundaria	random_forest	Seo	LC_S44	normal	0	0.896235714285714	normal	FALSE	S	1A	female	never smoker	I	nunca
+ERR164542	secundaria	random_forest	Seo	LC_S45	normal	0	0.896235714285714	normal	FALSE	S	1A	male	never smoker	I	nunca
+ERR164545	secundaria	random_forest	Seo	LC_S48	normal	0	0.896235714285714	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164546	secundaria	random_forest	Seo	LC_S49	normal	0	0.896235714285714	normal	FALSE	S	1A	female	never smoker	I	nunca
+ERR164549	secundaria	random_forest	Seo	LC_S52	normal	0	0.896235714285714	normal	FALSE	S	1A	female	smoker	I	alguna vez
+ERR164505	secundaria	random_forest	Seo	LC_S6	normal	0	0.896235714285714	normal	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164519	secundaria	random_forest	Seo	LC_S22	normal	2e-04	0.896235714285714	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164520	secundaria	random_forest	Seo	LC_S23	normal	2e-04	0.896235714285714	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164522	secundaria	random_forest	Seo	LC_S25	normal	2e-04	0.896235714285714	normal	FALSE	S	3A	male	smoker	II-IV	alguna vez
+ERR164548	secundaria	random_forest	Seo	LC_S51	normal	2e-04	0.896235714285714	normal	FALSE	S	2A	male	current smoker	II-IV	alguna vez
+ERR164539	secundaria	random_forest	Seo	LC_S42	normal	0.000666666666666667	0.896235714285714	normal	FALSE	S	3B	female	never smoker	II-IV	nunca
+ERR164547	secundaria	random_forest	Seo	LC_S50	normal	0.002	0.896235714285714	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164489	secundaria	random_forest	Seo	LC_C22	normal	0.00391507936507937	0.896235714285714	normal	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164529	secundaria	random_forest	Seo	LC_S32	normal	0.00391507936507937	0.896235714285714	normal	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164543	secundaria	random_forest	Seo	LC_S46	normal	0.00391507936507937	0.896235714285714	normal	FALSE	S	1B	male	never smoker	I	nunca
+ERR164478	secundaria	random_forest	Seo	LC_C9	normal	0.00730476190476191	0.896235714285714	normal	FALSE	C	1B	male	smoker	I	alguna vez
+ERR164544	secundaria	random_forest	Seo	LC_S47	normal	0.00761507936507937	0.896235714285714	normal	FALSE	S	3B	female	never smoker	II-IV	nunca
+ERR164521	secundaria	random_forest	Seo	LC_S24	normal	0.00769365079365079	0.896235714285714	normal	FALSE	S	2A	female	never smoker	II-IV	nunca
+ERR164524	secundaria	random_forest	Seo	LC_S27	normal	0.012047619047619	0.896235714285714	normal	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164528	secundaria	random_forest	Seo	LC_S31	normal	0.013581746031746	0.896235714285714	normal	FALSE	S	2B	male	smoker	II-IV	alguna vez
+ERR164532	secundaria	random_forest	Seo	LC_S35	normal	0.0137047619047619	0.896235714285714	normal	FALSE	S	4	male	smoker	II-IV	alguna vez
+ERR164515	secundaria	random_forest	Seo	LC_S18	normal	0.0150365079365079	0.896235714285714	normal	FALSE	S	3A	male	smoker	II-IV	alguna vez
+ERR164474	secundaria	random_forest	Seo	LC_C2	normal	0.0197047619047619	0.896235714285714	normal	FALSE	C	2B	male	current smoker	II-IV	alguna vez
+ERR164527	secundaria	random_forest	Seo	LC_S30	normal	0.0197230158730159	0.896235714285714	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164518	secundaria	random_forest	Seo	LC_S21	normal	0.0220087301587302	0.896235714285714	normal	FALSE	S	1A	male	current smoker	I	alguna vez
+ERR164506	secundaria	random_forest	Seo	LC_S8	normal	0.0288015873015873	0.896235714285714	normal	FALSE	S	1A	female	never smoker	I	nunca
+ERR164540	secundaria	random_forest	Seo	LC_S43	normal	0.0414	0.896235714285714	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164526	secundaria	random_forest	Seo	LC_S29	normal	0.0670531746031746	0.896235714285714	normal	FALSE	S	3A	male	current smoker	II-IV	alguna vez
+ERR164507	secundaria	random_forest	Seo	LC_S9	normal	0.0752603174603175	0.896235714285714	normal	FALSE	S	2B	male	smoker	II-IV	alguna vez
+ERR164498	secundaria	random_forest	Seo	LC_C35	normal	0.122353968253968	0.896235714285714	normal	FALSE	C	2A	male	current smoker	II-IV	alguna vez
+ERR164534	secundaria	random_forest	Seo	LC_S37	normal	0.184980158730159	0.896235714285714	normal	FALSE	S	2B	male	smoker	II-IV	alguna vez
+ERR164538	secundaria	random_forest	Seo	LC_S41	normal	0.19962380952381	0.896235714285714	normal	FALSE	S	3A	female	smoker	II-IV	alguna vez
+ERR164509	secundaria	random_forest	Seo	LC_S11	normal	0.335565873015873	0.896235714285714	normal	FALSE	S	1B	male	smoker	I	alguna vez
+ERR164535	secundaria	random_forest	Seo	LC_S38	normal	0.358053174603175	0.896235714285714	normal	FALSE	S	3A	male	current smoker	II-IV	alguna vez
+ERR164530	secundaria	random_forest	Seo	LC_S33	normal	0.432894444444444	0.896235714285714	normal	FALSE	S	1A	female	never smoker	I	nunca
+ERR164477	secundaria	random_forest	Seo	LC_C7	normal	0.469163492063492	0.896235714285714	normal	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164511	secundaria	random_forest	Seo	LC_S14	normal	0.502931746031746	0.896235714285714	normal	FALSE	S	1B	male	smoker	I	alguna vez
+ERR164533	secundaria	random_forest	Seo	LC_S36	normal	0.644633333333334	0.896235714285714	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164523	secundaria	random_forest	Seo	LC_S26	normal	0.756548412698413	0.896235714285714	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164615	secundaria	ridge	Seo	LC_S33	tumor	0.0431301145585766	0.788930396663082	normal	TRUE	S	1A	female	never smoker	I	nunca
+ERR164634	secundaria	ridge	Seo	LC_S52	tumor	0.271831038985984	0.788930396663082	normal	TRUE	S	1A	female	smoker	I	alguna vez
+ERR164588	secundaria	ridge	Seo	LC_S8	tumor	0.348020944851087	0.788930396663082	normal	TRUE	S	1A	female	never smoker	I	nunca
+ERR164629	secundaria	ridge	Seo	LC_S47	tumor	0.359769522310561	0.788930396663082	normal	TRUE	S	3B	female	never smoker	II-IV	nunca
+ERR164580	secundaria	ridge	Seo	LC_C31	tumor	0.36714776989009	0.788930396663082	normal	TRUE	C	1A	female	never smoker	I	nunca
+ERR164604	secundaria	ridge	Seo	LC_S22	tumor	0.464373112975932	0.788930396663082	normal	TRUE	S	1B	female	never smoker	I	nunca
+ERR164554	secundaria	ridge	Seo	LC_C5	tumor	0.531503060740086	0.788930396663082	normal	TRUE	C	3A	male		II-IV	
+ERR164612	secundaria	ridge	Seo	LC_S30	tumor	0.57376717653268	0.788930396663082	normal	TRUE	S	1B	female	never smoker	I	nunca
+ERR164552	secundaria	ridge	Seo	LC_C3	tumor	0.614113494220672	0.788930396663082	normal	TRUE	C	1A	female	never smoker	I	nunca
+ERR164600	secundaria	ridge	Seo	LC_S18	tumor	0.620158950738441	0.788930396663082	normal	TRUE	S	3A	male	smoker	II-IV	alguna vez
+ERR164586	secundaria	ridge	Seo	LC_S6	tumor	0.620475402868451	0.788930396663082	normal	TRUE	S	1A	male	smoker	I	alguna vez
+ERR164626	secundaria	ridge	Seo	LC_S44	tumor	0.660076077139178	0.788930396663082	normal	TRUE	S	1A	female	never smoker	I	nunca
+ERR164579	secundaria	ridge	Seo	LC_C30	tumor	0.692046323269515	0.788930396663082	normal	TRUE	C	1A	female	never smoker	I	nunca
+ERR164632	secundaria	ridge	Seo	LC_S50	tumor	0.734238778220184	0.788930396663082	normal	TRUE	S	1B	female	never smoker	I	nunca
+ERR164593	secundaria	ridge	Seo	LC_S13	tumor	0.752496924591994	0.788930396663082	normal	TRUE	S	1B	male	smoker	I	alguna vez
+ERR164573	secundaria	ridge	Seo	LC_C24	tumor	0.761470321187276	0.788930396663082	normal	TRUE	C	1A	female	never smoker	I	nunca
+ERR164596	secundaria	ridge	Seo	LC_S16	tumor	0.814003539775272	0.788930396663082	tumor	FALSE	S	1A	female	never smoker	I	nunca
+ERR164551	secundaria	ridge	Seo	LC_C2	tumor	0.814245510803579	0.788930396663082	tumor	FALSE	C	2B	male	current smoker	II-IV	alguna vez
+ERR164565	secundaria	ridge	Seo	LC_C16	tumor	0.828530930524959	0.788930396663082	tumor	FALSE	C	1A	female	never smoker	I	nunca
+ERR164566	secundaria	ridge	Seo	LC_C17	tumor	0.840820792294514	0.788930396663082	tumor	FALSE	C	1A	female	never smoker	I	nunca
+ERR164594	secundaria	ridge	Seo	LC_S14	tumor	0.878377626540523	0.788930396663082	tumor	FALSE	S	1B	male	smoker	I	alguna vez
+ERR164560	secundaria	ridge	Seo	LC_C11	tumor	0.883061099629731	0.788930396663082	tumor	FALSE	C	1A	female	never smoker	I	nunca
+ERR164568	secundaria	ridge	Seo	LC_C19	tumor	0.885451116588966	0.788930396663082	tumor	FALSE	C	4	female	never smoker	II-IV	nunca
+ERR164574	secundaria	ridge	Seo	LC_C25	tumor	0.886922962290878	0.788930396663082	tumor	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164561	secundaria	ridge	Seo	LC_C12	tumor	0.908426785625095	0.788930396663082	tumor	FALSE	C	1B	male		I	
+ERR164595	secundaria	ridge	Seo	LC_S15	tumor	0.91827796018761	0.788930396663082	tumor	FALSE	S	1B	male	current smoker	I	alguna vez
+ERR164578	secundaria	ridge	Seo	LC_C29	tumor	0.922455327722647	0.788930396663082	tumor	FALSE	C	4	female	never smoker	II-IV	nunca
+ERR164614	secundaria	ridge	Seo	LC_S32	tumor	0.928956500195852	0.788930396663082	tumor	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164608	secundaria	ridge	Seo	LC_S26	tumor	0.934222615181966	0.788930396663082	tumor	FALSE	S	1B	female	never smoker	I	nunca
+ERR164577	secundaria	ridge	Seo	LC_C28	tumor	0.935653899692258	0.788930396663082	tumor	FALSE	C		female	never smoker		nunca
+ERR164630	secundaria	ridge	Seo	LC_S48	tumor	0.937858785417852	0.788930396663082	tumor	FALSE	S	1B	female	never smoker	I	nunca
+ERR164618	secundaria	ridge	Seo	LC_S36	tumor	0.941993074976062	0.788930396663082	tumor	FALSE	S	1B	female	never smoker	I	nunca
+ERR164563	secundaria	ridge	Seo	LC_C14	tumor	0.943522253639776	0.788930396663082	tumor	FALSE	C	3A	female	current smoker	II-IV	alguna vez
+ERR164625	secundaria	ridge	Seo	LC_S43	tumor	0.943572294179691	0.788930396663082	tumor	FALSE	S	1B	female	never smoker	I	nunca
+ERR164616	secundaria	ridge	Seo	LC_S34	tumor	0.946685564562388	0.788930396663082	tumor	FALSE	S	1B	female	never smoker	I	nunca
+ERR164619	secundaria	ridge	Seo	LC_S37	tumor	0.949764090157198	0.788930396663082	tumor	FALSE	S	2B	male	smoker	II-IV	alguna vez
+ERR164609	secundaria	ridge	Seo	LC_S27	tumor	0.959540381726667	0.788930396663082	tumor	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164631	secundaria	ridge	Seo	LC_S49	tumor	0.960066775777902	0.788930396663082	tumor	FALSE	S	1A	female	never smoker	I	nunca
+ERR164556	secundaria	ridge	Seo	LC_C7	tumor	0.962346717431151	0.788930396663082	tumor	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164601	secundaria	ridge	Seo	LC_S19	tumor	0.96431167126261	0.788930396663082	tumor	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164606	secundaria	ridge	Seo	LC_S24	tumor	0.965882987183428	0.788930396663082	tumor	FALSE	S	2A	female	never smoker	II-IV	nunca
+ERR164603	secundaria	ridge	Seo	LC_S21	tumor	0.966794682634895	0.788930396663082	tumor	FALSE	S	1A	male	current smoker	I	alguna vez
+ERR164583	secundaria	ridge	Seo	LC_C34	tumor	0.968204188063922	0.788930396663082	tumor	FALSE	C	1B	male	smoker	I	alguna vez
+ERR164605	secundaria	ridge	Seo	LC_S23	tumor	0.968819080855202	0.788930396663082	tumor	FALSE	S	1B	female	never smoker	I	nunca
+ERR164569	secundaria	ridge	Seo	LC_C20	tumor	0.969502167039938	0.788930396663082	tumor	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164610	secundaria	ridge	Seo	LC_S28	tumor	0.973223903341863	0.788930396663082	tumor	FALSE	S	1B	male	never smoker	I	nunca
+ERR164602	secundaria	ridge	Seo	LC_S20	tumor	0.975439897125316	0.788930396663082	tumor	FALSE	S	1B	male	smoker	I	alguna vez
+ERR164607	secundaria	ridge	Seo	LC_S25	tumor	0.976871737110413	0.788930396663082	tumor	FALSE	S	3A	male	smoker	II-IV	alguna vez
+ERR164584	secundaria	ridge	Seo	LC_C35	tumor	0.977260669008235	0.788930396663082	tumor	FALSE	C	2A	male	current smoker	II-IV	alguna vez
+ERR164627	secundaria	ridge	Seo	LC_S45	tumor	0.980403746190122	0.788930396663082	tumor	FALSE	S	1A	male	never smoker	I	nunca
+ERR164623	secundaria	ridge	Seo	LC_S41	tumor	0.982166006378269	0.788930396663082	tumor	FALSE	S	3A	female	smoker	II-IV	alguna vez
+ERR164571	secundaria	ridge	Seo	LC_C22	tumor	0.983731924235178	0.788930396663082	tumor	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164550	secundaria	ridge	Seo	LC_C1	tumor	0.983917295622802	0.788930396663082	tumor	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164582	secundaria	ridge	Seo	LC_C33	tumor	0.983934184882848	0.788930396663082	tumor	FALSE	C		male			
+ERR164617	secundaria	ridge	Seo	LC_S35	tumor	0.984382307566268	0.788930396663082	tumor	FALSE	S	4	male	smoker	II-IV	alguna vez
+ERR164570	secundaria	ridge	Seo	LC_C21	tumor	0.984600512066325	0.788930396663082	tumor	FALSE	C	1B	male	smoker	I	alguna vez
+ERR164558	secundaria	ridge	Seo	LC_C9	tumor	0.985003816425857	0.788930396663082	tumor	FALSE	C	1B	male	smoker	I	alguna vez
+ERR164624	secundaria	ridge	Seo	LC_S42	tumor	0.986694532230489	0.788930396663082	tumor	FALSE	S	3B	female	never smoker	II-IV	nunca
+ERR164559	secundaria	ridge	Seo	LC_C10	tumor	0.986973846352275	0.788930396663082	tumor	FALSE	C	2A	female	never smoker	II-IV	nunca
+ERR164611	secundaria	ridge	Seo	LC_S29	tumor	0.988538138057358	0.788930396663082	tumor	FALSE	S	3A	male	current smoker	II-IV	alguna vez
+ERR164590	secundaria	ridge	Seo	LC_S10	tumor	0.989353715150201	0.788930396663082	tumor	FALSE	S	4	male	smoker	II-IV	alguna vez
+ERR164598	secundaria	ridge	Seo	LC_S17	tumor	0.989972780762839	0.788930396663082	tumor	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164589	secundaria	ridge	Seo	LC_S9	tumor	0.990754627297976	0.788930396663082	tumor	FALSE	S	2B	male	smoker	II-IV	alguna vez
+ERR164628	secundaria	ridge	Seo	LC_S46	tumor	0.991384159635118	0.788930396663082	tumor	FALSE	S	1B	male	never smoker	I	nunca
+ERR164585	secundaria	ridge	Seo	LC_C36	tumor	0.991743849866418	0.788930396663082	tumor	FALSE	C	1A	female	never smoker	I	nunca
+ERR164633	secundaria	ridge	Seo	LC_S51	tumor	0.993536550911735	0.788930396663082	tumor	FALSE	S	2A	male	current smoker	II-IV	alguna vez
+ERR164622	secundaria	ridge	Seo	LC_S40	tumor	0.994328846138836	0.788930396663082	tumor	FALSE	S	2B	male	current smoker	II-IV	alguna vez
+ERR164613	secundaria	ridge	Seo	LC_S31	tumor	0.994667160215069	0.788930396663082	tumor	FALSE	S	2B	male	smoker	II-IV	alguna vez
+ERR164567	secundaria	ridge	Seo	LC_C18	tumor	0.996287361672385	0.788930396663082	tumor	FALSE	C	1B	female	smoker	I	alguna vez
+ERR164620	secundaria	ridge	Seo	LC_S38	tumor	0.996415260343087	0.788930396663082	tumor	FALSE	S	3A	male	current smoker	II-IV	alguna vez
+ERR164591	secundaria	ridge	Seo	LC_S11	tumor	0.997673045779497	0.788930396663082	tumor	FALSE	S	1B	male	smoker	I	alguna vez
+ERR164505	secundaria	ridge	Seo	LC_S6	normal	0.013673927561277	0.788930396663082	normal	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164513	secundaria	ridge	Seo	LC_S16	normal	0.0172550118222637	0.788930396663082	normal	FALSE	S	1A	female	never smoker	I	nunca
+ERR164484	secundaria	ridge	Seo	LC_C17	normal	0.021523766719487	0.788930396663082	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164490	secundaria	ridge	Seo	LC_C24	normal	0.0218544741830673	0.788930396663082	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164480	secundaria	ridge	Seo	LC_C11	normal	0.0229753258786988	0.788930396663082	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164495	secundaria	ridge	Seo	LC_C31	normal	0.0250702309677647	0.788930396663082	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164517	secundaria	ridge	Seo	LC_S20	normal	0.0282186478263868	0.788930396663082	normal	FALSE	S	1B	male	smoker	I	alguna vez
+ERR164546	secundaria	ridge	Seo	LC_S49	normal	0.0284849497334448	0.788930396663082	normal	FALSE	S	1A	female	never smoker	I	nunca
+ERR164531	secundaria	ridge	Seo	LC_S34	normal	0.0292607509799898	0.788930396663082	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164532	secundaria	ridge	Seo	LC_S35	normal	0.029595526082718	0.788930396663082	normal	FALSE	S	4	male	smoker	II-IV	alguna vez
+ERR164514	secundaria	ridge	Seo	LC_S17	normal	0.0310867994548248	0.788930396663082	normal	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164475	secundaria	ridge	Seo	LC_C3	normal	0.0320543621362995	0.788930396663082	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164488	secundaria	ridge	Seo	LC_C21	normal	0.0339872892581742	0.788930396663082	normal	FALSE	C	1B	male	smoker	I	alguna vez
+ERR164522	secundaria	ridge	Seo	LC_S25	normal	0.0348023212326918	0.788930396663082	normal	FALSE	S	3A	male	smoker	II-IV	alguna vez
+ERR164527	secundaria	ridge	Seo	LC_S30	normal	0.035216684564827	0.788930396663082	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164483	secundaria	ridge	Seo	LC_C16	normal	0.0382347737987703	0.788930396663082	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164489	secundaria	ridge	Seo	LC_C22	normal	0.0402390854618953	0.788930396663082	normal	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164481	secundaria	ridge	Seo	LC_C12	normal	0.0456884340902255	0.788930396663082	normal	FALSE	C	1B	male		I	
+ERR164549	secundaria	ridge	Seo	LC_S52	normal	0.0460525235868348	0.788930396663082	normal	FALSE	S	1A	female	smoker	I	alguna vez
+ERR164541	secundaria	ridge	Seo	LC_S44	normal	0.0463215699617098	0.788930396663082	normal	FALSE	S	1A	female	never smoker	I	nunca
+ERR164545	secundaria	ridge	Seo	LC_S48	normal	0.0464055431694478	0.788930396663082	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164494	secundaria	ridge	Seo	LC_C30	normal	0.0469969219969752	0.788930396663082	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164544	secundaria	ridge	Seo	LC_S47	normal	0.0481089268198187	0.788930396663082	normal	FALSE	S	3B	female	never smoker	II-IV	nunca
+ERR164512	secundaria	ridge	Seo	LC_S15	normal	0.0494866479923082	0.788930396663082	normal	FALSE	S	1B	male	current smoker	I	alguna vez
+ERR164499	secundaria	ridge	Seo	LC_C36	normal	0.0511727068873846	0.788930396663082	normal	FALSE	C	1A	female	never smoker	I	nunca
+ERR164496	secundaria	ridge	Seo	LC_C33	normal	0.0530301820155292	0.788930396663082	normal	FALSE	C		male			
+ERR164486	secundaria	ridge	Seo	LC_C19	normal	0.054746378681605	0.788930396663082	normal	FALSE	C	4	female	never smoker	II-IV	nunca
+ERR164485	secundaria	ridge	Seo	LC_C18	normal	0.0557995415494707	0.788930396663082	normal	FALSE	C	1B	female	smoker	I	alguna vez
+ERR164519	secundaria	ridge	Seo	LC_S22	normal	0.0575336888298168	0.788930396663082	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164548	secundaria	ridge	Seo	LC_S51	normal	0.0586591982162653	0.788930396663082	normal	FALSE	S	2A	male	current smoker	II-IV	alguna vez
+ERR164492	secundaria	ridge	Seo	LC_C28	normal	0.058934961671389	0.788930396663082	normal	FALSE	C		female	never smoker		nunca
+ERR164491	secundaria	ridge	Seo	LC_C25	normal	0.0625980356115547	0.788930396663082	normal	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164487	secundaria	ridge	Seo	LC_C20	normal	0.0635145767506695	0.788930396663082	normal	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164510	secundaria	ridge	Seo	LC_S13	normal	0.0689023321748141	0.788930396663082	normal	FALSE	S	1B	male	smoker	I	alguna vez
+ERR164473	secundaria	ridge	Seo	LC_C1	normal	0.0699425225908055	0.788930396663082	normal	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164537	secundaria	ridge	Seo	LC_S40	normal	0.0703921677876255	0.788930396663082	normal	FALSE	S	2B	male	current smoker	II-IV	alguna vez
+ERR164529	secundaria	ridge	Seo	LC_S32	normal	0.0707660900013431	0.788930396663082	normal	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164479	secundaria	ridge	Seo	LC_C10	normal	0.073992748154965	0.788930396663082	normal	FALSE	C	2A	female	never smoker	II-IV	nunca
+ERR164520	secundaria	ridge	Seo	LC_S23	normal	0.0750508081523434	0.788930396663082	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164543	secundaria	ridge	Seo	LC_S46	normal	0.0764777184051293	0.788930396663082	normal	FALSE	S	1B	male	never smoker	I	nunca
+ERR164525	secundaria	ridge	Seo	LC_S28	normal	0.0799754365233432	0.788930396663082	normal	FALSE	S	1B	male	never smoker	I	nunca
+ERR164493	secundaria	ridge	Seo	LC_C29	normal	0.0850512228225251	0.788930396663082	normal	FALSE	C	4	female	never smoker	II-IV	nunca
+ERR164516	secundaria	ridge	Seo	LC_S19	normal	0.0868616050747329	0.788930396663082	normal	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164540	secundaria	ridge	Seo	LC_S43	normal	0.0881710929704423	0.788930396663082	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164542	secundaria	ridge	Seo	LC_S45	normal	0.0894298158134252	0.788930396663082	normal	FALSE	S	1A	male	never smoker	I	nunca
+ERR164508	secundaria	ridge	Seo	LC_S10	normal	0.0898386417940071	0.788930396663082	normal	FALSE	S	4	male	smoker	II-IV	alguna vez
+ERR164476	secundaria	ridge	Seo	LC_C5	normal	0.0906206781195642	0.788930396663082	normal	FALSE	C	3A	male		II-IV	
+ERR164515	secundaria	ridge	Seo	LC_S18	normal	0.0911284843767896	0.788930396663082	normal	FALSE	S	3A	male	smoker	II-IV	alguna vez
+ERR164474	secundaria	ridge	Seo	LC_C2	normal	0.0948892745857212	0.788930396663082	normal	FALSE	C	2B	male	current smoker	II-IV	alguna vez
+ERR164539	secundaria	ridge	Seo	LC_S42	normal	0.0968917415672352	0.788930396663082	normal	FALSE	S	3B	female	never smoker	II-IV	nunca
+ERR164528	secundaria	ridge	Seo	LC_S31	normal	0.0973196937073527	0.788930396663082	normal	FALSE	S	2B	male	smoker	II-IV	alguna vez
+ERR164482	secundaria	ridge	Seo	LC_C14	normal	0.100792864079387	0.788930396663082	normal	FALSE	C	3A	female	current smoker	II-IV	alguna vez
+ERR164521	secundaria	ridge	Seo	LC_S24	normal	0.104030637579906	0.788930396663082	normal	FALSE	S	2A	female	never smoker	II-IV	nunca
+ERR164518	secundaria	ridge	Seo	LC_S21	normal	0.108439711828172	0.788930396663082	normal	FALSE	S	1A	male	current smoker	I	alguna vez
+ERR164524	secundaria	ridge	Seo	LC_S27	normal	0.111263920011816	0.788930396663082	normal	FALSE	S	1A	male	smoker	I	alguna vez
+ERR164478	secundaria	ridge	Seo	LC_C9	normal	0.116063709353458	0.788930396663082	normal	FALSE	C	1B	male	smoker	I	alguna vez
+ERR164507	secundaria	ridge	Seo	LC_S9	normal	0.148887571543974	0.788930396663082	normal	FALSE	S	2B	male	smoker	II-IV	alguna vez
+ERR164497	secundaria	ridge	Seo	LC_C34	normal	0.16690890609903	0.788930396663082	normal	FALSE	C	1B	male	smoker	I	alguna vez
+ERR164506	secundaria	ridge	Seo	LC_S8	normal	0.1689316461113	0.788930396663082	normal	FALSE	S	1A	female	never smoker	I	nunca
+ERR164547	secundaria	ridge	Seo	LC_S50	normal	0.173637192570377	0.788930396663082	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164526	secundaria	ridge	Seo	LC_S29	normal	0.183909876349236	0.788930396663082	normal	FALSE	S	3A	male	current smoker	II-IV	alguna vez
+ERR164534	secundaria	ridge	Seo	LC_S37	normal	0.190328880524477	0.788930396663082	normal	FALSE	S	2B	male	smoker	II-IV	alguna vez
+ERR164535	secundaria	ridge	Seo	LC_S38	normal	0.259144491034428	0.788930396663082	normal	FALSE	S	3A	male	current smoker	II-IV	alguna vez
+ERR164498	secundaria	ridge	Seo	LC_C35	normal	0.274801892946461	0.788930396663082	normal	FALSE	C	2A	male	current smoker	II-IV	alguna vez
+ERR164477	secundaria	ridge	Seo	LC_C7	normal	0.305317935982718	0.788930396663082	normal	FALSE	C	1A	male	smoker	I	alguna vez
+ERR164511	secundaria	ridge	Seo	LC_S14	normal	0.329355460182351	0.788930396663082	normal	FALSE	S	1B	male	smoker	I	alguna vez
+ERR164509	secundaria	ridge	Seo	LC_S11	normal	0.346928113437488	0.788930396663082	normal	FALSE	S	1B	male	smoker	I	alguna vez
+ERR164538	secundaria	ridge	Seo	LC_S41	normal	0.356840545907563	0.788930396663082	normal	FALSE	S	3A	female	smoker	II-IV	alguna vez
+ERR164530	secundaria	ridge	Seo	LC_S33	normal	0.360890598664451	0.788930396663082	normal	FALSE	S	1A	female	never smoker	I	nunca
+ERR164533	secundaria	ridge	Seo	LC_S36	normal	0.62678344618907	0.788930396663082	normal	FALSE	S	1B	female	never smoker	I	nunca
+ERR164523	secundaria	ridge	Seo	LC_S26	normal	0.627922326241886	0.788930396663082	normal	FALSE	S	1B	female	never smoker	I	nunca

@@ -1,0 +1,85 @@
+cohorte	variable	valor	pacientes	medida	valor_medio	de
+TCGA-LUAD	tabaquismo	alguna vez	39	d_ENSG00000183010.17	3.255	0.9163
+TCGA-LUAD	tabaquismo	alguna vez	39	d_ENSG00000204305.14	-6.4553	2.2442
+TCGA-LUAD	tabaquismo	alguna vez	39	d_ENSG00000131477.11	-2.6676	0.8498
+TCGA-LUAD	tabaquismo	alguna vez	39	d_ENSG00000180440.4	-3.7199	1.0884
+TCGA-LUAD	tabaquismo	alguna vez	39	d_ENSG00000022267.19	-3.4757	1.1255
+TCGA-LUAD	tabaquismo	alguna vez	39	separacion_puntaje_principal	7.1472	1.5127
+TCGA-LUAD	tabaquismo	alguna vez	39	separacion_puntaje_secundaria	7.1472	1.5127
+TCGA-LUAD	tabaquismo	nunca	7	d_ENSG00000183010.17	2.8017	0.8172
+TCGA-LUAD	tabaquismo	nunca	7	d_ENSG00000204305.14	-7.1447	2.0255
+TCGA-LUAD	tabaquismo	nunca	7	d_ENSG00000131477.11	-2.9843	0.3972
+TCGA-LUAD	tabaquismo	nunca	7	d_ENSG00000180440.4	-3.9947	0.7659
+TCGA-LUAD	tabaquismo	nunca	7	d_ENSG00000022267.19	-3.5487	0.4057
+TCGA-LUAD	tabaquismo	nunca	7	separacion_puntaje_principal	7.4006	0.907
+TCGA-LUAD	tabaquismo	nunca	7	separacion_puntaje_secundaria	7.4006	0.907
+TCGA-LUAD	sexo	female	33	d_ENSG00000183010.17	3.1813	0.8229
+TCGA-LUAD	sexo	female	33	d_ENSG00000204305.14	-6.4129	2.1733
+TCGA-LUAD	sexo	female	33	d_ENSG00000131477.11	-2.764	0.7771
+TCGA-LUAD	sexo	female	33	d_ENSG00000180440.4	-3.9613	0.9073
+TCGA-LUAD	sexo	female	33	d_ENSG00000022267.19	-3.4995	1.1111
+TCGA-LUAD	sexo	female	33	separacion_puntaje_principal	7.2615	1.4237
+TCGA-LUAD	sexo	female	33	separacion_puntaje_secundaria	7.2615	1.4237
+TCGA-LUAD	sexo	male	18	d_ENSG00000183010.17	3.4609	1.1427
+TCGA-LUAD	sexo	male	18	d_ENSG00000204305.14	-7.0688	2.1396
+TCGA-LUAD	sexo	male	18	d_ENSG00000131477.11	-2.6418	0.8011
+TCGA-LUAD	sexo	male	18	d_ENSG00000180440.4	-3.5576	1.1928
+TCGA-LUAD	sexo	male	18	d_ENSG00000022267.19	-3.6629	0.8626
+TCGA-LUAD	sexo	male	18	separacion_puntaje_principal	7.3701	1.4255
+TCGA-LUAD	sexo	male	18	separacion_puntaje_secundaria	7.3701	1.4255
+CPTAC-3	tabaquismo	nunca	80	d_ENSG00000183010.17	3.2106	0.9455
+CPTAC-3	tabaquismo	nunca	80	d_ENSG00000204305.14	-4.8994	1.4751
+CPTAC-3	tabaquismo	nunca	80	d_ENSG00000131477.11	-2.6832	0.6957
+CPTAC-3	tabaquismo	nunca	80	d_ENSG00000180440.4	-3.1359	0.8015
+CPTAC-3	tabaquismo	nunca	80	d_ENSG00000022267.19	-3.8085	0.9487
+CPTAC-3	tabaquismo	nunca	80	separacion_puntaje_principal	6.6374	1.2714
+CPTAC-3	tabaquismo	nunca	80	separacion_puntaje_secundaria	6.6374	1.2714
+CPTAC-3	tabaquismo	alguna vez	128	d_ENSG00000183010.17	3.1518	0.958
+CPTAC-3	tabaquismo	alguna vez	128	d_ENSG00000204305.14	-4.6883	1.3802
+CPTAC-3	tabaquismo	alguna vez	128	d_ENSG00000131477.11	-2.4147	0.6598
+CPTAC-3	tabaquismo	alguna vez	128	d_ENSG00000180440.4	-3.0758	0.7636
+CPTAC-3	tabaquismo	alguna vez	128	d_ENSG00000022267.19	-3.454	1.1359
+CPTAC-3	tabaquismo	alguna vez	128	separacion_puntaje_principal	6.2764	1.3261
+CPTAC-3	tabaquismo	alguna vez	128	separacion_puntaje_secundaria	6.2764	1.3261
+CPTAC-3	sexo	female	82	d_ENSG00000183010.17	3.0073	0.9356
+CPTAC-3	sexo	female	82	d_ENSG00000204305.14	-4.7844	1.48
+CPTAC-3	sexo	female	82	d_ENSG00000131477.11	-2.5441	0.7051
+CPTAC-3	sexo	female	82	d_ENSG00000180440.4	-3.188	0.7771
+CPTAC-3	sexo	female	82	d_ENSG00000022267.19	-3.5455	1.2269
+CPTAC-3	sexo	female	82	separacion_puntaje_principal	6.3762	1.372
+CPTAC-3	sexo	female	82	separacion_puntaje_secundaria	6.3762	1.372
+CPTAC-3	sexo	male	133	d_ENSG00000183010.17	3.269	0.9562
+CPTAC-3	sexo	male	133	d_ENSG00000204305.14	-4.7683	1.4207
+CPTAC-3	sexo	male	133	d_ENSG00000131477.11	-2.4887	0.6876
+CPTAC-3	sexo	male	133	d_ENSG00000180440.4	-3.0573	0.7754
+CPTAC-3	sexo	male	133	d_ENSG00000022267.19	-3.6244	1.0392
+CPTAC-3	sexo	male	133	separacion_puntaje_principal	6.4382	1.3213
+CPTAC-3	sexo	male	133	separacion_puntaje_secundaria	6.4382	1.3213
+Seo	tabaquismo	alguna vez	36	d_ENSG00000183010.17	2.4686	0.9249
+Seo	tabaquismo	alguna vez	36	d_ENSG00000204305.14	-4.4944	1.7458
+Seo	tabaquismo	alguna vez	36	d_ENSG00000131477.11	-2.1225	0.9907
+Seo	tabaquismo	alguna vez	36	d_ENSG00000180440.4	-3.0437	1.0401
+Seo	tabaquismo	alguna vez	36	d_ENSG00000022267.19	-3.4634	1.3954
+Seo	tabaquismo	alguna vez	36	separacion_puntaje_principal	5.7507	1.6217
+Seo	tabaquismo	alguna vez	36	separacion_puntaje_secundaria	5.7507	1.6217
+Seo	tabaquismo	nunca	32	d_ENSG00000183010.17	1.7715	1.1555
+Seo	tabaquismo	nunca	32	d_ENSG00000204305.14	-3.377	1.9881
+Seo	tabaquismo	nunca	32	d_ENSG00000131477.11	-1.7665	1.2538
+Seo	tabaquismo	nunca	32	d_ENSG00000180440.4	-2.9904	1.3045
+Seo	tabaquismo	nunca	32	d_ENSG00000022267.19	-2.3329	1.3713
+Seo	tabaquismo	nunca	32	separacion_puntaje_principal	4.573	2.1207
+Seo	tabaquismo	nunca	32	separacion_puntaje_secundaria	4.573	2.1207
+Seo	sexo	male	38	d_ENSG00000183010.17	2.4429	0.9139
+Seo	sexo	male	38	d_ENSG00000204305.14	-4.5233	1.721
+Seo	sexo	male	38	d_ENSG00000131477.11	-2.2135	0.949
+Seo	sexo	male	38	d_ENSG00000180440.4	-3.1421	0.9944
+Seo	sexo	male	38	d_ENSG00000022267.19	-3.4285	1.3698
+Seo	sexo	male	38	separacion_puntaje_principal	5.8217	1.5101
+Seo	sexo	male	38	separacion_puntaje_secundaria	5.8217	1.5101
+Seo	sexo	female	33	d_ENSG00000183010.17	1.8221	1.1801
+Seo	sexo	female	33	d_ENSG00000204305.14	-3.2785	1.9826
+Seo	sexo	female	33	d_ENSG00000131477.11	-1.6701	1.2326
+Seo	sexo	female	33	d_ENSG00000180440.4	-2.8522	1.3499
+Seo	sexo	female	33	d_ENSG00000022267.19	-2.2899	1.4064
+Seo	sexo	female	33	separacion_puntaje_principal	4.4514	2.1529
+Seo	sexo	female	33	separacion_puntaje_secundaria	4.4514	2.1529

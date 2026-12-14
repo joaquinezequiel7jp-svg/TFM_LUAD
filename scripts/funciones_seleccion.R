@@ -35,6 +35,14 @@
 # 08/12, 20:50 (H1, aprobada por el usuario a las 20:43): filtro_S = de_pareada_alternativa(..., FILTRO_S = "limma_voom");
 #   aplicar_S lo usa en lugar de de_pareada; el método 3 se llama "estadistico" (ordenar_estadistico; ordenar_wald queda
 #   como el mismo cálculo con el nombre viejo). de_pareada (DESeq2) sigue para el orden del GSEA y la referencia en TCGA.
+# 2026-12-10, 11:20 (modo --rotacion, comparación aprobada a las 11:16): armonizar_clinica (correspondencia del 10/12,
+#   11:14), panel_rotacion (paso B con signo y completado de los dos G), umbral_sensibilidad, metricas_clasificacion,
+#   panel_secundario, jaccard_azar; al final del archivo.
+# 2026-12-09, 20:05 (modo --cohorte del script 7, estructura aprobada a las 19:56): funciones de A1 y A2 al final
+#   (grupos_por_paciente, auc_rangos, ajustar_ridge, elegir_n_1ee, jaccard). Detalles de implementación de Claude, sin aprobar:
+#   grupos de A1 = pacientes barajados con la semilla SEMILLA_SELECCION + 1000 + repetición y repartidos en orden (tamaños
+#   que difieren a lo sumo en 1); validación cruzada interna del ridge con 5 grupos por paciente (semilla fija); el error
+#   estándar de la regla es el del n con el AUC promedio máximo (de de los 50 AUC / raíz de 50).
 # =============================================================================
 suppressPackageStartupMessages(library(data.table))
 
@@ -42,6 +50,7 @@ SEMILLA_SELECCION <- 20261207L
 CPM_MIN <- 1; FRAC_MIN_EXPRESION <- 0.10
 LFC_UMBRAL <- 1; PADJ_MAX <- 0.01
 K_PISO <- 20L; K_TECHO <- 200L
+N_MIN <- 3L; N_MAX <- 50L; GRUPOS_A1 <- 5L; REPETICIONES_A1 <- 10L   # regla de n (07/12, 11:11)
 ALFA_ENET <- 0.5
 BORUTA_ARBOLES <- 5000L   # árboles por ronda de Boruta en S (variante B4, 07/12, 21:52)
 FILTRO_S <- "limma_voom"  # método del filtro que da G (H1, 08/12, 20:43)
@@ -274,3 +283,115 @@ marcar_interacciones <- function(d, clinica, fdr = FDR_INTERACCION, efecto_min =
   attr(res, "pares_usados") <- ncol(d)
   res[]
 }
+
+# ---- A1 y A2 (modo --cohorte del script 7; 2026-12-09) ----------------------------------------
+# Grupos por paciente para una repetición: los dos miembros del par quedan siempre en el mismo grupo.
+grupos_por_paciente <- function(pacientes, k = GRUPOS_A1, semilla) {
+  pac <- sort(unique(as.character(pacientes)))
+  if (length(pac) < k) stop("grupos_por_paciente: menos pacientes que grupos")
+  set.seed(semilla)
+  orden <- sample(pac)
+  setNames(rep_len(seq_len(k), length(orden)), orden)
+}
+
+# AUC por rangos (Mann-Whitney): probabilidad de que un tumor tenga un puntaje mayor que un normal (empates = 1/2).
+auc_rangos <- function(puntaje, clase) {
+  pos <- clase == "tumor"; n1 <- sum(pos); n0 <- sum(!pos)
+  if (n1 == 0 || n0 == 0) return(NA_real_)
+  r <- rank(puntaje)
+  (sum(r[pos]) - n1 * (n1 + 1) / 2) / (n1 * n0)
+}
+
+# Logística con ridge (alfa = 0), lambda.min por validación cruzada interna con grupos por paciente.
+ajustar_ridge <- function(x, clase, paciente, k_interno = 5L, semilla = SEMILLA_SELECCION) {
+  suppressPackageStartupMessages(library(glmnet))
+  g <- grupos_por_paciente(paciente, min(k_interno, uniqueN(paciente)), semilla)
+  y <- factor(clase, levels = c("normal", "tumor"))
+  cv.glmnet(as.matrix(x), y, family = "binomial", alpha = 0, foldid = unname(g[as.character(paciente)]),
+            type.measure = "deviance")
+}
+predecir_ridge <- function(fit, x) as.numeric(predict(fit, newx = as.matrix(x), s = "lambda.min", type = "response"))
+
+# Regla de un error estándar: el n más chico cuyo AUC promedio está a menos de un error estándar del máximo.
+# curva: data.table(n, media, ee); el ee que se usa es el del n con el promedio máximo (el primero, si hay empate).
+elegir_n_1ee <- function(curva) {
+  cu <- curva[order(n)]
+  i <- which.max(cu$media)
+  as.integer(cu[media >= cu$media[i] - cu$ee[i], min(n)])
+}
+
+jaccard <- function(a, b) { u <- length(union(a, b)); if (u == 0) NA_real_ else length(intersect(a, b)) / u }
+
+# ---- --rotacion (2026-12-10) ---------------------------------------------------------------------
+# Armonización de §13.2 con la correspondencia decidida el 10/12, 11:14 (valores crudos de contar_clinicas.R).
+# Un valor que no está en la tabla detiene (no se convierte en faltante sin avisar).
+TABAQUISMO_NUNCA <- c("Lifelong Non-Smoker", "never smoker")
+TABAQUISMO_ALGUNA <- c("Current Smoker", "Current Reformed Smoker for < or = 15 yrs", "Current Reformed Smoker for > 15 yrs",
+                       "Current Reformed Smoker, Duration Not Specified", "smoker", "current smoker")
+TABAQUISMO_FALTA <- c("Smoking history not documented", "Not Reported")
+ESTADIO_I <- c("Stage IA", "Stage IB", "Stage IA1", "Stage IA2", "Stage IA3", "1A", "1B")
+# 2026-12-13: "3B" agregado (aparece en Seo con los 71 pares; equivale a "Stage IIIB").
+ESTADIO_II_IV <- c("Stage II", "Stage IIA", "Stage IIB", "Stage IIIA", "Stage IIIB", "Stage IV", "2A", "2B", "3A", "3B", "4")
+ESTADIO_FALTA <- c("Not Reported")
+armonizar_clinica <- function(cl) {
+  cl <- as.data.table(copy(cl))
+  for (v in c("sexo", "tabaquismo", "estadio")) { x <- as.character(cl[[v]]); x[!is.na(x) & x == ""] <- NA; set(cl, j = v, value = x) }
+  raros <- list(sexo = setdiff(na.omit(cl$sexo), c("male", "female")),
+                tabaquismo = setdiff(na.omit(cl$tabaquismo), c(TABAQUISMO_NUNCA, TABAQUISMO_ALGUNA, TABAQUISMO_FALTA)),
+                estadio = setdiff(na.omit(cl$estadio), c(ESTADIO_I, ESTADIO_II_IV, ESTADIO_FALTA)))
+  raros <- raros[lengths(raros) > 0]
+  if (length(raros)) stop("armonizar_clinica: valores crudos sin correspondencia (agregarlos a la tabla del 10/12 antes de seguir): ",
+                          paste(sprintf("%s = %s", names(raros), vapply(raros, function(x) paste0("'", x, "'", collapse = ", "), "")), collapse = "; "))
+  cl[, tabaquismo := fifelse(tabaquismo %in% TABAQUISMO_NUNCA, "nunca", fifelse(tabaquismo %in% TABAQUISMO_ALGUNA, "alguna vez", NA_character_))]
+  cl[, estadio := fifelse(estadio %in% ESTADIO_I, "I", fifelse(estadio %in% ESTADIO_II_IV, "II-IV", NA_character_))]
+  cl[, edad := suppressWarnings(as.numeric(edad))]
+  cl[]
+}
+
+# Paso B (07/12, 11:12; agregados del 09/12): intersección de los dos paneles sin los genes de signo de log2FC opuesto;
+# si quedan menos que min(n1, n2), se completa con genes de los dos G (mismo signo) por puesto promedio en las dos listas.
+# l1, l2: listas de A2 (gene, orden); p1, p2: paneles; lfc1, lfc2: log2FC con nombres = genes (de los dos G al menos).
+# Devuelve list(panel = data.table(gene, origen, puesto1, puesto2, puesto_promedio, lfc1, lfc2),
+#               signo_opuesto = genes sacados de la intersección, ranking = candidatos en orden (para el panel secundario)).
+panel_rotacion <- function(l1, l2, p1, p2, lfc1, lfc2) {
+  comun_G <- intersect(l1$gene, l2$gene)
+  t <- data.table(gene = comun_G, puesto1 = l1$orden[match(comun_G, l1$gene)], puesto2 = l2$orden[match(comun_G, l2$gene)],
+                  lfc1 = unname(lfc1[comun_G]), lfc2 = unname(lfc2[comun_G]))
+  if (anyNA(t$lfc1) || anyNA(t$lfc2)) stop("panel_rotacion: faltan log2FC de genes de los dos G")
+  t[, puesto_promedio := (puesto1 + puesto2) / 2][, mismo_signo := sign(lfc1) == sign(lfc2)]
+  inter <- intersect(p1, p2)
+  opuesto <- t[gene %in% inter & !mismo_signo, gene]
+  objetivo <- min(length(p1), length(p2))
+  ranking <- t[mismo_signo == TRUE][order(puesto_promedio, gene)]
+  pan <- ranking[gene %in% inter][, origen := "intersección"]
+  if (nrow(pan) < objetivo) {
+    extra <- ranking[!(gene %in% pan$gene)]
+    extra <- extra[seq_len(min(nrow(extra), objetivo - nrow(pan)))][, origen := "completado"]
+    pan <- rbind(pan, extra)
+  }
+  pan <- pan[order(puesto_promedio, gene), .(gene, origen, puesto1, puesto2, puesto_promedio, lfc1, lfc2)]
+  list(panel = pan, signo_opuesto = opuesto, ranking = ranking$gene)
+}
+
+# Panel secundario (§13.6, punto 3): los genes marcados del panel se reemplazan por los siguientes del ranking no marcados.
+panel_secundario <- function(panel, ranking, marcados) {
+  quedan <- setdiff(panel, marcados)
+  sig <- setdiff(ranking, c(panel, marcados))
+  c(quedan, head(sig, length(panel) - length(quedan)))
+}
+
+# Paso D (07/12, 11:19): el umbral más alto con sensibilidad >= sens_min (tumor si p >= umbral).
+umbral_sensibilidad <- function(p, clase, sens_min = 0.95) {
+  pt <- sort(p[clase == "tumor"], decreasing = TRUE)
+  if (!length(pt)) stop("umbral_sensibilidad: sin tumores")
+  pt[ceiling(sens_min * length(pt))]
+}
+metricas_clasificacion <- function(p, clase, umbral) {
+  y <- clase == "tumor"; pred <- p >= umbral
+  sens <- mean(pred[y]); esp <- mean(!pred[!y])
+  c(auc = auc_rangos(p, clase), sensibilidad = sens, especificidad = esp, accuracy_balanceada = (sens + esp) / 2,
+    brier = mean((p - y)^2))
+}
+# Jaccard esperado entre dos listas al azar de tamaños a y b sacadas de N genes (10/12, 11:06).
+jaccard_azar <- function(a, b, N) { e <- a * b / N; e / (a + b - e) }
+

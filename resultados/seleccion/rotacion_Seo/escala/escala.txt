@@ -1,0 +1,130 @@
+Escala de los genes del panel: rotación TCGA-LUAD + CPTAC-3 -> Seo (resultados/seleccion/rotacion_Seo/rotacion_Seo.rds), 2026-12-13 23:46
+Misma preparación que rotacion.R: VST blind = TRUE por cohorte, centrada con su promedio; modelos ridge del .rds (sin reajustar).
+
+C0. Control de la reconstrucción (probabilidades recalculadas contra R7) [tablas/C0_control.tsv]:
+ control                                                     resultado diferencia_maxima muestras
+ probabilidades de ridge recalculadas en la prueba contra R7 IGUALES   5.55e-16          284     
+
+E1. Por gen del panel y cohorte: medias de la VST centrada, d = diferencia pareada media (tumor - normal),
+    d relativa = d / promedio de d en las dos cohortes de entrenamiento, coeficiente del ridge [tablas/E1_genes.tsv]:
+ gene               cohorte   rol           pares media_tumor media_normal d_media d_de   d_ref   d_relativa coef_ridge_principal coef_ridge_secundaria
+ ENSG00000022267.19 TCGA-LUAD entrenamiento  51   -1.7786      1.7786      -3.5572 1.0244 -3.5757 0.9948     -0.3389603           -0.3389603           
+ ENSG00000022267.19 CPTAC-3   entrenamiento 215   -1.7971      1.7971      -3.5943 1.1124 -3.5757 1.0052     -0.3389603           -0.3389603           
+ ENSG00000022267.19 Seo       prueba         71   -1.4496      1.4496      -2.8993 1.4910 -3.5757 0.8108     -0.3389603           -0.3389603           
+ ENSG00000131477.11 TCGA-LUAD entrenamiento  51   -1.3604      1.3604      -2.7209 0.7798 -2.6154 1.0404     -0.5161518           -0.5161518           
+ ENSG00000131477.11 CPTAC-3   entrenamiento 215   -1.2549      1.2549      -2.5098 0.6932 -2.6154 0.9596     -0.5161518           -0.5161518           
+ ENSG00000131477.11 Seo       prueba         71   -0.9805      0.9805      -1.9610 1.1158 -2.6154 0.7498     -0.5161518           -0.5161518           
+ ENSG00000180440.4  TCGA-LUAD entrenamiento  51   -1.9094      1.9094      -3.8188 1.0240 -3.4630 1.1028     -0.4174825           -0.4174825           
+ ENSG00000180440.4  CPTAC-3   entrenamiento 215   -1.5536      1.5536      -3.1072 0.7769 -3.4630 0.8972     -0.4174825           -0.4174825           
+ ENSG00000180440.4  Seo       prueba         71   -1.5037      1.5037      -3.0074 1.1734 -3.4630 0.8684     -0.4174825           -0.4174825           
+ ENSG00000183010.17 TCGA-LUAD entrenamiento  51    1.6400     -1.6400       3.2800 0.9464  3.2246 1.0172      0.4670334            0.4670334           
+ ENSG00000183010.17 CPTAC-3   entrenamiento 215    1.5846     -1.5846       3.1692 0.9548  3.2246 0.9828      0.4670334            0.4670334           
+ ENSG00000183010.17 Seo       prueba         71    1.0772     -1.0772       2.1544 1.0841  3.2246 0.6681      0.4670334            0.4670334           
+ ENSG00000204305.14 TCGA-LUAD entrenamiento  51   -3.3222      3.3222      -6.6444 2.1632 -5.7094 1.1638     -0.2353118           -0.2353118           
+ ENSG00000204305.14 CPTAC-3   entrenamiento 215   -2.3872      2.3872      -4.7745 1.4402 -5.7094 0.8362     -0.2353118           -0.2353118           
+ ENSG00000204305.14 Seo       prueba         71   -1.9724      1.9724      -3.9448 1.9374 -5.7094 0.6909     -0.2353118           -0.2353118           
+
+E2. Puntaje lineal del ridge por cohorte y condición; separación = diferencia pareada media del puntaje
+    (en entrenamiento, dentro de muestra) [tablas/E2_puntaje.tsv]:
+ version    cohorte   rol           condicion muestras puntaje_min puntaje_p25 puntaje_mediana puntaje_p75 puntaje_max prob_mediana separacion_media separacion_de
+ principal  TCGA-LUAD entrenamiento tumor      51       0.5969      2.9525      3.8988          4.5902      5.7913     0.9801       7.2998           1.4110       
+ principal  TCGA-LUAD entrenamiento normal     51      -5.3963     -4.0795     -3.5900         -3.1182     -0.8590     0.0269       7.2998           1.4110       
+ principal  CPTAC-3   entrenamiento tumor     215      -0.4557      2.6239      3.4536          4.2498      6.0768     0.9693       6.4146           1.3380       
+ principal  CPTAC-3   entrenamiento normal    215      -4.6113     -3.6428     -3.2533         -2.7262      0.8848     0.0372       6.4146           1.3380       
+ principal  Seo       prueba        tumor      71      -3.0994      1.5265      2.9395          4.1143      6.0609     0.9498       5.1848           1.9488       
+ principal  Seo       prueba        normal     71      -4.2785     -3.0350     -2.5807         -2.1300      0.5233     0.0704       5.1848           1.9488       
+ secundaria TCGA-LUAD entrenamiento tumor      51       0.5969      2.9525      3.8988          4.5902      5.7913     0.9801       7.2998           1.4110       
+ secundaria TCGA-LUAD entrenamiento normal     51      -5.3963     -4.0795     -3.5900         -3.1182     -0.8590     0.0269       7.2998           1.4110       
+ secundaria CPTAC-3   entrenamiento tumor     215      -0.4557      2.6239      3.4536          4.2498      6.0768     0.9693       6.4146           1.3380       
+ secundaria CPTAC-3   entrenamiento normal    215      -4.6113     -3.6428     -3.2533         -2.7262      0.8848     0.0372       6.4146           1.3380       
+ secundaria Seo       prueba        tumor      71      -3.0994      1.5265      2.9395          4.1143      6.0609     0.9498       5.1848           1.9488       
+ secundaria Seo       prueba        normal     71      -4.2785     -3.0350     -2.5807         -2.1300      0.5233     0.0704       5.1848           1.9488       
+
+E3. d por gen y separación del puntaje por tabaquismo y sexo armonizados [tablas/E3_subgrupos.tsv]:
+ cohorte   variable   valor      pacientes medida                        valor_medio de    
+ TCGA-LUAD tabaquismo alguna vez  39       d_ENSG00000183010.17           3.2550     0.9163
+ TCGA-LUAD tabaquismo alguna vez  39       d_ENSG00000204305.14          -6.4553     2.2442
+ TCGA-LUAD tabaquismo alguna vez  39       d_ENSG00000131477.11          -2.6676     0.8498
+ TCGA-LUAD tabaquismo alguna vez  39       d_ENSG00000180440.4           -3.7199     1.0884
+ TCGA-LUAD tabaquismo alguna vez  39       d_ENSG00000022267.19          -3.4757     1.1255
+ TCGA-LUAD tabaquismo alguna vez  39       separacion_puntaje_principal   7.1472     1.5127
+ TCGA-LUAD tabaquismo alguna vez  39       separacion_puntaje_secundaria  7.1472     1.5127
+ TCGA-LUAD tabaquismo nunca        7       d_ENSG00000183010.17           2.8017     0.8172
+ TCGA-LUAD tabaquismo nunca        7       d_ENSG00000204305.14          -7.1447     2.0255
+ TCGA-LUAD tabaquismo nunca        7       d_ENSG00000131477.11          -2.9843     0.3972
+ TCGA-LUAD tabaquismo nunca        7       d_ENSG00000180440.4           -3.9947     0.7659
+ TCGA-LUAD tabaquismo nunca        7       d_ENSG00000022267.19          -3.5487     0.4057
+ TCGA-LUAD tabaquismo nunca        7       separacion_puntaje_principal   7.4006     0.9070
+ TCGA-LUAD tabaquismo nunca        7       separacion_puntaje_secundaria  7.4006     0.9070
+ TCGA-LUAD sexo       female      33       d_ENSG00000183010.17           3.1813     0.8229
+ TCGA-LUAD sexo       female      33       d_ENSG00000204305.14          -6.4129     2.1733
+ TCGA-LUAD sexo       female      33       d_ENSG00000131477.11          -2.7640     0.7771
+ TCGA-LUAD sexo       female      33       d_ENSG00000180440.4           -3.9613     0.9073
+ TCGA-LUAD sexo       female      33       d_ENSG00000022267.19          -3.4995     1.1111
+ TCGA-LUAD sexo       female      33       separacion_puntaje_principal   7.2615     1.4237
+ TCGA-LUAD sexo       female      33       separacion_puntaje_secundaria  7.2615     1.4237
+ TCGA-LUAD sexo       male        18       d_ENSG00000183010.17           3.4609     1.1427
+ TCGA-LUAD sexo       male        18       d_ENSG00000204305.14          -7.0688     2.1396
+ TCGA-LUAD sexo       male        18       d_ENSG00000131477.11          -2.6418     0.8011
+ TCGA-LUAD sexo       male        18       d_ENSG00000180440.4           -3.5576     1.1928
+ TCGA-LUAD sexo       male        18       d_ENSG00000022267.19          -3.6629     0.8626
+ TCGA-LUAD sexo       male        18       separacion_puntaje_principal   7.3701     1.4255
+ TCGA-LUAD sexo       male        18       separacion_puntaje_secundaria  7.3701     1.4255
+ CPTAC-3   tabaquismo nunca       80       d_ENSG00000183010.17           3.2106     0.9455
+ CPTAC-3   tabaquismo nunca       80       d_ENSG00000204305.14          -4.8994     1.4751
+ CPTAC-3   tabaquismo nunca       80       d_ENSG00000131477.11          -2.6832     0.6957
+ CPTAC-3   tabaquismo nunca       80       d_ENSG00000180440.4           -3.1359     0.8015
+ CPTAC-3   tabaquismo nunca       80       d_ENSG00000022267.19          -3.8085     0.9487
+ CPTAC-3   tabaquismo nunca       80       separacion_puntaje_principal   6.6374     1.2714
+ CPTAC-3   tabaquismo nunca       80       separacion_puntaje_secundaria  6.6374     1.2714
+ CPTAC-3   tabaquismo alguna vez 128       d_ENSG00000183010.17           3.1518     0.9580
+ CPTAC-3   tabaquismo alguna vez 128       d_ENSG00000204305.14          -4.6883     1.3802
+ CPTAC-3   tabaquismo alguna vez 128       d_ENSG00000131477.11          -2.4147     0.6598
+ CPTAC-3   tabaquismo alguna vez 128       d_ENSG00000180440.4           -3.0758     0.7636
+ CPTAC-3   tabaquismo alguna vez 128       d_ENSG00000022267.19          -3.4540     1.1359
+ CPTAC-3   tabaquismo alguna vez 128       separacion_puntaje_principal   6.2764     1.3261
+ CPTAC-3   tabaquismo alguna vez 128       separacion_puntaje_secundaria  6.2764     1.3261
+ CPTAC-3   sexo       female      82       d_ENSG00000183010.17           3.0073     0.9356
+ CPTAC-3   sexo       female      82       d_ENSG00000204305.14          -4.7844     1.4800
+ CPTAC-3   sexo       female      82       d_ENSG00000131477.11          -2.5441     0.7051
+ CPTAC-3   sexo       female      82       d_ENSG00000180440.4           -3.1880     0.7771
+ CPTAC-3   sexo       female      82       d_ENSG00000022267.19          -3.5455     1.2269
+ CPTAC-3   sexo       female      82       separacion_puntaje_principal   6.3762     1.3720
+ CPTAC-3   sexo       female      82       separacion_puntaje_secundaria  6.3762     1.3720
+ CPTAC-3   sexo       male       133       d_ENSG00000183010.17           3.2690     0.9562
+ CPTAC-3   sexo       male       133       d_ENSG00000204305.14          -4.7683     1.4207
+ CPTAC-3   sexo       male       133       d_ENSG00000131477.11          -2.4887     0.6876
+ CPTAC-3   sexo       male       133       d_ENSG00000180440.4           -3.0573     0.7754
+ CPTAC-3   sexo       male       133       d_ENSG00000022267.19          -3.6244     1.0392
+ CPTAC-3   sexo       male       133       separacion_puntaje_principal   6.4382     1.3213
+ CPTAC-3   sexo       male       133       separacion_puntaje_secundaria  6.4382     1.3213
+ Seo       tabaquismo alguna vez  36       d_ENSG00000183010.17           2.4686     0.9249
+ Seo       tabaquismo alguna vez  36       d_ENSG00000204305.14          -4.4944     1.7458
+ Seo       tabaquismo alguna vez  36       d_ENSG00000131477.11          -2.1225     0.9907
+ Seo       tabaquismo alguna vez  36       d_ENSG00000180440.4           -3.0437     1.0401
+ Seo       tabaquismo alguna vez  36       d_ENSG00000022267.19          -3.4634     1.3954
+ Seo       tabaquismo alguna vez  36       separacion_puntaje_principal   5.7507     1.6217
+ Seo       tabaquismo alguna vez  36       separacion_puntaje_secundaria  5.7507     1.6217
+ Seo       tabaquismo nunca       32       d_ENSG00000183010.17           1.7715     1.1555
+ Seo       tabaquismo nunca       32       d_ENSG00000204305.14          -3.3770     1.9881
+ Seo       tabaquismo nunca       32       d_ENSG00000131477.11          -1.7665     1.2538
+ Seo       tabaquismo nunca       32       d_ENSG00000180440.4           -2.9904     1.3045
+ Seo       tabaquismo nunca       32       d_ENSG00000022267.19          -2.3329     1.3713
+ Seo       tabaquismo nunca       32       separacion_puntaje_principal   4.5730     2.1207
+ Seo       tabaquismo nunca       32       separacion_puntaje_secundaria  4.5730     2.1207
+ Seo       sexo       male        38       d_ENSG00000183010.17           2.4429     0.9139
+ Seo       sexo       male        38       d_ENSG00000204305.14          -4.5233     1.7210
+ Seo       sexo       male        38       d_ENSG00000131477.11          -2.2135     0.9490
+ Seo       sexo       male        38       d_ENSG00000180440.4           -3.1421     0.9944
+ Seo       sexo       male        38       d_ENSG00000022267.19          -3.4285     1.3698
+ Seo       sexo       male        38       separacion_puntaje_principal   5.8217     1.5101
+ Seo       sexo       male        38       separacion_puntaje_secundaria  5.8217     1.5101
+ Seo       sexo       female      33       d_ENSG00000183010.17           1.8221     1.1801
+ Seo       sexo       female      33       d_ENSG00000204305.14          -3.2785     1.9826
+ Seo       sexo       female      33       d_ENSG00000131477.11          -1.6701     1.2326
+ Seo       sexo       female      33       d_ENSG00000180440.4           -2.8522     1.3499
+ Seo       sexo       female      33       d_ENSG00000022267.19          -2.2899     1.4064
+ Seo       sexo       female      33       separacion_puntaje_principal   4.4514     2.1529
+ Seo       sexo       female      33       separacion_puntaje_secundaria  4.4514     2.1529
+
+E4. Figura: figuras/E4_escala.png y .pdf

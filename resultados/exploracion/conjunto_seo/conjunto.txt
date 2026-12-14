@@ -1,0 +1,14 @@
+Conjunto de análisis sin el script 4 (Seo), 2026-12-13 12:58
+Reglas del script 5: c (archivo extremo con 5 MAD en una métrica de destino con peso, q < 0,05; hebra), e no se aplica (sin --anotaciones), sexo.
+
+4b. Métricas con peso (q < 0,05) con el umbral elegido [tablas/4b_peso_metricas.tsv]:
+(sin filas)
+
+Archivos que salen por c o por e [tablas/c_por_archivo.tsv]:
+(sin filas)
+
+Conjunto de análisis por cohorte [tablas/CA_resumen.tsv]:
+ cohorte pares_totales perdidos_exclusion_tecnica perdidos_ademas_anotaciones perdidos_ademas_sexo pares_que_ingresan muestras_a_sin_par
+ Seo     72            0                          0                           1                    71                 0                 
+
+Listas: 71 pares [tablas/conjunto_analisis_pares.tsv]; 0 muestras sin par [tablas/conjunto_analisis_sin_par.tsv]

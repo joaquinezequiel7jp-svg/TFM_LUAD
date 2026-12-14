@@ -1,0 +1,3 @@
+cohorte	pares_totales	perdidos_exclusion_tecnica	perdidos_ademas_anotaciones	perdidos_ademas_sexo	pares_que_ingresan	muestras_a_sin_par
+TCGA-LUAD	53	1	1	0	51	1
+CPTAC-3	215	0	0	0	215	0

@@ -1,5 +1,5 @@
 EXPLORACIÓN v0.2 · SCRIPT 5 · INFORME (preguntas 4, 8, 9, 14 y covariables)
-Fecha: 2026-12-02 22:23
+Fecha: 2026-12-07 19:02
 
 Solo los archivos que entran. Describe; no excluye. Tablas en tablas/.
 
@@ -172,6 +172,25 @@ PREGUNTA 9. Anotaciones con extremo y atípico [tablas/9b_anotaciones_cruzadas.t
  TCGA-LUAD 82       6                   6                              70               53           1                2                   
  CPTAC-3    1       0                   0                               1              215           0                0                   
     Anotados, con sus categorías y si salen [tablas/9d_por_archivo.tsv]
+
+CONJUNTO DE ANÁLISIS (decisiones c, d, e, f y sexo). Por cohorte: pares totales; pares perdidos por la exclusión técnica
+    (c: regla del archivo extremo con 5 MAD y regla de la hebra); además por anotaciones (e); además por sexo (patrón
+    'sospecha de intercambio' del script 3 entre las combinaciones tumor-normal que quedan); pares que ingresan; y
+    muestras que quedan sin su par y pasan al grupo 'sin par' (f). La decisión d no cambia pares (elige un archivo)
+    [tablas/conjunto_analisis_resumen.tsv]:
+ cohorte   pares_totales perdidos_exclusion_tecnica perdidos_ademas_anotaciones perdidos_ademas_sexo pares_que_ingresan muestras_a_sin_par
+ TCGA-LUAD  53           1                          1                           0                     51                1                 
+ CPTAC-3   215           0                          0                           0                    215                0                 
+    Lista de pares que entran a la selección: un tumor y un normal por paciente; 'en_sensibilidad' = alguno de los dos
+    está anotado (se saca en el análisis de sensibilidad); 'sexo_registrado_dudoso' = expresión de tumor y normal
+    coinciden entre sí y no con el registro (el sexo registrado se trata como NA) [tablas/conjunto_analisis_pares.tsv]
+    Muestras del grupo 'sin par' (nunca tuvieron par o lo perdieron por c o e), por origen y condición
+    [tablas/conjunto_analisis_sin_par.tsv]:
+ cohorte   origen         condicion N  
+ CPTAC-3   nunca tuvo par tumor      13
+ TCGA-LUAD nunca tuvo par tumor     414
+ TCGA-LUAD nunca tuvo par normal      1
+ TCGA-LUAD par perdido    normal      1
 
 COVARIABLES POR VÍA (solo familias técnicas): (i) 6b con cualquier umbral o 7b; (ii) 13a vía ii; (iii) 10b alineadas
     Resumen [tablas/covariables_resumen.tsv]:

@@ -46,6 +46,9 @@ Modo de tandas (--tanda T [T ...]):
      Descarga a <datos>/muestras/<ERR>/ (D6): los 9 archivos de D6 más trabajos.json y origen.tsv
      (desde el 07/12, 20:05, sin star_quimericos.tsv: queda en Galaxy, ver NO_DESCARGAR);
      el log de fasterq-dump es uno por invocación (se baja una vez y se copia a cada carpeta del par).
+  (10/12, decisión del usuario "b)": .eu con la cuota trabada) --servidor org|eu lanza una tanda en otro servidor que el
+     del plan (misma lista; workflow y parámetros iguales en los dos servidores). Solo con una tanda y si la tanda no tiene
+     invocaciones registradas en otro servidor; el registro anota el motivo "servidor cambiado con --servidor (plan: X)".
   5. Falla de servidor (decisión F: error con el mensaje del servidor remoto, o "ok" con salida
      vacía, incluido un FASTQ vacío; 30/11, T1: error por el límite de tiempo del clúster, "ran longer
      than the maximum allowed job run time" / "DUE TO TIME LIMIT"): invocación nueva con una lista de esa sola corrida en el otro
@@ -1305,6 +1308,16 @@ def purgar_tanda(a, tanda, filas_reg, final, contextos, informe, dormir=time.sle
 # ----------------------------------------------------------------------------- modo de tandas
 def correr_tanda(a, tanda, conectar, dormir):
     servidor, corridas, plan = corridas_tanda(a.plan, tanda, a.listas)
+    servidor_plan = servidor
+    motivo_inicial = ""
+    if getattr(a, "servidor", None) and a.servidor != servidor_plan:   # (10/12) --servidor
+        otras = [f for f in (leer_tsv(a.registro) if Path(a.registro).exists() else [])
+                 if f["modo"] == "tanda" and f["tanda"] == tanda and f["intento"] == "1" and f["servidor"] != a.servidor]
+        if otras:
+            raise Detener(f"{tanda}: ya tiene invocaciones registradas en {sorted({f['servidor'] for f in otras})}; "
+                          "--servidor solo cambia el servidor de una tanda que todavía no se lanzó")
+        servidor = a.servidor
+        motivo_inicial = f"servidor cambiado con --servidor (plan: {servidor_plan})"
     _, pasos = pasos_ga(a.ga_principal)
     refs = {"STAR": (json.loads(Path(a.ref_star).read_text(encoding="utf-8")), "referencia de STAR T0 ERR164568"),
             "featureCounts": (json.loads(Path(a.ref_fc).read_text(encoding="utf-8")), "trabajo con Singleton del 21/11")}
@@ -1319,7 +1332,8 @@ def correr_tanda(a, tanda, conectar, dormir):
     sal = Path(a.salida_tandas) / tanda
     informe = [f"Producción de Seo, {tanda} ({ahora()})" + ("  [--sin-lanzar]" if a.sin_lanzar else ""), "",
                f"[{servidor}] historia {c['historia']}; workflow {c['wid']}; GTF {c['gtf']['id']} (hid {c['gtf'].get('hid')}, "
-               f"{c['gtf']['file_size']} bytes); {len(corridas)} corridas; lista igual al plan"]
+               f"{c['gtf']['file_size']} bytes); {len(corridas)} corridas; lista igual al plan"
+               + (f"; SERVIDOR CAMBIADO con --servidor (plan: {servidor_plan})" if motivo_inicial else "")]
 
     def registro_tanda():
         return [f for f in (leer_tsv(a.registro) if Path(a.registro).exists() else [])
@@ -1350,7 +1364,7 @@ def correr_tanda(a, tanda, conectar, dormir):
     if previas:
         informe.append(f"  retoma lo registrado: {[(f['servidor'], f['invocacion'], f['intento']) for f in previas]}")
     for g in sin_registro:            # tanda nueva, o lanzamiento que quedó a medias: solo los pares sin registro
-        lanzar_intento(c, a, tanda, g, 1, "", dormir)
+        lanzar_intento(c, a, tanda, g, 1, motivo_inicial, dormir)
     final = {}
     while True:
         reg = registro_tanda()
@@ -1478,6 +1492,8 @@ def main(argv=None, conectar=iw.conectar, dormir=time.sleep):
                     help="(26/11, I4) relanza por par las corridas cuya descarga (fasterq-dump) falló")
     ap.add_argument("--servidores", nargs="+", choices=["org", "eu"], default=["org", "eu"],
                     help="--preparar-historias: servidores (por defecto los dos)")
+    ap.add_argument("--servidor", choices=["org", "eu"],
+                    help="(10/12) modo de tandas: lanzar la tanda en este servidor en lugar del del plan")
     ap.add_argument("--intervalo", type=int, default=600, help="segundos entre consultas (por defecto 600)")
     ap.add_argument("--salida", default="resultados/produccion_seo/reusadas")
     ap.add_argument("--salida-prod", default=str(SALIDA_PROD))
@@ -1505,6 +1521,8 @@ def main(argv=None, conectar=iw.conectar, dormir=time.sleep):
         ap.error("varias tandas en un mismo comando solo con --purgar (N2: sin purga, el temporal de .org se llena)")
     if a.purgar and not a.tanda:
         ap.error("--purgar es solo para el modo de tandas")
+    if a.servidor and (not a.tanda or len(a.tanda) != 1):
+        ap.error("--servidor es solo para el modo de tandas, con una sola tanda")
     if a.relanzar_descarga and not a.tanda:
         ap.error("--relanzar-descarga es solo para el modo de tandas")
     ETAPA.update(texto="inicio", tipo="consulta")

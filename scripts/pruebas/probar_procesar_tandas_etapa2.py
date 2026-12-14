@@ -24,6 +24,7 @@ Escenarios:
   TB  piloto completo (26/11: dos invocaciones, una por par): 4 corridas ok; 10 archivos por corrida
       (07/12: sin star_quimericos.tsv, que queda en Galaxy; origen.tsv lo dice).
   TX  (07/12) copia local de los quiméricos de una descarga anterior: completa (con sha256) o INCOMPLETA.
+  TY  (10/12) --servidor: el piloto (plan: org) lanzado en .eu; con dos tandas, error; si ya se lanzó en .org, se detiene.
       listas subidas sin retorno de carro;
       almacenamientos de la invocación; registro; métricas; referencias R-b; sin --purgar no
       borra nada y lista lo que purgaría (FASTQ, aplanados, BAM, HTML, uniones de empalme), nunca
@@ -828,6 +829,24 @@ def main():
     f = ver(tmp)["ERR164537"]
     comprobar("FALLA 'descarga incompleta' nombrando los números", cod == 1 and "descarga incompleta" in f["detalle"]
               and "R2 123" in f["detalle"], f)
+
+    tmp, con, inst, m = escenario("TY1: --servidor eu en el piloto (plan: org)")
+    cod, txt = correr(tmp, con, PILOTO_T + ["--servidor", "eu"])
+    v = ver(tmp)
+    reg = [f for f in leer(tmp / "registro.tsv") if f["tanda"] == "piloto"] if (tmp / "registro.tsv").exists() else []
+    comprobar("TY1: las invocaciones van a .eu (ninguna a .org); 4 corridas ok; registro con el motivo; informe lo dice",
+              cod == 0 and invocaciones(inst) and all(s == "eu" for s, _ in invocaciones(inst)) and len(v) == 4
+              and all(f["resultado"] == "ok" and f["servidor"] == "eu" for f in v.values())
+              and reg and all(f["servidor"] == "eu" and "plan: org" in f["motivo"] for f in reg)
+              and "SERVIDOR CAMBIADO con --servidor (plan: org)" in txt, txt[-800:])
+    cod2, txt2 = correr(tmp, con, ["--tanda", "piloto", "tanda_01", "--purgar", "--servidor", "eu"])
+    comprobar("TY2: --servidor con dos tandas: error, sin lanzar nada nuevo", cod2 == 2 and "--servidor es solo" in txt2, txt2[-300:])
+    tmp, con, inst, m = escenario("TY3: --servidor después de lanzar en el servidor del plan")
+    correr(tmp, con, PILOTO_T)
+    n_antes = len(invocaciones(inst))
+    cod3, txt3 = correr(tmp, con, PILOTO_T + ["--servidor", "eu"])
+    comprobar("TY3: se detiene (ya tiene invocaciones en org) y no lanza nada", cod3 == 2 and "ya tiene invocaciones registradas" in txt3
+              and len(invocaciones(inst)) == n_antes, txt3[-300:])
 
     tmp, con, inst, m = escenario("TI: la lista no coincide con el plan", listas_mal=True)
     cod, txt = correr(tmp, con, PILOTO_T)

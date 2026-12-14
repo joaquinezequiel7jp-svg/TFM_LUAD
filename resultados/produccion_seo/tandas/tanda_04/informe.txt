@@ -1,7 +1,7 @@
-Producción de Seo, tanda_04 (2026-12-02 21:34)
+Producción de Seo, tanda_04 (2026-12-03 12:16)
 
 [org] historia bbd44e69cb8906b51cd59621a2615bb2; workflow f912e661fee3d39d; GTF f9cad7b01a47213551034200d544eaa5 (hid 1, 1383072363 bytes); 16 corridas; lista igual al plan
-  retoma lo registrado: [('org', '383d3add7e0d4bee', '1'), ('org', '882f214918bf06bd', '1'), ('org', '12dc526a2b55e131', '1'), ('org', '4fc62270c0f0c257', '1'), ('org', '2b3945de5057ac03', '1'), ('org', '0c48fcce0da71a85', '1'), ('org', '288c46125282783f', '1'), ('org', '7cae281c19101291', '1')]
+  retoma lo registrado: [('org', '383d3add7e0d4bee', '1'), ('org', '882f214918bf06bd', '1'), ('org', '12dc526a2b55e131', '1'), ('org', '4fc62270c0f0c257', '1'), ('org', '2b3945de5057ac03', '1'), ('org', '0c48fcce0da71a85', '1'), ('org', '288c46125282783f', '1'), ('org', '7cae281c19101291', '1'), ('eu', '237c892b362c06dd', '2'), ('eu', '0f75abdd59b34df7', '2'), ('eu', '17814a3c867ce9d5', '2'), ('eu', 'e0b2760ca3fa7fc0', '2'), ('eu', '3f4fffd032f42565', '2'), ('eu', 'c9184989a985cc49', '2'), ('eu', '85e49fb34f9e0486', '2'), ('eu', '8f2c38e7ed6ef99a', '2'), ('eu', '428199c847fe8bf2', '2'), ('eu', '7940f21cfe72905d', '2'), ('eu', 'a454981289a1968f', '2'), ('eu', '9ce174f10d8a965d', '2')]
   ERR164590: ok (servidor eu, intento 2, invocación 237c892b362c06dd)
   ERR164508: ok (servidor eu, intento 2, invocación 0f75abdd59b34df7)
   ERR164591: ok (servidor eu, intento 2, invocación 17814a3c867ce9d5)
@@ -50,5 +50,5 @@ Parámetros (D3), valores completados por el servidor:
   featureCounts: R-b igual a referencia_produccion_featurecounts.json
   flagstat: R-b igual a referencia_produccion_samtools_flagstat.json
 
-PURGA: sin --purgar no se borró nada; se purgarían 320 datasets (507.8 GB), listados en purga_pendiente.tsv (D5-3)
+PURGA (--purgar): 320 de 320 datasets purgados (507.8 GB), registrados en registro_purgas.tsv
 RESULTADO: las 16 corridas de tanda_04 quedaron verificadas y descargadas

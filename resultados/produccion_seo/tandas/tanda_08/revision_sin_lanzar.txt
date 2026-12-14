@@ -1,0 +1,4 @@
+Producción de Seo, tanda_08 (2026-12-07 10:01)  [--sin-lanzar]
+
+[org] historia bbd44e69cb8906b51cd59621a2615bb2; workflow f912e661fee3d39d; GTF f9cad7b01a47213551034200d544eaa5 (hid 1, 1383072363 bytes); 10 corridas; lista igual al plan
+  lanzaría 5 invocación(es), una por par (I1–I3): ERR164630,ERR164545; ERR164631,ERR164546; ERR164632,ERR164547; ERR164633,ERR164548; ERR164634,ERR164549

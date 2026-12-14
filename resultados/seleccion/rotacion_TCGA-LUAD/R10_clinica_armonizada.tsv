@@ -1,0 +1,338 @@
+cohorte	paciente	sexo	edad	tabaquismo	estadio
+CPTAC-3	CPTAC-3|C3L-00001	female	61.5	nunca	II-IV
+CPTAC-3	CPTAC-3|C3L-00009	male	76.6	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-00080	male	58	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-00083	male	71.5	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-00093	female	66.5	nunca	I
+CPTAC-3	CPTAC-3|C3L-00094	male	70	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-00095	male	62.6	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-00140	male	70.8	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-00144	male	58.8	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-00263	male	79.8	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3L-00279	female	72.8	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-00368	female	67.4	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-00412	male	64.6	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3L-00422	female	35.2	nunca	I
+CPTAC-3	CPTAC-3|C3L-00444	female	61.5	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-00446	male	73	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-00510	female	80.3	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-00604	female	61.1	nunca	II-IV
+CPTAC-3	CPTAC-3|C3L-00893	male	71.8	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-00913	male	66.7	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3L-00973	male	76.1	nunca	I
+CPTAC-3	CPTAC-3|C3L-01330	female	68.7	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-01632	female	60.6	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3L-01682	female	78.5	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-01683	male	77.8	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-01889	female	71.7	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-01890	female	58.2	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-01924	female	68.4	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-02165	male	64.8	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3L-02169	male	56.8	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3L-02219	male	77.6	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3L-02345	female	61.8	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-02348	female	58.3	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3L-02350	male	69.5	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-02365	female	62.8	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3L-02508	male	65.3	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-02513	male	74	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-02515	female	68.6	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3L-02549	male	69.7	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3L-02559	female	65.7	nunca	I
+CPTAC-3	CPTAC-3|C3L-02560	female	73.2	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-02601	male	71.5	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3L-02616	male	63.7	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3L-02643	male	67.9	nunca	II-IV
+CPTAC-3	CPTAC-3|C3L-02654	female	70.6	nunca	II-IV
+CPTAC-3	CPTAC-3|C3L-02661	male	59.2	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-02834	female	67.5	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-02893	female	72.1	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-02954	female	52.5	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3L-02957	female	56.8	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3L-02958	male	74.3	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-02961	female	70.2	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-02967	male	74.4	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-03262	female	68.3	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-03268	female	78.5	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-03271	female	70.7	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-03462	male	61.5	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3L-03463	female	62.8	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-03642	male	64	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-03679	male	71.3	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-03717	female	54.3	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-03721	male	57.3	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-03726	female	77.4	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3L-03969	male	76.9	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3L-03976	male	65.4	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3L-03984	male	59.8	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3L-03985	male	67.7	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-04031	female	73.3	nunca	II-IV
+CPTAC-3	CPTAC-3|C3L-04033	male	39.2	nunca	II-IV
+CPTAC-3	CPTAC-3|C3L-04037	male	52	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3L-04365	male	64.4	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-04757	male	68.1	alguna vez	I
+CPTAC-3	CPTAC-3|C3L-04759	female	67.8	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-00167	male	64.5	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-00169	male	57.5	alguna vez	I
+CPTAC-3	CPTAC-3|C3N-00175	male	72.5	alguna vez	I
+CPTAC-3	CPTAC-3|C3N-00180	male	56.5	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-00199	male	65.7	alguna vez	I
+CPTAC-3	CPTAC-3|C3N-00203	male	72.2	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-00217	female	59.8	alguna vez	I
+CPTAC-3	CPTAC-3|C3N-00223	female	69.5	nunca	I
+CPTAC-3	CPTAC-3|C3N-00293	male	73.3		I
+CPTAC-3	CPTAC-3|C3N-00433	male	57.8	nunca	I
+CPTAC-3	CPTAC-3|C3N-00545	male	59.2	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-00546	male	58.8	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-00547	male	60.8	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-00549	male	58.6	alguna vez	I
+CPTAC-3	CPTAC-3|C3N-00550	female	52.3	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-00551	male	54.7	alguna vez	I
+CPTAC-3	CPTAC-3|C3N-00552	female	49.7	nunca	I
+CPTAC-3	CPTAC-3|C3N-00556	male	69.7	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-00559	female	55.7	nunca	I
+CPTAC-3	CPTAC-3|C3N-00560	male	55.8	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-00572	female	48.6	nunca	I
+CPTAC-3	CPTAC-3|C3N-00574	male	40.7	nunca	I
+CPTAC-3	CPTAC-3|C3N-00578	male	48.8	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-00579	male	67.8	nunca	I
+CPTAC-3	CPTAC-3|C3N-00580	male	56.8	alguna vez	I
+CPTAC-3	CPTAC-3|C3N-00704	female	68.1	alguna vez	I
+CPTAC-3	CPTAC-3|C3N-00737	male	71.4	alguna vez	I
+CPTAC-3	CPTAC-3|C3N-00738	female	70.9	alguna vez	I
+CPTAC-3	CPTAC-3|C3N-00959	male	66.7	alguna vez	I
+CPTAC-3	CPTAC-3|C3N-01016	male	56.9	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-01019	male	56.3	alguna vez	I
+CPTAC-3	CPTAC-3|C3N-01021	female	44.2	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-01022	male	55.3	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-01023	male	58.2	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-01024	female	66	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-01030	male	56.9	nunca	I
+CPTAC-3	CPTAC-3|C3N-01071	male	48.8	alguna vez	I
+CPTAC-3	CPTAC-3|C3N-01072	male	62.9	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-01405	male	59.2	nunca	I
+CPTAC-3	CPTAC-3|C3N-01408	male	58.3	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-01409	female	60.2	nunca	I
+CPTAC-3	CPTAC-3|C3N-01410	male	64.2	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-01413	female	62.2	nunca	I
+CPTAC-3	CPTAC-3|C3N-01414	male	58.1	nunca	I
+CPTAC-3	CPTAC-3|C3N-01415	male	71.2	nunca	I
+CPTAC-3	CPTAC-3|C3N-01416	female	67.2	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-01417	male	64.2	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-01419	male	58.7	nunca	I
+CPTAC-3	CPTAC-3|C3N-01488	male	54.3	alguna vez	I
+CPTAC-3	CPTAC-3|C3N-01489	male	65.2	nunca	I
+CPTAC-3	CPTAC-3|C3N-01799	male	81.3	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-01823	male	63.9	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-02000	female	46.3	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-02002	male	76.4	nunca	I
+CPTAC-3	CPTAC-3|C3N-02003	male	56.8	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-02067	female	37.6		II-IV
+CPTAC-3	CPTAC-3|C3N-02087	female	61.4	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-02088	male	60.3	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-02089	male	76.4	nunca	I
+CPTAC-3	CPTAC-3|C3N-02090	male	61.4	alguna vez	I
+CPTAC-3	CPTAC-3|C3N-02141	female	72.4	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-02142	male	63.4	alguna vez	I
+CPTAC-3	CPTAC-3|C3N-02143	male			
+CPTAC-3	CPTAC-3|C3N-02144	male	71.9	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-02145	female	68.4	nunca	I
+CPTAC-3	CPTAC-3|C3N-02146	female	69.7	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-02149	male	64.4	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-02150	male	49.4	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-02152	male	60.7	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-02153	male	55.4	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-02155	male	45.4	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-02158	female	54.4	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-02192	female	66.2	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-02193	female	79.4	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-02230	female	65.8	nunca	I
+CPTAC-3	CPTAC-3|C3N-02234	male	67.8	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-02237	male	69.7	nunca	I
+CPTAC-3	CPTAC-3|C3N-02240	male	49.8	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-02242	female	47.7	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-02281	female	63.5		II-IV
+CPTAC-3	CPTAC-3|C3N-02290	male	51.7	alguna vez	I
+CPTAC-3	CPTAC-3|C3N-02379	female	57	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-02380	male	56.1	alguna vez	I
+CPTAC-3	CPTAC-3|C3N-02421	male	58.9	alguna vez	I
+CPTAC-3	CPTAC-3|C3N-02423	male	70.3	alguna vez	I
+CPTAC-3	CPTAC-3|C3N-02424	male	64.7	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-02433	female	68.8	nunca	I
+CPTAC-3	CPTAC-3|C3N-02451	female	78.2	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-02529	female	79.5	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-02572	male	49.3	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-02582	male	77.3	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-02586	male	74	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-02587	female	59.7	nunca	I
+CPTAC-3	CPTAC-3|C3N-02588	male	69.1		II-IV
+CPTAC-3	CPTAC-3|C3N-02672	female	60.4	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-02715	female	36.8	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-02718	male	69.1	nunca	I
+CPTAC-3	CPTAC-3|C3N-02721	male	54.5	nunca	I
+CPTAC-3	CPTAC-3|C3N-02728	male	54.7	nunca	I
+CPTAC-3	CPTAC-3|C3N-02729	male	45.7	nunca	I
+CPTAC-3	CPTAC-3|C3N-02757	male	68.8	nunca	I
+CPTAC-3	CPTAC-3|C3N-02758	female	76.7	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-02764	male	66.6	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-02828	female			
+CPTAC-3	CPTAC-3|C3N-02916	male	59.9	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-02919	male	57.9	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-02920	female	48.9	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-02922	male	55	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-02923	male	59.9	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-02926	female	50.5	nunca	I
+CPTAC-3	CPTAC-3|C3N-02928	male	65	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-02929	male	58.1	nunca	I
+CPTAC-3	CPTAC-3|C3N-02948	male	67.9	alguna vez	I
+CPTAC-3	CPTAC-3|C3N-02950	female	72.6	alguna vez	I
+CPTAC-3	CPTAC-3|C3N-02973	male	78.3	nunca	I
+CPTAC-3	CPTAC-3|C3N-03038	male			
+CPTAC-3	CPTAC-3|C3N-03052	male	63	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-03054	male	72.9	alguna vez	I
+CPTAC-3	CPTAC-3|C3N-03063	male	62.9	alguna vez	I
+CPTAC-3	CPTAC-3|C3N-03073	male	69	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-03074	female	53.4	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-03080	male	68	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-03202	male	68.3	alguna vez	I
+CPTAC-3	CPTAC-3|C3N-03205	female	43.2	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-03210	male	51.5	alguna vez	I
+CPTAC-3	CPTAC-3|C3N-03212	female	70.3	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-03222	male	72.9	alguna vez	I
+CPTAC-3	CPTAC-3|C3N-03233	male	68.2	nunca	I
+CPTAC-3	CPTAC-3|C3N-03238	male	47.6	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-03420	female	66.1	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-03764	male	69.1	alguna vez	II-IV
+CPTAC-3	CPTAC-3|C3N-03765	male	60.9	alguna vez	I
+CPTAC-3	CPTAC-3|C3N-03890	female	63.2	nunca	I
+CPTAC-3	CPTAC-3|C3N-03911	female	71	nunca	I
+CPTAC-3	CPTAC-3|C3N-03921	female	73.1	nunca	I
+CPTAC-3	CPTAC-3|C3N-03929	male	51	nunca	I
+CPTAC-3	CPTAC-3|C3N-04157	male	61.6	nunca	II-IV
+CPTAC-3	CPTAC-3|C3N-04168	female	51.3	nunca	I
+CPTAC-3	CPTAC-3|C3N-04173	male	70	alguna vez	I
+CPTAC-3	CPTAC-3|C3N-04176	female	63.4	alguna vez	I
+CPTAC-3	CPTAC-3|C3N-04180	female	71	alguna vez	I
+CPTAC-3	CPTAC-3|C3N-04382	female	47.9	alguna vez	I
+Seo	Seo|LC_C1	male	54	alguna vez	I
+Seo	Seo|LC_C10	female	58	nunca	II-IV
+Seo	Seo|LC_C11	female	63	nunca	I
+Seo	Seo|LC_C12	male	66		I
+Seo	Seo|LC_C14	female	50	alguna vez	II-IV
+Seo	Seo|LC_C16	female	54	nunca	I
+Seo	Seo|LC_C17	female	64	nunca	I
+Seo	Seo|LC_C18	female	68	alguna vez	I
+Seo	Seo|LC_C19	female	40	nunca	II-IV
+Seo	Seo|LC_C2	male	51	alguna vez	II-IV
+Seo	Seo|LC_C20	male	65	alguna vez	I
+Seo	Seo|LC_C21	male	42	alguna vez	I
+Seo	Seo|LC_C22	male	73	alguna vez	I
+Seo	Seo|LC_C24	female	66	nunca	I
+Seo	Seo|LC_C25	male	66	alguna vez	I
+Seo	Seo|LC_C28	female	59	nunca	
+Seo	Seo|LC_C29	female	60	nunca	II-IV
+Seo	Seo|LC_C3	female	65	nunca	I
+Seo	Seo|LC_C30	female	38	nunca	I
+Seo	Seo|LC_C31	female	61	nunca	I
+Seo	Seo|LC_C33	male	62		
+Seo	Seo|LC_C34	male	73	alguna vez	I
+Seo	Seo|LC_C35	male	60	alguna vez	II-IV
+Seo	Seo|LC_C36	female	56	nunca	I
+Seo	Seo|LC_C5	male	68		II-IV
+Seo	Seo|LC_C7	male	81	alguna vez	I
+Seo	Seo|LC_C9	male	71	alguna vez	I
+Seo	Seo|LC_S10	male	69	alguna vez	II-IV
+Seo	Seo|LC_S11	male	65	alguna vez	I
+Seo	Seo|LC_S13	male	62	alguna vez	I
+Seo	Seo|LC_S14	male	79	alguna vez	I
+Seo	Seo|LC_S15	male	73	alguna vez	I
+Seo	Seo|LC_S16	female	67	nunca	I
+Seo	Seo|LC_S17	male	73	alguna vez	I
+Seo	Seo|LC_S18	male	76	alguna vez	II-IV
+Seo	Seo|LC_S19	male	62	alguna vez	I
+Seo	Seo|LC_S20	male	58	alguna vez	I
+Seo	Seo|LC_S21	male	52	alguna vez	I
+Seo	Seo|LC_S22	female	67	nunca	I
+Seo	Seo|LC_S23	female	62	nunca	I
+Seo	Seo|LC_S24	female	70	nunca	II-IV
+Seo	Seo|LC_S25	male	78	alguna vez	II-IV
+Seo	Seo|LC_S26	female	70	nunca	I
+Seo	Seo|LC_S27	male	65	alguna vez	I
+Seo	Seo|LC_S28	male	63	nunca	I
+Seo	Seo|LC_S29	male	59	alguna vez	II-IV
+Seo	Seo|LC_S30	female	66	nunca	I
+Seo	Seo|LC_S31	male	56	alguna vez	II-IV
+Seo	Seo|LC_S32	male	64	alguna vez	I
+Seo	Seo|LC_S33	female	66	nunca	I
+Seo	Seo|LC_S34	female	45	nunca	I
+Seo	Seo|LC_S35	male	82	alguna vez	II-IV
+Seo	Seo|LC_S36	female	74	nunca	I
+Seo	Seo|LC_S37	male	69	alguna vez	II-IV
+Seo	Seo|LC_S38	male	65	alguna vez	II-IV
+Seo	Seo|LC_S40	male	47	alguna vez	II-IV
+Seo	Seo|LC_S41	female	55	alguna vez	II-IV
+Seo	Seo|LC_S42	female	62	nunca	II-IV
+Seo	Seo|LC_S43	female	68	nunca	I
+Seo	Seo|LC_S44	female	75	nunca	I
+Seo	Seo|LC_S45	male	72	nunca	I
+Seo	Seo|LC_S46	male	66	nunca	I
+Seo	Seo|LC_S47	female	75	nunca	II-IV
+Seo	Seo|LC_S48	female	48	nunca	I
+Seo	Seo|LC_S49	female	66	nunca	I
+Seo	Seo|LC_S50	female	64	nunca	I
+Seo	Seo|LC_S51	male	64	alguna vez	II-IV
+Seo	Seo|LC_S52	female	82	alguna vez	I
+Seo	Seo|LC_S6	male	58	alguna vez	I
+Seo	Seo|LC_S8	female	71	nunca	I
+Seo	Seo|LC_S9	male	69	alguna vez	II-IV
+TCGA-LUAD	TCGA-LUAD|TCGA-38-4625	female	66.4	alguna vez	I
+TCGA-LUAD	TCGA-LUAD|TCGA-38-4626	female	57.2	alguna vez	
+TCGA-LUAD	TCGA-LUAD|TCGA-38-4627	female	64.4	alguna vez	II-IV
+TCGA-LUAD	TCGA-LUAD|TCGA-38-4632	male	42.2	alguna vez	II-IV
+TCGA-LUAD	TCGA-LUAD|TCGA-44-2655	female	65.3	alguna vez	I
+TCGA-LUAD	TCGA-LUAD|TCGA-44-2657	female	74.7	alguna vez	I
+TCGA-LUAD	TCGA-LUAD|TCGA-44-2661	female	69.3	nunca	I
+TCGA-LUAD	TCGA-LUAD|TCGA-44-2662	male	65.7	alguna vez	I
+TCGA-LUAD	TCGA-LUAD|TCGA-44-2665	female	55.7	nunca	II-IV
+TCGA-LUAD	TCGA-LUAD|TCGA-44-2668	male	51.6	alguna vez	I
+TCGA-LUAD	TCGA-LUAD|TCGA-44-3396	female	74.1	alguna vez	II-IV
+TCGA-LUAD	TCGA-LUAD|TCGA-44-3398	female	77.7	alguna vez	I
+TCGA-LUAD	TCGA-LUAD|TCGA-44-5645	female	61.5	alguna vez	I
+TCGA-LUAD	TCGA-LUAD|TCGA-44-6145	female	62.3	alguna vez	I
+TCGA-LUAD	TCGA-LUAD|TCGA-44-6147	female	67.4	alguna vez	I
+TCGA-LUAD	TCGA-LUAD|TCGA-44-6776	female	60.6	alguna vez	I
+TCGA-LUAD	TCGA-LUAD|TCGA-44-6777	female	85.5	alguna vez	I
+TCGA-LUAD	TCGA-LUAD|TCGA-44-6778	male	59.5	alguna vez	I
+TCGA-LUAD	TCGA-LUAD|TCGA-49-4490	female	45.5	alguna vez	II-IV
+TCGA-LUAD	TCGA-LUAD|TCGA-49-4512	female	69.8	nunca	II-IV
+TCGA-LUAD	TCGA-LUAD|TCGA-49-6743	female	81.6	alguna vez	II-IV
+TCGA-LUAD	TCGA-LUAD|TCGA-49-6744	female	64.3	alguna vez	II-IV
+TCGA-LUAD	TCGA-LUAD|TCGA-49-6745	male	82.5	alguna vez	II-IV
+TCGA-LUAD	TCGA-LUAD|TCGA-49-6761	female	68	alguna vez	II-IV
+TCGA-LUAD	TCGA-LUAD|TCGA-50-5930	male	47.2		II-IV
+TCGA-LUAD	TCGA-LUAD|TCGA-50-5931	female	75.9	alguna vez	I
+TCGA-LUAD	TCGA-LUAD|TCGA-50-5932	male	75.2		II-IV
+TCGA-LUAD	TCGA-LUAD|TCGA-50-5933	male	72.2		II-IV
+TCGA-LUAD	TCGA-LUAD|TCGA-50-5935	female	86.5		I
+TCGA-LUAD	TCGA-LUAD|TCGA-50-5939	male	85.5	alguna vez	I
+TCGA-LUAD	TCGA-LUAD|TCGA-50-6595	female	74.5	alguna vez	II-IV
+TCGA-LUAD	TCGA-LUAD|TCGA-55-6968	male	61.2	alguna vez	II-IV
+TCGA-LUAD	TCGA-LUAD|TCGA-55-6969	male	52.8	alguna vez	I
+TCGA-LUAD	TCGA-LUAD|TCGA-55-6970	female	67.8	alguna vez	II-IV
+TCGA-LUAD	TCGA-LUAD|TCGA-55-6971	female	59.5	alguna vez	I
+TCGA-LUAD	TCGA-LUAD|TCGA-55-6972	male	72.9	alguna vez	I
+TCGA-LUAD	TCGA-LUAD|TCGA-55-6975	male		alguna vez	II-IV
+TCGA-LUAD	TCGA-LUAD|TCGA-55-6978	male		nunca	II-IV
+TCGA-LUAD	TCGA-LUAD|TCGA-55-6980	male		nunca	I
+TCGA-LUAD	TCGA-LUAD|TCGA-55-6981	female	53.4	alguna vez	II-IV
+TCGA-LUAD	TCGA-LUAD|TCGA-55-6982	female		nunca	II-IV
+TCGA-LUAD	TCGA-LUAD|TCGA-55-6984	female			II-IV
+TCGA-LUAD	TCGA-LUAD|TCGA-55-6985	female	58.5	alguna vez	I
+TCGA-LUAD	TCGA-LUAD|TCGA-55-6986	female		nunca	I
+TCGA-LUAD	TCGA-LUAD|TCGA-91-6828	male	70.8	alguna vez	I
+TCGA-LUAD	TCGA-LUAD|TCGA-91-6829	male	79	alguna vez	I
+TCGA-LUAD	TCGA-LUAD|TCGA-91-6831	male	66.9	alguna vez	I
+TCGA-LUAD	TCGA-LUAD|TCGA-91-6835	female	81.8	alguna vez	I
+TCGA-LUAD	TCGA-LUAD|TCGA-91-6836	female	52.6	alguna vez	I
+TCGA-LUAD	TCGA-LUAD|TCGA-91-6847	female	62.6	alguna vez	I
+TCGA-LUAD	TCGA-LUAD|TCGA-91-6849	female	75.8	alguna vez	II-IV

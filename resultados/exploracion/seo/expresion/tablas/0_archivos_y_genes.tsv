@@ -1,0 +1,4 @@
+cohorte	archivos_que_entran	tumores	normales	genes_matriz	genes_filtro	minimo_archivos_cpm
+TCGA-LUAD	550	496	54	60660	19287	55
+CPTAC-3	443	228	215	60660	25002	45
+Seo	144	72	72	60660	20449	15

@@ -1,0 +1,190 @@
+Predicciones de la rotación en la cohorte de prueba (TCGA-LUAD), 2026-12-13 23:32
+Entrada: resultados/seleccion/rotacion_TCGA-LUAD/R7_predicciones.tsv; variables de ../datos_gdc/diseno_TCGA-LUAD.tsv (estadio, sexo, tabaquismo, estadio_armonizado, tabaquismo_armonizado; estadio y tabaquismo armonizados con la correspondencia del 10/12).
+Descriptivo: no elige umbrales ni excluye muestras. Error en un tumor = falso negativo; en un normal = falso positivo.
+
+P1. Resumen por versión, clasificador y condición [tablas/P1_resumen.tsv]:
+    bajo_umbral_sobre_max_normal = tumores por debajo del umbral pero por encima del normal más alto
+    (bien ordenados respecto de todos los normales, mal ubicados respecto del umbral del entrenamiento).
+ version    clasificador  condicion muestras aciertos errores frac_errores umbral    prob_min    prob_p25    prob_mediana prob_p75    prob_max  bajo_umbral_sobre_max_normal sobre_umbral_bajo_min_tumor max_normal min_tumor
+ principal  random_forest tumor     51       49       2       0.0392       0.8022127 0.748776190 1.000000000 1.00000000   1.000000000 1.0000000  2                           NA                          0.2059675  0.7487762
+ principal  random_forest normal    51       51       0       0.0000       0.8022127 0.000000000 0.000000000 0.00200000   0.007690079 0.2059675 NA                            0                          0.2059675  0.7487762
+ principal  ridge         tumor     51       49       2       0.0392       0.7889778 0.598920108 0.978263512 0.99313871   0.996847711 0.9995519  2                           NA                          0.1315282  0.5989201
+ principal  ridge         normal    51       51       0       0.0000       0.7889778 0.001963974 0.006866102 0.01367105   0.033298563 0.1315282 NA                            0                          0.1315282  0.5989201
+ secundaria random_forest tumor     51       49       2       0.0392       0.8022127 0.748776190 1.000000000 1.00000000   1.000000000 1.0000000  2                           NA                          0.2059675  0.7487762
+ secundaria random_forest normal    51       51       0       0.0000       0.8022127 0.000000000 0.000000000 0.00200000   0.007690079 0.2059675 NA                            0                          0.2059675  0.7487762
+ secundaria ridge         tumor     51       49       2       0.0392       0.7889778 0.598920108 0.978263512 0.99313871   0.996847711 0.9995519  2                           NA                          0.1315282  0.5989201
+ secundaria ridge         normal    51       51       0       0.0000       0.7889778 0.001963974 0.006866102 0.01367105   0.033298563 0.1315282 NA                            0                          0.1315282  0.5989201
+
+P2. Errores por categoría de cada variable (Fisher exacto errores x categoría, sin vacíos, descriptivo) [tablas/P2_errores_por_variable.tsv]:
+ version    clasificador  condicion variable              valor                                     muestras errores frac_errores fisher_p 
+ principal  random_forest tumor     estadio               (vacío)                                    1       0       0.0000       1.0000000
+ principal  random_forest tumor     estadio               Stage IA                                  12       1       0.0833       1.0000000
+ principal  random_forest tumor     estadio               Stage IB                                  16       1       0.0625       1.0000000
+ principal  random_forest tumor     estadio               Stage IIA                                  3       0       0.0000       1.0000000
+ principal  random_forest tumor     estadio               Stage IIB                                  5       0       0.0000       1.0000000
+ principal  random_forest tumor     estadio               Stage IIIA                                11       0       0.0000       1.0000000
+ principal  random_forest tumor     estadio               Stage IIIB                                 1       0       0.0000       1.0000000
+ principal  random_forest tumor     estadio               Stage IV                                   2       0       0.0000       1.0000000
+ principal  random_forest tumor     estadio_armonizado    (vacío)                                    1       0       0.0000       0.4971429
+ principal  random_forest tumor     estadio_armonizado    I                                         28       2       0.0714       0.4971429
+ principal  random_forest tumor     estadio_armonizado    II-IV                                     22       0       0.0000       0.4971429
+ principal  random_forest tumor     sexo                  female                                    33       1       0.0303       1.0000000
+ principal  random_forest tumor     sexo                  male                                      18       1       0.0556       1.0000000
+ principal  random_forest tumor     tabaquismo            Current Reformed Smoker for < or = 15 yrs 20       2       0.1000       0.8117647
+ principal  random_forest tumor     tabaquismo            Current Reformed Smoker for > 15 yrs      12       0       0.0000       0.8117647
+ principal  random_forest tumor     tabaquismo            Current Smoker                             7       0       0.0000       0.8117647
+ principal  random_forest tumor     tabaquismo            Lifelong Non-Smoker                        7       0       0.0000       0.8117647
+ principal  random_forest tumor     tabaquismo            Not Reported                               5       0       0.0000       0.8117647
+ principal  random_forest tumor     tabaquismo_armonizado (vacío)                                    5       0       0.0000       1.0000000
+ principal  random_forest tumor     tabaquismo_armonizado alguna vez                                39       2       0.0513       1.0000000
+ principal  random_forest tumor     tabaquismo_armonizado nunca                                      7       0       0.0000       1.0000000
+ principal  random_forest normal    estadio               (vacío)                                    1       0       0.0000              NA
+ principal  random_forest normal    estadio               Stage IA                                  12       0       0.0000              NA
+ principal  random_forest normal    estadio               Stage IB                                  16       0       0.0000              NA
+ principal  random_forest normal    estadio               Stage IIA                                  3       0       0.0000              NA
+ principal  random_forest normal    estadio               Stage IIB                                  5       0       0.0000              NA
+ principal  random_forest normal    estadio               Stage IIIA                                11       0       0.0000              NA
+ principal  random_forest normal    estadio               Stage IIIB                                 1       0       0.0000              NA
+ principal  random_forest normal    estadio               Stage IV                                   2       0       0.0000              NA
+ principal  random_forest normal    estadio_armonizado    (vacío)                                    1       0       0.0000              NA
+ principal  random_forest normal    estadio_armonizado    I                                         28       0       0.0000              NA
+ principal  random_forest normal    estadio_armonizado    II-IV                                     22       0       0.0000              NA
+ principal  random_forest normal    sexo                  female                                    33       0       0.0000              NA
+ principal  random_forest normal    sexo                  male                                      18       0       0.0000              NA
+ principal  random_forest normal    tabaquismo            Current Reformed Smoker for < or = 15 yrs 20       0       0.0000              NA
+ principal  random_forest normal    tabaquismo            Current Reformed Smoker for > 15 yrs      12       0       0.0000              NA
+ principal  random_forest normal    tabaquismo            Current Smoker                             7       0       0.0000              NA
+ principal  random_forest normal    tabaquismo            Lifelong Non-Smoker                        7       0       0.0000              NA
+ principal  random_forest normal    tabaquismo            Not Reported                               5       0       0.0000              NA
+ principal  random_forest normal    tabaquismo_armonizado (vacío)                                    5       0       0.0000              NA
+ principal  random_forest normal    tabaquismo_armonizado alguna vez                                39       0       0.0000              NA
+ principal  random_forest normal    tabaquismo_armonizado nunca                                      7       0       0.0000              NA
+ principal  ridge         tumor     estadio               (vacío)                                    1       1       1.0000       0.6800000
+ principal  ridge         tumor     estadio               Stage IA                                  12       1       0.0833       0.6800000
+ principal  ridge         tumor     estadio               Stage IB                                  16       0       0.0000       0.6800000
+ principal  ridge         tumor     estadio               Stage IIA                                  3       0       0.0000       0.6800000
+ principal  ridge         tumor     estadio               Stage IIB                                  5       0       0.0000       0.6800000
+ principal  ridge         tumor     estadio               Stage IIIA                                11       0       0.0000       0.6800000
+ principal  ridge         tumor     estadio               Stage IIIB                                 1       0       0.0000       0.6800000
+ principal  ridge         tumor     estadio               Stage IV                                   2       0       0.0000       0.6800000
+ principal  ridge         tumor     estadio_armonizado    (vacío)                                    1       1       1.0000       1.0000000
+ principal  ridge         tumor     estadio_armonizado    I                                         28       1       0.0357       1.0000000
+ principal  ridge         tumor     estadio_armonizado    II-IV                                     22       0       0.0000       1.0000000
+ principal  ridge         tumor     sexo                  female                                    33       1       0.0303       1.0000000
+ principal  ridge         tumor     sexo                  male                                      18       1       0.0556       1.0000000
+ principal  ridge         tumor     tabaquismo            Current Reformed Smoker for < or = 15 yrs 20       1       0.0500       0.6627451
+ principal  ridge         tumor     tabaquismo            Current Reformed Smoker for > 15 yrs      12       0       0.0000       0.6627451
+ principal  ridge         tumor     tabaquismo            Current Smoker                             7       1       0.1429       0.6627451
+ principal  ridge         tumor     tabaquismo            Lifelong Non-Smoker                        7       0       0.0000       0.6627451
+ principal  ridge         tumor     tabaquismo            Not Reported                               5       0       0.0000       0.6627451
+ principal  ridge         tumor     tabaquismo_armonizado (vacío)                                    5       0       0.0000       1.0000000
+ principal  ridge         tumor     tabaquismo_armonizado alguna vez                                39       2       0.0513       1.0000000
+ principal  ridge         tumor     tabaquismo_armonizado nunca                                      7       0       0.0000       1.0000000
+ principal  ridge         normal    estadio               (vacío)                                    1       0       0.0000              NA
+ principal  ridge         normal    estadio               Stage IA                                  12       0       0.0000              NA
+ principal  ridge         normal    estadio               Stage IB                                  16       0       0.0000              NA
+ principal  ridge         normal    estadio               Stage IIA                                  3       0       0.0000              NA
+ principal  ridge         normal    estadio               Stage IIB                                  5       0       0.0000              NA
+ principal  ridge         normal    estadio               Stage IIIA                                11       0       0.0000              NA
+ principal  ridge         normal    estadio               Stage IIIB                                 1       0       0.0000              NA
+ principal  ridge         normal    estadio               Stage IV                                   2       0       0.0000              NA
+ principal  ridge         normal    estadio_armonizado    (vacío)                                    1       0       0.0000              NA
+ principal  ridge         normal    estadio_armonizado    I                                         28       0       0.0000              NA
+ principal  ridge         normal    estadio_armonizado    II-IV                                     22       0       0.0000              NA
+ principal  ridge         normal    sexo                  female                                    33       0       0.0000              NA
+ principal  ridge         normal    sexo                  male                                      18       0       0.0000              NA
+ principal  ridge         normal    tabaquismo            Current Reformed Smoker for < or = 15 yrs 20       0       0.0000              NA
+ principal  ridge         normal    tabaquismo            Current Reformed Smoker for > 15 yrs      12       0       0.0000              NA
+ principal  ridge         normal    tabaquismo            Current Smoker                             7       0       0.0000              NA
+ principal  ridge         normal    tabaquismo            Lifelong Non-Smoker                        7       0       0.0000              NA
+ principal  ridge         normal    tabaquismo            Not Reported                               5       0       0.0000              NA
+ principal  ridge         normal    tabaquismo_armonizado (vacío)                                    5       0       0.0000              NA
+ principal  ridge         normal    tabaquismo_armonizado alguna vez                                39       0       0.0000              NA
+ principal  ridge         normal    tabaquismo_armonizado nunca                                      7       0       0.0000              NA
+ secundaria random_forest tumor     estadio               (vacío)                                    1       0       0.0000       1.0000000
+ secundaria random_forest tumor     estadio               Stage IA                                  12       1       0.0833       1.0000000
+ secundaria random_forest tumor     estadio               Stage IB                                  16       1       0.0625       1.0000000
+ secundaria random_forest tumor     estadio               Stage IIA                                  3       0       0.0000       1.0000000
+ secundaria random_forest tumor     estadio               Stage IIB                                  5       0       0.0000       1.0000000
+ secundaria random_forest tumor     estadio               Stage IIIA                                11       0       0.0000       1.0000000
+ secundaria random_forest tumor     estadio               Stage IIIB                                 1       0       0.0000       1.0000000
+ secundaria random_forest tumor     estadio               Stage IV                                   2       0       0.0000       1.0000000
+ secundaria random_forest tumor     estadio_armonizado    (vacío)                                    1       0       0.0000       0.4971429
+ secundaria random_forest tumor     estadio_armonizado    I                                         28       2       0.0714       0.4971429
+ secundaria random_forest tumor     estadio_armonizado    II-IV                                     22       0       0.0000       0.4971429
+ secundaria random_forest tumor     sexo                  female                                    33       1       0.0303       1.0000000
+ secundaria random_forest tumor     sexo                  male                                      18       1       0.0556       1.0000000
+ secundaria random_forest tumor     tabaquismo            Current Reformed Smoker for < or = 15 yrs 20       2       0.1000       0.8117647
+ secundaria random_forest tumor     tabaquismo            Current Reformed Smoker for > 15 yrs      12       0       0.0000       0.8117647
+ secundaria random_forest tumor     tabaquismo            Current Smoker                             7       0       0.0000       0.8117647
+ secundaria random_forest tumor     tabaquismo            Lifelong Non-Smoker                        7       0       0.0000       0.8117647
+ secundaria random_forest tumor     tabaquismo            Not Reported                               5       0       0.0000       0.8117647
+ secundaria random_forest tumor     tabaquismo_armonizado (vacío)                                    5       0       0.0000       1.0000000
+ secundaria random_forest tumor     tabaquismo_armonizado alguna vez                                39       2       0.0513       1.0000000
+ secundaria random_forest tumor     tabaquismo_armonizado nunca                                      7       0       0.0000       1.0000000
+ secundaria random_forest normal    estadio               (vacío)                                    1       0       0.0000              NA
+ secundaria random_forest normal    estadio               Stage IA                                  12       0       0.0000              NA
+ secundaria random_forest normal    estadio               Stage IB                                  16       0       0.0000              NA
+ secundaria random_forest normal    estadio               Stage IIA                                  3       0       0.0000              NA
+ secundaria random_forest normal    estadio               Stage IIB                                  5       0       0.0000              NA
+ secundaria random_forest normal    estadio               Stage IIIA                                11       0       0.0000              NA
+ secundaria random_forest normal    estadio               Stage IIIB                                 1       0       0.0000              NA
+ secundaria random_forest normal    estadio               Stage IV                                   2       0       0.0000              NA
+ secundaria random_forest normal    estadio_armonizado    (vacío)                                    1       0       0.0000              NA
+ secundaria random_forest normal    estadio_armonizado    I                                         28       0       0.0000              NA
+ secundaria random_forest normal    estadio_armonizado    II-IV                                     22       0       0.0000              NA
+ secundaria random_forest normal    sexo                  female                                    33       0       0.0000              NA
+ secundaria random_forest normal    sexo                  male                                      18       0       0.0000              NA
+ secundaria random_forest normal    tabaquismo            Current Reformed Smoker for < or = 15 yrs 20       0       0.0000              NA
+ secundaria random_forest normal    tabaquismo            Current Reformed Smoker for > 15 yrs      12       0       0.0000              NA
+ secundaria random_forest normal    tabaquismo            Current Smoker                             7       0       0.0000              NA
+ secundaria random_forest normal    tabaquismo            Lifelong Non-Smoker                        7       0       0.0000              NA
+ secundaria random_forest normal    tabaquismo            Not Reported                               5       0       0.0000              NA
+ secundaria random_forest normal    tabaquismo_armonizado (vacío)                                    5       0       0.0000              NA
+ secundaria random_forest normal    tabaquismo_armonizado alguna vez                                39       0       0.0000              NA
+ secundaria random_forest normal    tabaquismo_armonizado nunca                                      7       0       0.0000              NA
+ secundaria ridge         tumor     estadio               (vacío)                                    1       1       1.0000       0.6800000
+ secundaria ridge         tumor     estadio               Stage IA                                  12       1       0.0833       0.6800000
+ secundaria ridge         tumor     estadio               Stage IB                                  16       0       0.0000       0.6800000
+ secundaria ridge         tumor     estadio               Stage IIA                                  3       0       0.0000       0.6800000
+ secundaria ridge         tumor     estadio               Stage IIB                                  5       0       0.0000       0.6800000
+ secundaria ridge         tumor     estadio               Stage IIIA                                11       0       0.0000       0.6800000
+ secundaria ridge         tumor     estadio               Stage IIIB                                 1       0       0.0000       0.6800000
+ secundaria ridge         tumor     estadio               Stage IV                                   2       0       0.0000       0.6800000
+ secundaria ridge         tumor     estadio_armonizado    (vacío)                                    1       1       1.0000       1.0000000
+ secundaria ridge         tumor     estadio_armonizado    I                                         28       1       0.0357       1.0000000
+ secundaria ridge         tumor     estadio_armonizado    II-IV                                     22       0       0.0000       1.0000000
+ secundaria ridge         tumor     sexo                  female                                    33       1       0.0303       1.0000000
+ secundaria ridge         tumor     sexo                  male                                      18       1       0.0556       1.0000000
+ secundaria ridge         tumor     tabaquismo            Current Reformed Smoker for < or = 15 yrs 20       1       0.0500       0.6627451
+ secundaria ridge         tumor     tabaquismo            Current Reformed Smoker for > 15 yrs      12       0       0.0000       0.6627451
+ secundaria ridge         tumor     tabaquismo            Current Smoker                             7       1       0.1429       0.6627451
+ secundaria ridge         tumor     tabaquismo            Lifelong Non-Smoker                        7       0       0.0000       0.6627451
+ secundaria ridge         tumor     tabaquismo            Not Reported                               5       0       0.0000       0.6627451
+ secundaria ridge         tumor     tabaquismo_armonizado (vacío)                                    5       0       0.0000       1.0000000
+ secundaria ridge         tumor     tabaquismo_armonizado alguna vez                                39       2       0.0513       1.0000000
+ secundaria ridge         tumor     tabaquismo_armonizado nunca                                      7       0       0.0000       1.0000000
+ secundaria ridge         normal    estadio               (vacío)                                    1       0       0.0000              NA
+ secundaria ridge         normal    estadio               Stage IA                                  12       0       0.0000              NA
+ secundaria ridge         normal    estadio               Stage IB                                  16       0       0.0000              NA
+ secundaria ridge         normal    estadio               Stage IIA                                  3       0       0.0000              NA
+ secundaria ridge         normal    estadio               Stage IIB                                  5       0       0.0000              NA
+ secundaria ridge         normal    estadio               Stage IIIA                                11       0       0.0000              NA
+ secundaria ridge         normal    estadio               Stage IIIB                                 1       0       0.0000              NA
+ secundaria ridge         normal    estadio               Stage IV                                   2       0       0.0000              NA
+ secundaria ridge         normal    estadio_armonizado    (vacío)                                    1       0       0.0000              NA
+ secundaria ridge         normal    estadio_armonizado    I                                         28       0       0.0000              NA
+ secundaria ridge         normal    estadio_armonizado    II-IV                                     22       0       0.0000              NA
+ secundaria ridge         normal    sexo                  female                                    33       0       0.0000              NA
+ secundaria ridge         normal    sexo                  male                                      18       0       0.0000              NA
+ secundaria ridge         normal    tabaquismo            Current Reformed Smoker for < or = 15 yrs 20       0       0.0000              NA
+ secundaria ridge         normal    tabaquismo            Current Reformed Smoker for > 15 yrs      12       0       0.0000              NA
+ secundaria ridge         normal    tabaquismo            Current Smoker                             7       0       0.0000              NA
+ secundaria ridge         normal    tabaquismo            Lifelong Non-Smoker                        7       0       0.0000              NA
+ secundaria ridge         normal    tabaquismo            Not Reported                               5       0       0.0000              NA
+ secundaria ridge         normal    tabaquismo_armonizado (vacío)                                    5       0       0.0000              NA
+ secundaria ridge         normal    tabaquismo_armonizado alguna vez                                39       0       0.0000              NA
+ secundaria ridge         normal    tabaquismo_armonizado nunca                                      7       0       0.0000              NA
+
+P3. Tabla por muestra, ordenada por probabilidad: tablas/P3_por_muestra.tsv (408 filas).
+P4. Figuras: figuras/P4_probabilidades_principal_ridge, figuras/P4_probabilidades_principal_random_forest, figuras/P4_probabilidades_secundaria_ridge, figuras/P4_probabilidades_secundaria_random_forest

@@ -1,0 +1,144 @@
+Selección en una cohorte: A1 + A2 (CPTAC-3, 215 pares), 2026-12-10 00:40
+Genes comunes entre TCGA-LUAD, CPTAC-3: 60660; después del filtro de baja expresión: 24995; VST: 13.9 s
+A1: 10 repeticiones x 5 grupos por paciente (0 retomados de una corrida anterior); n de 3 a 50; regla de un error estándar.
+
+Resumen [resumen_cohorte.tsv]:
+   cohorte pares genes_comunes genes_tras_filtro repeticiones grupos grupos_retomados n_elegido auc_max n_auc_max auc_en_n_elegido  G_A2 confirmados_A2  K_A2  m_A2 en_interseccion_A2 jaccard_A1_media segundos_A2 segundos_total_esta_corrida
+    <char> <int>         <int>             <int>        <int>  <int>            <int>     <int>   <num>     <int>            <num> <int>          <int> <int> <int>              <int>            <num>       <num>                       <num>
+1: CPTAC-3   215         60660             24995           10     50                0        12  0.9997        50           0.9996  4186            486   200     3                 76            0.591       474.4                     15541.3
+
+Curva AUC(n) de A1 (media de los grupos; ee = de / raíz de la cantidad de grupos) [C1_curva_auc.tsv; por grupo en C2_auc_por_grupo.tsv]:
+        n  media    ee minimo elegido
+    <int>  <num> <num>  <num>  <lgcl>
+ 1:     3 0.9991 2e-04 0.9957   FALSE
+ 2:     4 0.9993 2e-04 0.9951   FALSE
+ 3:     5 0.9995 1e-04 0.9968   FALSE
+ 4:     6 0.9994 1e-04 0.9962   FALSE
+ 5:     7 0.9995 1e-04 0.9962   FALSE
+ 6:     8 0.9995 1e-04 0.9968   FALSE
+ 7:     9 0.9995 1e-04 0.9968   FALSE
+ 8:    10 0.9996 1e-04 0.9973   FALSE
+ 9:    11 0.9996 1e-04 0.9973   FALSE
+10:    12 0.9996 1e-04 0.9968    TRUE
+11:    13 0.9996 1e-04 0.9973   FALSE
+12:    14 0.9995 1e-04 0.9973   FALSE
+13:    15 0.9995 1e-04 0.9973   FALSE
+14:    16 0.9996 1e-04 0.9973   FALSE
+15:    17 0.9996 1e-04 0.9968   FALSE
+16:    18 0.9996 1e-04 0.9968   FALSE
+17:    19 0.9996 1e-04 0.9973   FALSE
+18:    20 0.9996 1e-04 0.9973   FALSE
+19:    21 0.9996 1e-04 0.9973   FALSE
+20:    22 0.9996 1e-04 0.9968   FALSE
+21:    23 0.9996 1e-04 0.9968   FALSE
+22:    24 0.9996 1e-04 0.9973   FALSE
+23:    25 0.9996 1e-04 0.9973   FALSE
+24:    26 0.9997 1e-04 0.9973   FALSE
+25:    27 0.9996 1e-04 0.9973   FALSE
+26:    28 0.9997 1e-04 0.9973   FALSE
+27:    29 0.9996 1e-04 0.9973   FALSE
+28:    30 0.9996 1e-04 0.9973   FALSE
+29:    31 0.9997 1e-04 0.9973   FALSE
+30:    32 0.9996 1e-04 0.9973   FALSE
+31:    33 0.9996 1e-04 0.9973   FALSE
+32:    34 0.9996 1e-04 0.9973   FALSE
+33:    35 0.9997 1e-04 0.9973   FALSE
+34:    36 0.9997 1e-04 0.9973   FALSE
+35:    37 0.9997 1e-04 0.9973   FALSE
+36:    38 0.9997 1e-04 0.9973   FALSE
+37:    39 0.9997 1e-04 0.9973   FALSE
+38:    40 0.9997 1e-04 0.9973   FALSE
+39:    41 0.9996 1e-04 0.9973   FALSE
+40:    42 0.9996 1e-04 0.9973   FALSE
+41:    43 0.9996 1e-04 0.9973   FALSE
+42:    44 0.9996 1e-04 0.9973   FALSE
+43:    45 0.9996 1e-04 0.9973   FALSE
+44:    46 0.9996 1e-04 0.9973   FALSE
+45:    47 0.9996 1e-04 0.9973   FALSE
+46:    48 0.9997 1e-04 0.9973   FALSE
+47:    49 0.9997 1e-04 0.9973   FALSE
+48:    50 0.9997 1e-04 0.9973   FALSE
+        n  media    ee minimo elegido
+    <int>  <num> <num>  <num>  <lgcl>
+
+Estabilidad dentro de la cohorte (nivel 2): Jaccard entre los paneles de los grupos de A1 (primeros n* genes de cada uno) [C4_estabilidad_A1.tsv]:
+   n_elegido paneles pares_de_paneles jaccard_media jaccard_de jaccard_mediana jaccard_min jaccard_max
+       <int>   <int>            <int>         <num>      <num>           <num>       <num>       <num>
+1:        12      50             1225         0.591       0.11             0.6       0.333           1
+
+Panel de la cohorte (A2: primeros n* de la lista con todos los pares; frecuencia_en_A1 = fracción de los grupos de A1 que lo eligen) [C7_panel_cohorte.tsv; lista completa en C6_lista_A2.tsv]:
+    orden               gene votos rango_promedio frecuencia_en_A1
+    <int>             <char> <num>          <num>            <num>
+ 1:     1 ENSG00000150625.16     3        4.00000             1.00
+ 2:     2 ENSG00000162367.11     3       11.00000             1.00
+ 3:     3 ENSG00000183010.17     3       11.00000             0.94
+ 4:     4 ENSG00000168309.18     3       14.00000             0.80
+ 5:     5  ENSG00000248551.1     3       14.00000             0.86
+ 6:     6  ENSG00000180440.4     3       15.00000             0.88
+ 7:     7 ENSG00000136160.17     3       15.66667             0.86
+ 8:     8  ENSG00000226252.1     3       16.66667             0.88
+ 9:     9 ENSG00000204305.14     3       17.33333             0.98
+10:    10 ENSG00000120156.22     3       18.00000             0.82
+11:    11 ENSG00000164035.10     3       24.00000             0.38
+12:    12 ENSG00000165810.17     3       25.00000             0.34
+
+S en cada grupo de A1 (G, K, m, intersección, segundos) [C9_grupos_A1.tsv]:
+    repeticion grupo pares_entrenamiento pares_prueba     G confirmados_boruta     K     m en_interseccion segundos
+         <int> <int>               <num>        <num> <int>              <int> <int> <int>           <int>    <num>
+ 1:          1     1                 172           43  4143                453   200     3              85    296.3
+ 2:          1     2                 172           43  4062                467   200     3              74    301.7
+ 3:          1     3                 172           43  3995                510   200     3              72    313.5
+ 4:          1     4                 172           43  4020                511   200     3              74    310.3
+ 5:          1     5                 172           43  4053                381   200     3              82    292.5
+ 6:          2     1                 172           43  4022                538   200     3              81    308.1
+ 7:          2     2                 172           43  4063                368   200     3              80    289.8
+ 8:          2     3                 172           43  4130                413   200     3              81    297.3
+ 9:          2     4                 172           43  4006                460   200     3              71    305.3
+10:          2     5                 172           43  4078                550   200     3              80    303.6
+11:          3     1                 172           43  4002                468   200     3              80    303.0
+12:          3     2                 172           43  4096                514   200     3              79    306.9
+13:          3     3                 172           43  4090                460   200     3              80    293.9
+14:          3     4                 172           43  4097                437   200     3              76    299.2
+15:          3     5                 172           43  4012                508   200     3              82    306.8
+16:          4     1                 172           43  4077                626   200     3              79    309.4
+17:          4     2                 172           43  4062                462   200     3              79    301.4
+18:          4     3                 172           43  3983                467   200     3              75    302.0
+19:          4     4                 172           43  4163                443   200     3              77    294.2
+20:          4     5                 172           43  4026                435   200     3              82    296.1
+21:          5     1                 172           43  4078                520   200     3              76    303.9
+22:          5     2                 172           43  4045                404   200     3              72    294.8
+23:          5     3                 172           43  4032                447   200     3              78    299.5
+24:          5     4                 172           43  4021                446   200     3              84    302.3
+25:          5     5                 172           43  4067                505   200     3              78    304.7
+26:          6     1                 172           43  4072                467   200     3              75    302.7
+27:          6     2                 172           43  4034                498   200     3              75    305.3
+28:          6     3                 172           43  4047                444   200     3              82    301.4
+29:          6     4                 172           43  4013                529   200     3              82    308.5
+30:          6     5                 172           43  4117                409   200     3              86    290.9
+31:          7     1                 172           43  4050                462   200     3              75    305.0
+32:          7     2                 172           43  4020                432   200     3              76    297.4
+33:          7     3                 172           43  4099                590   200     3              86    305.9
+34:          7     4                 172           43  4109                404   200     3              74    299.2
+35:          7     5                 172           43  4030                427   200     3              81    299.2
+36:          8     1                 172           43  4023                479   200     3              77    302.9
+37:          8     2                 172           43  4040                561   200     3              80    306.4
+38:          8     3                 172           43  4089                468   200     3              79    301.2
+39:          8     4                 172           43  4105                458   200     3              79    297.4
+40:          8     5                 172           43  4030                474   200     3              76    303.3
+41:          9     1                 172           43  4096                460   200     3              84    300.2
+42:          9     2                 172           43  4075                488   200     3              70    305.1
+43:          9     3                 172           43  4119                514   200     3              75    305.2
+44:          9     4                 172           43  4038                507   200     3              75    307.9
+45:          9     5                 172           43  3963                342   200     3              83    287.7
+46:         10     1                 172           43  4044                499   200     3              73    306.0
+47:         10     2                 172           43  4158                445   200     3              77    296.1
+48:         10     3                 172           43  3967                493   200     3              83    303.1
+49:         10     4                 172           43  4009                377   200     3              80    292.0
+50:         10     5                 172           43  4122                448   200     3              78    300.2
+    repeticion grupo pares_entrenamiento pares_prueba     G confirmados_boruta     K     m en_interseccion segundos
+         <int> <int>               <num>        <num> <int>              <int> <int> <int>           <int>    <num>
+
+Avisos de R (mensaje y cantidad) [C8_avisos.tsv]: 1 mensajes distintos (los de esta corrida; los grupos retomados no se cuentan)
+                                                                                  aviso veces
+                                                                                 <char> <int>
+1: getImp result contains NA(s) or NaN(s); replacing with 0(s), yet this is suspicious.  5049

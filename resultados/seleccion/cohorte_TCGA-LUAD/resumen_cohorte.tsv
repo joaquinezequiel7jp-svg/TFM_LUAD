@@ -1,0 +1,2 @@
+cohorte	pares	genes_comunes	genes_tras_filtro	repeticiones	grupos	grupos_retomados	n_elegido	auc_max	n_auc_max	auc_en_n_elegido	G_A2	confirmados_A2	K_A2	m_A2	en_interseccion_A2	jaccard_A1_media	segundos_A2	segundos_total_esta_corrida
+TCGA-LUAD	51	60660	18360	10	50	0	5	1	5	1	2594	353	200	3	70	0.358	46.4	1776.5

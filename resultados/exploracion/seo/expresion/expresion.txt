@@ -1,0 +1,300 @@
+EXPLORACIÓN v0.2 · SCRIPT 3 · EXPRESIÓN (atípico en la expresión, preguntas 11 y 12, base de la 13)
+Fecha: 2026-12-13 12:58
+
+Este informe describe; no excluye ningún archivo. Solo archivos que entran (tumor primario y normal sólido).
+VST: DESeq2::vst(blind = TRUE) por cohorte, diseño ~ 1 (sin la condición), con todos los genes.
+Filtro (atípico y PCA): CPM >= 1 en al menos el 10 % de los archivos que entran de la cohorte.
+Tablas en tablas/ (valores completos; el informe muestra 4 cifras); figuras en figuras/ (PNG y PDF).
+
+Archivos y genes por cohorte [tablas/0_archivos_y_genes.tsv]:
+ cohorte   archivos_que_entran tumores normales genes_matriz genes_filtro minimo_archivos_cpm
+ TCGA-LUAD 550                 496      54      60660        19287        55                 
+ CPTAC-3   443                 228     215      60660        25002        45                 
+ Seo       144                  72      72      60660        20449        15                 
+
+ATÍPICO EN LA EXPRESIÓN (base de la pregunta 4; decidido el 16/11 y el 24/11)
+
+d = correlación de cada archivo con el perfil mediano de su cohorte y condición (Spearman principal; Pearson al lado).
+Atípico = z robusto de d menor que -umbral (solo el lado bajo). Regla de GTEx al lado: d < Q1 - 1,5 x IQR.
+Resumen por cohorte, condición y umbral, con la coincidencia entre Spearman y Pearson [tablas/4atipico_resumen.tsv]:
+ cohorte   condicion umbral archivos atipicos_spearman atipicos_pearson en_ambas solo_spearman solo_pearson fuera_iqr_spearman fuera_iqr_pearson
+ CPTAC-3   normal    2.5    215      19                20               19       0             1            14                 15               
+ CPTAC-3   normal    3.5    215      12                12               12       0             0            14                 15               
+ CPTAC-3   normal    5.0    215       6                 6                6       0             0            14                 15               
+ CPTAC-3   tumor     2.5    228      10                13               10       0             3            10                 10               
+ CPTAC-3   tumor     3.5    228       4                 5                4       0             1            10                 10               
+ CPTAC-3   tumor     5.0    228       3                 4                3       0             1            10                 10               
+ Seo       normal    2.5     72       9                 9                9       0             0             4                  5               
+ Seo       normal    3.5     72       5                 5                5       0             0             4                  5               
+ Seo       normal    5.0     72       3                 3                3       0             0             4                  5               
+ Seo       tumor     2.5     72       3                 3                3       0             0             3                  3               
+ Seo       tumor     3.5     72       2                 2                2       0             0             3                  3               
+ Seo       tumor     5.0     72       1                 1                1       0             0             3                  3               
+ TCGA-LUAD normal    2.5     54       7                 6                6       1             0             4                  3               
+ TCGA-LUAD normal    3.5     54       2                 1                1       1             0             4                  3               
+ TCGA-LUAD normal    5.0     54       1                 0                0       1             0             4                  3               
+ TCGA-LUAD tumor     2.5    496      35                33               32       3             1            25                 25               
+ TCGA-LUAD tumor     3.5    496      15                16               15       0             1            25                 25               
+ TCGA-LUAD tumor     5.0    496      10                10               10       0             0            25                 25               
+
+Grupos sin z (menos de 3 archivos o MAD = 0) [tablas/4atipico_grupos_sin_z.tsv]:
+  Ninguno.
+
+Atípicos por sexo registrado (control del 24/11: los genes del sexo pueden correr la correlación del sexo minoritario
+del grupo; si los atípicos se concentran en un sexo, revisarlo antes de usar el atípico) [tablas/4atipico_por_sexo.tsv]:
+ cohorte   condicion sexo_registrado umbral archivos atipicos_spearman atipicos_pearson pct_atipicos_spearman
+ CPTAC-3   normal    hombre          2.5    133      14                14               10.5                 
+ CPTAC-3   normal    mujer           2.5     82       5                 6                6.1                 
+ CPTAC-3   normal    hombre          3.5    133       8                 8                6.0                 
+ CPTAC-3   normal    mujer           3.5     82       4                 4                4.9                 
+ CPTAC-3   normal    hombre          5.0    133       3                 3                2.3                 
+ CPTAC-3   normal    mujer           5.0     82       3                 3                3.7                 
+ CPTAC-3   tumor     hombre          2.5    145       9                12                6.2                 
+ CPTAC-3   tumor     mujer           2.5     83       1                 1                1.2                 
+ CPTAC-3   tumor     hombre          3.5    145       4                 5                2.8                 
+ CPTAC-3   tumor     mujer           3.5     83       0                 0                0.0                 
+ CPTAC-3   tumor     hombre          5.0    145       3                 4                2.1                 
+ CPTAC-3   tumor     mujer           5.0     83       0                 0                0.0                 
+ Seo       normal    hombre          2.5     39       4                 4               10.3                 
+ Seo       normal    mujer           2.5     33       5                 5               15.2                 
+ Seo       normal    hombre          3.5     39       3                 3                7.7                 
+ Seo       normal    mujer           3.5     33       2                 2                6.1                 
+ Seo       normal    hombre          5.0     39       2                 2                5.1                 
+ Seo       normal    mujer           5.0     33       1                 1                3.0                 
+ Seo       tumor     hombre          2.5     39       2                 2                5.1                 
+ Seo       tumor     mujer           2.5     33       1                 1                3.0                 
+ Seo       tumor     hombre          3.5     39       1                 1                2.6                 
+ Seo       tumor     mujer           3.5     33       1                 1                3.0                 
+ Seo       tumor     hombre          5.0     39       1                 1                2.6                 
+ Seo       tumor     mujer           5.0     33       0                 0                0.0                 
+ TCGA-LUAD normal    hombre          2.5     20       2                 2               10.0                 
+ TCGA-LUAD normal    mujer           2.5     34       5                 4               14.7                 
+ TCGA-LUAD normal    hombre          3.5     20       0                 0                0.0                 
+ TCGA-LUAD normal    mujer           3.5     34       2                 1                5.9                 
+ TCGA-LUAD normal    hombre          5.0     20       0                 0                0.0                 
+ TCGA-LUAD normal    mujer           5.0     34       1                 0                2.9                 
+ TCGA-LUAD tumor     hombre          2.5    224      14                14                6.2                 
+ TCGA-LUAD tumor     mujer           2.5    272      21                19                7.7                 
+ TCGA-LUAD tumor     hombre          3.5    224       5                 6                2.2                 
+ TCGA-LUAD tumor     mujer           3.5    272      10                10                3.7                 
+ TCGA-LUAD tumor     hombre          5.0    224       3                 3                1.3                 
+ TCGA-LUAD tumor     mujer           5.0    272       7                 7                2.6                 
+
+Tabla por archivo: tablas/4atipico_por_archivo.tsv
+
+PREGUNTA 11. ¿El sexo que indica la expresión coincide con el registrado?
+
+XIST contra el promedio de RPS4Y1, DDX3Y, KDM5D, UTY y EIF1AY (VST, sin filtro).
+Hueco más ancho de cada eje entre valores ordenados: entre los normales (el corte automático es su punto medio) y
+entre todos los archivos (solo para comparar). El sexo registrado no participa en el cálculo: se cuenta a cada lado;
+separa_sexos = hay normales de los dos sexos registrados y la mayoría de cada uno queda de su lado [tablas/0_huecos_sexo.tsv]:
+ cohorte   base     eje        archivos debajo encima limite_inferior limite_superior ancho  punto_medio archivo_inferior                     paciente_inferior archivo_superior                     paciente_superior mujeres_debajo hombres_debajo mujeres_encima hombres_encima frac_mujeres_en_su_lado frac_hombres_en_su_lado separa_sexos
+ TCGA-LUAD normales XIST        54       20     34    4.459            7.459          3.0000  5.959      3f441cc8-98bd-4650-b5ad-19ae8542b666 TCGA-91-6829      5a37129a-9672-4fda-8576-e7de1db7b2c2 TCGA-38-4627        0             20             34              0            1.0000                  1.0000                  sí          
+ TCGA-LUAD normales promedio_Y  54       34     20    6.659           10.360          3.6960  8.508      09fb135f-1c19-45d6-ae31-a8c32a0e06bf TCGA-49-4512      3f441cc8-98bd-4650-b5ad-19ae8542b666 TCGA-91-6829       34              0              0             20            1.0000                  1.0000                  sí          
+ TCGA-LUAD todos    XIST       550      232    318    6.548            7.006          0.4580  6.777      9ffe0bdc-838e-4715-8fd3-31f032c8f46e TCGA-55-1594      32046abb-8476-4e4f-8090-1ce003107490 TCGA-91-6847        1            231            305             13            0.9967                  0.9467                  sí          
+ TCGA-LUAD todos    promedio_Y 550      303    247    6.040            6.659          0.6190  6.350      dfc3bc40-b667-4f75-a932-4074c0b0c408 TCGA-64-5781      09fb135f-1c19-45d6-ae31-a8c32a0e06bf TCGA-49-4512      303              0              3            244            0.9902                  1.0000                  sí          
+ CPTAC-3   normales XIST       215      134     81    9.024           13.550          4.5310 11.290      569f33e2-428f-446a-aa55-8623f04b7bba C3L-02508         0e7e0fdc-d14b-438f-a73e-8b3985f75e9c C3N-02145           1            133             81              0            0.9878                  1.0000                  sí          
+ CPTAC-3   normales promedio_Y 215       81    134    5.788           11.220          5.4270  8.502      4177e87d-f965-4f57-b759-8c1797d80332 C3N-02950         278662ce-36ed-4461-a09d-25600fefdf7f C3N-02948          81              0              1            133            0.9878                  1.0000                  sí          
+ CPTAC-3   todos    XIST       443      275    168    9.639           10.600          0.9578 10.120      59966166-4dd0-4d21-9362-800fbd51f358 C3N-02149         fdfac8d6-035f-451b-b96d-2cc010c7e015 C3L-02616           2            273            163              5            0.9879                  0.9820                  sí          
+ CPTAC-3   todos    promedio_Y 443      163    280    5.788            8.614          2.8250  7.201      4177e87d-f965-4f57-b759-8c1797d80332 C3N-02950         cc438ab3-8c6b-493a-ae84-f1b10ffa5bd1 C3N-01417         163              0              2            278            0.9879                  1.0000                  sí          
+ Seo       normales XIST        72       38     34    6.592            7.816          1.2240  7.204      ERR164491                            LC_C25            ERR164524                            LC_S27              0             38             33              1            1.0000                  0.9744                  sí          
+ Seo       normales promedio_Y  72       33     39    8.048           10.380          2.3290  9.213      ERR164520                            LC_S23            ERR164505                            LC_S6              33              0              0             39            1.0000                  1.0000                  sí          
+ Seo       todos    XIST       144       77     67    7.816            8.696          0.8802  8.256      ERR164524                            LC_S27            ERR164492                            LC_C28              0             77             66              1            1.0000                  0.9872                  sí          
+ Seo       todos    promedio_Y 144       64     80    6.424            7.334          0.9108  6.879      ERR164629                            LC_S47            ERR164620                            LC_S38             64              0              2             78            0.9697                  1.0000                  sí          
+
+Cortes (origen y control de que caigan dentro del hueco de los normales) [tablas/0_cortes_sexo.tsv]:
+ cohorte   corte_xist corte_y origen                                             hueco_xist_normales hueco_y_normales dentro_hueco_normales
+ TCGA-LUAD  5.959     8.508   automático (punto medio del hueco de los normales) 4.459 a 7.459       6.659 a 10.36    sí                   
+ CPTAC-3   11.290     8.502   automático (punto medio del hueco de los normales) 9.024 a 13.55       5.788 a 11.22    sí                   
+ Seo        7.204     9.213   automático (punto medio del hueco de los normales) 6.592 a 7.816       8.048 a 10.38    sí                   
+
+Percentiles de XIST y del promedio Y por cohorte, sexo registrado y condición [tablas/11c_percentiles.tsv]:
+ cohorte   medida     sexo_registrado condicion archivos p05    p25    p50    p75    p95    minimo maximo
+ CPTAC-3   XIST       hombre          normal    133       3.813  4.328  4.639  5.034  5.790  3.223  9.024
+ CPTAC-3   XIST       hombre          tumor     145       3.948  4.329  4.659  5.165  8.354  3.223 14.440
+ CPTAC-3   XIST       mujer           normal     82      13.750 14.110 14.270 14.520 14.860  4.275 15.270
+ CPTAC-3   XIST       mujer           tumor      83      12.520 13.740 14.560 14.900 15.470  3.894 15.880
+ CPTAC-3   promedio_Y hombre          normal    133      11.530 11.680 11.780 11.860 11.960 11.220 12.100
+ CPTAC-3   promedio_Y hombre          tumor     145       9.798 10.550 11.320 11.640 11.980  8.614 13.140
+ CPTAC-3   promedio_Y mujer           normal     82       3.396  3.611  3.785  4.012  4.278  3.326 12.110
+ CPTAC-3   promedio_Y mujer           tumor      83       3.401  3.577  3.709  3.832  4.072  3.223 11.070
+ Seo       XIST       hombre          normal     39       2.889  4.066  5.070  5.484  6.454  2.889  7.816
+ Seo       XIST       hombre          tumor      39       3.464  4.060  4.776  5.885  7.457  2.889 13.230
+ Seo       XIST       mujer           normal     33       9.988 11.260 12.460 12.960 13.550  8.696 14.250
+ Seo       XIST       mujer           tumor      33      11.370 12.370 13.120 13.620 14.180  9.266 14.240
+ Seo       promedio_Y hombre          normal     39      10.630 10.790 10.940 10.970 11.100 10.380 11.310
+ Seo       promedio_Y hombre          tumor      39       8.833 10.220 10.790 11.090 11.370  7.334 11.660
+ Seo       promedio_Y mujer           normal     33       3.587  4.188  4.524  4.914  6.628  3.307  8.048
+ Seo       promedio_Y mujer           tumor      33       3.783  3.998  4.276  4.830  5.589  3.616  6.424
+ TCGA-LUAD XIST       hombre          normal     20       3.839  3.839  3.839  4.309  4.453  3.839  4.459
+ TCGA-LUAD XIST       hombre          tumor     224       3.839  3.839  4.405  4.760  7.130  3.839 12.040
+ TCGA-LUAD XIST       mujer           normal     34       7.995 10.110 11.110 11.780 12.470  7.459 12.580
+ TCGA-LUAD XIST       mujer           tumor     272       8.286 10.150 11.590 12.690 14.000  4.122 16.200
+ TCGA-LUAD promedio_Y hombre          normal     20      11.000 11.100 11.210 11.330 11.570 10.360 11.570
+ TCGA-LUAD promedio_Y hombre          tumor     224       8.470  9.817 10.720 11.230 11.850  7.080 12.220
+ TCGA-LUAD promedio_Y mujer           normal     34       3.839  3.982  4.154  4.414  4.919  3.839  6.659
+ TCGA-LUAD promedio_Y mujer           tumor     272       3.839  3.967  4.108  4.309  4.822  3.839  9.201
+
+11c. Por cohorte y condición (ambiguo no cuenta como discordancia; en tumores leer con cuidado:
+     pérdida del Y o de XIST) [tablas/11c_sexo_resumen.tsv]:
+ cohorte   condicion archivos coinciden no_coinciden ambiguos sin_sexo_registrado sin_corte
+ CPTAC-3   tumor     228      224       1             3       0                   0        
+ CPTAC-3   normal    215      214       1             0       0                   0        
+ Seo       tumor      72       67       1             4       0                   0        
+ Seo       normal     72       71       0             1       0                   0        
+ TCGA-LUAD tumor     496      468       4            24       0                   0        
+ TCGA-LUAD normal     54       54       0             0       0                   0        
+
+Archivos cuyo sexo por expresión no coincide con el registrado [tablas/11c_discordancias.tsv]:
+ cohorte   condicion paciente     archivo                              sexo_registrado sexo_por_expresion XIST   promedio_Y
+ TCGA-LUAD tumor     TCGA-49-4505 b91d8293-6331-4f76-98f0-335ebce83539 mujer           hombre              4.122  9.201    
+ TCGA-LUAD tumor     TCGA-50-5946 caa4bc15-6e54-4d5e-9d91-c25e800b71b9 hombre          mujer               7.072  7.920    
+ TCGA-LUAD tumor     TCGA-55-8094 51ec5a15-11e8-435a-a3e0-2a99690309b9 hombre          mujer              11.840  7.080    
+ TCGA-LUAD tumor     TCGA-55-A490 864c2830-c699-433c-bcba-20f0c692854a hombre          mujer              12.040  8.246    
+ CPTAC-3   normal    C3N-02192    62a31fe9-37df-432f-be85-8bd0f2c9437d mujer           hombre              4.275 12.110    
+ CPTAC-3   tumor     C3N-02192    f1093c10-734b-4358-831f-bdd48fef8a2d mujer           hombre              3.894 11.070    
+ Seo       tumor     LC_S39       ERR164621                            hombre          mujer              13.230  8.914    
+
+11b. Tabla por archivo: tablas/11b_sexo_por_archivo.tsv. 11a. Figuras: figuras/11a_sexo_<cohorte>.png y .pdf
+
+PREGUNTA 12. ¿El tumor y el normal de cada par muestran el mismo sexo?
+
+Una fila por cada combinación tumor-normal de cada paciente con par. No detecta un intercambio entre dos personas
+del mismo sexo ni un tumor y un normal cruzados del mismo paciente.
+12b. Combinaciones y pacientes por patrón [tablas/12b_pares_por_patron.tsv]:
+ cohorte   patron                                                         combinaciones pacientes
+ CPTAC-3   ambiguo                                                          3             3      
+ CPTAC-3   concordante                                                    211           211      
+ CPTAC-3   tumor y normal coinciden entre sí, no con el registro            1             1      
+ Seo       ambiguo                                                          2             2      
+ Seo       compatible con pérdida del Y en el tumor                         2             2      
+ Seo       concordante                                                     67            67      
+ Seo       sospecha de intercambio (tumor y normal de personas distintas)   1             1      
+ TCGA-LUAD ambiguo                                                          4             4      
+ TCGA-LUAD concordante                                                     59            50      
+
+Combinaciones no concordantes [tablas/12b_pares_no_concordantes.tsv]:
+ cohorte   paciente     archivo_tumor                        archivo_normal                       sexo_registrado XIST_normal Y_normal sexo_normal XIST_tumor Y_tumor sexo_tumor patron                                                         corte_xist corte_y
+ CPTAC-3   C3N-00180    8f9a13f8-f9c3-43dc-8822-10b5695868d1 d14d518a-9e75-4093-a70a-38599224f11e hombre           6.394      11.82    hombre      14.440     10.730  ambiguo    ambiguo                                                        11.290     8.502  
+ CPTAC-3   C3N-02192    f1093c10-734b-4358-831f-bdd48fef8a2d 62a31fe9-37df-432f-be85-8bd0f2c9437d mujer            4.275      12.11    hombre       3.894     11.070  hombre     tumor y normal coinciden entre sí, no con el registro          11.290     8.502  
+ CPTAC-3   C3N-02919    a9668f17-f4fa-41bb-8b79-45efbac6a7d4 36c3a3fc-0c9c-4919-b16a-9a46f27bfacd hombre           4.965      11.68    hombre      12.290     11.540  ambiguo    ambiguo                                                        11.290     8.502  
+ CPTAC-3   C3N-04180    91ee8fd1-4e0d-4d24-ae90-255e50761426 934cfa64-a8c4-4d48-a722-b0182e7cf54c mujer           13.830       3.79    mujer       11.040      3.439  ambiguo    ambiguo                                                        11.290     8.502  
+ Seo       LC_C12       ERR164561                            ERR164481                            hombre           5.838      10.71    hombre       7.426     11.070  ambiguo    ambiguo                                                         7.204     9.213  
+ Seo       LC_C7        ERR164556                            ERR164477                            hombre           5.819      10.82    hombre       4.556      8.100  ambiguo    compatible con pérdida del Y en el tumor                        7.204     9.213  
+ Seo       LC_S27       ERR164609                            ERR164524                            hombre           7.816      10.70    ambiguo      7.731     11.020  ambiguo    ambiguo                                                         7.204     9.213  
+ Seo       LC_S38       ERR164620                            ERR164535                            hombre           5.542      10.97    hombre       6.507      7.334  ambiguo    compatible con pérdida del Y en el tumor                        7.204     9.213  
+ Seo       LC_S39       ERR164621                            ERR164536                            hombre           5.184      11.31    hombre      13.230      8.914  mujer      sospecha de intercambio (tumor y normal de personas distintas)  7.204     9.213  
+ TCGA-LUAD TCGA-44-2662 1ab1279d-7ccd-4450-8de8-9987bf6627dd a4377fa6-f7e2-4289-ac2d-3cc87b6cc289 hombre           4.383      11.09    hombre       7.140     10.680  ambiguo    ambiguo                                                         5.959     8.508  
+ TCGA-LUAD TCGA-44-6778 c5a1245e-f3c5-4f42-afd6-9b12f01a6445 2d99f93c-797e-49a5-8892-a4e31e17b9c3 hombre           4.256      11.57    hombre       6.321     11.000  ambiguo    ambiguo                                                         5.959     8.508  
+ TCGA-LUAD TCGA-55-6968 883bbed6-0216-48c2-9694-5dba83ce65c7 29dd3ad7-f2c6-4abf-8e81-6734e4bd8a6a hombre           3.839      11.24    hombre       6.014     11.220  ambiguo    ambiguo                                                         5.959     8.508  
+ TCGA-LUAD TCGA-55-6969 45d4b468-9089-46fd-8b5e-ad80a5148abd 9ad544f6-b684-4a97-8d05-f812267962bb hombre           3.839      11.33    hombre      10.420      9.934  ambiguo    ambiguo                                                         5.959     8.508  
+
+12a. Tabla por par: tablas/12a_sexo_por_par.tsv. 12c. Figuras: figuras/12c_pares_<cohorte>.png y .pdf
+
+BASE DE LA PREGUNTA 13. PCA por cohorte (todos, tumores, normales), genes filtrados, centrados, sin escalar
+
+% de variación de cada eje [tablas/13base_pca_varianza.tsv]:
+ cohorte   conjunto eje  pct_variacion pct_acumulado
+ TCGA-LUAD todos    PC1  12.920        12.920       
+ TCGA-LUAD todos    PC2   6.726        19.640       
+ TCGA-LUAD todos    PC3   6.151        25.790       
+ TCGA-LUAD todos    PC4   4.432        30.230       
+ TCGA-LUAD todos    PC5   3.872        34.100       
+ TCGA-LUAD todos    PC6   3.294        37.390       
+ TCGA-LUAD todos    PC7   2.683        40.070       
+ TCGA-LUAD todos    PC8   2.581        42.660       
+ TCGA-LUAD todos    PC9   2.557        45.210       
+ TCGA-LUAD todos    PC10  1.688        46.900       
+ TCGA-LUAD tumores  PC1   8.910         8.910       
+ TCGA-LUAD tumores  PC2   7.257        16.170       
+ TCGA-LUAD tumores  PC3   6.377        22.540       
+ TCGA-LUAD tumores  PC4   4.342        26.890       
+ TCGA-LUAD tumores  PC5   3.861        30.750       
+ TCGA-LUAD tumores  PC6   3.151        33.900       
+ TCGA-LUAD tumores  PC7   2.801        36.700       
+ TCGA-LUAD tumores  PC8   2.638        39.340       
+ TCGA-LUAD tumores  PC9   2.188        41.530       
+ TCGA-LUAD tumores  PC10  1.793        43.320       
+ TCGA-LUAD normales PC1  17.400        17.400       
+ TCGA-LUAD normales PC2  14.160        31.560       
+ TCGA-LUAD normales PC3   8.664        40.220       
+ TCGA-LUAD normales PC4   6.815        47.030       
+ TCGA-LUAD normales PC5   5.577        52.610       
+ TCGA-LUAD normales PC6   4.325        56.940       
+ TCGA-LUAD normales PC7   3.478        60.410       
+ TCGA-LUAD normales PC8   2.845        63.260       
+ TCGA-LUAD normales PC9   2.363        65.620       
+ TCGA-LUAD normales PC10  2.220        67.840       
+ CPTAC-3   todos    PC1  30.030        30.030       
+ CPTAC-3   todos    PC2   5.552        35.580       
+ CPTAC-3   todos    PC3   3.545        39.120       
+ CPTAC-3   todos    PC4   2.987        42.110       
+ CPTAC-3   todos    PC5   2.545        44.660       
+ CPTAC-3   todos    PC6   2.462        47.120       
+ CPTAC-3   todos    PC7   2.186        49.300       
+ CPTAC-3   todos    PC8   1.760        51.060       
+ CPTAC-3   todos    PC9   1.672        52.740       
+ CPTAC-3   todos    PC10  1.524        54.260       
+ CPTAC-3   tumores  PC1   9.687         9.687       
+ CPTAC-3   tumores  PC2   6.148        15.830       
+ CPTAC-3   tumores  PC3   5.262        21.100       
+ CPTAC-3   tumores  PC4   3.957        25.050       
+ CPTAC-3   tumores  PC5   3.099        28.150       
+ CPTAC-3   tumores  PC6   2.862        31.010       
+ CPTAC-3   tumores  PC7   2.456        33.470       
+ CPTAC-3   tumores  PC8   2.250        35.720       
+ CPTAC-3   tumores  PC9   1.901        37.620       
+ CPTAC-3   tumores  PC10  1.679        39.300       
+ CPTAC-3   normales PC1  16.410        16.410       
+ CPTAC-3   normales PC2   8.656        25.070       
+ CPTAC-3   normales PC3   6.927        31.990       
+ CPTAC-3   normales PC4   6.429        38.420       
+ CPTAC-3   normales PC5   3.702        42.120       
+ CPTAC-3   normales PC6   3.339        45.460       
+ CPTAC-3   normales PC7   3.136        48.600       
+ CPTAC-3   normales PC8   2.784        51.380       
+ CPTAC-3   normales PC9   2.425        53.810       
+ CPTAC-3   normales PC10  1.991        55.800       
+ Seo       todos    PC1  24.750        24.750       
+ Seo       todos    PC2   8.563        33.310       
+ Seo       todos    PC3   5.603        38.910       
+ Seo       todos    PC4   4.317        43.230       
+ Seo       todos    PC5   4.115        47.340       
+ Seo       todos    PC6   3.198        50.540       
+ Seo       todos    PC7   2.365        52.910       
+ Seo       todos    PC8   2.140        55.050       
+ Seo       todos    PC9   2.051        57.100       
+ Seo       todos    PC10  1.864        58.960       
+ Seo       tumores  PC1  12.920        12.920       
+ Seo       tumores  PC2  10.610        23.530       
+ Seo       tumores  PC3   5.775        29.310       
+ Seo       tumores  PC4   5.338        34.640       
+ Seo       tumores  PC5   4.581        39.220       
+ Seo       tumores  PC6   3.916        43.140       
+ Seo       tumores  PC7   2.967        46.110       
+ Seo       tumores  PC8   2.834        48.940       
+ Seo       tumores  PC9   2.725        51.670       
+ Seo       tumores  PC10  2.367        54.030       
+ Seo       normales PC1  19.330        19.330       
+ Seo       normales PC2  12.390        31.710       
+ Seo       normales PC3   7.765        39.480       
+ Seo       normales PC4   6.562        46.040       
+ Seo       normales PC5   5.378        51.420       
+ Seo       normales PC6   4.169        55.590       
+ Seo       normales PC7   3.255        58.840       
+ Seo       normales PC8   2.978        61.820       
+ Seo       normales PC9   2.687        64.510       
+ Seo       normales PC10  2.162        66.670       
+
+Puntajes de cada archivo: tablas/13base_pca_puntajes.tsv
+Pesos de cada gen (una tabla por cohorte y conjunto):
+  tablas/13base_pca_pesos_TCGA-LUAD_todos.tsv
+  tablas/13base_pca_pesos_TCGA-LUAD_tumores.tsv
+  tablas/13base_pca_pesos_TCGA-LUAD_normales.tsv
+  tablas/13base_pca_pesos_CPTAC-3_todos.tsv
+  tablas/13base_pca_pesos_CPTAC-3_tumores.tsv
+  tablas/13base_pca_pesos_CPTAC-3_normales.tsv
+  tablas/13base_pca_pesos_Seo_todos.tsv
+  tablas/13base_pca_pesos_Seo_tumores.tsv
+  tablas/13base_pca_pesos_Seo_normales.tsv
+

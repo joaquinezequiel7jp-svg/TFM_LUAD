@@ -1,0 +1,4 @@
+cohorte_1	cohorte_2	n_1	n_2	en_comun	jaccard	universo_expresados	jaccard_azar_expresados	universo_dos_G	jaccard_azar_dos_G
+TCGA-LUAD	CPTAC-3	5	12	1	0.0625	17937	0.000197	2159	0.00164
+TCGA-LUAD	Seo	5	35	2	0.0526	18040	0.000243	1316	0.00334
+CPTAC-3	Seo	12	35	3	0.0682	19410	0.000461	1555	0.00578

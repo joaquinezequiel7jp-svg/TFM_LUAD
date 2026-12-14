@@ -1,0 +1,2 @@
+panel_a	panel_b	genes_a	genes_b	genes_compartidos	jaccard_genes	vias_a	vias_b	vias_compartidas	jaccard_vias
+TCGA	CPTAC	5	12	1	0.062	1	1	0	0

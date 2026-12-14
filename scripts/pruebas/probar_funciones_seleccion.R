@@ -17,6 +17,14 @@
 #   DESeq2 pareado: al menos 36 de g0001–g0040 pasan y a lo sumo 5 genes nulos.
 #   filtro_S (limma-voom, H1 del 08/12): lo mismo (>= 36 y <= 5); y aplicar_S usa exactamente filtro_S
 #     (su tabla de/G es idéntica a la de filtro_S). Agregadas el 08/12, 20:50 (total 16).
+#   Funciones de A1 (agregadas el 09/12, 20:05; total 20): auc_rangos = 1 con separación perfecta, 0 invertida, 0,5 con
+#     todo empatado y 0,75 en un ejemplo a mano (tumores 2 y 4, normales 1 y 3); elegir_n_1ee elige 4 en una curva
+#     inventada (máximo 0,95 en n = 6 con ee 0,02: el primer n con media >= 0,93 es 4); grupos_por_paciente reparte 23
+#     pacientes en 5 grupos de 4 o 5 y la misma semilla da los mismos grupos; jaccard({A,B,C,D},{A,B,E,F}) = 2/6.
+#   Funciones de --rotacion (agregadas el 10/12, 11:25; total 25): armonizar_clinica (correspondencia del 10/12 y se
+#     detiene con 'Stage X'); panel_rotacion en un ejemplo a mano (b sale por signo opuesto; se completa con c y d);
+#     panel_secundario (c marcado -> a, d, e); umbral_sensibilidad y metricas_clasificacion en un ejemplo a mano
+#     (umbral 0,6; AUC 11/12; especificidad 2/3; Brier 0,7725/7); jaccard_azar(5, 5, 2000) = 0,0125 / 9,9875.
 #   S completo: los primeros 20 de la lista están entre los genes con efecto (g0001–g0041, g0043); m = 3.
 #   interacciones: g0043 marcado por sexo; a lo sumo 2 de g0001–g0040 marcados por sexo.
 # Uso (desde TFM_LUAD): Rscript scripts/pruebas/probar_funciones_seleccion.R
@@ -114,6 +122,41 @@ comprobar("interacciones: g0043 (en G) marcado por sexo; a lo sumo 2 de g0001–
           isTRUE(it[gene == "g0043" & variable == "sexo"]$marcado) &&
             sum(it[variable == "sexo" & gene %in% sprintf("g%04d", 1:40)]$marcado) <= 2,
           capture.output(print(it[gene == "g0043"])))
+
+comprobar("auc_rangos: 1 separados, 0 invertidos, 0,5 empatados, 0,75 en el ejemplo a mano",
+          auc_rangos(c(1, 2, 3, 4), c("normal", "normal", "tumor", "tumor")) == 1 &&
+            auc_rangos(c(4, 3, 2, 1), c("normal", "normal", "tumor", "tumor")) == 0 &&
+            auc_rangos(rep(1, 4), c("normal", "normal", "tumor", "tumor")) == 0.5 &&
+            auc_rangos(c(1, 2, 3, 4), c("normal", "tumor", "normal", "tumor")) == 0.75)
+cu <- data.table(n = 3:8, media = c(0.90, 0.935, 0.94, 0.95, 0.95, 0.949), ee = c(0.03, 0.03, 0.02, 0.02, 0.01, 0.01))
+comprobar("elegir_n_1ee: n = 4 en la curva inventada", elegir_n_1ee(cu) == 4, elegir_n_1ee(cu))
+gp <- grupos_por_paciente(sprintf("P%02d", 1:23), 5, 7)
+comprobar("grupos_por_paciente: 23 pacientes en 5 grupos de 4 o 5; misma semilla, mismos grupos",
+          length(gp) == 23 && all(table(gp) %in% c(4, 5)) && identical(gp, grupos_por_paciente(sprintf("P%02d", 23:1), 5, 7)), table(gp))
+comprobar("jaccard({A,B,C,D},{A,B,E,F}) = 2/6", isTRUE(all.equal(jaccard(c("A", "B", "C", "D"), c("A", "B", "E", "F")), 2 / 6)))
+
+ac <- armonizar_clinica(data.table(paciente = 1:5, sexo = c("male", "female", "", "male", "female"), edad = c("60", "70.5", NA, "50", "40"),
+                                   tabaquismo = c("Lifelong Non-Smoker", "smoker", "Not Reported", "Current Reformed Smoker for > 15 yrs", NA),
+                                   estadio = c("Stage IA3", "3A", "Not Reported", "Stage IIIB", "1B")))
+comprobar("armonizar_clinica: nunca/alguna vez/NA, I/II-IV/NA, edad numérica, sexo vacío -> NA",
+          identical(ac$tabaquismo, c("nunca", "alguna vez", NA, "alguna vez", NA)) && identical(ac$estadio, c("I", "II-IV", NA, "II-IV", "I")) &&
+            isTRUE(all.equal(ac$edad, c(60, 70.5, NA, 50, 40))) && is.na(ac$sexo[3]), capture.output(print(ac)))
+comprobar("armonizar_clinica: estadio '3B' (Seo, 13/12) -> II-IV",
+          identical(armonizar_clinica(data.table(paciente = 1, sexo = "male", edad = "60", tabaquismo = "smoker", estadio = "3B"))$estadio, "II-IV"))
+debe_detenerse("armonizar_clinica: estadio 'Stage X' sin correspondencia",
+               armonizar_clinica(data.table(paciente = 1, sexo = "male", edad = "60", tabaquismo = "smoker", estadio = "Stage X")))
+l1 <- data.table(gene = c("a", "b", "c", "d", "e", "f"), orden = 1:6); l2 <- data.table(gene = c("b", "a", "c", "g", "d", "e"), orden = 1:6)
+lf1 <- c(a = 2, b = 2, c = 2, d = 2, e = 2, f = 2); lf2 <- c(a = 2, b = -2, c = 2, g = 2, d = 2, e = 2)
+pr <- panel_rotacion(l1, l2, c("a", "b", "c"), c("b", "a", "d"), lf1, lf2)
+comprobar("panel_rotacion: b sale por signo opuesto; panel a (intersección) + c, d (completado); ranking a, c, d, e",
+          identical(pr$panel$gene, c("a", "c", "d")) && identical(pr$panel$origen, c("intersección", "completado", "completado")) &&
+            identical(pr$signo_opuesto, "b") && identical(pr$ranking, c("a", "c", "d", "e")), capture.output(print(pr)))
+comprobar("panel_secundario: c marcado -> a, d, e", identical(panel_secundario(c("a", "c", "d"), c("a", "c", "d", "e"), "c"), c("a", "d", "e")))
+pp <- c(0.9, 0.8, 0.7, 0.6, 0.1, 0.2, 0.65); cc <- c(rep("tumor", 4), rep("normal", 3))
+u <- umbral_sensibilidad(pp, cc); mm <- metricas_clasificacion(pp, cc, u)
+comprobar("umbral 0,6; AUC 11/12; sensibilidad 1; especificidad 2/3; Brier 0,7725/7; jaccard_azar(5, 5, 2000) = 0,0125/9,9875",
+          u == 0.6 && isTRUE(all.equal(unname(mm[c("auc", "sensibilidad", "especificidad", "brier")]), c(11 / 12, 1, 2 / 3, 0.7725 / 7))) &&
+            isTRUE(all.equal(jaccard_azar(5, 5, 2000), 0.0125 / 9.9875)), c(u, mm))
 
 debe_detenerse("pares: un paciente sin normal", validar_pares(c("P1", "P1", "P2"), c("tumor", "normal", "tumor")))
 debe_detenerse("consenso: m mayor que la cantidad de métodos", consenso(pz, K = 2, m = 4))

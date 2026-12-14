@@ -1,0 +1,124 @@
+Rotación: entrenamiento CPTAC-3 + Seo, prueba TCGA-LUAD (2026-12-13 22:08)
+Genes comunes entre CPTAC-3, Seo, TCGA-LUAD: 60660. Pares: CPTAC-3 215; Seo 71; TCGA-LUAD 51
+
+B. Panel de la rotación: 12 genes (3 de la intersección, 9 completados; objetivo = menor n* = 12; n* CPTAC-3 = 12, Seo = 35); 0 sacados de la intersección por signo opuesto [R1_panel.tsv, R2_signo_opuesto.tsv]:
+                  gene       origen puesto1 puesto2 puesto_promedio      lfc1      lfc2
+                <char>       <char>   <int>   <int>           <num>     <num>     <num>
+ 1: ENSG00000150625.16 intersección       1       1             1.0 -4.401282 -3.869896
+ 2:  ENSG00000180440.4 intersección       6       3             4.5 -4.730315 -4.372957
+ 3: ENSG00000183010.17 intersección       3      15             9.0  3.628171  2.492755
+ 4: ENSG00000105974.13   completado      30       4            17.0 -3.444286 -3.298486
+ 5: ENSG00000140600.17   completado      26      26            26.0 -3.979251 -3.242045
+ 6:  ENSG00000243566.7   completado      47      12            29.5 -3.760160 -3.585730
+ 7: ENSG00000022267.19   completado      23      45            34.0 -3.586947 -2.980132
+ 8: ENSG00000135604.10   completado      61       8            34.5 -2.362799 -2.386045
+ 9: ENSG00000169218.14   completado      53      21            37.0 -3.335045 -3.152165
+10: ENSG00000186994.11   completado      52      30            41.0 -2.756717 -2.417675
+11:  ENSG00000261143.1   completado      40      43            41.5 -4.539976 -3.809923
+12: ENSG00000099953.10   completado      39      58            48.5  5.947666  4.491156
+
+Marcado de interacciones (§13.6; 275 pacientes con clínica completa de 286; 7 genes del ranking marcados; del panel: ninguno) [R3_marcado.tsv]:
+                 gene   variable     coeficiente    efecto            q marcado
+               <char>     <char>          <char>     <num>        <num>  <lgcl>
+1: ENSG00000060718.22       sexo        sexomale  1.150014 0.0022381117    TRUE
+2:  ENSG00000262406.3       sexo        sexomale  1.121140 0.0003489486    TRUE
+3: ENSG00000137868.19       sexo        sexomale  1.040369 0.0003489486    TRUE
+4: ENSG00000099994.11       sexo        sexomale -1.056435 0.0003602784    TRUE
+5: ENSG00000096088.16       sexo        sexomale -1.407919 0.0015144046    TRUE
+6: ENSG00000153292.16 tabaquismo tabaquismonunca  1.267773 0.0488891322    TRUE
+7: ENSG00000060718.22    estadio    estadioII-IV  1.028894 0.0362738806    TRUE
+8: ENSG00000117983.17    estadio    estadioII-IV  1.563029 0.0205378166    TRUE
+
+Versiones del panel (principal y secundaria) [R4_versiones.tsv]:
+       version orden               gene marcado
+        <char> <int>             <char>  <lgcl>
+ 1:  principal     1 ENSG00000150625.16   FALSE
+ 2:  principal     2  ENSG00000180440.4   FALSE
+ 3:  principal     3 ENSG00000183010.17   FALSE
+ 4:  principal     4 ENSG00000105974.13   FALSE
+ 5:  principal     5 ENSG00000140600.17   FALSE
+ 6:  principal     6  ENSG00000243566.7   FALSE
+ 7:  principal     7 ENSG00000022267.19   FALSE
+ 8:  principal     8 ENSG00000135604.10   FALSE
+ 9:  principal     9 ENSG00000169218.14   FALSE
+10:  principal    10 ENSG00000186994.11   FALSE
+11:  principal    11  ENSG00000261143.1   FALSE
+12:  principal    12 ENSG00000099953.10   FALSE
+13: secundaria     1 ENSG00000150625.16   FALSE
+14: secundaria     2  ENSG00000180440.4   FALSE
+15: secundaria     3 ENSG00000183010.17   FALSE
+16: secundaria     4 ENSG00000105974.13   FALSE
+17: secundaria     5 ENSG00000140600.17   FALSE
+18: secundaria     6  ENSG00000243566.7   FALSE
+19: secundaria     7 ENSG00000022267.19   FALSE
+20: secundaria     8 ENSG00000135604.10   FALSE
+21: secundaria     9 ENSG00000169218.14   FALSE
+22: secundaria    10 ENSG00000186994.11   FALSE
+23: secundaria    11  ENSG00000261143.1   FALSE
+24: secundaria    12 ENSG00000099953.10   FALSE
+       version orden               gene marcado
+        <char> <int>             <char>  <lgcl>
+
+Clínica armonizada por cohorte (§13.2, correspondencia del 10/12) [R10_clinica_armonizada.tsv]:
+     cohorte pacientes sexo_faltante edad_faltante nunca alguna_vez tabaquismo_faltante estadio_I estadio_II_IV estadio_faltante
+      <char>     <int>         <int>         <int> <int>      <int>               <int>     <int>         <int>            <int>
+1:   CPTAC-3       215             0             3    80        128                   7       114            98                3
+2:       Seo        71             0             0    32         36                   3        47            22                2
+3: TCGA-LUAD        51             0             6     7         39                   5        28            22                1
+
+Umbrales (sensibilidad >= 0,95 en las predicciones fuera de grupo de C2, 5 grupos por paciente) [R5_umbrales.tsv]:
+      version  clasificador genes    umbral sens_fuera_de_grupo esp_fuera_de_grupo auc_fuera_de_grupo
+       <char>        <char> <int>     <num>               <num>              <num>              <num>
+1:  principal         ridge    12 0.7889778            0.951049          0.9965035          0.9981295
+2:  principal random_forest    12 0.8022127            0.951049          0.9930070          0.9961062
+3: secundaria         ridge    12 0.7889778            0.951049          0.9965035          0.9981295
+4: secundaria random_forest    12 0.8022127            0.951049          0.9930070          0.9961062
+
+Genes del panel en la cohorte de prueba (TCGA-LUAD): 0 de 12 no pasan su filtro de baja expresión [R8_panel_en_prueba.tsv]:
+                  gene en_principal en_secundaria pasa_filtro_prueba fraccion_muestras_cpm_1 mediana_cpm
+                <char>       <lgcl>        <lgcl>             <lgcl>                   <num>       <num>
+ 1: ENSG00000150625.16         TRUE          TRUE               TRUE               0.8431373   14.995916
+ 2:  ENSG00000180440.4         TRUE          TRUE               TRUE               0.5294118    2.151797
+ 3: ENSG00000183010.17         TRUE          TRUE               TRUE               1.0000000   17.155827
+ 4: ENSG00000105974.13         TRUE          TRUE               TRUE               1.0000000  635.867137
+ 5: ENSG00000140600.17         TRUE          TRUE               TRUE               0.5196078    2.070435
+ 6:  ENSG00000243566.7         TRUE          TRUE               TRUE               0.8431373   29.435799
+ 7: ENSG00000022267.19         TRUE          TRUE               TRUE               1.0000000  126.134496
+ 8: ENSG00000135604.10         TRUE          TRUE               TRUE               0.9803922   37.079464
+ 9: ENSG00000169218.14         TRUE          TRUE               TRUE               0.6176471    2.254362
+10: ENSG00000186994.11         TRUE          TRUE               TRUE               0.9705882    9.091154
+11:  ENSG00000261143.1         TRUE          TRUE               TRUE               0.5686275    2.276408
+12: ENSG00000099953.10         TRUE          TRUE               TRUE               0.8725490    7.082229
+
+D. Métricas en la prueba (TCGA-LUAD), con IC 95 % por bootstrap por paciente (2000) [R6_metricas.tsv; predicciones por muestra en R7_predicciones.tsv]:
+       version  clasificador             metrica  valor ic_inf ic_sup
+        <char>        <char>              <char>  <num>  <num>  <num>
+ 1:  principal         ridge                 auc 1.0000 1.0000 1.0000
+ 2:  principal         ridge        sensibilidad 0.9608 0.9020 1.0000
+ 3:  principal         ridge       especificidad 1.0000 1.0000 1.0000
+ 4:  principal         ridge accuracy_balanceada 0.9804 0.9510 1.0000
+ 5:  principal         ridge               brier 0.0030 0.0008 0.0068
+ 6:  principal random_forest                 auc 1.0000 1.0000 1.0000
+ 7:  principal random_forest        sensibilidad 0.9608 0.9020 1.0000
+ 8:  principal random_forest       especificidad 1.0000 1.0000 1.0000
+ 9:  principal random_forest accuracy_balanceada 0.9804 0.9510 1.0000
+10:  principal random_forest               brier 0.0025 0.0009 0.0046
+11: secundaria         ridge                 auc 1.0000 1.0000 1.0000
+12: secundaria         ridge        sensibilidad 0.9608 0.9020 1.0000
+13: secundaria         ridge       especificidad 1.0000 1.0000 1.0000
+14: secundaria         ridge accuracy_balanceada 0.9804 0.9510 1.0000
+15: secundaria         ridge               brier 0.0030 0.0008 0.0068
+16: secundaria random_forest                 auc 1.0000 1.0000 1.0000
+17: secundaria random_forest        sensibilidad 0.9608 0.9020 1.0000
+18: secundaria random_forest       especificidad 1.0000 1.0000 1.0000
+19: secundaria random_forest accuracy_balanceada 0.9804 0.9510 1.0000
+20: secundaria random_forest               brier 0.0025 0.0009 0.0046
+       version  clasificador             metrica  valor ic_inf ic_sup
+        <char>        <char>              <char>  <num>  <num>  <num>
+
+Estabilidad nivel 1: Jaccard entre los paneles de las cohortes y esperado por azar en los dos universos [R9_jaccard.tsv]:
+   cohorte_1 cohorte_2   n_1   n_2 en_comun jaccard universo_expresados jaccard_azar_expresados universo_dos_G jaccard_azar_dos_G
+      <char>    <char> <int> <int>    <int>   <num>               <int>                   <num>          <int>              <num>
+1:   CPTAC-3       Seo    12    35        3  0.0682               19410                0.000461           1555            0.00578
+2:   CPTAC-3 TCGA-LUAD    12     5        1  0.0625               17937                0.000197           2159            0.00164
+3:       Seo TCGA-LUAD    35     5        2  0.0526               18040                0.000243           1316            0.00334

@@ -1,0 +1,33 @@
+Producción de Seo, tanda_08 (2026-12-09 19:48)
+
+[org] historia bbd44e69cb8906b51cd59621a2615bb2; workflow f912e661fee3d39d; GTF f9cad7b01a47213551034200d544eaa5 (hid 1, 1383072363 bytes); 10 corridas; lista igual al plan
+  retoma lo registrado: [('org', '15aa813f1dc6e00f', '1'), ('org', 'e0b44be42595851a', '1'), ('org', '87c5a8400b1964ca', '1'), ('org', '98ad448cb71bc705', '1'), ('org', '4793fcc9c57498d1', '1')]
+  ERR164630: ok (servidor org, intento 1, invocación 15aa813f1dc6e00f)
+  ERR164545: ok (servidor org, intento 1, invocación 15aa813f1dc6e00f)
+  ERR164631: ok (servidor org, intento 1, invocación e0b44be42595851a)
+  ERR164546: ok (servidor org, intento 1, invocación e0b44be42595851a)
+  ERR164632: ok (servidor org, intento 1, invocación 87c5a8400b1964ca)
+  ERR164547: ok (servidor org, intento 1, invocación 87c5a8400b1964ca)
+  ERR164633: ok (servidor org, intento 1, invocación 98ad448cb71bc705)
+  ERR164548: ok (servidor org, intento 1, invocación 98ad448cb71bc705)
+  ERR164634: ok (servidor org, intento 1, invocación 4793fcc9c57498d1)
+  ERR164549: ok (servidor org, intento 1, invocación 4793fcc9c57498d1)
+
+Invocaciones de la tanda: 5 (0 relanzamiento(s): D1 o descarga por par)
+  org 15aa813f1dc6e00f intento 1: ERR164630,ERR164545
+  org e0b44be42595851a intento 1: ERR164631,ERR164546
+  org 87c5a8400b1964ca intento 1: ERR164632,ERR164547
+  org 98ad448cb71bc705 intento 1: ERR164633,ERR164548
+  org 4793fcc9c57498d1 intento 1: ERR164634,ERR164549
+
+Parámetros (D3), valores completados por el servidor:
+  FastQC R1: R-b igual a referencia_produccion_fastqc.json
+  FastQC R2: R-b igual a referencia_produccion_fastqc.json
+  STAR: R-b igual a referencia_produccion_rna_star.json
+  aplanado: R-b igual a referencia_produccion_flatten.json
+  descarga: R-b igual a referencia_produccion_fasterq_dump.json
+  featureCounts: R-b igual a referencia_produccion_featurecounts.json
+  flagstat: R-b igual a referencia_produccion_samtools_flagstat.json
+
+PURGA (--purgar): 80 de 80 datasets purgados (207.0 GB), registrados en registro_purgas.tsv
+RESULTADO: las 10 corridas de tanda_08 quedaron verificadas y descargadas

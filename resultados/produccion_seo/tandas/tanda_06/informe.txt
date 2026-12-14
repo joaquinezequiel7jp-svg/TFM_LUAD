@@ -1,6 +1,7 @@
-Producción de Seo, tanda_06 (2026-12-02 22:04)
+Producción de Seo, tanda_06 (2026-12-03 15:00)
 
 [org] historia bbd44e69cb8906b51cd59621a2615bb2; workflow f912e661fee3d39d; GTF f9cad7b01a47213551034200d544eaa5 (hid 1, 1383072363 bytes); 20 corridas; lista igual al plan
+  retoma lo registrado: [('org', '5ebd9aa3b59644f2', '1'), ('org', '19c96ea8f0f4789b', '1'), ('org', 'c2d97d5a268cee07', '1'), ('org', '16f53d67357faf57', '1'), ('org', '3e10ae0f242bda60', '1'), ('org', 'c32f3caf9c33313b', '1'), ('org', 'fdda8e17d9b976a8', '1'), ('org', '6cd6cf160f2dc4f2', '1'), ('org', 'ef32a7639b59d05e', '1'), ('org', 'deff54968430aa70', '1')]
   ERR164609: ok (servidor org, intento 1, invocación 5ebd9aa3b59644f2)
   ERR164524: ok (servidor org, intento 1, invocación 5ebd9aa3b59644f2)
   ERR164610: ok (servidor org, intento 1, invocación 19c96ea8f0f4789b)
@@ -43,5 +44,5 @@ Parámetros (D3), valores completados por el servidor:
   featureCounts: R-b igual a referencia_produccion_featurecounts.json
   flagstat: R-b igual a referencia_produccion_samtools_flagstat.json
 
-PURGA: sin --purgar no se borró nada; se purgarían 160 datasets (483.6 GB), listados en purga_pendiente.tsv (D5-3)
+PURGA (--purgar): 160 de 160 datasets purgados (483.6 GB), registrados en registro_purgas.tsv
 RESULTADO: las 20 corridas de tanda_06 quedaron verificadas y descargadas

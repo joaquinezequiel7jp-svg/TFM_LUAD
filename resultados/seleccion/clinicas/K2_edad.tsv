@@ -1,0 +1,4 @@
+cohorte	pacientes	vacios	no_numericos	minimo	q1	mediana	q3	maximo
+TCGA-LUAD	51	6	0	42.2	59.5	66.9	74.7	86.5
+CPTAC-3	215	3	0	35.2	57.725	64.3	70.05	81.3
+Seo	47	0	0	38	58	64	68	82

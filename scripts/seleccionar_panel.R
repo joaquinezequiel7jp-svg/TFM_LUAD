@@ -108,6 +108,20 @@
 #   genes con padj < 0,05, menor padj), PP2_genes_falsos.tsv (genes que pasan con etiquetas permutadas),
 #   permutar.txt y sessionInfo_permutar.txt.
 #   Uso: como --medir, cambiando el modo por --permutar y --salida resultados/seleccion/permutar.
+# --seleccionar-cohorte (2026-12-09, 20:05; estructura en dos modos aprobada por el usuario a las 19:56): A1 + A2 de UNA
+# cohorte (diseno_analisis.md §1, decisiones del 07/12: k = 5 grupos por paciente x 10 repeticiones; S en los 4/5; logística
+# con ridge, lambda.min con grupos por paciente, sobre la VST sin centrar; n de 3 a 50; regla de un error estándar).
+# En cada grupo: S -> lista ordenada -> para cada n, ridge con los primeros n genes -> AUC en los pacientes apartados.
+# Después: curva AUC(n), n*, estabilidad nivel 2 (Jaccard entre los paneles de los 50 grupos) y A2 (S con todos los pares;
+# panel de la cohorte = primeros n*). Lo guardado sirve para las tres rotaciones (S es por cohorte; --rotacion, por escribir).
+# Retoma: cada grupo terminado queda en <salida>/grupos/; si la corrida se corta, el mismo comando sigue desde ahí.
+#   --repeticiones R (por defecto 10; menos solo para pruebas).
+# Salidas: C1_curva_auc.tsv, C2_auc_por_grupo.tsv, C3_listas_grupos.tsv (primeros 50 de cada grupo), C4_estabilidad_A1.tsv,
+#   C5_frecuencia_genes_A1.tsv, C6_lista_A2.tsv, C7_panel_cohorte.tsv, C8_avisos.tsv, C9_grupos_A1.tsv, resumen_cohorte.tsv,
+#   cohorte_<cohorte>.rds (para --rotacion), seleccionar_cohorte.txt (informe), sessionInfo_seleccionar_cohorte.txt.
+#   Uso: como --medir, cambiando el modo por --seleccionar-cohorte y --salida resultados/seleccion/cohorte_<cohorte>.
+# --rotacion (2026-12-10, 11:25; comparación aprobada a las 11:16): B, marcado, C y D de una rotación, en scripts/rotacion.R
+#   (ver su encabezado: opciones, salidas y decisiones).
 # Uso (desde TFM_LUAD):
 #   Rscript scripts/seleccionar_panel.R --medir --datos ../datos_gdc \
 #     --pares resultados/exploracion/informe/tablas/conjunto_analisis_pares.tsv \
@@ -130,11 +144,13 @@ leer_opcion <- function(nombre, defecto = NULL, multiple = FALSE) {
 hay_bandera <- function(nombre) any(args == paste0("--", nombre))
 aviso <- function(...) cat(format(Sys.time(), "%H:%M:%S"), sprintf(...), "\n")
 
-MODOS <- c("medir", "diagnosticar", "probar-boruta", "probar-deseq2", "perfilar-deseq2", "probar-alternativas", "permutar")
+MODOS <- c("medir", "diagnosticar", "probar-boruta", "probar-deseq2", "perfilar-deseq2", "probar-alternativas", "permutar", "seleccionar-cohorte", "rotacion")
 modo <- MODOS[vapply(MODOS, hay_bandera, logical(1))]
 if (length(modo) != 1) stop("Indicar un modo: ", paste0("--", MODOS, collapse = ", "), ".", call. = FALSE)
+# (2026-12-10, 11:25) --rotacion tiene sus propias opciones (tres cohortes): está en scripts/rotacion.R y termina ahí.
+if (modo == "rotacion") source(file.path("scripts", "rotacion.R"), encoding = "UTF-8")
 opc <- list(datos = leer_opcion("datos"), pares = leer_opcion("pares"), cohorte = leer_opcion("cohorte"), g_desde = leer_opcion("g-desde"),
-            nucleos = leer_opcion("nucleos"), permutaciones = leer_opcion("permutaciones"),
+            nucleos = leer_opcion("nucleos"), permutaciones = leer_opcion("permutaciones"), repeticiones = leer_opcion("repeticiones"),
             comunes = leer_opcion("comunes", multiple = TRUE), salida = leer_opcion("salida"))
 for (n in c("datos", "pares", "cohorte", "salida")) if (is.null(opc[[n]])) stop("Falta --", n, call. = FALSE)
 if (is.null(opc$comunes)) opc$comunes <- opc$cohorte
@@ -168,6 +184,115 @@ cont <- cont[keep, , drop = FALSE]
 t0 <- proc.time()[["elapsed"]]
 v <- vst_cohorte(cont)
 seg_vst <- proc.time()[["elapsed"]] - t0
+
+if (modo == "seleccionar-cohorte") {
+  # (2026-12-09, 20:05; estructura aprobada a las 19:56) A1 + A2 de UNA cohorte. Lo que se guarda sirve para las tres
+  # rotaciones (S es por cohorte). Retoma: cada grupo de A1 terminado queda en <salida>/grupos/; si se corta, al volver a
+  # correr el mismo comando se saltean los grupos ya hechos (se comprueba que sean los mismos pacientes).
+  R <- suppressWarnings(as.integer(if (is.null(opc$repeticiones)) as.character(REPETICIONES_A1) else opc$repeticiones))
+  if (is.na(R) || R < 1) stop("--repeticiones tiene que ser un entero >= 1", call. = FALSE)
+  validar_pares(paciente, condicion)
+  dG <- file.path(opc$salida, "grupos"); dir.create(dG, showWarnings = FALSE)
+  avisos <- character(0)
+  atrapar <- function(expr) withCallingHandlers(expr, warning = function(w) {
+    avisos <<- c(avisos, conditionMessage(w)); invokeRestart("muffleWarning") })
+  t_ini <- proc.time()[["elapsed"]]
+  auc_g <- list(); listas_g <- list(); info_g <- list(); retomados <- 0L
+  for (r in seq_len(R)) {
+    gr <- grupos_por_paciente(paciente, GRUPOS_A1, SEMILLA_SELECCION + 1000L + r)
+    for (k in seq_len(GRUPOS_A1)) {
+      prueba <- names(gr)[gr == k]
+      f <- file.path(dG, sprintf("r%02d_g%d.rds", r, k))
+      if (file.exists(f)) {
+        x <- readRDS(f)
+        if (!identical(sort(x$pacientes_prueba), sort(prueba))) stop(f, " es de otros pacientes: borrar la carpeta grupos/ o cambiar --salida", call. = FALSE)
+        retomados <- retomados + 1L
+      } else {
+        tr <- which(!(paciente %in% prueba)); te <- which(paciente %in% prueba)
+        aviso("A1: repetición %d de %d, grupo %d de %d (%d pares de entrenamiento)", r, R, k, GRUPOS_A1, length(tr) / 2)
+        t0 <- proc.time()[["elapsed"]]
+        S <- atrapar(aplicar_S(cont[, tr, drop = FALSE], v[, tr, drop = FALSE], paciente[tr], condicion[tr]))
+        nmax <- min(N_MAX, S$G)
+        aucs <- vapply(N_MIN:nmax, function(n) {
+          gn <- S$lista$gene[seq_len(n)]
+          fit <- atrapar(ajustar_ridge(t(v[gn, tr, drop = FALSE]), condicion[tr], paciente[tr]))
+          auc_rangos(predecir_ridge(fit, t(v[gn, te, drop = FALSE])), condicion[te])
+        }, numeric(1))
+        x <- list(pacientes_prueba = prueba,
+                  auc = data.table(repeticion = r, grupo = k, n = N_MIN:nmax, auc = aucs),
+                  lista = S$lista[seq_len(nmax), .(repeticion = r, grupo = k, orden, gene, votos)],
+                  info = data.table(repeticion = r, grupo = k, pares_entrenamiento = length(tr) / 2, pares_prueba = length(te) / 2,
+                                    G = S$G, confirmados_boruta = S$confirmados, K = S$K, m = S$m, en_interseccion = S$en_interseccion,
+                                    segundos = round(proc.time()[["elapsed"]] - t0, 1)))
+        saveRDS(x, f)
+      }
+      auc_g[[length(auc_g) + 1]] <- x$auc; listas_g[[length(listas_g) + 1]] <- x$lista; info_g[[length(info_g) + 1]] <- x$info
+    }
+  }
+  c2 <- rbindlist(auc_g); c3 <- rbindlist(listas_g); c_info <- rbindlist(info_g)
+  # curva AUC(n): solo los n que tienen los 50 (R x 5) grupos
+  c1 <- c2[, .(grupos = .N, media = mean(auc), de = sd(auc), ee = sd(auc) / sqrt(.N), minimo = min(auc), maximo = max(auc)), by = n]
+  c1 <- c1[grupos == R * GRUPOS_A1][order(n)]
+  n_est <- elegir_n_1ee(c1)
+  c1[, elegido := n == n_est]
+  # estabilidad nivel 2: panel de cada grupo = sus primeros n* genes
+  paneles <- split(c3[orden <= n_est, gene], c3[orden <= n_est, paste(repeticion, grupo)])
+  combos <- if (length(paneles) > 1) combn(names(paneles), 2) else matrix(character(0), 2, 0)
+  jac <- apply(combos, 2, function(cc) jaccard(paneles[[cc[1]]], paneles[[cc[2]]]))
+  c4 <- data.table(n_elegido = n_est, paneles = length(paneles), pares_de_paneles = length(jac), jaccard_media = round(mean(jac), 3),
+                   jaccard_de = round(sd(jac), 3), jaccard_mediana = round(median(jac), 3), jaccard_min = round(min(jac), 3),
+                   jaccard_max = round(max(jac), 3))
+  c5 <- c3[orden <= n_est, .(grupos_que_lo_eligen = .N, frecuencia = .N / length(paneles)), by = gene][order(-grupos_que_lo_eligen, gene)]
+  # A2: S con todos los pares
+  aviso("A2: S con todos los pares (%d)", nrow(pares))
+  t0 <- proc.time()[["elapsed"]]
+  S2 <- atrapar(aplicar_S(cont, v, paciente, condicion))
+  seg_a2 <- proc.time()[["elapsed"]] - t0
+  c6 <- copy(S2$lista)
+  c7 <- c6[orden <= n_est, .(orden, gene, votos, rango_promedio)]
+  c7[, frecuencia_en_A1 := c5$frecuencia[match(gene, c5$gene)]][is.na(frecuencia_en_A1), frecuencia_en_A1 := 0]
+  res <- data.table(cohorte = opc$cohorte, pares = nrow(pares), genes_comunes = length(comunes), genes_tras_filtro = nrow(cont),
+                    repeticiones = R, grupos = R * GRUPOS_A1, grupos_retomados = retomados,
+                    n_elegido = n_est, auc_max = round(max(c1$media), 4), n_auc_max = c1[which.max(media), n],
+                    auc_en_n_elegido = round(c1[n == n_est, media], 4),
+                    G_A2 = S2$G, confirmados_A2 = S2$confirmados, K_A2 = S2$K, m_A2 = S2$m, en_interseccion_A2 = S2$en_interseccion,
+                    jaccard_A1_media = c4$jaccard_media, segundos_A2 = round(seg_a2, 1),
+                    segundos_total_esta_corrida = round(proc.time()[["elapsed"]] - t_ini, 1))
+  c8 <- if (length(avisos)) data.table(aviso = substr(avisos, 1, 200))[, .(veces = .N), by = aviso] else data.table(aviso = character(0), veces = integer(0))
+  fwrite(c1, file.path(opc$salida, "C1_curva_auc.tsv"), sep = "\t")
+  fwrite(c2, file.path(opc$salida, "C2_auc_por_grupo.tsv"), sep = "\t")
+  fwrite(c3, file.path(opc$salida, "C3_listas_grupos.tsv"), sep = "\t")
+  fwrite(c4, file.path(opc$salida, "C4_estabilidad_A1.tsv"), sep = "\t")
+  fwrite(c5, file.path(opc$salida, "C5_frecuencia_genes_A1.tsv"), sep = "\t")
+  fwrite(c6, file.path(opc$salida, "C6_lista_A2.tsv"), sep = "\t")
+  fwrite(c7, file.path(opc$salida, "C7_panel_cohorte.tsv"), sep = "\t")
+  fwrite(c_info, file.path(opc$salida, "C9_grupos_A1.tsv"), sep = "\t")
+  fwrite(c8, file.path(opc$salida, "C8_avisos.tsv"), sep = "\t")
+  fwrite(res, file.path(opc$salida, "resumen_cohorte.tsv"), sep = "\t")
+  saveRDS(list(cohorte = opc$cohorte, comunes = opc$comunes, genes_filtrados = rownames(cont), lista_A2 = c6, n_elegido = n_est,
+               panel = c7$gene, curva = c1, version = "2026-12-09"), file.path(opc$salida, paste0("cohorte_", opc$cohorte, ".rds")))
+  o <- options(width = 10000)
+  writeLines(c(sprintf("Selección en una cohorte: A1 + A2 (%s, %d pares), %s", opc$cohorte, nrow(pares), format(Sys.time(), "%Y-%m-%d %H:%M")),
+               sprintf("Genes comunes entre %s: %d; después del filtro de baja expresión: %d; VST: %.1f s",
+                       paste(opc$comunes, collapse = ", "), length(comunes), nrow(cont), seg_vst),
+               sprintf("A1: %d repeticiones x %d grupos por paciente (%d retomados de una corrida anterior); n de %d a %d; regla de un error estándar.",
+                       R, GRUPOS_A1, retomados, N_MIN, N_MAX), "",
+               "Resumen [resumen_cohorte.tsv]:", capture.output(print(res)), "",
+               "Curva AUC(n) de A1 (media de los grupos; ee = de / raíz de la cantidad de grupos) [C1_curva_auc.tsv; por grupo en C2_auc_por_grupo.tsv]:",
+               capture.output(print(c1[, .(n, media = round(media, 4), ee = round(ee, 4), minimo = round(minimo, 4), elegido)])), "",
+               "Estabilidad dentro de la cohorte (nivel 2): Jaccard entre los paneles de los grupos de A1 (primeros n* genes de cada uno) [C4_estabilidad_A1.tsv]:",
+               capture.output(print(c4)), "",
+               "Panel de la cohorte (A2: primeros n* de la lista con todos los pares; frecuencia_en_A1 = fracción de los grupos de A1 que lo eligen) [C7_panel_cohorte.tsv; lista completa en C6_lista_A2.tsv]:",
+               capture.output(print(c7)), "",
+               "S en cada grupo de A1 (G, K, m, intersección, segundos) [C9_grupos_A1.tsv]:", capture.output(print(c_info)), "",
+               sprintf("Avisos de R (mensaje y cantidad) [C8_avisos.tsv]: %d mensajes distintos (los de esta corrida; los grupos retomados no se cuentan)", nrow(c8)),
+               capture.output(print(c8))),
+             file.path(opc$salida, "seleccionar_cohorte.txt"))
+  options(o)
+  writeLines(capture.output(sessionInfo()), file.path(opc$salida, "sessionInfo_seleccionar_cohorte.txt"))
+  aviso("Listo. n* = %d; panel de %d genes. Informe en %s", n_est, nrow(c7), file.path(opc$salida, "seleccionar_cohorte.txt"))
+  quit(save = "no", status = 0)
+}
 
 if (modo == "permutar") {
   nperm <- suppressWarnings(as.integer(if (is.null(opc$permutaciones)) "3" else opc$permutaciones))

@@ -1,0 +1,209 @@
+version	clasificador	condicion	variable	valor	muestras	errores	frac_errores	fisher_p
+principal	random_forest	tumor	estadio	Not Reported	3	0	0	0.820630542656161
+principal	random_forest	tumor	estadio	Stage IA	36	1	0.0278	0.820630542656161
+principal	random_forest	tumor	estadio	Stage IA1	2	0	0	0.820630542656161
+principal	random_forest	tumor	estadio	Stage IA2	3	0	0	0.820630542656161
+principal	random_forest	tumor	estadio	Stage IA3	7	0	0	0.820630542656161
+principal	random_forest	tumor	estadio	Stage IB	66	2	0.0303	0.820630542656161
+principal	random_forest	tumor	estadio	Stage II	1	0	0	0.820630542656161
+principal	random_forest	tumor	estadio	Stage IIA	28	0	0	0.820630542656161
+principal	random_forest	tumor	estadio	Stage IIB	22	0	0	0.820630542656161
+principal	random_forest	tumor	estadio	Stage IIIA	46	0	0	0.820630542656161
+principal	random_forest	tumor	estadio	Stage IV	1	0	0	0.820630542656161
+principal	random_forest	tumor	estadio_armonizado	(vacío)	3	0	0	0.250737726906912
+principal	random_forest	tumor	estadio_armonizado	I	114	3	0.0263	0.250737726906912
+principal	random_forest	tumor	estadio_armonizado	II-IV	98	0	0	0.250737726906912
+principal	random_forest	tumor	sexo	female	82	2	0.0244	0.55931441725773
+principal	random_forest	tumor	sexo	male	133	1	0.0075	0.55931441725773
+principal	random_forest	tumor	tabaquismo	(vacío)	3	0	0	0.372797996959765
+principal	random_forest	tumor	tabaquismo	Current Reformed Smoker for < or = 15 yrs	30	1	0.0333	0.372797996959765
+principal	random_forest	tumor	tabaquismo	Current Reformed Smoker for > 15 yrs	30	1	0.0333	0.372797996959765
+principal	random_forest	tumor	tabaquismo	Current Reformed Smoker, Duration Not Specified	1	0	0	0.372797996959765
+principal	random_forest	tumor	tabaquismo	Current Smoker	67	0	0	0.372797996959765
+principal	random_forest	tumor	tabaquismo	Lifelong Non-Smoker	80	1	0.0125	0.372797996959765
+principal	random_forest	tumor	tabaquismo	Smoking history not documented	4	0	0	0.372797996959765
+principal	random_forest	tumor	tabaquismo_armonizado	(vacío)	7	0	0	1
+principal	random_forest	tumor	tabaquismo_armonizado	alguna vez	128	2	0.0156	1
+principal	random_forest	tumor	tabaquismo_armonizado	nunca	80	1	0.0125	1
+principal	random_forest	normal	estadio	Not Reported	3	0	0	0.671506194305598
+principal	random_forest	normal	estadio	Stage IA	36	0	0	0.671506194305598
+principal	random_forest	normal	estadio	Stage IA1	2	0	0	0.671506194305598
+principal	random_forest	normal	estadio	Stage IA2	3	0	0	0.671506194305598
+principal	random_forest	normal	estadio	Stage IA3	7	0	0	0.671506194305598
+principal	random_forest	normal	estadio	Stage IB	66	1	0.0152	0.671506194305598
+principal	random_forest	normal	estadio	Stage II	1	0	0	0.671506194305598
+principal	random_forest	normal	estadio	Stage IIA	28	1	0.0357	0.671506194305598
+principal	random_forest	normal	estadio	Stage IIB	22	0	0	0.671506194305598
+principal	random_forest	normal	estadio	Stage IIIA	46	0	0	0.671506194305598
+principal	random_forest	normal	estadio	Stage IV	1	0	0	0.671506194305598
+principal	random_forest	normal	estadio_armonizado	(vacío)	3	0	0	1
+principal	random_forest	normal	estadio_armonizado	I	114	1	0.0088	1
+principal	random_forest	normal	estadio_armonizado	II-IV	98	1	0.0102	1
+principal	random_forest	normal	sexo	female	82	2	0.0244	0.14435992175614
+principal	random_forest	normal	sexo	male	133	0	0	0.14435992175614
+principal	random_forest	normal	tabaquismo	(vacío)	3	0	0	0.0204327997853889
+principal	random_forest	normal	tabaquismo	Current Reformed Smoker for < or = 15 yrs	30	1	0.0333	0.0204327997853889
+principal	random_forest	normal	tabaquismo	Current Reformed Smoker for > 15 yrs	30	0	0	0.0204327997853889
+principal	random_forest	normal	tabaquismo	Current Reformed Smoker, Duration Not Specified	1	0	0	0.0204327997853889
+principal	random_forest	normal	tabaquismo	Current Smoker	67	0	0	0.0204327997853889
+principal	random_forest	normal	tabaquismo	Lifelong Non-Smoker	80	0	0	0.0204327997853889
+principal	random_forest	normal	tabaquismo	Smoking history not documented	4	1	0.25	0.0204327997853889
+principal	random_forest	normal	tabaquismo_armonizado	(vacío)	7	1	0.1429	1
+principal	random_forest	normal	tabaquismo_armonizado	alguna vez	128	1	0.0078	1
+principal	random_forest	normal	tabaquismo_armonizado	nunca	80	0	0	1
+principal	ridge	tumor	estadio	Not Reported	3	0	0	0.933084969281128
+principal	ridge	tumor	estadio	Stage IA	36	0	0	0.933084969281128
+principal	ridge	tumor	estadio	Stage IA1	2	0	0	0.933084969281128
+principal	ridge	tumor	estadio	Stage IA2	3	0	0	0.933084969281128
+principal	ridge	tumor	estadio	Stage IA3	7	0	0	0.933084969281128
+principal	ridge	tumor	estadio	Stage IB	66	2	0.0303	0.933084969281128
+principal	ridge	tumor	estadio	Stage II	1	0	0	0.933084969281128
+principal	ridge	tumor	estadio	Stage IIA	28	0	0	0.933084969281128
+principal	ridge	tumor	estadio	Stage IIB	22	0	0	0.933084969281128
+principal	ridge	tumor	estadio	Stage IIIA	46	1	0.0217	0.933084969281128
+principal	ridge	tumor	estadio	Stage IV	1	0	0	0.933084969281128
+principal	ridge	tumor	estadio_armonizado	(vacío)	3	0	0	1
+principal	ridge	tumor	estadio_armonizado	I	114	2	0.0175	1
+principal	ridge	tumor	estadio_armonizado	II-IV	98	1	0.0102	1
+principal	ridge	tumor	sexo	female	82	2	0.0244	0.55931441725773
+principal	ridge	tumor	sexo	male	133	1	0.0075	0.55931441725773
+principal	ridge	tumor	tabaquismo	(vacío)	3	0	0	0.751791622488389
+principal	ridge	tumor	tabaquismo	Current Reformed Smoker for < or = 15 yrs	30	0	0	0.751791622488389
+principal	ridge	tumor	tabaquismo	Current Reformed Smoker for > 15 yrs	30	1	0.0333	0.751791622488389
+principal	ridge	tumor	tabaquismo	Current Reformed Smoker, Duration Not Specified	1	0	0	0.751791622488389
+principal	ridge	tumor	tabaquismo	Current Smoker	67	1	0.0149	0.751791622488389
+principal	ridge	tumor	tabaquismo	Lifelong Non-Smoker	80	1	0.0125	0.751791622488389
+principal	ridge	tumor	tabaquismo	Smoking history not documented	4	0	0	0.751791622488389
+principal	ridge	tumor	tabaquismo_armonizado	(vacío)	7	0	0	1
+principal	ridge	tumor	tabaquismo_armonizado	alguna vez	128	2	0.0156	1
+principal	ridge	tumor	tabaquismo_armonizado	nunca	80	1	0.0125	1
+principal	ridge	normal	estadio	Not Reported	3	0	0	0.671506194305598
+principal	ridge	normal	estadio	Stage IA	36	0	0	0.671506194305598
+principal	ridge	normal	estadio	Stage IA1	2	0	0	0.671506194305598
+principal	ridge	normal	estadio	Stage IA2	3	0	0	0.671506194305598
+principal	ridge	normal	estadio	Stage IA3	7	0	0	0.671506194305598
+principal	ridge	normal	estadio	Stage IB	66	1	0.0152	0.671506194305598
+principal	ridge	normal	estadio	Stage II	1	0	0	0.671506194305598
+principal	ridge	normal	estadio	Stage IIA	28	1	0.0357	0.671506194305598
+principal	ridge	normal	estadio	Stage IIB	22	0	0	0.671506194305598
+principal	ridge	normal	estadio	Stage IIIA	46	0	0	0.671506194305598
+principal	ridge	normal	estadio	Stage IV	1	0	0	0.671506194305598
+principal	ridge	normal	estadio_armonizado	(vacío)	3	0	0	1
+principal	ridge	normal	estadio_armonizado	I	114	1	0.0088	1
+principal	ridge	normal	estadio_armonizado	II-IV	98	1	0.0102	1
+principal	ridge	normal	sexo	female	82	2	0.0244	0.14435992175614
+principal	ridge	normal	sexo	male	133	0	0	0.14435992175614
+principal	ridge	normal	tabaquismo	(vacío)	3	0	0	0.0204327997853889
+principal	ridge	normal	tabaquismo	Current Reformed Smoker for < or = 15 yrs	30	1	0.0333	0.0204327997853889
+principal	ridge	normal	tabaquismo	Current Reformed Smoker for > 15 yrs	30	0	0	0.0204327997853889
+principal	ridge	normal	tabaquismo	Current Reformed Smoker, Duration Not Specified	1	0	0	0.0204327997853889
+principal	ridge	normal	tabaquismo	Current Smoker	67	0	0	0.0204327997853889
+principal	ridge	normal	tabaquismo	Lifelong Non-Smoker	80	0	0	0.0204327997853889
+principal	ridge	normal	tabaquismo	Smoking history not documented	4	1	0.25	0.0204327997853889
+principal	ridge	normal	tabaquismo_armonizado	(vacío)	7	1	0.1429	1
+principal	ridge	normal	tabaquismo_armonizado	alguna vez	128	1	0.0078	1
+principal	ridge	normal	tabaquismo_armonizado	nunca	80	0	0	1
+secundaria	random_forest	tumor	estadio	Not Reported	3	0	0	0.820630542656161
+secundaria	random_forest	tumor	estadio	Stage IA	36	1	0.0278	0.820630542656161
+secundaria	random_forest	tumor	estadio	Stage IA1	2	0	0	0.820630542656161
+secundaria	random_forest	tumor	estadio	Stage IA2	3	0	0	0.820630542656161
+secundaria	random_forest	tumor	estadio	Stage IA3	7	0	0	0.820630542656161
+secundaria	random_forest	tumor	estadio	Stage IB	66	2	0.0303	0.820630542656161
+secundaria	random_forest	tumor	estadio	Stage II	1	0	0	0.820630542656161
+secundaria	random_forest	tumor	estadio	Stage IIA	28	0	0	0.820630542656161
+secundaria	random_forest	tumor	estadio	Stage IIB	22	0	0	0.820630542656161
+secundaria	random_forest	tumor	estadio	Stage IIIA	46	0	0	0.820630542656161
+secundaria	random_forest	tumor	estadio	Stage IV	1	0	0	0.820630542656161
+secundaria	random_forest	tumor	estadio_armonizado	(vacío)	3	0	0	0.250737726906912
+secundaria	random_forest	tumor	estadio_armonizado	I	114	3	0.0263	0.250737726906912
+secundaria	random_forest	tumor	estadio_armonizado	II-IV	98	0	0	0.250737726906912
+secundaria	random_forest	tumor	sexo	female	82	2	0.0244	0.55931441725773
+secundaria	random_forest	tumor	sexo	male	133	1	0.0075	0.55931441725773
+secundaria	random_forest	tumor	tabaquismo	(vacío)	3	0	0	0.372797996959765
+secundaria	random_forest	tumor	tabaquismo	Current Reformed Smoker for < or = 15 yrs	30	1	0.0333	0.372797996959765
+secundaria	random_forest	tumor	tabaquismo	Current Reformed Smoker for > 15 yrs	30	1	0.0333	0.372797996959765
+secundaria	random_forest	tumor	tabaquismo	Current Reformed Smoker, Duration Not Specified	1	0	0	0.372797996959765
+secundaria	random_forest	tumor	tabaquismo	Current Smoker	67	0	0	0.372797996959765
+secundaria	random_forest	tumor	tabaquismo	Lifelong Non-Smoker	80	1	0.0125	0.372797996959765
+secundaria	random_forest	tumor	tabaquismo	Smoking history not documented	4	0	0	0.372797996959765
+secundaria	random_forest	tumor	tabaquismo_armonizado	(vacío)	7	0	0	1
+secundaria	random_forest	tumor	tabaquismo_armonizado	alguna vez	128	2	0.0156	1
+secundaria	random_forest	tumor	tabaquismo_armonizado	nunca	80	1	0.0125	1
+secundaria	random_forest	normal	estadio	Not Reported	3	0	0	0.671506194305598
+secundaria	random_forest	normal	estadio	Stage IA	36	0	0	0.671506194305598
+secundaria	random_forest	normal	estadio	Stage IA1	2	0	0	0.671506194305598
+secundaria	random_forest	normal	estadio	Stage IA2	3	0	0	0.671506194305598
+secundaria	random_forest	normal	estadio	Stage IA3	7	0	0	0.671506194305598
+secundaria	random_forest	normal	estadio	Stage IB	66	1	0.0152	0.671506194305598
+secundaria	random_forest	normal	estadio	Stage II	1	0	0	0.671506194305598
+secundaria	random_forest	normal	estadio	Stage IIA	28	1	0.0357	0.671506194305598
+secundaria	random_forest	normal	estadio	Stage IIB	22	0	0	0.671506194305598
+secundaria	random_forest	normal	estadio	Stage IIIA	46	0	0	0.671506194305598
+secundaria	random_forest	normal	estadio	Stage IV	1	0	0	0.671506194305598
+secundaria	random_forest	normal	estadio_armonizado	(vacío)	3	0	0	1
+secundaria	random_forest	normal	estadio_armonizado	I	114	1	0.0088	1
+secundaria	random_forest	normal	estadio_armonizado	II-IV	98	1	0.0102	1
+secundaria	random_forest	normal	sexo	female	82	2	0.0244	0.14435992175614
+secundaria	random_forest	normal	sexo	male	133	0	0	0.14435992175614
+secundaria	random_forest	normal	tabaquismo	(vacío)	3	0	0	0.0204327997853889
+secundaria	random_forest	normal	tabaquismo	Current Reformed Smoker for < or = 15 yrs	30	1	0.0333	0.0204327997853889
+secundaria	random_forest	normal	tabaquismo	Current Reformed Smoker for > 15 yrs	30	0	0	0.0204327997853889
+secundaria	random_forest	normal	tabaquismo	Current Reformed Smoker, Duration Not Specified	1	0	0	0.0204327997853889
+secundaria	random_forest	normal	tabaquismo	Current Smoker	67	0	0	0.0204327997853889
+secundaria	random_forest	normal	tabaquismo	Lifelong Non-Smoker	80	0	0	0.0204327997853889
+secundaria	random_forest	normal	tabaquismo	Smoking history not documented	4	1	0.25	0.0204327997853889
+secundaria	random_forest	normal	tabaquismo_armonizado	(vacío)	7	1	0.1429	1
+secundaria	random_forest	normal	tabaquismo_armonizado	alguna vez	128	1	0.0078	1
+secundaria	random_forest	normal	tabaquismo_armonizado	nunca	80	0	0	1
+secundaria	ridge	tumor	estadio	Not Reported	3	0	0	0.933084969281128
+secundaria	ridge	tumor	estadio	Stage IA	36	0	0	0.933084969281128
+secundaria	ridge	tumor	estadio	Stage IA1	2	0	0	0.933084969281128
+secundaria	ridge	tumor	estadio	Stage IA2	3	0	0	0.933084969281128
+secundaria	ridge	tumor	estadio	Stage IA3	7	0	0	0.933084969281128
+secundaria	ridge	tumor	estadio	Stage IB	66	2	0.0303	0.933084969281128
+secundaria	ridge	tumor	estadio	Stage II	1	0	0	0.933084969281128
+secundaria	ridge	tumor	estadio	Stage IIA	28	0	0	0.933084969281128
+secundaria	ridge	tumor	estadio	Stage IIB	22	0	0	0.933084969281128
+secundaria	ridge	tumor	estadio	Stage IIIA	46	1	0.0217	0.933084969281128
+secundaria	ridge	tumor	estadio	Stage IV	1	0	0	0.933084969281128
+secundaria	ridge	tumor	estadio_armonizado	(vacío)	3	0	0	1
+secundaria	ridge	tumor	estadio_armonizado	I	114	2	0.0175	1
+secundaria	ridge	tumor	estadio_armonizado	II-IV	98	1	0.0102	1
+secundaria	ridge	tumor	sexo	female	82	2	0.0244	0.55931441725773
+secundaria	ridge	tumor	sexo	male	133	1	0.0075	0.55931441725773
+secundaria	ridge	tumor	tabaquismo	(vacío)	3	0	0	0.751791622488389
+secundaria	ridge	tumor	tabaquismo	Current Reformed Smoker for < or = 15 yrs	30	0	0	0.751791622488389
+secundaria	ridge	tumor	tabaquismo	Current Reformed Smoker for > 15 yrs	30	1	0.0333	0.751791622488389
+secundaria	ridge	tumor	tabaquismo	Current Reformed Smoker, Duration Not Specified	1	0	0	0.751791622488389
+secundaria	ridge	tumor	tabaquismo	Current Smoker	67	1	0.0149	0.751791622488389
+secundaria	ridge	tumor	tabaquismo	Lifelong Non-Smoker	80	1	0.0125	0.751791622488389
+secundaria	ridge	tumor	tabaquismo	Smoking history not documented	4	0	0	0.751791622488389
+secundaria	ridge	tumor	tabaquismo_armonizado	(vacío)	7	0	0	1
+secundaria	ridge	tumor	tabaquismo_armonizado	alguna vez	128	2	0.0156	1
+secundaria	ridge	tumor	tabaquismo_armonizado	nunca	80	1	0.0125	1
+secundaria	ridge	normal	estadio	Not Reported	3	0	0	0.671506194305598
+secundaria	ridge	normal	estadio	Stage IA	36	0	0	0.671506194305598
+secundaria	ridge	normal	estadio	Stage IA1	2	0	0	0.671506194305598
+secundaria	ridge	normal	estadio	Stage IA2	3	0	0	0.671506194305598
+secundaria	ridge	normal	estadio	Stage IA3	7	0	0	0.671506194305598
+secundaria	ridge	normal	estadio	Stage IB	66	1	0.0152	0.671506194305598
+secundaria	ridge	normal	estadio	Stage II	1	0	0	0.671506194305598
+secundaria	ridge	normal	estadio	Stage IIA	28	1	0.0357	0.671506194305598
+secundaria	ridge	normal	estadio	Stage IIB	22	0	0	0.671506194305598
+secundaria	ridge	normal	estadio	Stage IIIA	46	0	0	0.671506194305598
+secundaria	ridge	normal	estadio	Stage IV	1	0	0	0.671506194305598
+secundaria	ridge	normal	estadio_armonizado	(vacío)	3	0	0	1
+secundaria	ridge	normal	estadio_armonizado	I	114	1	0.0088	1
+secundaria	ridge	normal	estadio_armonizado	II-IV	98	1	0.0102	1
+secundaria	ridge	normal	sexo	female	82	2	0.0244	0.14435992175614
+secundaria	ridge	normal	sexo	male	133	0	0	0.14435992175614
+secundaria	ridge	normal	tabaquismo	(vacío)	3	0	0	0.0204327997853889
+secundaria	ridge	normal	tabaquismo	Current Reformed Smoker for < or = 15 yrs	30	1	0.0333	0.0204327997853889
+secundaria	ridge	normal	tabaquismo	Current Reformed Smoker for > 15 yrs	30	0	0	0.0204327997853889
+secundaria	ridge	normal	tabaquismo	Current Reformed Smoker, Duration Not Specified	1	0	0	0.0204327997853889
+secundaria	ridge	normal	tabaquismo	Current Smoker	67	0	0	0.0204327997853889
+secundaria	ridge	normal	tabaquismo	Lifelong Non-Smoker	80	0	0	0.0204327997853889
+secundaria	ridge	normal	tabaquismo	Smoking history not documented	4	1	0.25	0.0204327997853889
+secundaria	ridge	normal	tabaquismo_armonizado	(vacío)	7	1	0.1429	1
+secundaria	ridge	normal	tabaquismo_armonizado	alguna vez	128	1	0.0078	1
+secundaria	ridge	normal	tabaquismo_armonizado	nunca	80	0	0	1

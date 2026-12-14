@@ -1,0 +1,66 @@
+Valores crudos de las 4 variables clínicas (§13.2), 2026-12-10 11:12
+Pacientes por cohorte: TCGA-LUAD 51; CPTAC-3 215; Seo 47
+
+Sexo, tabaquismo y estadio: valores crudos y pacientes [K1_valores_crudos.tsv]:
+      cohorte   variable                                           valor pacientes
+       <char>     <char>                                          <char>     <int>
+ 1:   CPTAC-3    estadio                                        Stage IB        66
+ 2:   CPTAC-3    estadio                                      Stage IIIA        46
+ 3:   CPTAC-3    estadio                                        Stage IA        36
+ 4:   CPTAC-3    estadio                                       Stage IIA        28
+ 5:   CPTAC-3    estadio                                       Stage IIB        22
+ 6:   CPTAC-3    estadio                                       Stage IA3         7
+ 7:   CPTAC-3    estadio                                    Not Reported         3
+ 8:   CPTAC-3    estadio                                       Stage IA2         3
+ 9:   CPTAC-3    estadio                                       Stage IA1         2
+10:   CPTAC-3    estadio                                        Stage II         1
+11:   CPTAC-3    estadio                                        Stage IV         1
+12:   CPTAC-3       sexo                                            male       133
+13:   CPTAC-3       sexo                                          female        82
+14:   CPTAC-3 tabaquismo                             Lifelong Non-Smoker        80
+15:   CPTAC-3 tabaquismo                                  Current Smoker        67
+16:   CPTAC-3 tabaquismo       Current Reformed Smoker for < or = 15 yrs        30
+17:   CPTAC-3 tabaquismo            Current Reformed Smoker for > 15 yrs        30
+18:   CPTAC-3 tabaquismo                  Smoking history not documented         4
+19:   CPTAC-3 tabaquismo                                         (vacío)         3
+20:   CPTAC-3 tabaquismo Current Reformed Smoker, Duration Not Specified         1
+21:       Seo    estadio                                              1A        19
+22:       Seo    estadio                                              1B        13
+23:       Seo    estadio                                              2B         4
+24:       Seo    estadio                                               4         4
+25:       Seo    estadio                                              3A         3
+26:       Seo    estadio                                         (vacío)         2
+27:       Seo    estadio                                              2A         2
+28:       Seo       sexo                                            male        27
+29:       Seo       sexo                                          female        20
+30:       Seo tabaquismo                                    never smoker        19
+31:       Seo tabaquismo                                          smoker        19
+32:       Seo tabaquismo                                  current smoker         6
+33:       Seo tabaquismo                                         (vacío)         3
+34: TCGA-LUAD    estadio                                        Stage IB        16
+35: TCGA-LUAD    estadio                                        Stage IA        12
+36: TCGA-LUAD    estadio                                      Stage IIIA        11
+37: TCGA-LUAD    estadio                                       Stage IIB         5
+38: TCGA-LUAD    estadio                                       Stage IIA         3
+39: TCGA-LUAD    estadio                                        Stage IV         2
+40: TCGA-LUAD    estadio                                         (vacío)         1
+41: TCGA-LUAD    estadio                                      Stage IIIB         1
+42: TCGA-LUAD       sexo                                          female        33
+43: TCGA-LUAD       sexo                                            male        18
+44: TCGA-LUAD tabaquismo       Current Reformed Smoker for < or = 15 yrs        20
+45: TCGA-LUAD tabaquismo            Current Reformed Smoker for > 15 yrs        12
+46: TCGA-LUAD tabaquismo                                  Current Smoker         7
+47: TCGA-LUAD tabaquismo                             Lifelong Non-Smoker         7
+48: TCGA-LUAD tabaquismo                                    Not Reported         5
+      cohorte   variable                                           valor pacientes
+       <char>     <char>                                          <char>     <int>
+
+Edad: resumen (para ver la unidad: años o días) [K2_edad.tsv]:
+     cohorte pacientes vacios no_numericos minimo     q1 mediana    q3 maximo
+      <char>     <int>  <int>        <int>  <num>  <num>   <num> <num>  <num>
+1: TCGA-LUAD        51      6            0   42.2 59.500    66.9 74.70   86.5
+2:   CPTAC-3       215      3            0   35.2 57.725    64.3 70.05   81.3
+3:       Seo        47      0            0   38.0 58.000    64.0 68.00   82.0
+
+Pacientes con valores distintos entre sus archivos [K3_desacuerdos.tsv]: 0
+data.table vacía (0 filas y 4 columnas): cohorte,paciente,variable,valores

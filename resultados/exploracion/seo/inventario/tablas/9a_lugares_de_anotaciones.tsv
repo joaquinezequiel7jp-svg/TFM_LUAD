@@ -1,0 +1,7 @@
+lugar	campos	anotaciones_max	cohorte
+annotations.	annotation_id, case_id, case_submitter_id, category, classification, created_datetime, entity_id, entity_submitter_id, entity_type, notes, state, status, submitter_id, updated_datetime	3	TCGA-LUAD
+cases.0.annotations.	annotation_id, case_id, case_submitter_id, category, classification, created_datetime, entity_id, entity_submitter_id, entity_type, notes, state, status, submitter_id, updated_datetime	3	TCGA-LUAD
+bam.annotations.	annotation_id, case_id, case_submitter_id, category, classification, created_datetime, entity_id, entity_submitter_id, entity_type, notes, state, status, submitter_id, updated_datetime	3	TCGA-LUAD
+bam.cases.0.annotations.	annotation_id, case_id, case_submitter_id, category, classification, created_datetime, entity_id, entity_submitter_id, entity_type, notes, state, status, submitter_id, updated_datetime	3	TCGA-LUAD
+annotations.	annotation_id, case_id, case_submitter_id, category, classification, created_datetime, entity_id, entity_submitter_id, entity_type, notes, state, status, updated_datetime	1	CPTAC-3
+bam.annotations.	annotation_id, case_id, case_submitter_id, category, classification, created_datetime, entity_id, entity_submitter_id, entity_type, notes, state, status, updated_datetime	1	CPTAC-3

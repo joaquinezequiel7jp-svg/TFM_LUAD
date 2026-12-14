@@ -1,0 +1,177 @@
+version	clasificador	condicion	variable	valor	muestras	errores	frac_errores	fisher_p
+principal	random_forest	tumor	estadio	(vacío)	2	0	0	0.762523953492055
+principal	random_forest	tumor	estadio	1A	26	7	0.2692	0.762523953492055
+principal	random_forest	tumor	estadio	1B	21	4	0.1905	0.762523953492055
+principal	random_forest	tumor	estadio	2A	4	0	0	0.762523953492055
+principal	random_forest	tumor	estadio	2B	5	1	0.2	0.762523953492055
+principal	random_forest	tumor	estadio	3A	7	2	0.2857	0.762523953492055
+principal	random_forest	tumor	estadio	3B	2	1	0.5	0.762523953492055
+principal	random_forest	tumor	estadio	4	4	0	0	0.762523953492055
+principal	random_forest	tumor	estadio_armonizado	(vacío)	2	0	0	0.759455676305669
+principal	random_forest	tumor	estadio_armonizado	I	47	11	0.234	0.759455676305669
+principal	random_forest	tumor	estadio_armonizado	II-IV	22	4	0.1818	0.759455676305669
+principal	random_forest	tumor	serie	C	27	6	0.2222	1
+principal	random_forest	tumor	serie	S	44	9	0.2045	1
+principal	random_forest	tumor	sexo	female	33	9	0.2727	0.260022530552713
+principal	random_forest	tumor	sexo	male	38	6	0.1579	0.260022530552713
+principal	random_forest	tumor	tabaquismo	(vacío)	3	1	0.3333	0.769497809203109
+principal	random_forest	tumor	tabaquismo	current smoker	9	1	0.1111	0.769497809203109
+principal	random_forest	tumor	tabaquismo	never smoker	32	8	0.25	0.769497809203109
+principal	random_forest	tumor	tabaquismo	smoker	27	5	0.1852	0.769497809203109
+principal	random_forest	tumor	tabaquismo_armonizado	(vacío)	3	1	0.3333	0.549486011978103
+principal	random_forest	tumor	tabaquismo_armonizado	alguna vez	36	6	0.1667	0.549486011978103
+principal	random_forest	tumor	tabaquismo_armonizado	nunca	32	8	0.25	0.549486011978103
+principal	random_forest	normal	estadio	(vacío)	2	0	0	
+principal	random_forest	normal	estadio	1A	26	0	0	
+principal	random_forest	normal	estadio	1B	21	0	0	
+principal	random_forest	normal	estadio	2A	4	0	0	
+principal	random_forest	normal	estadio	2B	5	0	0	
+principal	random_forest	normal	estadio	3A	7	0	0	
+principal	random_forest	normal	estadio	3B	2	0	0	
+principal	random_forest	normal	estadio	4	4	0	0	
+principal	random_forest	normal	estadio_armonizado	(vacío)	2	0	0	
+principal	random_forest	normal	estadio_armonizado	I	47	0	0	
+principal	random_forest	normal	estadio_armonizado	II-IV	22	0	0	
+principal	random_forest	normal	serie	C	27	0	0	
+principal	random_forest	normal	serie	S	44	0	0	
+principal	random_forest	normal	sexo	female	33	0	0	
+principal	random_forest	normal	sexo	male	38	0	0	
+principal	random_forest	normal	tabaquismo	(vacío)	3	0	0	
+principal	random_forest	normal	tabaquismo	current smoker	9	0	0	
+principal	random_forest	normal	tabaquismo	never smoker	32	0	0	
+principal	random_forest	normal	tabaquismo	smoker	27	0	0	
+principal	random_forest	normal	tabaquismo_armonizado	(vacío)	3	0	0	
+principal	random_forest	normal	tabaquismo_armonizado	alguna vez	36	0	0	
+principal	random_forest	normal	tabaquismo_armonizado	nunca	32	0	0	
+principal	ridge	tumor	estadio	(vacío)	2	0	0	0.387815221026913
+principal	ridge	tumor	estadio	1A	26	9	0.3462	0.387815221026913
+principal	ridge	tumor	estadio	1B	21	4	0.1905	0.387815221026913
+principal	ridge	tumor	estadio	2A	4	0	0	0.387815221026913
+principal	ridge	tumor	estadio	2B	5	0	0	0.387815221026913
+principal	ridge	tumor	estadio	3A	7	2	0.2857	0.387815221026913
+principal	ridge	tumor	estadio	3B	2	1	0.5	0.387815221026913
+principal	ridge	tumor	estadio	4	4	0	0	0.387815221026913
+principal	ridge	tumor	estadio_armonizado	(vacío)	2	0	0	0.237081736564755
+principal	ridge	tumor	estadio_armonizado	I	47	13	0.2766	0.237081736564755
+principal	ridge	tumor	estadio_armonizado	II-IV	22	3	0.1364	0.237081736564755
+principal	ridge	tumor	serie	C	27	5	0.1852	0.573950238840378
+principal	ridge	tumor	serie	S	44	11	0.25	0.573950238840378
+principal	ridge	tumor	sexo	female	33	12	0.3636	0.0116444696121981
+principal	ridge	tumor	sexo	male	38	4	0.1053	0.0116444696121981
+principal	ridge	tumor	tabaquismo	(vacío)	3	1	0.3333	0.0613461506293748
+principal	ridge	tumor	tabaquismo	current smoker	9	0	0	0.0613461506293748
+principal	ridge	tumor	tabaquismo	never smoker	32	11	0.3438	0.0613461506293748
+principal	ridge	tumor	tabaquismo	smoker	27	4	0.1481	0.0613461506293748
+principal	ridge	tumor	tabaquismo_armonizado	(vacío)	3	1	0.3333	0.038161849849307
+principal	ridge	tumor	tabaquismo_armonizado	alguna vez	36	4	0.1111	0.038161849849307
+principal	ridge	tumor	tabaquismo_armonizado	nunca	32	11	0.3438	0.038161849849307
+principal	ridge	normal	estadio	(vacío)	2	0	0	
+principal	ridge	normal	estadio	1A	26	0	0	
+principal	ridge	normal	estadio	1B	21	0	0	
+principal	ridge	normal	estadio	2A	4	0	0	
+principal	ridge	normal	estadio	2B	5	0	0	
+principal	ridge	normal	estadio	3A	7	0	0	
+principal	ridge	normal	estadio	3B	2	0	0	
+principal	ridge	normal	estadio	4	4	0	0	
+principal	ridge	normal	estadio_armonizado	(vacío)	2	0	0	
+principal	ridge	normal	estadio_armonizado	I	47	0	0	
+principal	ridge	normal	estadio_armonizado	II-IV	22	0	0	
+principal	ridge	normal	serie	C	27	0	0	
+principal	ridge	normal	serie	S	44	0	0	
+principal	ridge	normal	sexo	female	33	0	0	
+principal	ridge	normal	sexo	male	38	0	0	
+principal	ridge	normal	tabaquismo	(vacío)	3	0	0	
+principal	ridge	normal	tabaquismo	current smoker	9	0	0	
+principal	ridge	normal	tabaquismo	never smoker	32	0	0	
+principal	ridge	normal	tabaquismo	smoker	27	0	0	
+principal	ridge	normal	tabaquismo_armonizado	(vacío)	3	0	0	
+principal	ridge	normal	tabaquismo_armonizado	alguna vez	36	0	0	
+principal	ridge	normal	tabaquismo_armonizado	nunca	32	0	0	
+secundaria	random_forest	tumor	estadio	(vacío)	2	0	0	0.762523953492055
+secundaria	random_forest	tumor	estadio	1A	26	7	0.2692	0.762523953492055
+secundaria	random_forest	tumor	estadio	1B	21	4	0.1905	0.762523953492055
+secundaria	random_forest	tumor	estadio	2A	4	0	0	0.762523953492055
+secundaria	random_forest	tumor	estadio	2B	5	1	0.2	0.762523953492055
+secundaria	random_forest	tumor	estadio	3A	7	2	0.2857	0.762523953492055
+secundaria	random_forest	tumor	estadio	3B	2	1	0.5	0.762523953492055
+secundaria	random_forest	tumor	estadio	4	4	0	0	0.762523953492055
+secundaria	random_forest	tumor	estadio_armonizado	(vacío)	2	0	0	0.759455676305669
+secundaria	random_forest	tumor	estadio_armonizado	I	47	11	0.234	0.759455676305669
+secundaria	random_forest	tumor	estadio_armonizado	II-IV	22	4	0.1818	0.759455676305669
+secundaria	random_forest	tumor	serie	C	27	6	0.2222	1
+secundaria	random_forest	tumor	serie	S	44	9	0.2045	1
+secundaria	random_forest	tumor	sexo	female	33	9	0.2727	0.260022530552713
+secundaria	random_forest	tumor	sexo	male	38	6	0.1579	0.260022530552713
+secundaria	random_forest	tumor	tabaquismo	(vacío)	3	1	0.3333	0.769497809203109
+secundaria	random_forest	tumor	tabaquismo	current smoker	9	1	0.1111	0.769497809203109
+secundaria	random_forest	tumor	tabaquismo	never smoker	32	8	0.25	0.769497809203109
+secundaria	random_forest	tumor	tabaquismo	smoker	27	5	0.1852	0.769497809203109
+secundaria	random_forest	tumor	tabaquismo_armonizado	(vacío)	3	1	0.3333	0.549486011978103
+secundaria	random_forest	tumor	tabaquismo_armonizado	alguna vez	36	6	0.1667	0.549486011978103
+secundaria	random_forest	tumor	tabaquismo_armonizado	nunca	32	8	0.25	0.549486011978103
+secundaria	random_forest	normal	estadio	(vacío)	2	0	0	
+secundaria	random_forest	normal	estadio	1A	26	0	0	
+secundaria	random_forest	normal	estadio	1B	21	0	0	
+secundaria	random_forest	normal	estadio	2A	4	0	0	
+secundaria	random_forest	normal	estadio	2B	5	0	0	
+secundaria	random_forest	normal	estadio	3A	7	0	0	
+secundaria	random_forest	normal	estadio	3B	2	0	0	
+secundaria	random_forest	normal	estadio	4	4	0	0	
+secundaria	random_forest	normal	estadio_armonizado	(vacío)	2	0	0	
+secundaria	random_forest	normal	estadio_armonizado	I	47	0	0	
+secundaria	random_forest	normal	estadio_armonizado	II-IV	22	0	0	
+secundaria	random_forest	normal	serie	C	27	0	0	
+secundaria	random_forest	normal	serie	S	44	0	0	
+secundaria	random_forest	normal	sexo	female	33	0	0	
+secundaria	random_forest	normal	sexo	male	38	0	0	
+secundaria	random_forest	normal	tabaquismo	(vacío)	3	0	0	
+secundaria	random_forest	normal	tabaquismo	current smoker	9	0	0	
+secundaria	random_forest	normal	tabaquismo	never smoker	32	0	0	
+secundaria	random_forest	normal	tabaquismo	smoker	27	0	0	
+secundaria	random_forest	normal	tabaquismo_armonizado	(vacío)	3	0	0	
+secundaria	random_forest	normal	tabaquismo_armonizado	alguna vez	36	0	0	
+secundaria	random_forest	normal	tabaquismo_armonizado	nunca	32	0	0	
+secundaria	ridge	tumor	estadio	(vacío)	2	0	0	0.387815221026913
+secundaria	ridge	tumor	estadio	1A	26	9	0.3462	0.387815221026913
+secundaria	ridge	tumor	estadio	1B	21	4	0.1905	0.387815221026913
+secundaria	ridge	tumor	estadio	2A	4	0	0	0.387815221026913
+secundaria	ridge	tumor	estadio	2B	5	0	0	0.387815221026913
+secundaria	ridge	tumor	estadio	3A	7	2	0.2857	0.387815221026913
+secundaria	ridge	tumor	estadio	3B	2	1	0.5	0.387815221026913
+secundaria	ridge	tumor	estadio	4	4	0	0	0.387815221026913
+secundaria	ridge	tumor	estadio_armonizado	(vacío)	2	0	0	0.237081736564755
+secundaria	ridge	tumor	estadio_armonizado	I	47	13	0.2766	0.237081736564755
+secundaria	ridge	tumor	estadio_armonizado	II-IV	22	3	0.1364	0.237081736564755
+secundaria	ridge	tumor	serie	C	27	5	0.1852	0.573950238840378
+secundaria	ridge	tumor	serie	S	44	11	0.25	0.573950238840378
+secundaria	ridge	tumor	sexo	female	33	12	0.3636	0.0116444696121981
+secundaria	ridge	tumor	sexo	male	38	4	0.1053	0.0116444696121981
+secundaria	ridge	tumor	tabaquismo	(vacío)	3	1	0.3333	0.0613461506293748
+secundaria	ridge	tumor	tabaquismo	current smoker	9	0	0	0.0613461506293748
+secundaria	ridge	tumor	tabaquismo	never smoker	32	11	0.3438	0.0613461506293748
+secundaria	ridge	tumor	tabaquismo	smoker	27	4	0.1481	0.0613461506293748
+secundaria	ridge	tumor	tabaquismo_armonizado	(vacío)	3	1	0.3333	0.038161849849307
+secundaria	ridge	tumor	tabaquismo_armonizado	alguna vez	36	4	0.1111	0.038161849849307
+secundaria	ridge	tumor	tabaquismo_armonizado	nunca	32	11	0.3438	0.038161849849307
+secundaria	ridge	normal	estadio	(vacío)	2	0	0	
+secundaria	ridge	normal	estadio	1A	26	0	0	
+secundaria	ridge	normal	estadio	1B	21	0	0	
+secundaria	ridge	normal	estadio	2A	4	0	0	
+secundaria	ridge	normal	estadio	2B	5	0	0	
+secundaria	ridge	normal	estadio	3A	7	0	0	
+secundaria	ridge	normal	estadio	3B	2	0	0	
+secundaria	ridge	normal	estadio	4	4	0	0	
+secundaria	ridge	normal	estadio_armonizado	(vacío)	2	0	0	
+secundaria	ridge	normal	estadio_armonizado	I	47	0	0	
+secundaria	ridge	normal	estadio_armonizado	II-IV	22	0	0	
+secundaria	ridge	normal	serie	C	27	0	0	
+secundaria	ridge	normal	serie	S	44	0	0	
+secundaria	ridge	normal	sexo	female	33	0	0	
+secundaria	ridge	normal	sexo	male	38	0	0	
+secundaria	ridge	normal	tabaquismo	(vacío)	3	0	0	
+secundaria	ridge	normal	tabaquismo	current smoker	9	0	0	
+secundaria	ridge	normal	tabaquismo	never smoker	32	0	0	
+secundaria	ridge	normal	tabaquismo	smoker	27	0	0	
+secundaria	ridge	normal	tabaquismo_armonizado	(vacío)	3	0	0	
+secundaria	ridge	normal	tabaquismo_armonizado	alguna vez	36	0	0	
+secundaria	ridge	normal	tabaquismo_armonizado	nunca	32	0	0	

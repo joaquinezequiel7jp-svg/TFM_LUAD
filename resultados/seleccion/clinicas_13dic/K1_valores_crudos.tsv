@@ -1,0 +1,50 @@
+cohorte	variable	valor	pacientes
+CPTAC-3	estadio	Stage IB	66
+CPTAC-3	estadio	Stage IIIA	46
+CPTAC-3	estadio	Stage IA	36
+CPTAC-3	estadio	Stage IIA	28
+CPTAC-3	estadio	Stage IIB	22
+CPTAC-3	estadio	Stage IA3	7
+CPTAC-3	estadio	Not Reported	3
+CPTAC-3	estadio	Stage IA2	3
+CPTAC-3	estadio	Stage IA1	2
+CPTAC-3	estadio	Stage II	1
+CPTAC-3	estadio	Stage IV	1
+CPTAC-3	sexo	male	133
+CPTAC-3	sexo	female	82
+CPTAC-3	tabaquismo	Lifelong Non-Smoker	80
+CPTAC-3	tabaquismo	Current Smoker	67
+CPTAC-3	tabaquismo	Current Reformed Smoker for < or = 15 yrs	30
+CPTAC-3	tabaquismo	Current Reformed Smoker for > 15 yrs	30
+CPTAC-3	tabaquismo	Smoking history not documented	4
+CPTAC-3	tabaquismo	(vacío)	3
+CPTAC-3	tabaquismo	Current Reformed Smoker, Duration Not Specified	1
+Seo	estadio	1A	26
+Seo	estadio	1B	21
+Seo	estadio	3A	7
+Seo	estadio	2B	6
+Seo	estadio	2A	4
+Seo	estadio	4	4
+Seo	estadio	(vacío)	2
+Seo	estadio	3B	2
+Seo	sexo	male	39
+Seo	sexo	female	33
+Seo	tabaquismo	never smoker	32
+Seo	tabaquismo	smoker	28
+Seo	tabaquismo	current smoker	9
+Seo	tabaquismo	(vacío)	3
+TCGA-LUAD	estadio	Stage IB	16
+TCGA-LUAD	estadio	Stage IA	12
+TCGA-LUAD	estadio	Stage IIIA	11
+TCGA-LUAD	estadio	Stage IIB	5
+TCGA-LUAD	estadio	Stage IIA	3
+TCGA-LUAD	estadio	Stage IV	2
+TCGA-LUAD	estadio	(vacío)	1
+TCGA-LUAD	estadio	Stage IIIB	1
+TCGA-LUAD	sexo	female	33
+TCGA-LUAD	sexo	male	18
+TCGA-LUAD	tabaquismo	Current Reformed Smoker for < or = 15 yrs	20
+TCGA-LUAD	tabaquismo	Current Reformed Smoker for > 15 yrs	12
+TCGA-LUAD	tabaquismo	Current Smoker	7
+TCGA-LUAD	tabaquismo	Lifelong Non-Smoker	7
+TCGA-LUAD	tabaquismo	Not Reported	5

@@ -1,0 +1,137 @@
+Control del orden del GSEA (§15; aprobado el 13/12, 12:31): 2026-12-13 21:29
+Descriptivo, sin umbrales. Órdenes: Wald de DESeq2 (el del GSEA) y t moderado de limma-voom (control).
+0. Comparación entre las cohortes con ranking guardado [tablas/CR0_comparacion.tsv] (porcentajes sobre los genes en el orden):
+     cohorte pares genes_en_orden padj_menor_0_05 pct_padj_menor_0_05 padj_na pct_padj_na spearman mismo_signo genes_por_extremo jaccard_arriba jaccard_abajo
+      <char> <int>          <int>           <int>               <num>   <int>       <num>    <num>       <num>             <num>          <num>         <num>
+1:   CPTAC-3   215          24995           10518                42.1       0           0   0.9221      0.9490               500         0.5873        0.7271
+2:       Seo    71          20413           15335                75.1       0           0   0.9956      0.9686               500         0.8315        0.7094
+3: TCGA-LUAD    51          18360           13598                74.1       0           0   0.9949      0.9467               500         0.8727        0.7391
+
+== CPTAC-3 (expresión = media de log2(CPM + 1) en las muestras de los pares; Q1 = menor) ==
+1. padj NA por quintil de expresión [tablas/CR1_padj_na.tsv]:
+Clave <quintil_expresion>
+   quintil_expresion genes padj_na pct_padj_na expresion_min expresion_max
+               <int> <int>   <int>       <num>         <num>         <num>
+1:                 1  4999       0           0          0.22          1.07
+2:                 2  4999       0           0          1.07          2.05
+3:                 3  4999       0           0          2.05          3.84
+4:                 4  4999       0           0          3.84          5.44
+5:                 5  4999       0           0          5.44         14.34
+2. Spearman entre el Wald y el t de limma, por quintil de expresión y por quintil de |Wald| [tablas/CR2_spearman_estratos.tsv]:
+    quintil   estrato genes spearman
+      <int>    <char> <int>    <num>
+ 1:       1 expresion  4999   0.9591
+ 2:       2 expresion  4999   0.9589
+ 3:       3 expresion  4999   0.9261
+ 4:       4 expresion  4999   0.9075
+ 5:       5 expresion  4999   0.9240
+ 6:       1  abs_wald  4999   0.9447
+ 7:       2  abs_wald  4999   0.8842
+ 8:       3  abs_wald  4999   0.6616
+ 9:       4  abs_wald  4999   0.9532
+10:       5  abs_wald  4999   0.9844
+3. Extremos: los 500 genes más altos (arriba) y más bajos (abajo) de cada orden [tablas/CR3_extremos.tsv]:
+   extremo genes_por_extremo en_comun jaccard
+    <char>             <num>    <int>   <num>
+1:  arriba               500      370  0.5873
+2:   abajo               500      421  0.7271
+4. Genes con signo distinto entre los dos órdenes [tabla completa en tablas/CR4_signo_distinto.tsv]:
+   genes_signo_distinto   pct mediana_abs_wald mediana_abs_t maximo_abs_wald
+                  <int> <num>            <num>         <num>           <num>
+1:                 1275   5.1            0.053         0.974            8.67
+   por quintil de expresión:
+Clave <quintil_expresion>
+   quintil_expresion genes
+               <int> <int>
+1:                 1   378
+2:                 2   228
+3:                 3   216
+4:                 4   255
+5:                 5   198
+5. Figura: control/control_CPTAC-3.png
+
+== Seo (expresión = media de log2(CPM + 1) en las muestras de los pares; Q1 = menor) ==
+1. padj NA por quintil de expresión [tablas/CR1_padj_na.tsv]:
+Clave <quintil_expresion>
+   quintil_expresion genes padj_na pct_padj_na expresion_min expresion_max
+               <int> <int>   <int>       <num>         <num>         <num>
+1:                 1  4082       0           0          0.24          1.27
+2:                 2  4083       0           0          1.27          2.85
+3:                 3  4082       0           0          2.85          4.48
+4:                 4  4083       0           0          4.48          5.75
+5:                 5  4083       0           0          5.75         13.81
+2. Spearman entre el Wald y el t de limma, por quintil de expresión y por quintil de |Wald| [tablas/CR2_spearman_estratos.tsv]:
+    quintil   estrato genes spearman
+      <int>    <char> <int>    <num>
+ 1:       1 expresion  4082   0.9899
+ 2:       2 expresion  4083   0.9953
+ 3:       3 expresion  4082   0.9969
+ 4:       4 expresion  4083   0.9991
+ 5:       5 expresion  4083   0.9994
+ 6:       1  abs_wald  4082   0.8990
+ 7:       2  abs_wald  4083   0.9405
+ 8:       3  abs_wald  4082   0.9450
+ 9:       4  abs_wald  4083   0.9599
+10:       5  abs_wald  4083   0.9800
+3. Extremos: los 500 genes más altos (arriba) y más bajos (abajo) de cada orden [tablas/CR3_extremos.tsv]:
+   extremo genes_por_extremo en_comun jaccard
+    <char>             <num>    <int>   <num>
+1:  arriba               500      454  0.8315
+2:   abajo               500      415  0.7094
+4. Genes con signo distinto entre los dos órdenes [tabla completa en tablas/CR4_signo_distinto.tsv]:
+   genes_signo_distinto   pct mediana_abs_wald mediana_abs_t maximo_abs_wald
+                  <int> <num>            <num>         <num>           <num>
+1:                  640  3.14            0.311         0.333           5.161
+   por quintil de expresión:
+Clave <quintil_expresion>
+   quintil_expresion genes
+               <int> <int>
+1:                 1   184
+2:                 2   150
+3:                 3   168
+4:                 4   103
+5:                 5    35
+5. Figura: control/control_Seo.png
+
+== TCGA-LUAD (expresión = media de log2(CPM + 1) en las muestras de los pares; Q1 = menor) ==
+1. padj NA por quintil de expresión [tablas/CR1_padj_na.tsv]:
+Clave <quintil_expresion>
+   quintil_expresion genes padj_na pct_padj_na expresion_min expresion_max
+               <int> <int>   <int>       <num>         <num>         <num>
+1:                 1  3672       0           0          0.24          1.37
+2:                 2  3672       0           0          1.37          3.09
+3:                 3  3672       0           0          3.09          4.55
+4:                 4  3672       0           0          4.55          5.75
+5:                 5  3672       0           0          5.75         12.80
+2. Spearman entre el Wald y el t de limma, por quintil de expresión y por quintil de |Wald| [tablas/CR2_spearman_estratos.tsv]:
+    quintil   estrato genes spearman
+      <int>    <char> <int>    <num>
+ 1:       1 expresion  3672   0.9879
+ 2:       2 expresion  3672   0.9943
+ 3:       3 expresion  3672   0.9976
+ 4:       4 expresion  3672   0.9991
+ 5:       5 expresion  3672   0.9990
+ 6:       1  abs_wald  3672   0.8944
+ 7:       2  abs_wald  3672   0.9407
+ 8:       3  abs_wald  3672   0.9490
+ 9:       4  abs_wald  3672   0.9565
+10:       5  abs_wald  3672   0.9771
+3. Extremos: los 500 genes más altos (arriba) y más bajos (abajo) de cada orden [tablas/CR3_extremos.tsv]:
+   extremo genes_por_extremo en_comun jaccard
+    <char>             <num>    <int>   <num>
+1:  arriba               500      466  0.8727
+2:   abajo               500      425  0.7391
+4. Genes con signo distinto entre los dos órdenes [tabla completa en tablas/CR4_signo_distinto.tsv]:
+   genes_signo_distinto   pct mediana_abs_wald mediana_abs_t maximo_abs_wald
+                  <int> <num>            <num>         <num>           <num>
+1:                  979  5.33            0.462         0.429           5.584
+   por quintil de expresión:
+Clave <quintil_expresion>
+   quintil_expresion genes
+               <int> <int>
+1:                 1   227
+2:                 2   204
+3:                 3   242
+4:                 4   194
+5:                 5   112
+5. Figura: control/control_TCGA-LUAD.png

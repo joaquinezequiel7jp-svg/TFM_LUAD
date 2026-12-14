@@ -1,0 +1,4 @@
+cohorte	pares	genes_en_orden	padj_menor_0_05	pct_padj_menor_0_05	padj_na	pct_padj_na	spearman	mismo_signo	genes_por_extremo	jaccard_arriba	jaccard_abajo
+CPTAC-3	215	24995	10518	42.1	0	0	0.9221	0.949	500	0.5873	0.7271
+Seo	71	20413	15335	75.1	0	0	0.9956	0.9686	500	0.8315	0.7094
+TCGA-LUAD	51	18360	13598	74.1	0	0	0.9949	0.9467	500	0.8727	0.7391

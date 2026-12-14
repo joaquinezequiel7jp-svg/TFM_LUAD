@@ -1,0 +1,13 @@
+version	cohorte	rol	condicion	muestras	puntaje_min	puntaje_p25	puntaje_mediana	puntaje_p75	puntaje_max	prob_mediana	separacion_media	separacion_de
+principal	TCGA-LUAD	entrenamiento	tumor	51	0.5969	2.9525	3.8988	4.5902	5.7913	0.9801	7.2998	1.411
+principal	TCGA-LUAD	entrenamiento	normal	51	-5.3963	-4.0795	-3.59	-3.1182	-0.859	0.0269	7.2998	1.411
+principal	CPTAC-3	entrenamiento	tumor	215	-0.4557	2.6239	3.4536	4.2498	6.0768	0.9693	6.4146	1.338
+principal	CPTAC-3	entrenamiento	normal	215	-4.6113	-3.6428	-3.2533	-2.7262	0.8848	0.0372	6.4146	1.338
+principal	Seo	prueba	tumor	71	-3.0994	1.5265	2.9395	4.1143	6.0609	0.9498	5.1848	1.9488
+principal	Seo	prueba	normal	71	-4.2785	-3.035	-2.5807	-2.13	0.5233	0.0704	5.1848	1.9488
+secundaria	TCGA-LUAD	entrenamiento	tumor	51	0.5969	2.9525	3.8988	4.5902	5.7913	0.9801	7.2998	1.411
+secundaria	TCGA-LUAD	entrenamiento	normal	51	-5.3963	-4.0795	-3.59	-3.1182	-0.859	0.0269	7.2998	1.411
+secundaria	CPTAC-3	entrenamiento	tumor	215	-0.4557	2.6239	3.4536	4.2498	6.0768	0.9693	6.4146	1.338
+secundaria	CPTAC-3	entrenamiento	normal	215	-4.6113	-3.6428	-3.2533	-2.7262	0.8848	0.0372	6.4146	1.338
+secundaria	Seo	prueba	tumor	71	-3.0994	1.5265	2.9395	4.1143	6.0609	0.9498	5.1848	1.9488
+secundaria	Seo	prueba	normal	71	-4.2785	-3.035	-2.5807	-2.13	0.5233	0.0704	5.1848	1.9488

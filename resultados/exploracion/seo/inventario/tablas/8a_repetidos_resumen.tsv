@@ -1,0 +1,3 @@
+cohorte	condicion	tipo	pacientes	archivos	con_par
+TCGA-LUAD	tumor	muestras distintas y réplica	10	30	5
+TCGA-LUAD	tumor	muestras distintas	1	2	0

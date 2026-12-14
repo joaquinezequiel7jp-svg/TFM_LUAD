@@ -14,6 +14,10 @@
 # Agregado el 2026-12-08, 18:40: modo --probar-alternativas (3 comprobaciones más; total 29).
 # Agregado el 2026-12-08, 19:10: modo --permutar (4 comprobaciones más; total 33). 19:55: pares invertidos = exactamente la mitad.
 # 20:10: consistencia entre pares en --probar-alternativas (1 comprobación más; total 34).
+# Agregado el 2026-12-09, 20:05: modo --seleccionar-cohorte (A1 + A2) con --repeticiones 2 (8 comprobaciones más; total 42).
+#   20:15: la comprobación de la retoma compara la columna media de C1 y n* (no la tabla entera) y muestra el motivo si falla.
+# Agregado el 2026-12-10, 11:25: modo --rotacion (A + B -> C, con una tercera cohorte inventada "C" de 30 pares y clínica
+#   inventada; B pasa por --seleccionar-cohorte con 1 repetición; --bootstrap 50) (7 comprobaciones más; total 49).
 # Uso (desde TFM_LUAD): Rscript scripts/pruebas/probar_seleccionar_panel.R
 # =============================================================================
 suppressPackageStartupMessages(library(data.table))
@@ -181,6 +185,85 @@ if (all(vapply(c("edgeR", "limma"), requireNamespace, logical(1), quietly = TRUE
                   "--salida", comillas(file.path(base, "ppx"))))
   comprobar("se detiene si --permutaciones no es un entero >= 1", estado(sx3) != 0 && any(grepl("--permutaciones tiene que ser", sx3)), tail(sx3, 3))
 } else cat("  (sin edgeR o limma no se prueba --permutar)\n")
+cat("\nModo --seleccionar-cohorte (agregado el 2026-12-09, 20:05)\n")
+dSC <- file.path(base, "sc")
+argsSC <- c("--seleccionar-cohorte", "--datos", comillas(dD), "--pares", comillas(fP), "--cohorte", "A", "--comunes", "A", "B",
+            "--repeticiones", "2", "--salida", comillas(dSC))
+ssc <- correr(argsSC)
+comprobar("termina sin error", estado(ssc) == 0, tail(ssc, 15))
+lsc <- function(n) tryCatch(fread(file.path(dSC, n)), error = function(e) data.table())
+c1 <- lsc("C1_curva_auc.tsv"); c2 <- lsc("C2_auc_por_grupo.tsv"); c4 <- lsc("C4_estabilidad_A1.tsv"); c5 <- lsc("C5_frecuencia_genes_A1.tsv")
+c6 <- lsc("C6_lista_A2.tsv"); c7 <- lsc("C7_panel_cohorte.tsv"); rs <- lsc("resumen_cohorte.tsv")
+rec <- c2[, .(g = .N, m = mean(auc)), by = n][g == 10]
+comprobar("C2: 10 grupos (2 x 5), AUC entre 0 y 1; C1 = promedio de C2 en los n con los 10 grupos, desde n = 3",
+          uniqueN(c2[, .(repeticion, grupo)]) == 10 && all(c2$auc >= 0 & c2$auc <= 1) && nrow(c1) == nrow(rec) && min(c1$n) == 3 &&
+            isTRUE(all.equal(c1$media, rec[order(n), m])), capture.output(print(head(c1))))
+i <- which.max(c1$media); n_reg <- min(c1[media >= c1$media[i] - c1$ee[i], n])
+comprobar("n* cumple la regla de un error estándar recalculada sobre C1; resumen y C1 marcan el mismo n*",
+          nrow(rs) == 1 && rs$n_elegido == n_reg && c1[elegido == TRUE, n] == n_reg, c(rs$n_elegido, n_reg))
+comprobar("C7 = primeros n* genes de la lista de A2 (C6), en el mismo orden; G de A2 = filas de C6",
+          nrow(rs) == 1 && identical(c7$gene, c6[orden <= rs$n_elegido][order(orden), gene]) && rs$G_A2 == nrow(c6), head(c7$gene))
+comprobar("AUC promedio en n* >= 0,95 en los datos inventados (40 genes con efecto)", nrow(rs) == 1 && rs$auc_en_n_elegido >= 0.95, rs$auc_en_n_elegido)
+comprobar("C4: 45 pares de paneles (10 grupos), Jaccard entre 0 y 1; C5: frecuencias entre 0 y 1 que suman n* x 10 / 10",
+          nrow(c4) == 1 && c4$pares_de_paneles == 45 && c4$jaccard_min >= 0 && c4$jaccard_max <= 1 &&
+            all(c5$frecuencia > 0 & c5$frecuencia <= 1) && isTRUE(all.equal(sum(c5$grupos_que_lo_eligen), 10 * rs$n_elegido)), capture.output(print(c4)))
+c1_antes <- copy(c1)
+ssc2 <- correr(argsSC)
+rs2 <- lsc("resumen_cohorte.tsv"); c1b <- lsc("C1_curva_auc.tsv")
+comprobar("retoma: la segunda corrida saltea los 10 grupos hechos y da la misma curva y el mismo n*",
+          estado(ssc2) == 0 && nrow(rs2) == 1 && rs2$grupos_retomados == 10 && identical(c1b$n, c1_antes$n) &&
+            isTRUE(all.equal(c1b$media, c1_antes$media)) && rs2$n_elegido == rs$n_elegido,
+          c(estado = estado(ssc2), filas_resumen = nrow(rs2), retomados = rs2$grupos_retomados,
+            mismos_n = identical(c1b$n, c1_antes$n), misma_media = isTRUE(all.equal(c1b$media, c1_antes$media)),
+            n_antes = rs$n_elegido, n_despues = rs2$n_elegido))
+sx4 <- correr(c("--seleccionar-cohorte", "--datos", comillas(dD), "--pares", comillas(fP), "--cohorte", "A", "--repeticiones", "0",
+                "--salida", comillas(file.path(base, "scx"))))
+comprobar("se detiene si --repeticiones no es un entero >= 1", estado(sx4) != 0 && any(grepl("--repeticiones tiene que ser", sx4)), tail(sx4, 3))
+cat("\nModo --rotacion (agregado el 2026-12-10, 11:25)\n")
+if (requireNamespace("ranger", quietly = TRUE)) {
+  Cc <- inventar(gA, pref = "C"); saveRDS(list(conteos = Cc$conteos), file.path(dD, "conteos_C.rds"))
+  paresR <- rbind(pares, cbind(cohorte = "C", Cc$pares, en_sensibilidad = FALSE, sexo_registrado_dudoso = FALSE))
+  fPR <- file.path(base, "pares_rot.tsv"); fwrite(paresR, fPR, sep = "\t")
+  dDis <- file.path(base, "diseno"); dir.create(dDis)
+  for (co in c("A", "B", "C")) {
+    pc <- paresR[cohorte == co]; n <- nrow(pc)
+    cl <- data.table(sexo = rep(c("male", "female"), length.out = n), edad_diagnostico = as.character(40 + (seq_len(n) * 7) %% 40),
+                     tabaquismo = rep(c("Lifelong Non-Smoker", "Current Smoker", "Current Reformed Smoker for > 15 yrs"), length.out = n),
+                     estadio = rep(c("Stage IA", "Stage IB", "Stage IIA", "Stage IIIA"), length.out = n))
+    fwrite(rbind(cbind(file_id = pc$archivo_tumor, cl), cbind(file_id = pc$archivo_normal, cl)), file.path(dDis, paste0("diseno_", co, ".tsv")), sep = "\t")
+  }
+  dSB <- file.path(base, "scB")
+  sB <- correr(c("--seleccionar-cohorte", "--datos", comillas(dD), "--pares", comillas(fP), "--cohorte", "B", "--comunes", "A", "B",
+                 "--repeticiones", "1", "--salida", comillas(dSB)))
+  dR <- file.path(base, "rot")
+  argsR <- function(sel, dis = dDis, sal = dR) c("--rotacion", "--entrenamiento", "A", "B", "--prueba", "C", "--selecciones", sel,
+                                                 "--datos", comillas(dD), "--pares", comillas(fPR), "--diseno", comillas(dis), "--bootstrap", "50",
+                                                 "--salida", comillas(sal))
+  selAB <- c(comillas(file.path(dSC, "cohorte_A.rds")), comillas(file.path(dSB, "cohorte_B.rds")))
+  sr <- correr(argsR(selAB))
+  comprobar("termina sin error (A + B -> C)", estado(sB) == 0 && estado(sr) == 0, tail(c(sB, sr), 15))
+  lr <- function(n) tryCatch(fread(file.path(dR, n)), error = function(e) data.table())
+  r1 <- lr("R1_panel.tsv"); r5 <- lr("R5_umbrales.tsv"); r6 <- lr("R6_metricas.tsv"); r7 <- lr("R7_predicciones.tsv"); r8 <- lr("R8_panel_en_prueba.tsv"); r9 <- lr("R9_jaccard.tsv")
+  sA <- readRDS(file.path(dSC, "cohorte_A.rds")); sBr <- tryCatch(readRDS(file.path(dSB, "cohorte_B.rds")), error = function(e) NULL)
+  comprobar("R1: genes de los dos G con el mismo signo; los de la intersección = intersección de los dos paneles (mismo signo); tamaño >= menor n*",
+            !is.null(sBr) && nrow(r1) >= 1 && all(r1$gene %in% sA$lista_A2$gene & r1$gene %in% sBr$lista_A2$gene) && all(sign(r1$lfc1) == sign(r1$lfc2)) &&
+              setequal(r1[origen == "intersección", gene], intersect(intersect(sA$panel, sBr$panel), r1$gene)) &&
+              nrow(r1) >= min(length(sA$panel), length(sBr$panel)), capture.output(print(r1)))
+  comprobar("R6: 20 filas (2 versiones x 2 clasificadores x 5 métricas); AUC de ridge principal >= 0,95; IC inferior <= valor <= IC superior",
+            nrow(r6) == 20 && r6[version == "principal" & clasificador == "ridge" & metrica == "auc", valor] >= 0.95 &&
+              all(r6[!is.na(ic_inf), ic_inf <= valor + 1e-9 & valor <= ic_sup + 1e-9]), capture.output(print(r6)))
+  comprobar("R7: una fila por muestra de prueba y modelo (4 x 60); R5: sensibilidad fuera de grupo >= 0,95 en los 4 modelos",
+            nrow(r7) == 240 && nrow(r5) == 4 && all(r5$sens_fuera_de_grupo >= 0.95), c(nrow(r7), capture.output(print(r5))))
+  comprobar("R8 lista todos los genes de las dos versiones; R9 (A-B) con el Jaccard por azar de la fórmula en los dos universos",
+            setequal(r8$gene, unique(lr("R4_versiones.tsv")$gene)) && nrow(r9) == 1 &&
+              isTRUE(all.equal(r9$jaccard_azar_dos_G, signif((r9$n_1 * r9$n_2 / r9$universo_dos_G) / (r9$n_1 + r9$n_2 - r9$n_1 * r9$n_2 / r9$universo_dos_G), 3))), capture.output(print(r9)))
+  sx5 <- correr(argsR(rev(selAB), sal = file.path(base, "rotx")))
+  comprobar("se detiene si --selecciones no sigue el orden de --entrenamiento", estado(sx5) != 0 && any(grepl("es de B, no de A", sx5)), tail(sx5, 3))
+  dDis2 <- file.path(base, "diseno2"); dir.create(dDis2); for (f in list.files(dDis, full.names = TRUE)) file.copy(f, dDis2)
+  dz <- fread(file.path(dDis2, "diseno_C.tsv")); dz[1, estadio := "Stage X"]; fwrite(dz, file.path(dDis2, "diseno_C.tsv"), sep = "\t")
+  sx6 <- correr(argsR(selAB, dis = dDis2, sal = file.path(base, "roty")))
+  comprobar("se detiene si un valor clínico crudo no tiene correspondencia, y lo nombra", estado(sx6) != 0 && any(grepl("Stage X", sx6)), tail(sx6, 3))
+} else cat("  (sin el paquete ranger no se prueba --rotacion: install.packages(\"ranger\"))\n")
 s0 <- correr(c("--datos", comillas(dD), "--pares", comillas(fP), "--cohorte", "A", "--salida", comillas(file.path(base, "s0"))))
 comprobar("se detiene si no se indica el modo", estado(s0) != 0 && any(grepl("Indicar un modo", s0)), tail(s0, 3))
 

@@ -1,0 +1,51 @@
+Producción de Seo, tanda_07 (2026-12-11 17:52)
+
+[org] historia bbd44e69cb8906b51cd59621a2615bb2; workflow f912e661fee3d39d; GTF f9cad7b01a47213551034200d544eaa5 (hid 1, 1383072363 bytes); 20 corridas; lista igual al plan; SERVIDOR CAMBIADO con --servidor (plan: eu)
+  retoma lo registrado: [('org', 'c43afd39b54ebc78', '1'), ('org', '14c7c670aeaacc0b', '1'), ('org', '95585529307cb931', '1'), ('org', '2aa5d4d2e34a0ef1', '1'), ('org', '26fedc75ec3f94dd', '1'), ('org', 'ef2901b86e871e4b', '1'), ('org', '8ba2ded4a29bd05c', '1'), ('org', 'cffe9a3653eb2abd', '1'), ('org', '1be6008e85750ee6', '1'), ('org', '756f7bad830a0f1b', '1'), ('eu', 'c25a16b8df592937', '2')]
+  ERR164619: ok (servidor org, intento 1, invocación c43afd39b54ebc78)
+  ERR164534: ok (servidor org, intento 1, invocación c43afd39b54ebc78)
+  ERR164620: ok (servidor eu, intento 2, invocación c25a16b8df592937)
+  ERR164535: ok (servidor org, intento 1, invocación 14c7c670aeaacc0b)
+  ERR164621: ok (servidor org, intento 1, invocación 95585529307cb931)
+  ERR164536: ok (servidor org, intento 1, invocación 95585529307cb931)
+  ERR164623: ok (servidor org, intento 1, invocación 2aa5d4d2e34a0ef1)
+  ERR164538: ok (servidor org, intento 1, invocación 2aa5d4d2e34a0ef1)
+  ERR164624: ok (servidor org, intento 1, invocación 26fedc75ec3f94dd)
+  ERR164539: ok (servidor org, intento 1, invocación 26fedc75ec3f94dd)
+  ERR164625: ok (servidor org, intento 1, invocación ef2901b86e871e4b)
+  ERR164540: ok (servidor org, intento 1, invocación ef2901b86e871e4b)
+  ERR164626: ok (servidor org, intento 1, invocación 8ba2ded4a29bd05c)
+  ERR164541: ok (servidor org, intento 1, invocación 8ba2ded4a29bd05c)
+  ERR164627: ok (servidor eu, intento 2, invocación ae395b47169aed36)
+  ERR164542: ok (servidor eu, intento 2, invocación ae395b47169aed36)
+  ERR164628: ok (servidor eu, intento 2, invocación f931db665459a7da)
+  ERR164543: ok (servidor eu, intento 2, invocación f931db665459a7da)
+  ERR164629: ok (servidor org, intento 1, invocación 756f7bad830a0f1b)
+  ERR164544: ok (servidor org, intento 1, invocación 756f7bad830a0f1b)
+
+Invocaciones de la tanda: 13 (3 relanzamiento(s): D1 o descarga por par)
+  org c43afd39b54ebc78 intento 1: ERR164619,ERR164534 (servidor cambiado con --servidor (plan: eu))
+  org 14c7c670aeaacc0b intento 1: ERR164620,ERR164535 (servidor cambiado con --servidor (plan: eu))
+  org 95585529307cb931 intento 1: ERR164621,ERR164536 (servidor cambiado con --servidor (plan: eu))
+  org 2aa5d4d2e34a0ef1 intento 1: ERR164623,ERR164538 (servidor cambiado con --servidor (plan: eu))
+  org 26fedc75ec3f94dd intento 1: ERR164624,ERR164539 (servidor cambiado con --servidor (plan: eu))
+  org ef2901b86e871e4b intento 1: ERR164625,ERR164540 (servidor cambiado con --servidor (plan: eu))
+  org 8ba2ded4a29bd05c intento 1: ERR164626,ERR164541 (servidor cambiado con --servidor (plan: eu))
+  org cffe9a3653eb2abd intento 1: ERR164627,ERR164542 (servidor cambiado con --servidor (plan: eu))
+  org 1be6008e85750ee6 intento 1: ERR164628,ERR164543 (servidor cambiado con --servidor (plan: eu))
+  org 756f7bad830a0f1b intento 1: ERR164629,ERR164544 (servidor cambiado con --servidor (plan: eu))
+  eu c25a16b8df592937 intento 2: ERR164620 (falla de servidor en org (invocación 14c7c670aeaacc0b): FastQC R2: error del servidor remoto (trabajo bbd44e69cb8906b5f7f81faf185bcba0))
+  eu ae395b47169aed36 intento 2: ERR164627,ERR164542 (falla de la descarga en org (invocación cffe9a3653eb2abd): descarga: el trabajo de fasterq-dump (bbd44e69cb8906b58de339c309e57559) está en estado error: Unmounting /expanse/lustre/scratch/xgalaxy/temp_project/jobs/main/82086348/.cvmfsexec/dist/cvmfs/singularity.galaxyproject.org (código de salida 1))
+  eu f931db665459a7da intento 2: ERR164628,ERR164543 (falla de la descarga en org (invocación 1be6008e85750ee6): descarga: el trabajo de fasterq-dump (bbd44e69cb8906b59f94579582c195d1) está en estado error: CernVM-FS: mounted cvmfs on /anvil/scratch/x-xcgalaxy/jobs/main/82086662/.cvmfsexec/dist/cvmfs/singularity.galaxyproject.org (código de salida 1))
+
+Parámetros (D3), valores completados por el servidor:
+  FastQC R1: R-b igual a referencia_produccion_fastqc.json
+  FastQC R2: R-b igual a referencia_produccion_fastqc.json
+  STAR: R-b igual a referencia_produccion_rna_star.json
+  aplanado: R-b igual a referencia_produccion_flatten.json
+  descarga: R-b igual a referencia_produccion_fasterq_dump.json
+  featureCounts: R-b igual a referencia_produccion_featurecounts.json
+  flagstat: R-b igual a referencia_produccion_samtools_flagstat.json
+
+PURGA (--purgar): 176 de 176 datasets purgados (484.7 GB), registrados en registro_purgas.tsv
+RESULTADO: las 20 corridas de tanda_07 quedaron verificadas y descargadas

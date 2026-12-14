@@ -1,0 +1,7 @@
+cohorte	condicion	archivos	coinciden	no_coinciden	ambiguos	sin_sexo_registrado	sin_corte
+CPTAC-3	tumor	228	224	1	3	0	0
+CPTAC-3	normal	215	214	1	0	0	0
+Seo	tumor	72	67	1	4	0	0
+Seo	normal	72	71	0	1	0	0
+TCGA-LUAD	tumor	496	468	4	24	0	0
+TCGA-LUAD	normal	54	54	0	0	0	0
