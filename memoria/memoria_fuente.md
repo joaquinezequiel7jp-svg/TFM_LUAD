@@ -49,7 +49,11 @@ Identificar, con un procedimiento reproducible, un panel de genes cuya expresió
 
 # 3. Metodología
 
-La Figura 1 resume el flujo de trabajo. [COMPLETAR: Figura 1, esquema del flujo: tres cohortes → conjunto de análisis → S por cohorte (A1, A2) → rotaciones (B, C, D) → revisión del panel → validación funcional.] Cada paso se implementó en un script de R o de Python que deja un informe de texto, las tablas que cita y sus figuras; cada script tiene una prueba con datos inventados que comprueba que encuentra lo que se armó a propósito (control positivo) y que no encuentra lo que no está (control negativo). El código está disponible en [COMPLETAR: enlace al repositorio].
+La Figura 1 resume el flujo de trabajo. Cada paso se implementó en un script de R o de Python que deja un informe de texto, las tablas que cita y sus figuras; cada script tiene una prueba con datos inventados que comprueba que encuentra lo que se armó a propósito (control positivo) y que no encuentra lo que no está (control negativo). El código está disponible en https://github.com/joaquinezequiel7jp-svg/TFM_LUAD (anexo A).
+
+![](figuras/figura1_flujo.png)
+
+Figura 1. Flujo de trabajo. Las tres cohortes pasan por el mismo conjunto de reglas; S se aplica dentro de cada cohorte (A1 y A2) y en cada rotación dos cohortes eligen el panel y la tercera lo prueba; después se revisa el panel y se caracteriza su función. VC: validación cruzada.
 
 ## 3.1. Cohortes y datos
 
@@ -146,7 +150,7 @@ Un script aparte (script 9) revisa el panel después de la selección. Cada part
 
 ## 3.10. Reproducibilidad
 
-Todo el análisis se hizo en R [COMPLETAR versión de `sessionInfo`] y Python, con semilla fija (20261207) y las versiones de los paquetes guardadas por cada script (`sessionInfo`). Cada decisión del diseño quedó registrada con su fecha, su fundamento y si fue aprobada antes de ver los resultados que afecta. Los informes de cada script citan las tablas de las que salen sus números; los números de esta memoria salen de esos informes.
+Todo el análisis se hizo en R 4.5.3 (las repeticiones 1 a 25 de la estabilidad de CPTAC-3 se corrieron en una segunda computadora con R 4.5.2 y la misma semilla por repetición) y Python, con semilla fija (20261207) y las versiones de los paquetes guardadas por cada script (`sessionInfo`). Cada decisión del diseño quedó registrada con su fecha, su fundamento y si fue aprobada antes de ver los resultados que afecta. Los informes de cada script citan las tablas de las que salen sus números; los números de esta memoria salen de esos informes.
 
 # 4. Resultados
 
@@ -205,7 +209,11 @@ Tabla 4. Rendimiento en la cohorte de prueba, panel principal; IC 95 % por boots
 | CPTAC-3 + Seo → TCGA-LUAD | 12 (3 + 9) | Ridge | 0,789 | 1 (1–1) | 0,9608 (0,9020–1) | 1 (1–1) | 0,0030 |
 | | | Random forest | 0,802 | 1 (1–1) | 0,9608 (0,9020–1) | 1 (1–1) | 0,0025 |
 
-En la rotación principal (prueba en Seo), el umbral fijado en el entrenamiento dio sensibilidad 0,9511 y especificidad 1 en las predicciones fuera de grupo de las cohortes de entrenamiento, y en Seo la sensibilidad bajó a 0,7746. En Seo hubo 16 falsos negativos de 71 tumores y ningún falso positivo; el normal con mayor probabilidad tuvo 0,628, por debajo del umbral (0,789). Los falsos negativos fueron más frecuentes en mujeres (12 de 33, contra 4 de 38 en hombres; prueba exacta de Fisher, p = 0,012) y en quienes nunca fumaron (11 de 32, contra 4 de 36; p = 0,038); estas comparaciones son descriptivas, sin corrección por comparaciones múltiples, y en Seo el sexo y el tabaquismo van juntos [`rotacion_Seo/predicciones/predicciones.txt`].
+En la rotación principal (prueba en Seo), el umbral fijado en el entrenamiento dio sensibilidad 0,9511 y especificidad 1 en las predicciones fuera de grupo de las cohortes de entrenamiento, y en Seo la sensibilidad bajó a 0,7746. En Seo hubo 16 falsos negativos de 71 tumores y ningún falso positivo (Figura 2); el normal con mayor probabilidad tuvo 0,628, por debajo del umbral (0,789). Los falsos negativos fueron más frecuentes en mujeres (12 de 33, contra 4 de 38 en hombres; prueba exacta de Fisher, p = 0,012) y en quienes nunca fumaron (11 de 32, contra 4 de 36; p = 0,038); estas comparaciones son descriptivas, sin corrección por comparaciones múltiples, y en Seo el sexo y el tabaquismo van juntos [`rotacion_Seo/predicciones/predicciones.txt`].
+
+![](../resultados/seleccion/rotacion_Seo/predicciones/figuras/P4_probabilidades_principal_ridge.png)
+
+Figura 2. Probabilidad de tumor de cada muestra de Seo con el panel del trabajo (ridge); los puntos llenos son errores y la línea punteada es el umbral fijado en el entrenamiento (0,789). Los tumores quedan ordenados por encima de los normales (AUC 0,98), pero 16 caen debajo del umbral [`rotacion_Seo/predicciones/predicciones.txt`].
 
 Para describir de dónde sale la caída de la sensibilidad se reconstruyeron las predicciones a partir del panel (el control reproduce exactamente las probabilidades de la rotación) [`rotacion_Seo/escala/escala.txt`]. Los cinco genes del panel conservan en Seo el signo de la diferencia tumor − normal, pero con menor magnitud: la diferencia relativa a la del entrenamiento va de 0,67 a 0,87. La separación media del puntaje lineal del ridge entre tumor y normal del mismo paciente fue 5,18 en Seo, contra 6,41 en CPTAC-3 y 7,30 en TCGA-LUAD (en las cohortes de entrenamiento, dentro de muestra). En Seo la separación fue 5,75 en quienes fumaron alguna vez, 4,57 en quienes nunca fumaron y 4,45 en mujeres; en CPTAC-3, quienes nunca fumaron no tuvieron menor separación (6,64 contra 6,28).
 
@@ -219,9 +227,9 @@ En esta sección, "panel del trabajo" es el de la rotación principal (TCGA-LUAD
 
 **Tumores sin par.** Con los modelos de la rotación hacia TCGA-LUAD (panel de 12 genes) y su umbral, la sensibilidad en los 414 tumores de TCGA-LUAD que no tienen normal fue 0,9565 (IC 95 % 0,9348–0,9758) con ridge y 0,9614 (0,9420–0,9783) con random forest. Como control, los pares evaluados con la misma VST recalculada dieron AUC 1 y sensibilidad 0,9804 con ridge (0,9608 en la rotación). En CPTAC-3, los 13 tumores sin par se clasificaron todos como tumor (sensibilidad 1). Seo no tiene tumores sin par [`sin_par_<prueba>/sin_par.txt`]. Estos tumores no intervinieron en ninguna selección ni en ningún umbral, así que amplían la prueba sin riesgo de fuga, aunque solo informan la sensibilidad.
 
-**Subgrupos clínicos.** En CPTAC-3 y TCGA-LUAD el panel funcionó de forma pareja en todos los subgrupos: AUC de 0,998 o más y sensibilidad entre 0,89 y 1 (el valor más bajo, 0,8947, en los menores de 65 años de TCGA-LUAD, con 19 pacientes) [`subgrupos/subgrupos.txt`]. En Seo, en cambio, la sensibilidad del panel del trabajo (ridge) varió según la clínica, mientras que la especificidad fue 1 en todos los subgrupos (Tabla 8). La diferencia entre hombres y mujeres fue 0,2584 (IC 95 % 0,0582–0,4362) y la diferencia entre quienes nunca fumaron y quienes fumaron alguna vez fue −0,2326 (−0,4376 a −0,0451); las diferencias por estadio y por edad tuvieron intervalos que incluyen el cero. El AUC también fue algo menor en las mujeres (0,9614 contra 1; diferencia 0,0386, IC 0,0018–0,0964) y en los mayores de 65 años (diferencia −0,0353, IC −0,0900 a −0,0021). Con random forest la dirección fue la misma (sensibilidad 0,7273 en mujeres y 0,8421 en hombres). Estas comparaciones son descriptivas: no tienen corrección por comparaciones múltiples, y en Seo el sexo y el tabaquismo van juntos (sección 4.3). La versión secundaria del panel fue idéntica a la principal en las tres rotaciones, así que sus diferencias fueron cero.
+**Subgrupos clínicos.** En CPTAC-3 y TCGA-LUAD el panel funcionó de forma pareja en todos los subgrupos: AUC de 0,998 o más y sensibilidad entre 0,89 y 1 (el valor más bajo, 0,8947, en los menores de 65 años de TCGA-LUAD, con 19 pacientes) [`subgrupos/subgrupos.txt`]. En Seo, en cambio, la sensibilidad del panel del trabajo (ridge) varió según la clínica, mientras que la especificidad fue 1 en todos los subgrupos (Tabla 5). La diferencia entre hombres y mujeres fue 0,2584 (IC 95 % 0,0582–0,4362) y la diferencia entre quienes nunca fumaron y quienes fumaron alguna vez fue −0,2326 (−0,4376 a −0,0451); las diferencias por estadio y por edad tuvieron intervalos que incluyen el cero. El AUC también fue algo menor en las mujeres (0,9614 contra 1; diferencia 0,0386, IC 0,0018–0,0964) y en los mayores de 65 años (diferencia −0,0353, IC −0,0900 a −0,0021). Con random forest la dirección fue la misma (sensibilidad 0,7273 en mujeres y 0,8421 en hombres). Estas comparaciones son descriptivas: no tienen corrección por comparaciones múltiples, y en Seo el sexo y el tabaquismo van juntos (sección 4.3). La versión secundaria del panel fue idéntica a la principal en las tres rotaciones, así que sus diferencias fueron cero.
 
-Tabla 8. Panel del trabajo en Seo (ridge) por subgrupo clínico; IC 95 % por bootstrap por paciente (2000) [`S1_subgrupos.tsv`].
+Tabla 5. Panel del trabajo en Seo (ridge) por subgrupo clínico; IC 95 % por bootstrap por paciente (2000) [`S1_subgrupos.tsv`].
 
 | Variable | Nivel | Pacientes | AUC (IC 95 %) | Sensibilidad (IC 95 %) |
 |---|---|---|---|---|
@@ -242,9 +250,9 @@ Tabla 8. Panel del trabajo en Seo (ridge) por subgrupo clínico; IC 95 % por boo
 
 ## 4.5. Validación funcional
 
-**GSEA por cohorte.** La Tabla 5 resume las rutas enriquecidas (FDR < 0,05) en cada cohorte [`gsea_limma/gsea.txt`].
+**GSEA por cohorte.** La Tabla 6 resume las rutas enriquecidas (FDR < 0,05) en cada cohorte [`gsea_limma/gsea.txt`].
 
-Tabla 5. Rutas enriquecidas por cohorte y colección (GSEA preordenado por el t de limma-voom).
+Tabla 6. Rutas enriquecidas por cohorte y colección (GSEA preordenado por el t de limma-voom).
 
 | Cohorte | Colección | Probadas | Enriquecidas | Arriba en el tumor | Abajo en el tumor |
 |---|---|---|---|---|---|
@@ -255,9 +263,9 @@ Tabla 5. Rutas enriquecidas por cohorte y colección (GSEA preordenado por el t 
 | Seo | Hallmark | 50 | 38 | 10 | 28 |
 | Seo | Reactome | 1114 | 450 | 211 | 239 |
 
-**Rutas coincidentes.** Veinte rutas Hallmark salieron enriquecidas en las tres cohortes con el mismo signo (Tabla 6), y 268 de Reactome [`G2_coincidentes_<colección>.tsv`].
+**Rutas coincidentes.** Veinte rutas Hallmark salieron enriquecidas en las tres cohortes con el mismo signo (Tabla 7), y 268 de Reactome [`G2_coincidentes_<colección>.tsv`].
 
-Tabla 6. Rutas Hallmark coincidentes en las tres cohortes, con su NES en TCGA-LUAD / CPTAC-3 / Seo.
+Tabla 7. Rutas Hallmark coincidentes en las tres cohortes, con su NES en TCGA-LUAD / CPTAC-3 / Seo.
 
 | Dirección | Ruta (NES) |
 |---|---|
@@ -266,15 +274,19 @@ Tabla 6. Rutas Hallmark coincidentes en las tres cohortes, con su NES en TCGA-LU
 
 En TCGA-LUAD, las rutas Reactome de mayor NES incluyeron CD22_MEDIATED_BCR_REGULATION (3,20), FCGR_ACTIVATION (3,10) y SCAVENGING_OF_HEME_FROM_PLASMA (2,90), junto con rutas de ciclo celular y replicación del ADN; en CPTAC-3 y Seo, las de mayor NES fueron de ciclo celular y replicación [`gsea.txt`].
 
-**Estructura de las vías.** Ninguna ruta Hallmark quedó contenida en otra (todas independientes, en cada cohorte y en el consenso). En Reactome, de las 268 rutas coincidentes, 184 fueron específicas (al menos el 80 % de su leading edge de consenso dentro del de otra ruta más grande), 51 generales y 33 independientes [`vias/vias.txt`, `V2_clasificacion_*`]. [COMPLETAR: Figura con el árbol de rutas Hallmark del consenso o de una cohorte, `figuras/arbol_Hallmark_<cohorte>.png`, y su tabla de grupos `G5_arbol_*`.]
+**Estructura de las vías.** Ninguna ruta Hallmark quedó contenida en otra (todas independientes, en cada cohorte y en el consenso). En Reactome, de las 268 rutas coincidentes, 184 fueron específicas (al menos el 80 % de su leading edge de consenso dentro del de otra ruta más grande), 51 generales y 33 independientes [`vias/vias.txt`, `V2_clasificacion_*`]. La Figura 3 muestra el árbol de las 30 rutas Reactome con menor FDR en Seo. Se agrupan en cinco temas: reparación del ADN y puntos de control del ciclo celular; replicación del ADN; un grupo amplio de señalización (receptores acoplados a proteína G, receptores con actividad tirosina quinasa), traducción y desgranulación de neutrófilos; contracción muscular; y mitosis [`G5_arbol_Reactome_Seo.tsv`].
+
+![](../resultados/funcion/gsea_limma/figuras/arbol_Reactome_Seo.png)
+
+Figura 3. Árbol de las 30 rutas Reactome con menor FDR en Seo, agrupadas por genes compartidos (agrupamiento de Ward sobre 1 − similitud de Jaccard; cinco grupos, por color) [`arbol_Reactome_Seo.png`, `G5_arbol_Reactome_Seo.tsv`].
 
 **El panel en las vías.** Los símbolos de los genes salen de los leading edges (tabla P2 de `vias.txt`); los genes que no están en ningún leading edge conservan su identificador. El panel del trabajo (rotación hacia Seo) contiene PYCR1 (ENSG00000183010), AGER (ENSG00000204305), RAMP2 (ENSG00000131477), ENSG00000180440 y FHL1 (ENSG00000022267). En el consenso de las tres cohortes, PYCR1 está en el leading edge de METABOLISM_OF_AMINO_ACIDS_AND_DERIVATIVES (Reactome, ruta general); AGER, en el de IL2_STAT5_SIGNALING (Hallmark); RAMP2, en cuatro rutas Reactome de receptores acoplados a proteína G (entre ellas G_ALPHA_S_SIGNALLING_EVENTS y CLASS_B_2_SECRETIN_FAMILY_RECEPTORS); FHL1, en MYOGENESIS (Hallmark); y ENSG00000180440 no está en ningún leading edge.
 
 Frente a paneles al azar de genes igual de diferenciales, quedaron con padj < 0,05 [`P1_panel_via.tsv`]: el panel de TCGA-LUAD en MYOGENESIS (2 de 5 genes, FHL1 y SGCG; esperado por azar 0,03; en los ámbitos CPTAC-3 y Seo); el panel de CPTAC-3 y el panel del trabajo en IL2_STAT5_SIGNALING (AGER; 1 gen; esperado 0,00; en el panel del trabajo, también en TCGA-LUAD y en el consenso); y el panel de la rotación hacia TCGA-LUAD en 11 rutas Reactome del ámbito Seo, por CAV1, SH3GL3 y RSPO1 (1 o 2 genes por ruta). En todos los casos el p empírico fue el mínimo posible con 1000 permutaciones (0,000999).
 
-**Comparación de paneles.** La Tabla 7 compara pares de paneles por sus genes y por sus vías Hallmark del consenso [`P3_paneles.tsv`]. Cada panel toca de una a tres vías Hallmark.
+**Comparación de paneles.** La Tabla 8 compara pares de paneles por sus genes y por sus vías Hallmark del consenso [`P3_paneles.tsv`]. Cada panel toca de una a tres vías Hallmark.
 
-Tabla 7. Jaccard de genes y de vías Hallmark entre paneles (selección; tabla completa en `P3_paneles.tsv`).
+Tabla 8. Jaccard de genes y de vías Hallmark entre paneles (selección; tabla completa en `P3_paneles.tsv`).
 
 | Paneles | Genes en común | Jaccard de genes | Vías Hallmark (a / b) | Vías en común | Jaccard de vías |
 |---|---|---|---|---|---|
@@ -315,3 +327,54 @@ Tabla 7. Jaccard de genes y de vías Hallmark entre paneles (selección; tabla c
 # 6. Conclusión
 
 Con un procedimiento fijado de antemano y aplicado a tres cohortes que rotan entre entrenamiento y prueba, obtuvimos un panel de cinco genes (PYCR1, AGER, RAMP2, FHL1 y ENSG00000180440) que distingue el adenocarcinoma de pulmón de su tejido adyacente en una cohorte independiente con AUC 0,98, que es estable ante cambios de pacientes y que no muestra señales de depender de variables técnicas. Su dirección de cambio coincide con lo descrito en la bibliografía para cuatro de sus genes. La principal lección del trabajo es que discriminar y calibrar son cosas distintas: el panel ordenó bien a los pacientes de la cohorte nueva, pero su umbral no se transfirió, sobre todo en mujeres y en quienes nunca fumaron. Para usar un panel así fuera de las cohortes que lo generaron, habría que recalibrar su umbral y estudiar si su desempeño depende del subtipo molecular del tumor.
+
+# Anexo A. Código
+
+El código, los informes y las tablas de resultados están en https://github.com/joaquinezequiel7jp-svg/TFM_LUAD (versión de esta memoria: commit a11a57a y posteriores). El archivo README.md describe cada script, sus entradas y sus salidas; `documentacion/bitacora_TFM.md` registra cada corrida y cada decisión con su fecha. No están en el repositorio los datos crudos (se descargan del GDC y del SRA con los scripts de descarga) ni los archivos `.rds` intermedios, que los scripts regeneran.
+
+Orden de los scripts principales:
+
+1. Descarga: `descargar_gdc.R` (TCGA-LUAD y CPTAC-3 desde el GDC).
+2. Seo: `procesar_tandas.py` (procesamiento en Galaxy), `unir_seo.R` (unión y controles) y `conjunto_seo.R` (conjunto de análisis de Seo).
+3. Exploración y conjunto de análisis: `explorar_inventario.R`, `explorar_metricas.R`, `explorar_variables.R`, `explorar_expresion.R` y `explorar_informe.R`.
+4. Selección por cohorte (A1 y A2): `seleccionar_panel.R`, con `funciones_seleccion.R` y `funciones_comunes.R`.
+5. Rotaciones (B, C y D): `rotacion.R`; descripción de las predicciones y de la escala: `describir_predicciones.R` y `escala_panel.R`.
+6. Revisión del panel: `revisar_panel.R` (modos técnico, subgrupos, sin par, paneles por subgrupo, estabilidad y pureza).
+7. Validación funcional: `validar_funcion.R`.
+
+Cada script tiene una prueba con datos inventados en `scripts/pruebas/` (por ejemplo, `Rscript scripts/pruebas/probar_revisar_panel.R`), que comprueba que el script encuentra lo que se armó a propósito y no encuentra lo que no está.
+
+# Anexo B. Material suplementario
+
+Las figuras de este anexo sostienen afirmaciones del texto; salen de cada script tal como están en el repositorio. Los enlaces apuntan a la versión a11a57a del repositorio, de modo que no cambian aunque el repositorio se actualice.
+
+![](../resultados/funcion/control/control_TCGA-LUAD.png)
+
+Figura B1. TCGA-LUAD: estadístico de Wald de DESeq2 contra el t moderado de limma-voom para cada gen, coloreado por quintil de expresión media. Los dos órdenes coinciden en lo general; es el control del cambio de DESeq2 a limma-voom para ordenar los genes del GSEA (sección 3.9) [`funcion/control/control_TCGA-LUAD.png`].
+
+![](../resultados/seleccion/rotacion_Seo/escala/figuras/E4_escala.png)
+
+Figura B2. Rotación hacia Seo: diferencia tumor − normal de cada gen del panel (izquierda) y puntaje lineal del ridge (derecha) en las tres cohortes. Los genes conservan el signo en Seo con menor magnitud (sección 4.3) [`rotacion_Seo/escala/escala.txt`].
+
+![](../resultados/revision/subgrupos/figuras/auc_subgrupos_Seo.png)
+
+Figura B3. Seo: AUC del panel del trabajo (ridge) por subgrupo clínico, con IC 95 % por bootstrap por paciente (Tabla 5) [`revision/subgrupos/subgrupos.txt`].
+
+![](../resultados/revision/pureza/figuras/cajas_immune.png)
+
+Figura B4. Puntaje inmune de ESTIMATE por cohorte y condición (sección 4.4) [`revision/pureza/pureza.txt`].
+
+![](../resultados/funcion/gsea_limma/vias/figuras/paneles_vias_Hallmark_consenso.png)
+
+Figura B5. Porcentaje de los genes de cada panel que está en el leading edge de consenso de cada ruta Hallmark (sección 4.5) [`funcion/gsea_limma/vias/vias.txt`].
+
+Otras figuras, solo como enlace:
+
+- Control Wald contra limma en CPTAC-3 y en Seo: https://github.com/joaquinezequiel7jp-svg/TFM_LUAD/blob/a11a57a/resultados/funcion/control/control_CPTAC-3.png y https://github.com/joaquinezequiel7jp-svg/TFM_LUAD/blob/a11a57a/resultados/funcion/control/control_Seo.png
+- Probabilidades de las tres rotaciones, con ridge y random forest y con las versiones principal y secundaria: https://github.com/joaquinezequiel7jp-svg/TFM_LUAD/tree/a11a57a/resultados/seleccion/rotacion_Seo/predicciones/figuras, https://github.com/joaquinezequiel7jp-svg/TFM_LUAD/tree/a11a57a/resultados/seleccion/rotacion_CPTAC-3/predicciones/figuras y https://github.com/joaquinezequiel7jp-svg/TFM_LUAD/tree/a11a57a/resultados/seleccion/rotacion_TCGA-LUAD/predicciones/figuras
+- Árboles, mapas de enriquecimiento y curvas de GSEA de las tres cohortes (Hallmark y Reactome): https://github.com/joaquinezequiel7jp-svg/TFM_LUAD/tree/a11a57a/resultados/funcion/gsea_limma/figuras
+- Solapamiento de vías por cohorte y de consenso: https://github.com/joaquinezequiel7jp-svg/TFM_LUAD/tree/a11a57a/resultados/funcion/gsea_limma/vias/figuras
+- Histogramas del estadístico de orden: https://github.com/joaquinezequiel7jp-svg/TFM_LUAD/tree/a11a57a/resultados/funcion
+- AUC por subgrupo en TCGA-LUAD y CPTAC-3: https://github.com/joaquinezequiel7jp-svg/TFM_LUAD/tree/a11a57a/resultados/revision/subgrupos/figuras
+- Puntaje estromal de ESTIMATE: https://github.com/joaquinezequiel7jp-svg/TFM_LUAD/blob/a11a57a/resultados/revision/pureza/figuras/cajas_stromal.png
+- Exploración (ejes de la PCA y variables técnicas, métricas por condición): https://github.com/joaquinezequiel7jp-svg/TFM_LUAD/tree/a11a57a/resultados/exploracion

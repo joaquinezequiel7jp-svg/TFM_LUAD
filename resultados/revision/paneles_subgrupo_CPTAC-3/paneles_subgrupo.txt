@@ -1,0 +1,55 @@
+Paneles por subgrupo (script 9, parte v; §13.5): CPTAC-3; 2026-12-14 18:36
+Panel = primeros 12 genes de la lista de S; 10 repeticiones al azar por variable; mínimo 10 pares por nivel.
+
+Jaccard entre los paneles de los dos niveles contra mitades al azar (p = proporción de mitades al azar con Jaccard <= el observado) [PS1_jaccard.tsv]:
+     variable    nivel_1 nivel_2 pares_1 pares_2     m jaccard_observado jaccard_azar_media jaccard_azar_min jaccard_azar_max repeticiones p_empirico   nota
+       <char>     <char>  <char>   <int>   <int> <int>             <num>              <num>            <num>            <num>        <int>      <num> <char>
+1:       sexo     female    male      82     133    82            0.0435             0.1616           0.0909           0.2632           10     0.0909       
+2: tabaquismo alguna vez   nunca     128      80    80            0.0435             0.1967           0.1429           0.2632           10     0.0909       
+3:    estadio          I   II-IV     114      98    98            0.2000             0.1881           0.0435           0.3333           10     0.6364       
+
+Corridas de S por nivel [PS2_paneles.tsv]:
+     variable    corrida     G segundos  error                                                                                                                                                                                                                            panel
+       <char>     <char> <int>    <num> <char>                                                                                                                                                                                                                           <char>
+1:       sexo     female  3526      316   <NA>   ENSG00000226252.1;ENSG00000150048.10;ENSG00000182010.11;ENSG00000168952.15;ENSG00000243566.7;ENSG00000180440.4;ENSG00000150625.16;ENSG00000136160.17;ENSG00000129596.5;ENSG00000168309.18;ENSG00000071991.9;ENSG00000162367.11
+2:       sexo       male  3346      191   <NA> ENSG00000150625.16;ENSG00000248551.1;ENSG00000120156.22;ENSG00000131477.11;ENSG00000167434.10;ENSG00000163815.6;ENSG00000183010.17;ENSG00000249106.1;ENSG00000105974.13;ENSG00000204305.14;ENSG00000179776.19;ENSG00000022267.19
+3: tabaquismo alguna vez  3201      134   <NA> ENSG00000150625.16;ENSG00000167434.10;ENSG00000136160.17;ENSG00000226252.1;ENSG00000139567.13;ENSG00000154133.15;ENSG00000248551.1;ENSG00000105227.16;ENSG00000140600.17;ENSG00000171509.16;ENSG00000180440.4;ENSG00000183010.17
+4: tabaquismo      nunca  3766       97   <NA>  ENSG00000156218.13;ENSG00000112214.10;ENSG00000162367.11;ENSG00000101331.17;ENSG00000105974.13;ENSG00000205038.12;ENSG00000238018.2;ENSG00000169744.13;ENSG00000246430.7;ENSG00000133800.9;ENSG00000150625.16;ENSG00000182575.8
+5:    estadio          I  3610      211   <NA> ENSG00000150625.16;ENSG00000248551.1;ENSG00000120156.22;ENSG00000136160.17;ENSG00000180440.4;ENSG00000204305.14;ENSG00000105974.13;ENSG00000183010.17;ENSG00000162367.11;ENSG00000249106.1;ENSG00000169744.13;ENSG00000139304.16
+6:    estadio      II-IV  3819      212   <NA> ENSG00000164035.10;ENSG00000150625.16;ENSG00000168309.18;ENSG00000131477.11;ENSG00000170989.10;ENSG00000022267.19;ENSG00000163815.6;ENSG00000162367.11;ENSG00000180440.4;ENSG00000136160.17;ENSG00000140600.17;ENSG00000246430.7
+
+Mitades al azar [PS3_nulo.tsv]:
+      variable repeticion    jaccard segundos  error
+        <char>      <int>      <num>    <num> <char>
+ 1:       sexo          1 0.14285714      337       
+ 2:       sexo          2 0.09090909      444       
+ 3:       sexo          3 0.14285714      245       
+ 4:       sexo          4 0.20000000      223       
+ 5:       sexo          5 0.14285714      330       
+ 6:       sexo          6 0.20000000      516       
+ 7:       sexo          7 0.26315789      287       
+ 8:       sexo          8 0.09090909      549       
+ 9:       sexo          9 0.20000000      572       
+10:       sexo         10 0.14285714      412       
+11: tabaquismo          1 0.26315789      252       
+12: tabaquismo          2 0.14285714      232       
+13: tabaquismo          3 0.26315789      242       
+14: tabaquismo          4 0.20000000      247       
+15: tabaquismo          5 0.26315789      242       
+16: tabaquismo          6 0.14285714      253       
+17: tabaquismo          7 0.14285714      219       
+18: tabaquismo          8 0.14285714      203       
+19: tabaquismo          9 0.14285714      209       
+20: tabaquismo         10 0.26315789      200       
+21:    estadio          1 0.33333333      421       
+22:    estadio          2 0.04347826      335       
+23:    estadio          3 0.26315789      283       
+24:    estadio          4 0.14285714      281       
+25:    estadio          5 0.14285714      296       
+26:    estadio          6 0.14285714      302       
+27:    estadio          7 0.14285714      379       
+28:    estadio          8 0.14285714      352       
+29:    estadio          9 0.26315789      359       
+30:    estadio         10 0.26315789      372       
+      variable repeticion    jaccard segundos  error
+        <char>      <int>      <num>    <num> <char>

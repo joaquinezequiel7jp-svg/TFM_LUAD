@@ -2,7 +2,7 @@
 // (Times New Roman 12, interlineado 1,5, justificado, 6 pt antes y 0 después). Uso: node construir_memoria.js
 const fs = require('fs');
 const d = require('docx');
-const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, TableOfContents, PageBreak, Footer, PageNumber, LevelFormat, Table, TableRow, TableCell, WidthType, BorderStyle, ShadingType } = d;
+const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, TableOfContents, PageBreak, Footer, PageNumber, LevelFormat, Table, TableRow, TableCell, WidthType, BorderStyle, ShadingType, ImageRun } = d;
 const J = JSON.parse(fs.readFileSync('memoria_bloques.json', 'utf8'));
 const F = 'Times New Roman';
 // **negrita** y `código` dentro del texto; [COMPLETAR…] y [VERIFICAR…] en rojo para encontrarlos
@@ -25,13 +25,17 @@ const [titulo, autor, linea3] = J.meta;
 hijos.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 3000, after: 400 }, children: [new TextRun({ text: titulo, bold: true, font: F, size: 32 })] }));
 hijos.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 600 }, children: [new TextRun({ text: autor, font: F, size: 28 })] }));
 hijos.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 400 }, children: [new TextRun({ text: linea3, font: F, size: 24 })] }));
-hijos.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 400 }, children: [new TextRun({ text: 'Código: [COMPLETAR enlace al repositorio]', font: F, size: 24, color: 'C00000' })] }));
+hijos.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 400 }, children: [new TextRun({ text: 'Código: https://github.com/joaquinezequiel7jp-svg/TFM_LUAD', font: F, size: 24 })] }));
 hijos.push(new Paragraph({ children: [new PageBreak()] }));
 hijos.push(new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun({ text: 'Índice', font: F })] }));
 hijos.push(new TableOfContents('Índice', { hyperlink: true, headingStyleRange: '1-2' }));
 hijos.push(new Paragraph({ children: [new PageBreak()] }));
 hijos.push(new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun({ text: 'Lista de tablas y figuras', font: F })] }));
-hijos.push(new Paragraph({ spacing: cuerpo, children: corridas('[COMPLETAR al final con las tablas y figuras de Resultados.]') }));
+// 14/12: lista armada desde las leyendas (texto hasta la primera referencia entre corchetes o el primer punto y coma)
+for (const b of J.bloques.filter(b => b.t === 'leyenda')) {
+  const m = b.x.match(/^((?:Tabla|Figura) [A-Z]?\d+\. [^.;\[]*)/), t = (m ? m[1] : b.x).trim().replace(/[.,]$/, '');
+  hijos.push(new Paragraph({ spacing: { line: 276, before: 60, after: 0 }, children: [new TextRun({ text: t, font: F, size: 22 })] }));
+}
 hijos.push(new Paragraph({ children: [new PageBreak()] }));
 let primero = true;
 for (const b of J.bloques) {
@@ -41,6 +45,10 @@ for (const b of J.bloques) {
   else if (b.t === 'h3') hijos.push(new Paragraph({ heading: HeadingLevel.HEADING_3, children: [new TextRun({ text: b.x, font: F })] }));
   else if (b.t === 'li') hijos.push(new Paragraph({ numbering: { reference: 'vinetas', level: 0 }, alignment: AlignmentType.JUSTIFIED, spacing: cuerpo, children: corridas(b.x) }));
   else if (b.t === 'ol') hijos.push(new Paragraph({ numbering: { reference: 'numeros', level: 0 }, alignment: AlignmentType.JUSTIFIED, spacing: cuerpo, children: corridas(b.x) }));
+  else if (b.t === 'img') {   // 14/12: figuras PNG, ancho máximo del texto (6,25 pulgadas a 96 px por pulgada)
+    const buf = fs.readFileSync(b.src), w = buf.readUInt32BE(16), h = buf.readUInt32BE(20), W = 600;
+    hijos.push(new Paragraph({ alignment: AlignmentType.CENTER, keepNext: true, spacing: { before: 240, after: 60 }, children: [new ImageRun({ type: 'png', data: buf, transformation: { width: W, height: Math.round(h * W / w) } })] }));
+  }
   else if (b.t === 'leyenda') hijos.push(new Paragraph({ alignment: AlignmentType.LEFT, spacing: { line: 276, before: 240, after: 60 }, keepNext: true, children: corridas(b.x).map(r => r) }));
   else if (b.t === 'tabla') {
     const nc = b.filas[0].length, ancho = 9071, w = Math.floor(ancho / nc), anchos = Array(nc).fill(w); anchos[nc - 1] = ancho - w * (nc - 1);

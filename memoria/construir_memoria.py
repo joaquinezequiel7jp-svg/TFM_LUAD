@@ -36,13 +36,19 @@ for l in texto.split('\n'):
         if bloques and bloques[-1]['t'] == 'tabla': bloques[-1]['filas'].append(celdas)
         else: bloques.append({'t': 'tabla', 'filas': [celdas]})
         continue
-    if re.match(r'^(Tabla|Figura) \d+\.', l): bloques.append({'t': 'leyenda', 'x': l}); continue
+    m = re.match(r'^!\[[^\]]*\]\(([^)]+)\)', l)
+    if m: bloques.append({'t': 'img', 'src': m.group(1)}); continue   # 14/12: figuras
+    if re.match(r'^(Tabla|Figura) [A-Z]?\d+\.', l): bloques.append({'t': 'leyenda', 'x': l}); continue
     m = re.match(r'^- (.*)', l)
     if m: bloques.append({'t': 'li', 'x': m.group(1)}); continue
     m = re.match(r'^(\d+)\. (.*)', l)
     if m: bloques.append({'t': 'ol', 'x': m.group(2)}); continue
     bloques.append({'t': 'p', 'x': l})
+# 14/12: los anexos (desde el primer '# Anexo') van después de la bibliografía
+ia = next((i for i, x in enumerate(bloques) if x['t'] == 'h1' and x['x'].startswith('Anexo')), len(bloques))
+anexos = bloques[ia:]; bloques = bloques[:ia]
 bloques.append({'t': 'h1', 'x': 'Bibliografía'})
 for i, k in enumerate(orden): bloques.append({'t': 'ref', 'x': f"{i + 1}. {refs[k]}"})
+bloques.extend(anexos)
 json.dump({'meta': meta, 'bloques': bloques}, open('memoria_bloques.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 print(f"{len(orden)} referencias citadas; {len(bloques)} bloques")
